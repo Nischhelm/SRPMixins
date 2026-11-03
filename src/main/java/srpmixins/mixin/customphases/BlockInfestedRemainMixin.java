@@ -10,6 +10,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.config.SRPConfigProvider;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(BlockInfestedRemain.class)
@@ -20,7 +21,7 @@ public abstract class BlockInfestedRemainMixin {
     )
     public double srpmixins_getRSChanceMixin(World world, Operation<Double> original, @Local(argsOnly = true) BlockPos blockPos) {
         //ParasiteEventEntity.getRSChance(world) only gets called from here, but can't mixin there bc i don't have the blockpos there
-        SRPSaveData saveData = SRPSaveDataInterface.get(world,null,blockPos);
+        SRPSaveData saveData = SRPSaveDataInterface.get(world,null,blockPos, EnumSRPSaveDataMethod.GET_PHASE);
         byte evoPhase = saveData.getEvolutionPhase(world.provider.getDimension());
         return SRPConfigProvider.getReinforcementChance(evoPhase);
         //Not calling old behavior, they forgot phase 9+10

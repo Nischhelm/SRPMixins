@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.rules.ruleset.DespawnTimerRuleSet;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.HashMap;
@@ -59,7 +60,7 @@ public abstract class DespawnTimer extends EntityLivingBase {
 
         Map<String, Object> actualValues = new HashMap<>();
         actualValues.put("dim", dimId);
-        actualValues.put("phase", SRPSaveDataInterface.get(this.world, null, this.getPosition()).getEvolutionPhase(dimId));
+        actualValues.put("phase", SRPSaveDataInterface.get(this.world, null, this.getPosition(), EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(dimId));
         actualValues.put("mob", paraId);
         actualValues.put("group", SRPMobConfigProvider.getParaGroup(paraId));
 

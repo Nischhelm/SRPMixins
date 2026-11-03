@@ -25,6 +25,7 @@ import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.config.SRPMixinsConfigProvider;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.util.ParasiteCreatureType;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.*;
@@ -99,7 +100,8 @@ public class SpawnPotentialsHandler {
         Biome biome = world.getBiome(event.getPos());
         if(biomeBlacklist != null && isBiomeBlacklisted(biomeBlacklist, biome)) return;
 
-        SRPSaveData data = SRPSaveDataInterface.get(world, null, event.getPos());
+        SRPSaveData data = SRPSaveDataInterface.get(world, null, event.getPos(), EnumSRPSaveDataMethod.EVOLOCK_ISLOCKED);
+        SRPSaveData dataPlayer = SRPSaveDataInterface.get(world, null, event.getPos(), EnumSRPSaveDataMethod.GET_PHASE);
         SRPWorldData worlddata = SRPWorldData.get(world);
         playerCount = world.playerEntities.size();
 
@@ -108,7 +110,7 @@ public class SpawnPotentialsHandler {
         if (biome instanceof BiomeParasite)
             event.getList().addAll(filterSpawnEntries(biomeSpawns, data, worlddata, true, currDim));
         else {
-            byte evophase = data.getEvolutionPhase(currDim);
+            byte evophase = dataPlayer.getEvolutionPhase(currDim);
             if(SRPConfigSystems.useEvolution && evophase < 0) return; //faster than checking each one
 
             //Default: phases + custom spawner

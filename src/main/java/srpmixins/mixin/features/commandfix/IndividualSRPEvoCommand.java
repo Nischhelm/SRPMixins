@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.Arrays;
@@ -60,7 +61,7 @@ public abstract class IndividualSRPEvoCommand {
         if(player == null || player.isEmpty()) return original.call(world);
         EntityPlayer entityPlayer = world.getPlayerEntityByName(player);
         if(entityPlayer == null) return original.call(world); //could maybe instead complain, like this it will use the command senders SRPSaveData
-        return SRPSaveDataInterface.get(world, entityPlayer, null);
+        return SRPSaveDataInterface.get(world, entityPlayer, null, EnumSRPSaveDataMethod.MULTIPLE_PLAYER);
     }
 
     @ModifyArg(method = "execute", at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;getEvolutionPhase(I)B", remap = false))

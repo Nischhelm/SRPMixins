@@ -7,6 +7,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(WorldGenCenter.class)
@@ -23,6 +24,6 @@ public abstract class WorldGenCenterMixin {
             @Local(argsOnly = true) World world,
             @Local(name = "dimId") int dimId
     ){
-        return SRPSaveDataInterface.get(world, null, pos).getEvolutionPhase(dimId);
+        return SRPSaveDataInterface.get(world, null, pos, EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(dimId);
     }
 }

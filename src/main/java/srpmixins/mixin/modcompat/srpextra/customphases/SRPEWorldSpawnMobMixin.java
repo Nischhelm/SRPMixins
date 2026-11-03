@@ -7,6 +7,7 @@ import energon.srpextra.util.SRPEWorldSpawnMob;
 import net.minecraft.entity.player.EntityPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(SRPEWorldSpawnMob.class)
@@ -18,6 +19,6 @@ public abstract class SRPEWorldSpawnMobMixin {
             remap = false
     )
     private SRPSaveData srpmixins_useCustomPhases(SRPSaveData instance, int i, @Local(argsOnly = true) EntityPlayer player){
-        return SRPSaveDataInterface.get(player.world, player, null);
+        return SRPSaveDataInterface.get(player.world, player, null, EnumSRPSaveDataMethod.GET_PHASE);
     }
 }

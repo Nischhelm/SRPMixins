@@ -25,6 +25,7 @@ import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.event.WorldMobCapEvent;
 import srpmixins.rules.ruleset.MobCapRuleSet;
 import srpmixins.util.ParasiteCreatureType;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.HashMap;
@@ -56,7 +57,7 @@ public class WorldMobCapHandler {
             int counter = 0;
             for (EntityPlayer player : event.getWorld().playerEntities) {
                 if (player.isSpectator()) continue;
-                actualValues.put("phase", SRPSaveDataInterface.get(event.getWorld(), player, null).getEvolutionPhase(dimId));
+                actualValues.put("phase", SRPSaveDataInterface.get(event.getWorld(), player, null, EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(dimId));
                 multi += MobCapRuleSet.INSTANCE.getTotalMulti(actualValues);
                 counter++;
             }
@@ -67,7 +68,7 @@ public class WorldMobCapHandler {
             //Avg over all loaded chunks
             int counter = 0;
             for (ChunkPos pos : event.getEligibleChunks()) {
-                actualValues.put("phase", SRPSaveDataInterface.get(event.getWorld(), null, pos.getBlock(8, 0, 8)).getEvolutionPhase(dimId));
+                actualValues.put("phase", SRPSaveDataInterface.get(event.getWorld(), null, pos.getBlock(8, 0, 8), EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(dimId));
                 multi += MobCapRuleSet.INSTANCE.getTotalMulti(actualValues);
                 counter++;
             }

@@ -13,6 +13,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin({
@@ -29,7 +30,7 @@ public abstract class CapEvents_WorldSeason_DailyRadioMixin {
     private SRPSaveData srpmixins_useCustomPhases(World world, Operation<SRPSaveData> original, @Local EntityPlayer player, @Share("saveddata") LocalRef<SRPSaveData> savedData){
         //just to keep calcs low we share it
         if(savedData.get() == null)
-            savedData.set(SRPSaveDataInterface.get(world, player, null));
+            savedData.set(SRPSaveDataInterface.get(world, player, null, EnumSRPSaveDataMethod.GET_PHASE));
         return savedData.get();
     }
 }

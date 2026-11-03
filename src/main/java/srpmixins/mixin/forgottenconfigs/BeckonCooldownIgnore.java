@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 // fixed in SRP 1.10.x
@@ -25,7 +26,7 @@ public abstract class BeckonCooldownIgnore {
     )
     private void srpmixins_beckonCooldown_init(EntityPStationaryArchitect venkrol, int limit, int cooldown, int stage, int CAV, double CAM, CallbackInfo ci){
         if(SRPConfigSystems.useEvolution && !venkrol.world.isRemote)
-            if(SRPSaveDataInterface.get(venkrol.world, null, venkrol.getPosition()).getEvolutionPhase(venkrol.dimension) >= SRPConfigSystems.evolutionBeckonIgnoreCooldown)
+            if(SRPSaveDataInterface.get(venkrol.world, null, venkrol.getPosition(), EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(venkrol.dimension) >= SRPConfigSystems.evolutionBeckonIgnoreCooldown)
                 this.attackTimer = 0;
     }
 
@@ -36,7 +37,7 @@ public abstract class BeckonCooldownIgnore {
     private int srpmixins_beckonCooldown_updateTask(int original){
         EntityPStationaryArchitect beckon = this.parentEntity;
         if(beckon.world.isRemote) return original;
-        if(SRPSaveDataInterface.get(beckon.world, null, beckon.getPosition()).getEvolutionPhase(beckon.dimension) >= SRPConfigSystems.evolutionBeckonIgnoreCooldown)
+        if(SRPSaveDataInterface.get(beckon.world, null, beckon.getPosition(), EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(beckon.dimension) >= SRPConfigSystems.evolutionBeckonIgnoreCooldown)
             return 0;
         return original;
     }
@@ -49,7 +50,7 @@ public abstract class BeckonCooldownIgnore {
     private int srpmixins_beckonCooldown_setNearbyFree(int original){
         EntityPStationaryArchitect beckon = this.parentEntity;
         if(beckon.world.isRemote) return original;
-        if(SRPSaveDataInterface.get(beckon.world, null, beckon.getPosition()).getEvolutionPhase(beckon.dimension) >= SRPConfigSystems.evolutionBeckonIgnoreCooldown)
+        if(SRPSaveDataInterface.get(beckon.world, null, beckon.getPosition(), EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(beckon.dimension) >= SRPConfigSystems.evolutionBeckonIgnoreCooldown)
             return 0;
         return original;
     }

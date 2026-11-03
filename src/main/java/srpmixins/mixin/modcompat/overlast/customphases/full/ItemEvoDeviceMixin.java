@@ -9,6 +9,7 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(ItemEvoDevice.class)
@@ -18,6 +19,6 @@ public abstract class ItemEvoDeviceMixin {
             at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;get(Lnet/minecraft/world/World;)Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;", remap = false)
     )
     private SRPSaveData srpmixins_useCustomPhases(World world, Operation<SRPSaveData> original, @Local EntityPlayerMP player){
-        return SRPSaveDataInterface.get(world, player, null);
+        return SRPSaveDataInterface.get(world, player, null, EnumSRPSaveDataMethod.GET_PHASE);
     }
 }

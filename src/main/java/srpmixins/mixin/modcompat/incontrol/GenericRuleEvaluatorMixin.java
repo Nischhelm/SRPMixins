@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.compat.InControlCompat;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(GenericRuleEvaluator.class)
@@ -39,7 +40,7 @@ public abstract class GenericRuleEvaluatorMixin extends CommonRuleEvaluator {
             World world = query.getWorld(event);
             BlockPos pos = query.getPos(event);
             int dimId = world.provider.getDimension();
-            return SRPSaveDataInterface.get(world, null, pos).getEvolutionPhase(dimId) >= minPhase;
+            return SRPSaveDataInterface.get(world, null, pos, EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(dimId) >= minPhase;
         });
     }
 
@@ -50,7 +51,7 @@ public abstract class GenericRuleEvaluatorMixin extends CommonRuleEvaluator {
             World world = query.getWorld(event);
             BlockPos pos = query.getPos(event);
             int dimId = world.provider.getDimension();
-            return SRPSaveDataInterface.get(world, null, pos).getEvolutionPhase(dimId) <= maxPhase;
+            return SRPSaveDataInterface.get(world, null, pos, EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(dimId) <= maxPhase;
         });
     }
 

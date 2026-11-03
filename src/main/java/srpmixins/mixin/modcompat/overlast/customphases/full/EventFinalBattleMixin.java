@@ -11,6 +11,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(EventFinalBattle.class)
@@ -23,7 +24,7 @@ public abstract class EventFinalBattleMixin {
     private SRPSaveData srpmixins_useCustomPhases(World world, Operation<SRPSaveData> original, @Share("saveddata") LocalRef<SRPSaveData> savedData){
         //just to keep calcs low we share it
         if(savedData.get() == null)
-            savedData.set(SRPSaveDataInterface.get(world, null, new BlockPos(WorldSeason.getBattlePosX(), WorldSeason.getBattlePosY(), WorldSeason.getBattlePosZ())));
+            savedData.set(SRPSaveDataInterface.get(world, null, new BlockPos(WorldSeason.getBattlePosX(), WorldSeason.getBattlePosY(), WorldSeason.getBattlePosZ()), EnumSRPSaveDataMethod.MULTIPLE_PLAYER));
         return savedData.get();
     }
 }

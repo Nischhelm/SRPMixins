@@ -37,4 +37,21 @@ public interface SRPSaveDataInterface {
         }
         return data;
     }
+
+    static SRPSaveData get(World world, @Nullable EntityPlayer player, @Nullable BlockPos blockPos, EnumSRPSaveDataMethod methodToBeCalled){
+        SRPSaveData data = SRPSaveData.get(world);
+        if(SRPMixinsConfigHandler.playerphases.enabled) {
+            if(player != null) return ((SRPSaveDataInterface) data).srpmixins$getByPlayer(world, player.getUniqueID());
+            else if(blockPos != null) return ((SRPSaveDataInterface) data).srpmixins$getByBlock(world, blockPos);
+            //else return data
+        }
+        else if(SRPMixinsConfigHandler.chunkphases.enabled) {
+            //Get by player
+            if(blockPos == null && player != null) blockPos = player.getPosition();
+            //Neither player nor blockPos are set, should not happen
+            if(blockPos == null) return data;
+            return ChunkPhasesUtil.getDataForPosition(blockPos, world, data);
+        }
+        return data;
+    }
 }

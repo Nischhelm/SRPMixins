@@ -25,6 +25,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(BlockEvolutionLure.class)
@@ -46,7 +47,7 @@ public abstract class LureBlockUntilPhase extends Block {
     ){
         IBlockState state = original.call(world, pos);
         if(state.getBlock() == SRPBlocks.evolutionLure) {
-            if(evoPhase.get() == null) evoPhase.set(SRPSaveDataInterface.get(world, null, pos).getEvolutionPhase(world.provider.getDimension()));
+            if(evoPhase.get() == null) evoPhase.set(SRPSaveDataInterface.get(world, null, pos, EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(world.provider.getDimension()));
             if(srpmixins$currentPhaseisBelowLurePhase(evoPhase.get(), state)) return Blocks.AIR.getDefaultState();
         }
         return state;

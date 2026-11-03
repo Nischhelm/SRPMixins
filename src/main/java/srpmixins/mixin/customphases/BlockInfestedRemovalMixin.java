@@ -10,6 +10,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(value = {BlockInfestedStain.class, BlockInfestedRubble.class, BlockInfestedTrunk.class})
@@ -20,6 +21,6 @@ public abstract class BlockInfestedRemovalMixin {
             remap = false
     )
     public SRPSaveData srpmixins_getPlayerData(World world, @Local(argsOnly = true) EntityPlayer player){
-        return SRPSaveDataInterface.get(world,player,null);
+        return SRPSaveDataInterface.get(world,player,null, EnumSRPSaveDataMethod.ADD_POINTS);
     }
 }

@@ -16,6 +16,7 @@ import net.minecraftforge.event.world.BlockEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(SRPEventHandlerBus.class)
@@ -26,7 +27,7 @@ public abstract class SRPEventHandlerBusMixin {
             remap = false
     )
     public SRPSaveData srpmixins_getPlayerData(World world, @Local(argsOnly = true) BlockEvent.CropGrowEvent.Pre event) {
-        return SRPSaveDataInterface.get(world, null, event.getPos());
+        return SRPSaveDataInterface.get(world, null, event.getPos(), EnumSRPSaveDataMethod.GET_PHASE);
     }
 
     @Redirect(
@@ -35,7 +36,7 @@ public abstract class SRPEventHandlerBusMixin {
             remap = false
     )
     public SRPSaveData srpmixins_getPlayerData2(World world, @Local(argsOnly = true) ItemFishedEvent event) {
-        return SRPSaveDataInterface.get(world, event.getEntityPlayer(), null);
+        return SRPSaveDataInterface.get(world, event.getEntityPlayer(), null, EnumSRPSaveDataMethod.GET_PHASE);
     }
 
     @Redirect(
@@ -44,7 +45,7 @@ public abstract class SRPEventHandlerBusMixin {
             remap = false
     )
     public SRPSaveData srpmixins_getPlayerData7(World world, @Local(argsOnly = true) EntityLivingBase entity) {
-        return SRPSaveDataInterface.get(world, null, entity.getPosition());
+        return SRPSaveDataInterface.get(world, null, entity.getPosition(), EnumSRPSaveDataMethod.GET_PHASE);
     }
 
     @Redirect(
@@ -53,7 +54,7 @@ public abstract class SRPEventHandlerBusMixin {
             remap = false
     )
     public SRPSaveData srpmixins_getPlayerData3(World world, @Local(argsOnly = true) EntityParasiteBase entity) {
-        return SRPSaveDataInterface.get(world, null, entity.getPosition());
+        return SRPSaveDataInterface.get(world, null, entity.getPosition(), EnumSRPSaveDataMethod.GET_PHASE);
     }
 
     @Redirect(
@@ -62,7 +63,7 @@ public abstract class SRPEventHandlerBusMixin {
             remap = false
     )
     public SRPSaveData srpmixins_getPlayerData4(World world, @Local(argsOnly = true) LivingDropsEvent event) {
-        return SRPSaveDataInterface.get(world, null, event.getEntity().getPosition());
+        return SRPSaveDataInterface.get(world, null, event.getEntity().getPosition(), EnumSRPSaveDataMethod.GET_PHASE);
     }
 
     @Redirect(
@@ -71,7 +72,7 @@ public abstract class SRPEventHandlerBusMixin {
             remap = false
     )
     public SRPSaveData srpmixins_getPlayerData5(World world, @Local(argsOnly = true) PlayerWakeUpEvent event) {
-        return SRPSaveDataInterface.get(world, event.getEntityPlayer(), null);
+        return SRPSaveDataInterface.get(world, event.getEntityPlayer(), null, EnumSRPSaveDataMethod.GET_PHASE);
     }
 
     @Redirect(
@@ -86,6 +87,6 @@ public abstract class SRPEventHandlerBusMixin {
             playerHeal = (EntityPlayer) event.getEntityLiving();
         else blockPosHeal = event.getEntityLiving().getPosition();
 
-        return SRPSaveDataInterface.get(world, playerHeal, blockPosHeal);
+        return SRPSaveDataInterface.get(world, playerHeal, blockPosHeal, EnumSRPSaveDataMethod.GET_PHASE);
     }
 }

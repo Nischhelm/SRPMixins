@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(EntityAINexusGrow.class)
@@ -21,6 +22,6 @@ public abstract class EntityAINexusGrowMixin {
             remap=false
     )
     public SRPSaveData srpmixins_getPlayerData(World world){
-        return SRPSaveDataInterface.get(world,null,this.parent.getPosition());
+        return SRPSaveDataInterface.get(world,null,this.parent.getPosition(), EnumSRPSaveDataMethod.GET_PHASE);
     }
 }

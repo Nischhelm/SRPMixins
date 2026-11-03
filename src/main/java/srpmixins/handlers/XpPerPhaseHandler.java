@@ -5,6 +5,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingExperienceDropEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 public class XpPerPhaseHandler {
@@ -13,7 +14,7 @@ public class XpPerPhaseHandler {
         if(!(event.getEntityLiving() instanceof EntityParasiteBase)) return;
 
         World world = event.getEntity().world;
-        byte phase = SRPSaveDataInterface.get(world, event.getAttackingPlayer(), null).getEvolutionPhase(world.provider.getDimension());
+        byte phase = SRPSaveDataInterface.get(world, event.getAttackingPlayer(), null, EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(world.provider.getDimension());
         if(phase < 0) return;
         if(phase >= SRPMixinsConfigHandler.phasepoints.xpMultis.length) return;
 

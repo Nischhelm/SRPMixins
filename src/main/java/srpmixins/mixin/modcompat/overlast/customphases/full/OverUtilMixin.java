@@ -9,6 +9,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(OverUtil.class)
@@ -18,14 +19,24 @@ public abstract class OverUtilMixin {
                     "getPhase",
                     "setPhase",
                     "getTotalPoint",
-                    "setCooldown",
-                    "getCooldown",
                     "addEvoPoint"
             },
             at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;get(Lnet/minecraft/world/World;)Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;"),
             remap = false
     )
-    private SRPSaveData srpmixins_useCustomPhases(World world, Operation<SRPSaveData> original, @Local(argsOnly = true) EntityPlayer player){
-        return SRPSaveDataInterface.get(world, player, null);
+    private SRPSaveData srpmixins_useCustomPhases_both(World world, Operation<SRPSaveData> original, @Local(argsOnly = true) EntityPlayer player){
+        return SRPSaveDataInterface.get(world, player, null, EnumSRPSaveDataMethod.MULTIPLE_BOTH);
+    }
+
+    @WrapOperation(
+            method = {
+                    "setCooldown",
+                    "getCooldown"
+            },
+            at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;get(Lnet/minecraft/world/World;)Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;"),
+            remap = false
+    )
+    private SRPSaveData srpmixins_useCustomPhases_player(World world, Operation<SRPSaveData> original, @Local(argsOnly = true) EntityPlayer player){
+        return SRPSaveDataInterface.get(world, player, null, EnumSRPSaveDataMethod.MULTIPLE_PLAYER);
     }
 }

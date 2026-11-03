@@ -13,6 +13,7 @@ import net.minecraftforge.fml.common.FMLCommonHandler;
 import srpmixins.SRPMixins;
 import srpmixins.config.SRPConfigProvider;
 import srpmixins.config.providers.SRPMobConfigProvider;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import stanhebben.zenscript.annotations.ZenClass;
 import stanhebben.zenscript.annotations.ZenGetter;
@@ -41,7 +42,7 @@ public class ISRPSaveData {
     @ZenDoc("Returns a phase/point/cooldown container for the provided IPlayer (only useful if player phases is enabled)")
     public static ISRPSaveData getForPlayer(IPlayer iPlayer){
         EntityPlayer player = (EntityPlayer) iPlayer.getInternal();
-        return new ISRPSaveData(SRPSaveDataInterface.get(player.world, player, null), player.world.provider.getDimension());
+        return new ISRPSaveData(SRPSaveDataInterface.get(player.world, player, null, EnumSRPSaveDataMethod.MULTIPLE_PLAYER), player.world.provider.getDimension());
     }
 
     @ZenMethod("getForBlockPos")

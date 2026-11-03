@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(ForgeEventHandlers.class)
@@ -30,7 +31,7 @@ public abstract class LCPortalPhaseLock {
         if (SRPMixinsConfigHandler.modcompat.portalLClockedPhase < 0) return;
 
         EntityPlayer player = event.getEntityPlayer();
-        byte evoPhase = SRPSaveDataInterface.get(player.getEntityWorld(), player, null).getEvolutionPhase(player.dimension);
+        byte evoPhase = SRPSaveDataInterface.get(player.getEntityWorld(), player, null, EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(player.dimension);
         if (evoPhase >= SRPMixinsConfigHandler.modcompat.portalLClockedPhase) return;
 
         //Fear incapacitates

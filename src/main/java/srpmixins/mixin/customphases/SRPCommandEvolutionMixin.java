@@ -11,6 +11,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(SRPCommandEvolution.class)
@@ -20,6 +21,6 @@ public abstract class SRPCommandEvolutionMixin {
             at=@At(value="INVOKE",target = "Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;get(Lnet/minecraft/world/World;)Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;", remap = false)
     )
     public SRPSaveData srpmixins_getPlayerData(World world, Operation<SRPSaveData> original, @Local(argsOnly = true) ICommandSender sender){
-        return SRPSaveDataInterface.get(world,(EntityPlayer) sender.getCommandSenderEntity(),null);
+        return SRPSaveDataInterface.get(world,(EntityPlayer) sender.getCommandSenderEntity(),null, EnumSRPSaveDataMethod.MULTIPLE_PLAYER);
     }
 }

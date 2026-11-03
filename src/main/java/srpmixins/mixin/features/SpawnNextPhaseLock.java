@@ -22,6 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.rules.ConversionPathways;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(value = ParasiteEventEntity.class, priority = 1001)
@@ -135,7 +136,7 @@ public abstract class SpawnNextPhaseLock {
 
     @Unique
     private static boolean srpmixins$conversionIsPhaseLocked(Entity entityIn, String mobIn, String mobOut){
-        int currPhase = SRPSaveDataInterface.get(entityIn.world, null, entityIn.getPosition()).getEvolutionPhase(entityIn.world.provider.getDimension());
+        int currPhase = SRPSaveDataInterface.get(entityIn.world, null, entityIn.getPosition(), EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(entityIn.world.provider.getDimension());
         int phaseLock = ConversionPathways.getConversionPhaseLock(mobIn, mobOut);
         return currPhase < phaseLock;
     }

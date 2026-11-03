@@ -8,6 +8,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(SRPStructuresCommand.class)
@@ -18,6 +19,6 @@ public abstract class SRPStructuresCommandMixin {
             remap = false
     )
     private static SRPSaveData srpmixins_useCustomPhases(World world, @Local(argsOnly = true) ICommandSender sender){
-        return SRPSaveDataInterface.get(world, null, sender.getPosition());
+        return SRPSaveDataInterface.get(world, null, sender.getPosition(), EnumSRPSaveDataMethod.GET_PHASE);
     }
 }

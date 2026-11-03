@@ -8,6 +8,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(SRPEffectBase.class)
@@ -18,6 +19,6 @@ public abstract class SRPEffectBaseMixin {
             remap=false
     )
     public SRPSaveData srpmixins_getPlayerData(World world, @Local(argsOnly = true) EntityLivingBase entity){
-        return SRPSaveDataInterface.get(world,null,entity.getPosition());
+        return SRPSaveDataInterface.get(world,null,entity.getPosition(), EnumSRPSaveDataMethod.MULTIPLE_BOTH);
     }
 }

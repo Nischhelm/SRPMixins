@@ -8,6 +8,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(ParasiteEventWorld.class)
@@ -18,6 +19,6 @@ public abstract class ParasiteEventWorldMixin_Infestation {
             remap=false
     )
     private static SRPSaveData srpmixins_getPlayerData2(World world, @Local(argsOnly = true) BlockPos blockPos){
-        return SRPSaveDataInterface.get(world,null,blockPos);
+        return SRPSaveDataInterface.get(world,null,blockPos, EnumSRPSaveDataMethod.ADD_POINTS);
     }
 }

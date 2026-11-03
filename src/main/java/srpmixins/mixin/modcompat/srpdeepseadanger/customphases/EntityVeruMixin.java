@@ -7,6 +7,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(EntityVeru.class)
@@ -21,6 +22,6 @@ public abstract class EntityVeruMixin extends Entity {
             remap = false
     )
     private SRPSaveData srpmixins_useCustomPhases(World world){
-        return SRPSaveDataInterface.get(world, null, this.getPosition());
+        return SRPSaveDataInterface.get(world, null, this.getPosition(), EnumSRPSaveDataMethod.GET_PHASE);
     }
 }

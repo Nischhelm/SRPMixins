@@ -4,6 +4,7 @@ import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import srpmixins.util.IIsTicking;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 public class TickSRPDataHandler {
@@ -15,7 +16,7 @@ public class TickSRPDataHandler {
 
         //Tick SRPSaveData's of only the players that are online
         event.world.playerEntities.forEach(p -> {
-            SRPSaveData data = SRPSaveDataInterface.get(event.world, p, null);
+            SRPSaveData data = SRPSaveDataInterface.get(event.world, p, null, EnumSRPSaveDataMethod.MULTIPLE_PLAYER); //technically only 1
             ((IIsTicking)data).srpmixins$tick(20);
         });
     }

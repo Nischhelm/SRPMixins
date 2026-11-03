@@ -9,6 +9,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.storage.loot.LootContext;
 import net.minecraft.world.storage.loot.RandomValueRange;
 import net.minecraft.world.storage.loot.conditions.LootCondition;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import javax.annotation.Nonnull;
@@ -41,7 +42,7 @@ public class SRPPhaseLootCondition implements LootCondition {
     @Override
     public boolean testCondition(@Nonnull Random unused, LootContext context) {
         if(context.getLootedEntity() == null) return false;
-        SRPSaveData data = SRPSaveDataInterface.get(context.getWorld(), null, context.getLootedEntity().getPosition());
+        SRPSaveData data = SRPSaveDataInterface.get(context.getWorld(), null, context.getLootedEntity().getPosition(), EnumSRPSaveDataMethod.GET_PHASE);
         byte currPhase = data.getEvolutionPhase(context.getWorld().provider.getDimension());
         return this.valueRange.isInRange(currPhase);
     }
