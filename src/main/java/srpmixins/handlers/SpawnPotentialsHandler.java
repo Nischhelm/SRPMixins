@@ -141,12 +141,12 @@ public class SpawnPotentialsHandler {
 
     private static boolean isSubCapLocked(Class<? extends EntityLiving> entityClass, int dimId) {
         if(entityClass == EntityLum.class || entityClass == EntityInfSquid.class || CompatUtil.srpextra.isLoaded() && SRPExtraCompat.isWaterParasite(entityClass)){
-            if(SRPMixinsConfigHandler.waterparas.waterParasiteCap < 0) return false;
-            return WorldMobCapHandler.waterCount.getOrDefault(dimId, 0) >= SRPMixinsConfigHandler.waterparas.waterParasiteCap * playerCount;
+            if(SRPMixinsConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap < 0) return false;
+            return WorldMobCapHandler.waterCount.getOrDefault(dimId, 0) >= SRPMixinsConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap * playerCount;
         }
         else if(EntityPStationaryArchitect.class.isAssignableFrom(entityClass)){
-            if(SRPMixinsConfigHandler.deterrents.nexusCap < 0) return false;
-            return WorldMobCapHandler.nexusCount.getOrDefault(dimId,0) >= SRPMixinsConfigHandler.deterrents.nexusCap * playerCount;
+            if(SRPMixinsConfigHandler.tweaks.spawning.mobCaps.nexusCap < 0) return false;
+            return WorldMobCapHandler.nexusCount.getOrDefault(dimId,0) >= SRPMixinsConfigHandler.tweaks.spawning.mobCaps.nexusCap * playerCount;
         }
         else if(entityClass == EntityAta.class)
             return WorldMobCapHandler.gnatCount.getOrDefault(dimId, 0) >= SRPConfig.worldGnatCap * playerCount;
@@ -160,7 +160,7 @@ public class SpawnPotentialsHandler {
         if(paraIdToCheck == 90 && !SRPConfigWorld.coloniesActivated) return false;
 
         //ColonyLockFix: don't check for colony points if colonies are not enabled
-        if(SRPMixinsConfigHandler.spawns.fixColonyLock && !SRPConfigWorld.coloniesActivated) return false;
+        if(SRPMixinsConfigHandler.fixes.spawning.fixColonyLock && !SRPConfigWorld.coloniesActivated) return false;
 
         //This already includes the ColonyLockFix_ParaBiome
         if (isParaBiome && !SRPConfigWorld.preeValuesBiome) return false; //No colony lock in parasite biomes if srp config "Colony Parasite Values Biome" is on false
@@ -174,7 +174,7 @@ public class SpawnPotentialsHandler {
 
     private static boolean isDimensionBlacklisted(Set<String> biomeBlacklist){
         if(biomeBlacklist.isEmpty()) //early return to not do string manipulation if whole dimension is disabled
-            return !SRPMixinsConfigHandler.spawns.biomeBlacklistIsWhitelist;
+            return !SRPMixinsConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist;
         else return false;
     }
 
@@ -186,7 +186,7 @@ public class SpawnPotentialsHandler {
         String biomeModId = biomeLoc.getNamespace();
         boolean isInList = biomeBlacklist.contains(biomeId) || biomeBlacklist.contains(biomeModId);
 
-        return isInList != SRPMixinsConfigHandler.spawns.biomeBlacklistIsWhitelist;
+        return isInList != SRPMixinsConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist;
     }
 
     public static class BiomeSpawnListEntryWrapper {

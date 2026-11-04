@@ -24,7 +24,7 @@ public class SourceDimFog {
 
     /** Share of the way to the target color/density covered per tick. 0.04 takes about 2-3 seconds. */
     private static float easing() {
-        return (float) SRPMixinsConfigHandler.sourcedim.atmosphere.fogTransitionSpeed;
+        return (float) SRPMixinsConfigHandler.tweaks.sourcedim.atmosphere.fogTransitionSpeed;
     }
 
     private static float red, green, blue;
@@ -35,7 +35,7 @@ public class SourceDimFog {
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !SRPMixinsConfigHandler.sourcedim.isEnabled) return;
+        if (event.phase != TickEvent.Phase.END || !SRPMixinsConfigHandler.tweaks.sourcedim.isEnabled) return;
         Minecraft mc = Minecraft.getMinecraft();
         inSource = mc.world != null && mc.player != null && SRPWorldProvider.isSourceDimension(mc.world);
         if (!inSource) {

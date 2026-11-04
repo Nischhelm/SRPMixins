@@ -52,7 +52,7 @@ public abstract class SRPSaveDataMixin {
 
         //Send log + msg
         long currTime = world.getTotalWorldTime();
-        if (SRPMixinsConfigHandler.phasepoints.phaseResetDebugMode && (currTime - srpmixins$lastMsgTick > 100)) {
+        if (SRPMixinsConfigHandler.debug.phaseResetDebugMode && (currTime - srpmixins$lastMsgTick > 100)) {
             srpmixins$lastMsgTick = currTime;
             try {
                 throw (new Exception("SRP tried to reset your phase"));

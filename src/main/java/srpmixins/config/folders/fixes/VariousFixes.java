@@ -1,0 +1,58 @@
+package srpmixins.config.folders.fixes;
+
+import fermiumbooter.annotations.MixinConfig;
+import meldexun.betterconfig.api.Order;
+import net.minecraftforge.common.config.Config;
+import srpmixins.Tags;
+
+@MixinConfig(name = Tags.MODID)
+public class VariousFixes {
+    @Config.Comment("Some parasites have broken right click handling. When looking at them, all right click actions such as raising shields and drinking potions will get cancelled. This fixes it.")
+    @Config.Name("Fix Right Clicking Parasite Entities")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.parasiterightclickfix.json", defaultValue = true)
+    @Order(0)
+    public boolean fixParasiteMobRightClick = true;
+
+    @Config.Comment("Fixes Parasites with Tendrils regaining them on chunk reload. Also fixes Assimilated Enderdragon regaining its head the same way.")
+    @Config.Name("Fix Paras Regaining Tendrils")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.tendrilfix.json", defaultValue = true)
+    @Order(1)
+    public boolean fixTendrilRegain = true;
+
+    @Config.Comment("Parasites can't break blocks with zero hardness (slime, tnt etc). This fixes it.")
+    @Config.Name("Fix Zero Hardness Break")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.zerohardnessbreak.json", defaultValue = true)
+    @Order(2)
+    public boolean fixZeroHardness = true;
+
+    @Config.Comment("Will make scent entities unable to push players and other entities.")
+    @Config.Name("Scents NoClip")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.scentsnoclip.json", defaultValue = true)
+    @Order(3)
+    public boolean scentsDontClip = true;
+
+    @Config.Comment("Disables the automatic debug log spam for Scent Entities")
+    @Config.Name("Disable Scent Debug")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.disablescentdebug.json", defaultValue = true)
+    @Order(4)
+    public boolean disableScentDebug = true;
+
+    @Config.Comment("All crafting ingredient parasite drops stack to 16 except for strange bones. This makes them also stack to 16. Reintroduced after moving it to RLMixins")
+    @Config.Name("Make Strange Bones stack to 16")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.strangebonestacking.json", defaultValue = true)
+    @Order(5)
+    public boolean strangeBoneStacking = true;
+
+    @Config.Comment("SRP Commands don't have proper autocompletion. This fixes it. Also fixes the /help command for them.")
+    @Config.Name("Fix SRP Command Autocompletion")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.commandfix.json", defaultValue = true)
+    @Order(6)
+    public boolean fixCommandOverrides = true;
+}

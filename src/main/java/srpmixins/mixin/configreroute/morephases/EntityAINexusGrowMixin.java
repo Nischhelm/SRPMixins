@@ -10,7 +10,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.config.SRPMixinsConfigHandler;
-import srpmixins.config.providers.MorePhasesConfigProvider;
 
 @Mixin(EntityAINexusGrow.class)
 public abstract class EntityAINexusGrowMixin {
@@ -27,8 +26,8 @@ public abstract class EntityAINexusGrowMixin {
         if(this.venkrolCurrentStage <= 0 || this.venkrolCurrentStage > 3) return phase;
 
         this.canGrow =
-                phase >= 0 && phase <= SRPMixinsConfigHandler.morephases.maxEvolutionPhase &&
-                this.parent.getRNG().nextFloat() >= MorePhasesConfigProvider.nexusGrowStunChance.get(phase).get(this.venkrolCurrentStage-1);
+                phase >= 0 && phase <= SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase &&
+                this.parent.getRNG().nextFloat() >= SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).getNexusGrowStunChance(this.venkrolCurrentStage);
 
         ci.cancel();
         return phase;

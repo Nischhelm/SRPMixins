@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import scala.tools.asm.Opcodes;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -30,7 +31,7 @@ public abstract class EntityPMalleableMixin extends Entity {
             for(String s : SRPConfig.adaptationDimStrong){
                 String[] split = s.split(";");
                 if(split.length < 2){
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP Adaptation Bonus entry, expected pattern: dimension; adaptation multiplier, provided was: {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP Adaptation Bonus entry, expected pattern: dimension; adaptation multiplier, provided was: {}", s);
                     continue;
                 }
                 try {
@@ -38,7 +39,7 @@ public abstract class EntityPMalleableMixin extends Entity {
                     double adaptationBonus = Double.parseDouble(split[1].trim());
                     srpmixins$configValues.put(dim, adaptationBonus);
                 } catch (Exception e){
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP Adaptation Bonus entry, expected numbers, provided was: {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP Adaptation Bonus entry, expected numbers, provided was: {}", s);
                 }
             }
         }

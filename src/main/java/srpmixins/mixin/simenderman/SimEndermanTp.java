@@ -15,6 +15,6 @@ public abstract class SimEndermanTp {
             remap = false
     )
     private double srpmixins_changeSimmermanTPDistance(double constant){
-        return SRPMixinsConfigHandler.simmermen.simmermenTpDistance;
+        return SRPMixinsConfigHandler.tweaks.mobs.endermen.simmermenTpDistance;
     }
 }

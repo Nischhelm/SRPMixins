@@ -55,13 +55,13 @@ public class RootAlert {
 
         long now = world.getTotalWorldTime();
         Long last = lastAlert.get(player.getUniqueID());
-        if (last != null && now - last < SRPMixinsConfigHandler.sourcedim.roots.alertCooldown) return;
+        if (last != null && now - last < SRPMixinsConfigHandler.tweaks.sourcedim.roots.alertCooldown) return;
         lastAlert.put(player.getUniqueID(), now);
 
         BlockPos core = event.getPos();
         world.playSound(null, core, SRPSounds.SCENTWAVE, SoundCategory.HOSTILE, 2.0F, 0.7F);
 
-        List<EntityParasiteBase> parasites = world.getEntitiesWithinAABB(EntityParasiteBase.class, new AxisAlignedBB(core).grow(SRPMixinsConfigHandler.sourcedim.roots.alertRadius));
+        List<EntityParasiteBase> parasites = world.getEntitiesWithinAABB(EntityParasiteBase.class, new AxisAlignedBB(core).grow(SRPMixinsConfigHandler.tweaks.sourcedim.roots.alertRadius));
         parasites.sort(Comparator.comparingDouble(p -> p.getDistanceSq(core)));
         pending.add(new PendingAlert(player, new ArrayDeque<>(parasites)));
     }
@@ -83,7 +83,7 @@ public class RootAlert {
             }
 
             int alerted = 0;
-            while (alerted < Math.max(1, SRPMixinsConfigHandler.sourcedim.roots.alertsPerTick) && !alert.parasites.isEmpty()) {
+            while (alerted < Math.max(1, SRPMixinsConfigHandler.tweaks.sourcedim.roots.alertsPerTick) && !alert.parasites.isEmpty()) {
                 EntityParasiteBase parasite = alert.parasites.poll();
                 if (parasite.isDead || parasite.world != player.world || parasite.getAttackTarget() == player) continue;
                 //Mobs drop targets beyond their follow range right away, so they'd just waste a pathfinding attempt

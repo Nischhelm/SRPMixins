@@ -11,8 +11,8 @@ public class VariantDisableRuleSet extends GenericRuleSet<VariantDisableRule> {
     public static VariantDisableRuleSet INSTANCE;
 
     @Override
-    public String[] getConfigEntry() {
-        return SRPMixinsConfigHandler.rules.variantDisableRules;
+    public List<String> getConfigEntry() {
+        return SRPMixinsConfigHandler.tweaks.spawning.variantDisableRules;
     }
 
     @Override

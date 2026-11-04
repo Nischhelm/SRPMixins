@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.config.SRPConfigProvider;
 import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.network.PhaseWarningOverhaul;
@@ -38,7 +39,7 @@ public abstract class SRPSaveDataMixin implements SRPSaveDataInterface {
 
     @Unique
     private static SRPSaveData srpmixins$createForPlayer(World world, UUID playerUUID, MapStorage storage) {
-        SRPMixins.LOGGER.info("Creating new SRPSaveData for dim{} and player{}", world.provider.getDimension(),playerUUID.toString());
+        Tags.LOGGER.info("Creating new SRPSaveData for dim{} and player{}", world.provider.getDimension(),playerUUID.toString());
 
         String dataName = "srparasites_global_data" + playerUUID;
         SRPSaveData instance = new SRPSaveData(dataName);
@@ -101,8 +102,8 @@ public abstract class SRPSaveDataMixin implements SRPSaveDataInterface {
             ((SRPSaveDataInterface) instancePlayer).srpmixins$setUUID(playerUUID); //idk why this is here but it shouldnt be an issue
             return instancePlayer;
         }
-        if(SRPMixinsConfigHandler.playerphases.playerPhaseDebugMode)
-            SRPMixins.LOGGER.warn("SRPMixins Debug Mode: getByPlayer didnt find player");
+        if(SRPMixinsConfigHandler.debug.playerPhaseDebugMode)
+            Tags.LOGGER.warn("SRPMixins Debug Mode: getByPlayer didnt find player");
         return SRPSaveData.get(world);
     }
 
@@ -114,11 +115,11 @@ public abstract class SRPSaveDataMixin implements SRPSaveDataInterface {
 
                 if (player != null)
                     return srpmixins$getByPlayer(world, player.getUniqueID());
-                else if(SRPMixinsConfigHandler.playerphases.playerPhaseDebugMode)
-                    SRPMixins.LOGGER.warn("SRPMixins Debug Mode: getByBlock didnt find player {}", blockPos);
-            } else if(SRPMixinsConfigHandler.playerphases.playerPhaseDebugMode)
-                SRPMixins.LOGGER.warn("SRPMixins Debug Mode: getByBlock didnt find blockpos");
-            if(SRPMixinsConfigHandler.playerphases.playerPhaseDebugMode) {
+                else if(SRPMixinsConfigHandler.debug.playerPhaseDebugMode)
+                    Tags.LOGGER.warn("SRPMixins Debug Mode: getByBlock didnt find player {}", blockPos);
+            } else if(SRPMixinsConfigHandler.debug.playerPhaseDebugMode)
+                Tags.LOGGER.warn("SRPMixins Debug Mode: getByBlock didnt find blockpos");
+            if(SRPMixinsConfigHandler.debug.playerPhaseDebugMode) {
                 try {
                     throw (new Exception("SRPMixins Debug Mode - Stack Trace"));
                 } catch (Exception e) {
@@ -169,7 +170,7 @@ public abstract class SRPSaveDataMixin implements SRPSaveDataInterface {
     @Unique
     private static void srpmixins$patchIfAvailable(World world, UUID playerUUID, SRPSaveData actualData){
         int dimId = world.provider.getDimension();
-        if(SRPMixinsConfigHandler.playerphases.playerPhaseLegacyPatch && dimId != 0){
+        if(SRPMixinsConfigHandler.tweaks.phases.custom.playerPhaseLegacyPatch && dimId != 0){
             MapStorage storagePerWorld = world.getPerWorldStorage();
             SRPSaveData instancePlayerLegacy = (SRPSaveData) storagePerWorld.getOrLoadData(SRPSaveData.class, "srparasites_global_data" + playerUUID);
             if(instancePlayerLegacy != null && !((SRPSaveDataInterface) instancePlayerLegacy).srpmixins$getIsLegacy()) {

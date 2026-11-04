@@ -48,7 +48,7 @@ public class ChunkPhasesUtil {
         //Dimension has chunk phases enabled
         int dimension = world.provider.getDimension();
         boolean isInList = ChunkPhaseConfigProvider.chunkPhasesDimensionBlacklist.contains(dimension);
-        if(isInList != SRPMixinsConfigHandler.chunkphases.dimensionBlacklistIsWhitelist) return defaultData;
+        if(isInList != SRPMixinsConfigHandler.tweaks.phases.custom.dimensionBlacklistIsWhitelist) return defaultData;
 
         //Get region center chunk
         ChunkPos regionPos = ChunkPhasesUtil.blockPosToRegionChunkPos(blockPos);

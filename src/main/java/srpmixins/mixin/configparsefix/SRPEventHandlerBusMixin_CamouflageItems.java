@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import scala.tools.asm.Opcodes;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.util.configparse.Pair;
 
 import java.util.HashMap;
@@ -28,7 +29,7 @@ public abstract class SRPEventHandlerBusMixin_CamouflageItems {
             for (String s : SRPConfigSystems.COTHItemPrevent){
                 String[] split = s.split(";");
                 if(split.length < 3){
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP camouflage item entry, expected pattern: modid:itemname; chance; duration, provided was: {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP camouflage item entry, expected pattern: modid:itemname; chance; duration, provided was: {}", s);
                 }
                 try {
                     String item = split[0].trim();
@@ -36,7 +37,7 @@ public abstract class SRPEventHandlerBusMixin_CamouflageItems {
                     int duration = Integer.parseInt(split[2].trim());
                     srpmixins$camouflageItems.put(item, new Pair<>(chance, duration));
                 } catch (Exception e){
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP camouflage item entry, expected numbers after first semicolon, provided was: {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP camouflage item entry, expected numbers after first semicolon, provided was: {}", s);
                 }
             }
         }

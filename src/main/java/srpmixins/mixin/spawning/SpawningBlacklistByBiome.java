@@ -28,7 +28,7 @@ public abstract class SpawningBlacklistByBiome {
         Set<String> biomeBlacklist = SRPMixinsConfigProvider.biomeSpawningBlacklists.get(dim);
         if(biomeBlacklist == null) return;
         if(biomeBlacklist.isEmpty()) {
-            if(!SRPMixinsConfigHandler.spawns.biomeBlacklistIsWhitelist)
+            if(!SRPMixinsConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist)
                 cir.setReturnValue(null);
             return;
         }
@@ -40,7 +40,7 @@ public abstract class SpawningBlacklistByBiome {
         boolean isInList = biomeBlacklist.contains(currBiome) ||
                 biomeBlacklist.contains(currBiomeMod);
 
-        if(isInList != SRPMixinsConfigHandler.spawns.biomeBlacklistIsWhitelist)
+        if(isInList != SRPMixinsConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist)
             cir.setReturnValue(null);
     }
 }

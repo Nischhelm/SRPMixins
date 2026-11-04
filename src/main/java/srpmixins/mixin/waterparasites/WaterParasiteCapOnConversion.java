@@ -21,11 +21,11 @@ public abstract class WaterParasiteCapOnConversion {
     )
     private static boolean srpmixins_infSquidCap(World world, Entity entity){
         if(srpmixins$isWaterPara(entity)) {
-            if(SRPMixinsConfigHandler.spawns.fixSpawningEntirely)
-                return WorldMobCapHandler.waterCount.get(world.provider.getDimension()) < SRPMixinsConfigHandler.waterparas.waterParasiteCap * 1.5;
+            if(SRPMixinsConfigHandler.fixes.spawning.fixSpawningEntirely)
+                return WorldMobCapHandler.waterCount.get(world.provider.getDimension()) < SRPMixinsConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap * 1.5;
             else {
                 int infSquidCount = (int) world.loadedEntityList.stream().filter(e -> e instanceof EntityInfSquid).count();
-                return infSquidCount < SRPMixinsConfigHandler.waterparas.waterParasiteCap;
+                return infSquidCount < SRPMixinsConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap;
             }
         }
         return true;

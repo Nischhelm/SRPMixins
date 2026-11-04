@@ -21,7 +21,7 @@ public abstract class AdaptedPenaltyPhaseLock extends Entity {
             at = @At(value = "FIELD", target = "Lcom/dhanantry/scapeandrunparasites/util/config/SRPConfigSystems;valueEvolutionDespawn:I", remap = false)
     )
     private int srpmixins_phaseLockMixin(int original, @Local SRPSaveData data) {
-        int startPhase = SRPMixinsConfigHandler.phasepoints.adaptedDespawnPenaltyPhase;
+        int startPhase = SRPMixinsConfigHandler.tweaks.phases.points.adaptedDespawnPenaltyPhase;
         if (data.getEvolutionPhase(this.world.provider.getDimension()) < startPhase)
             return 0;
 

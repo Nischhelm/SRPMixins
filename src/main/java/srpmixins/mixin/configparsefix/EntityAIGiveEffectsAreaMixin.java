@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -42,7 +43,7 @@ public abstract class EntityAIGiveEffectsAreaMixin {
                 for (String s : configList.getValue()) {
                     String[] split = s.split(";");
                     if(split.length < 3) {
-                        SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP AOE potion effect for parasite id {}, expected pattern: duration; amplifier; modid:potionname, provided was: {}", configList.getKey(), s);
+                        Tags.LOGGER.warn("SRPMixins unable to parse SRP AOE potion effect for parasite id {}, expected pattern: duration; amplifier; modid:potionname, provided was: {}", configList.getKey(), s);
                         continue;
                     }
                     try {
@@ -53,11 +54,11 @@ public abstract class EntityAIGiveEffectsAreaMixin {
                             srpmixins$effectsFromConfig.get(configList.getKey()).add(new PotionEffect(potion, duration, amp));
                         } else{
                             srpmixins$effectsFromConfig.get(configList.getKey()).add(null);
-                            SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP AOE potion effect for parasite id {}, potion doesn't exist, provided was: {}", configList.getKey(), s);
+                            Tags.LOGGER.warn("SRPMixins unable to parse SRP AOE potion effect for parasite id {}, potion doesn't exist, provided was: {}", configList.getKey(), s);
                         }
                     } catch (Exception e){
                         srpmixins$effectsFromConfig.get(configList.getKey()).add(null);
-                        SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP AOE potion effect for parasite id {}, expected numbers until the last semicolon, provided was: {}", configList.getKey(), s);
+                        Tags.LOGGER.warn("SRPMixins unable to parse SRP AOE potion effect for parasite id {}, expected numbers until the last semicolon, provided was: {}", configList.getKey(), s);
                     }
                 }
             }

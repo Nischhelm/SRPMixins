@@ -6,10 +6,9 @@ Originally intended for SRParasites to work better with RLCraft
 
 ## Contents
 
-### Dimension Multipliers
-- Global Multipliers for Health, Armor, Damage and KB Resistance are set per dimension (default is 1x for overworld, 2x for nether+end, 4x for LC)
+### Stat Increase Rules
+- Parasite stats (Health, Armor, Damage, KB Resistance, ...) can be changed with rules depending on dimension, phase, parasite, parasite group, variant, blood moons and node count
 - Dimension specific drop chance for parasite parts
-- Dimension specific mob cap multipliers
 
 ### Phase point tweaks/fixes
 - Fixes the phase sometimes randomly resetting to 0 in single player
@@ -17,7 +16,8 @@ Originally intended for SRParasites to work better with RLCraft
 - Fixed Multiplayer Sleeping Penalty being counted per sleeping player
 - Bloody Clock also shows the progress to next phase in %
 - Each player can have their own phases, making late joins in multiplayer less bad
-- As another option, phase mechanics can be applied to chunks instead of whole dimensions, making the infestation grow only where players stay for a while. Custom starting phases can be set per biome.
+- Phase mechanics can also be applied to chunks instead of whole dimensions, making the infestation grow only where players stay for a while. Custom starting phases can be set per biome.
+- Player phases and chunk phases can be combined, the phase at a position is then the higher one of the nearest player and the chunk
 - Added phase limit from which on Adapted mobs despawning gives a point penalty
 - Adds a minimum phase for parasitic biome spreading giving point penalty
 

@@ -1,6 +1,7 @@
 package srpmixins.util.configparse;
 
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -39,7 +40,7 @@ public class ParaSpawnEntry {
             if(s == null) continue; //beckon spawn lists can have null entries or even null lists
             String[] split = s.split(";");
             if(split.length <= 1){
-                SRPMixins.LOGGER.warn("SRPMixins unable to parse spawn/summon entry, expected pattern is modid:mobname; int or double; optional int, provided was {}", s);
+                Tags.LOGGER.warn("SRPMixins unable to parse spawn/summon entry, expected pattern is modid:mobname; int or double; optional int, provided was {}", s);
                 cache.add(EMPTY); //for having indexing still work correctly we add an empty entry
                 continue;
             }
@@ -56,7 +57,7 @@ public class ParaSpawnEntry {
                     cache.add(new ParaSpawnEntry(name, chance, points));
                 }
             } catch (Exception e){
-                SRPMixins.LOGGER.warn("SRPMixins unable to parse spawn/summon entry, expected number(s) after the first semicolon, provided was {}", s);
+                Tags.LOGGER.warn("SRPMixins unable to parse spawn/summon entry, expected number(s) after the first semicolon, provided was {}", s);
                 cache.add(EMPTY); //for having indexing still work correctly we add an empty entry
             }
         }

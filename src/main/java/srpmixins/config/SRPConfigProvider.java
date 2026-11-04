@@ -6,6 +6,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.math.MathHelper;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.util.configparse.ParaOrbEffect;
 
@@ -15,8 +16,8 @@ import java.util.stream.Collectors;
 public class SRPConfigProvider {
     private static List<Integer> phaseCooldowns = null;
     public static int getPhaseCooldown(byte phase){
-        if(SRPMixinsConfigHandler.morephases.enableMorePhases)
-            return phase >= 0 && phase <= getMaxPhase() ? SRPMixinsConfigHandler.morephases.cooldownSeconds[phase] : 0;
+        if(SRPMixinsConfigHandler.tweaks.phases.morePhases.enableMorePhases)
+            return phase >= 0 && phase <= getMaxPhase() ? SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).delay : 0;
 
         if(phaseCooldowns == null){
             phaseCooldowns = Arrays.asList(
@@ -38,8 +39,8 @@ public class SRPConfigProvider {
 
     private static List<Integer> phasePointThresholds = null;
     public static int getPhaseMinPoints(byte phase){
-        if(SRPMixinsConfigHandler.morephases.enableMorePhases)
-            return SRPMixinsConfigHandler.morephases.phaseKills[MathHelper.clamp(phase, 0, getMaxPhase())];
+        if(SRPMixinsConfigHandler.tweaks.phases.morePhases.enableMorePhases)
+            return SRPMixinsConfigHandler.tweaks.phases.morePhases.get(MathHelper.clamp(phase, 0, getMaxPhase())).points;
 
         if(phasePointThresholds == null) {
             phasePointThresholds = Arrays.asList(
@@ -60,14 +61,14 @@ public class SRPConfigProvider {
     }
 
     public static byte getMaxPhase(){
-        if(SRPMixinsConfigHandler.morephases.enableMorePhases) return SRPMixinsConfigHandler.morephases.maxEvolutionPhase;
+        if(SRPMixinsConfigHandler.tweaks.phases.morePhases.enableMorePhases) return SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase;
         return 10;
     }
 
     private static List<Double> reinforcementChancePerPhase;
     public static double getReinforcementChance(byte phase){
-        if(SRPMixinsConfigHandler.morephases.enableMorePhases)
-            return phase >= 0 && phase <= getMaxPhase() ? SRPMixinsConfigHandler.morephases.reinforcementSystemChance[phase] : 0;
+        if(SRPMixinsConfigHandler.tweaks.phases.morePhases.enableMorePhases)
+            return phase >= 0 && phase <= getMaxPhase() ? SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).reinforcementChance : 0;
 
         if(reinforcementChancePerPhase == null)
             reinforcementChancePerPhase = Arrays.asList(
@@ -88,8 +89,8 @@ public class SRPConfigProvider {
     }
 
     public static int getScentPoints(int scentLvl){
-        if(SRPMixinsConfigHandler.morescents.enableMoreScents)
-            return SRPMixinsConfigHandler.morescents.pointsRequired[scentLvl];
+        if(SRPMixinsConfigHandler.tweaks.scents.enableMoreScents)
+            return SRPMixinsConfigHandler.tweaks.scents.get(scentLvl).pointsRequired;
         else {
             switch (scentLvl) {
                 case 1: return SRPConfigSystems.scentLevelPointsOne;
@@ -132,10 +133,10 @@ public class SRPConfigProvider {
                         else if(SRPMobConfigProvider.mobNameToParaIdMap.containsKey(mobIdOrName.replace("srparasites:","")))
                             lockedParasites.add(SRPMobConfigProvider.mobNameToParaIdMap.get(mobIdOrName.replace("srparasites:","")));
                         else
-                            SRPMixins.LOGGER.warn("SRPMixins unable to parse \"SRP Evolution Parasite Lock\" entry, expected parasite id or name in last entry, provided was {}", s);
+                            Tags.LOGGER.warn("SRPMixins unable to parse \"SRP Evolution Parasite Lock\" entry, expected parasite id or name in last entry, provided was {}", s);
                     }
                 } else
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP \"Evolution Parasite Lock\" line, line has not enough entries to be valid (expected pattern: dim; phase; parasite id or name), provided was: {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP \"Evolution Parasite Lock\" line, line has not enough entries to be valid (expected pattern: dim; phase; parasite id or name), provided was: {}", s);
             }
         }
 
@@ -148,15 +149,15 @@ public class SRPConfigProvider {
                     int points = Integer.parseInt(split[2].trim());
                     evolutionStartPerDimension.put(dim, Arrays.asList(phase, points));
                 } catch (Exception e){
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP \"Evolution Phases Dimension Starting Phase\" line, expected only integers, provided was: {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP \"Evolution Phases Dimension Starting Phase\" line, expected only integers, provided was: {}", s);
                 }
             } else
-                SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP \"Evolution Phases Dimension Starting Phase\" line, line has not enough entries to be valid (expected pattern: dim; phase; points), provided was: {}", s);
+                Tags.LOGGER.warn("SRPMixins unable to parse SRP \"Evolution Phases Dimension Starting Phase\" line, line has not enough entries to be valid (expected pattern: dim; phase; points), provided was: {}", s);
         }
     }
 
     public static void postInit(){
-        if(SRPMixinsConfigHandler.various.fixConfigListParse) {
+        if(SRPMixinsConfigHandler.fixes.configs.fixConfigListParse) {
             Map<Integer, String[]> orbConfigData = new HashMap<>();
 
             orbConfigData.put(1, SRPConfigMobs.shycoOrbEffects);
@@ -188,12 +189,12 @@ public class SRPConfigProvider {
                 for (String s : entry.getValue()) {
                     String[] split = s.split(";");
                     if(split.length < 6){
-                        SRPMixins.LOGGER.warn("SRPMixins: Unable to parse SRP Orb Effects line, too few entries (Expected pattern: int;int;int;modid:potionname;int;int): {}", s);
+                        Tags.LOGGER.warn("SRPMixins: Unable to parse SRP Orb Effects line, too few entries (Expected pattern: int;int;int;modid:potionname;int;int): {}", s);
                         continue;
                     }
                     Potion potion = Potion.getPotionFromResourceLocation(split[3].trim());
 
-                    if (potion == null) SRPMixins.LOGGER.warn("SRPMixins: Unable to parse SRP Orb Effects line, potion {} doesn't exist: {}", split[3].trim(), s);
+                    if (potion == null) Tags.LOGGER.warn("SRPMixins: Unable to parse SRP Orb Effects line, potion {} doesn't exist: {}", split[3].trim(), s);
                     else {
                         try {
                             int applicationMode = Integer.parseInt(split[0].trim());
@@ -204,7 +205,7 @@ public class SRPConfigProvider {
 
                             orbEffectList.add(new ParaOrbEffect(applicationMode, new PotionEffect(potion, duration, amplifier), mobDivisorAmplifier, mobDivisorDuration));
                         } catch (Exception e) {
-                            SRPMixins.LOGGER.warn("SRPMixins: Unable to parse SRP Orb Effects line (Expected pattern: int;int;int;modid:potionname;int;int): {}", s);
+                            Tags.LOGGER.warn("SRPMixins: Unable to parse SRP Orb Effects line (Expected pattern: int;int;int;modid:potionname;int;int): {}", s);
                         }
                     }
                 }

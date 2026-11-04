@@ -81,7 +81,7 @@ public class CapabilityAdaptation implements ICapabilityAdaptation {
             case 0:
                 if (ParasiteEventEntity.checkName(damage, SRPConfig.armorDamageTypeBlackListMob, SRPConfig.armorDamageTypeBlackListWhite))
                     return true;
-                if(SRPMixinsConfigHandler.adaptation.fixBlacklistCheck)
+                if(SRPMixinsConfigHandler.fixes.adaptation.fixBlacklistCheck)
                     break;
             case 2:
                 if (ParasiteEventEntity.checkName(damage, SRPConfig.armorDamageTypeBlackListElse, SRPConfig.armorDamageTypeBlackListWhite))

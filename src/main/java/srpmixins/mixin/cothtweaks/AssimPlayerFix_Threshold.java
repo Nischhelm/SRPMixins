@@ -15,6 +15,6 @@ public abstract class AssimPlayerFix_Threshold {
             remap = false
     )
     private int srpmixins_fixSimSpiderMinAssimilations(int original) {
-        return SRPMixinsConfigHandler.coth.assimPlayerMinAssimilations;
+        return SRPMixinsConfigHandler.fixes.coth.assimPlayerMinAssimilations;
     }
 }

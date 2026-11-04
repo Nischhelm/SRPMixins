@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +31,7 @@ public abstract class EntityDropPodMixin {
             for (String s : SRPConfigMobs.pod1Effects) {
                 String[] split = s.split(";");
                 if(split.length < 3) {
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP Drop Pod potion effect, expected pattern: duration; amplifier; modid:potionname, provided was: {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP Drop Pod potion effect, expected pattern: duration; amplifier; modid:potionname, provided was: {}", s);
                     continue;
                 }
                 try {
@@ -41,11 +42,11 @@ public abstract class EntityDropPodMixin {
                         srpmixins$effectsFromConfig.add(new PotionEffect(potion, duration, amp));
                     } else{
                         srpmixins$effectsFromConfig.add(null);
-                        SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP Drop Pod potion effect, potion doesn't exist, provided was: {}", s);
+                        Tags.LOGGER.warn("SRPMixins unable to parse SRP Drop Pod potion effect, potion doesn't exist, provided was: {}", s);
                     }
                 } catch (Exception e){
                     srpmixins$effectsFromConfig.add(null);
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP Drop Pod potion effect, expected numbers until the last semicolon, provided was: {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP Drop Pod potion effect, expected numbers until the last semicolon, provided was: {}", s);
                 }
             }
         }

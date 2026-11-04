@@ -3,7 +3,6 @@ package srpmixins.compat.overlast;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.ModContainer;
 import srpmixins.SRPMixinsPlugin;
-import srpmixins.config.EarlyConfigReader;
 import srpmixins.config.SRPMixinsConfigHandler;
 
 public class OverLastCompat {
@@ -28,7 +27,7 @@ public class OverLastCompat {
         if(version != versionCompare) return false;
 
         boolean customPhases = SRPMixinsPlugin.areCustomPhasesEnabled();
-        boolean overlastEnabled = EarlyConfigReader.getBoolean("Enable OverLast custom phases",SRPMixinsConfigHandler.modcompat.enableOverLastCustomPhases);
+        boolean overlastEnabled = SRPMixinsConfigHandler.modcompat.enableOverLastCustomPhases;
 
         return customPhases && overlastEnabled;
     }

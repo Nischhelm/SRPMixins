@@ -35,14 +35,14 @@ public class SourceDimAmbience {
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !SRPMixinsConfigHandler.sourcedim.isEnabled) return;
+        if (event.phase != TickEvent.Phase.END || !SRPMixinsConfigHandler.tweaks.sourcedim.isEnabled) return;
         Minecraft mc = Minecraft.getMinecraft();
         WorldClient world = mc.world;
         EntityPlayerSP player = mc.player;
         if (world == null || player == null || mc.isGamePaused()) return;
         if (!SRPWorldProvider.isSourceDimension(world)) return;
-        if (!SRPMixinsConfigHandler.sourcedim.atmosphere.ambientSounds) return;
-        if (RAND.nextInt(Math.max(1, SRPMixinsConfigHandler.sourcedim.atmosphere.ambientSoundInterval)) != 0) return;
+        if (!SRPMixinsConfigHandler.tweaks.sourcedim.atmosphere.ambientSounds) return;
+        if (RAND.nextInt(Math.max(1, SRPMixinsConfigHandler.tweaks.sourcedim.atmosphere.ambientSoundInterval)) != 0) return;
 
         if (sounds == null) sounds = new SoundEvent[]{
                 SRPSounds.HOST_GROWL, SRPSounds.CARRIER_GROWL,
@@ -63,6 +63,6 @@ public class SourceDimAmbience {
         float pitch = MIN_PITCH + RAND.nextFloat() * (MAX_PITCH - MIN_PITCH);
 
         //Volume above 1 makes sounds audible from further away (16 blocks per 1 volume), they don't get louder up close
-        world.playSound(x, y, z, sound, SoundCategory.AMBIENT, (float) SRPMixinsConfigHandler.sourcedim.atmosphere.ambientSoundVolume, pitch, false);
+        world.playSound(x, y, z, sound, SoundCategory.AMBIENT, (float) SRPMixinsConfigHandler.tweaks.sourcedim.atmosphere.ambientSoundVolume, pitch, false);
     }
 }

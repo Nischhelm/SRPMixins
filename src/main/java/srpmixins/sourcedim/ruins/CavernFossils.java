@@ -57,7 +57,7 @@ public class CavernFossils {
      * @param chanceMultiplier from the biome, see {@link srpmixins.sourcedim.biomes.SourceBiomes.Settings#fossilMultiplier}
      */
     public static void generate(World world, Random rand, BlockPos chunkCorner, int minY, int maxY, double chanceMultiplier) {
-        if (rand.nextDouble() >= SRPMixinsConfigHandler.sourcedim.structures.fossilChance * chanceMultiplier) return;
+        if (rand.nextDouble() >= SRPMixinsConfigHandler.tweaks.sourcedim.structures.fossilChance * chanceMultiplier) return;
         MinecraftServer server = world.getMinecraftServer();
         if (server == null) return;
         TemplateManager templates = world.getSaveHandler().getStructureTemplateManager();

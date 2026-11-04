@@ -7,14 +7,14 @@ import crafttweaker.api.item.IItemStack;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.capability.adaptation.CapabilityAdaptationHandler;
 import srpmixins.capability.adaptation.ICapabilityAdaptation;
 import stanhebben.zenscript.annotations.ZenClass;
 import stanhebben.zenscript.annotations.ZenMethod;
 
 @ZenRegister
-@ZenClass(SRPMixins.MODID + ".StackHelper")
+@ZenClass(Tags.MODID + ".StackHelper")
 @SuppressWarnings("unused")
 public class CT_ItemStackHelper {
     @ZenMethod

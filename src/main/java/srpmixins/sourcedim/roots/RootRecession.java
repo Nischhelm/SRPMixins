@@ -55,7 +55,7 @@ public class RootRecession {
         area.centerZ = center.getZ();
         area.radius = Math.max(16, spread) + EXTRA_RADIUS;
         area.startTime = world.getTotalWorldTime();
-        area.duration = Math.max(1, SRPMixinsConfigHandler.sourcedim.roots.recedeDuration);
+        area.duration = Math.max(1, SRPMixinsConfigHandler.tweaks.sourcedim.roots.recedeDuration);
         data.recedingAreas.add(area);
         data.markDirty();
     }
@@ -120,7 +120,7 @@ public class RootRecession {
                 biomeChanged = true;
             }
 
-            if (!SRPMixinsConfigHandler.sourcedim.roots.recedeBlocks || SourcePortalData.get(world).isNear(x, z, PORTAL_PROTECTION_RADIUS)) continue;
+            if (!SRPMixinsConfigHandler.tweaks.sourcedim.roots.recedeBlocks || SourcePortalData.get(world).isNear(x, z, PORTAL_PROTECTION_RADIUS)) continue;
             for (int y = 1; y < world.getHeight(); y++) {
                 IBlockState state = chunk.getBlockState(lx, y, lz);
                 IBlockState decayed = getDecayedBlock(state);

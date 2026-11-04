@@ -652,7 +652,7 @@ public class SRPChunkGenerator implements IChunkGenerator {
                             BlockPos floor = new BlockPos(worldX, y + 1, worldZ);
                             ParasiteEventWorld.spawnGenFeatureParasite(this.world, floor, this.rand);
                             //SRP already rolled its own Big Ball chance once, this adds the rest of the multiplier
-                            if (this.rand.nextDouble() < (SRPMixinsConfigHandler.sourcedim.portals.bigBallMultiplier - 1.0D) * SRPConfigWorld.biomeBigBall)
+                            if (this.rand.nextDouble() < (SRPMixinsConfigHandler.tweaks.sourcedim.portals.bigBallMultiplier - 1.0D) * SRPConfigWorld.biomeBigBall)
                                 new WorldGenParasiteBigBall(false).generate(this.world, this.rand, floor);
                         }
                         decorateFloorForBiome(biome, new BlockPos(worldX, y + 1, worldZ));
@@ -705,7 +705,7 @@ public class SRPChunkGenerator implements IChunkGenerator {
         WorldGenLakes lakes = new WorldGenLakes(DEADBLOOD.getBlock());
         double multiplier = SourceBiomes.settings(this.world.getBiome(chunkPos.add(16, 0, 16))).lakeMultiplier;
 
-        if (this.rand.nextDouble() < SRPMixinsConfigHandler.sourcedim.structures.cavernLakeChance * multiplier) {
+        if (this.rand.nextDouble() < SRPMixinsConfigHandler.tweaks.sourcedim.structures.cavernLakeChance * multiplier) {
             int x = this.rand.nextInt(16) + 8;
             int z = this.rand.nextInt(16) + 8;
             for (int i = 0; i < CAVERN_LAKE_HEIGHT_TRIES; i++) {
@@ -717,7 +717,7 @@ public class SRPChunkGenerator implements IChunkGenerator {
             }
         }
 
-        if (this.rand.nextDouble() < SRPMixinsConfigHandler.sourcedim.structures.surfaceLakeChance * multiplier) {
+        if (this.rand.nextDouble() < SRPMixinsConfigHandler.tweaks.sourcedim.structures.surfaceLakeChance * multiplier) {
             int x = this.rand.nextInt(16) + 8;
             int z = this.rand.nextInt(16) + 8;
             BlockPos start = this.world.getHeight(chunkPos.add(x, 0, z));

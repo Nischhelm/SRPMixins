@@ -43,7 +43,7 @@ public class PhaseWarningOverhaul {
         boolean sendToAll = !CustomPhaseModes.playerPhases() || playerUUID == null;
 
         String paraName = SRPMobConfigProvider.paraIdToMobName.get(paraId);
-        String customMsg = SRPMixinsConfigHandler.phasepoints.customUnlockMessages.getOrDefault(paraName, message);
+        String customMsg = SRPMixinsConfigHandler.tweaks.phases.points.customUnlockMessages.getOrDefault(paraName, message);
 
         ITextComponent msg;
         if(customMsg.contains("%")) {

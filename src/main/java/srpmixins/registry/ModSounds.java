@@ -1,11 +1,11 @@
 package srpmixins.registry;
 
+import srpmixins.Tags;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import srpmixins.SRPMixins;
 
 @Mod.EventBusSubscriber
 public class ModSounds {
@@ -14,7 +14,7 @@ public class ModSounds {
     public static final SoundEvent COLONY_DEATH = create("colony_death");
 
     private static SoundEvent create(String name) {
-        ResourceLocation id = new ResourceLocation(SRPMixins.MODID, name);
+        ResourceLocation id = new ResourceLocation(Tags.MODID, name);
         return new SoundEvent(id).setRegistryName(id);
     }
 

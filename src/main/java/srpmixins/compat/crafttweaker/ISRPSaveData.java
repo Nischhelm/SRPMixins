@@ -10,7 +10,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.common.FMLCommonHandler;
-import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.config.SRPConfigProvider;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
@@ -23,7 +23,7 @@ import stanhebben.zenscript.annotations.ZenSetter;
 import java.util.List;
 
 @ZenRegister
-@ZenClass(SRPMixins.MODID + ".SRPSaveData")
+@ZenClass(Tags.MODID + ".SRPSaveData")
 @SuppressWarnings("unused")
 public class ISRPSaveData {
     private static World getOverworld(){

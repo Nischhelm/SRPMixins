@@ -49,7 +49,7 @@ public abstract class ModifiedBloodyClock {
 
         int cooldown = saveData.getCooldown(worldIn, dimension);
 
-        if (SRPMixinsConfigHandler.phasepoints.bloodyClockShowsCooldown && cooldown > 0) {
+        if (SRPMixinsConfigHandler.tweaks.phases.points.bloodyClockShowsCooldown && cooldown > 0) {
             int hours = cooldown / 3600;    cooldown -= 3600 * hours;
             int minutes = (cooldown) / 60;  cooldown -= 60 * minutes;
             int seconds = cooldown;

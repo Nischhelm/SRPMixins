@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import scala.tools.asm.Opcodes;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.util.configparse.Triple;
 
 import java.util.HashMap;
@@ -27,7 +28,7 @@ public abstract class SRPEventHandlerBusMixin_ParasiteGriefing {
             for (String s : SRPConfig.parasiteGriefing){
                 String[] split = s.split(";");
                 if(split.length < 4) {
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP mob griefing list entry, expected pattern: modid:mobname; hardness; cooldown; range, provided was: {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP mob griefing list entry, expected pattern: modid:mobname; hardness; cooldown; range, provided was: {}", s);
                     continue;
                 }
                 try {
@@ -37,7 +38,7 @@ public abstract class SRPEventHandlerBusMixin_ParasiteGriefing {
                     int range = Integer.parseInt(split[3].trim());
                     srpmixins$mobGriefTasks.put(mob, new Triple<>(hardness, cooldown, range));
                 } catch (Exception e) {
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP mob griefing list entry, expected numbers after the first semicolon, provided was: {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP mob griefing list entry, expected numbers after the first semicolon, provided was: {}", s);
                 }
             }
         }

@@ -10,7 +10,7 @@ import srpmixins.config.SRPMixinsConfigHandler;
 public abstract class EntityPStationaryMixin {
     @WrapMethod(method = "getRSChance", remap = false)
     public double srpmixins_getRSChance(byte phase, Operation<Double> original) {
-        if(phase < 0 || phase > SRPMixinsConfigHandler.morephases.maxEvolutionPhase) return 0.0;
-        return SRPMixinsConfigHandler.morephases.reinforcementSystemChance[phase];
+        if(phase < 0 || phase > SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase) return 0.0;
+        return SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).reinforcementChance;
     }
 }

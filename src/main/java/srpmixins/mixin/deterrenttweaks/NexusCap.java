@@ -22,7 +22,7 @@ public abstract class NexusCap {
     private static Event.Result srpmixins_nexusCap(EntityLiving entity, World world, float x, float y, float z, boolean isSpawner, Operation<Event.Result> original) {
         if(entity instanceof EntityPStationaryArchitect) {
             int nexusCounter = (int) world.loadedEntityList.stream().filter(v -> v instanceof EntityPStationaryArchitect).count();
-            if (nexusCounter > SRPMixinsConfigHandler.deterrents.nexusCap) return Event.Result.DENY;
+            if (nexusCounter > SRPMixinsConfigHandler.tweaks.spawning.mobCaps.nexusCap) return Event.Result.DENY;
         }
 
         return original.call(entity, world, x, y, z, isSpawner);

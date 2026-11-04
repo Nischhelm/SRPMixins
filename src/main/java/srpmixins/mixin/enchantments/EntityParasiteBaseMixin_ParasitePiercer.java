@@ -33,7 +33,7 @@ public abstract class EntityParasiteBaseMixin_ParasitePiercer {
         if (level <= 0) return true;
 
         //20% chance per lvl to ignore dmg cap
-        return player.getRNG().nextFloat() >= level * SRPMixinsConfigHandler.enchantments.piercer.ignoreChance;
+        return player.getRNG().nextFloat() >= level * SRPMixinsConfigHandler.tweaks.enchantments.piercer.ignoreChance;
     }
 
 }

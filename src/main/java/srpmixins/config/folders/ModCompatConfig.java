@@ -3,8 +3,9 @@ package srpmixins.config.folders;
 import fermiumbooter.annotations.MixinConfig;
 import net.minecraftforge.common.config.Config;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 
-@MixinConfig(name = SRPMixins.MODID)
+@MixinConfig(name = Tags.MODID)
 public class ModCompatConfig {
     @Config.Comment("SRPMixins has compat with OverLast when using custom phases (player phases or chunk phases). \n" +
             "Use this to toggle off the compatibility.\n" +

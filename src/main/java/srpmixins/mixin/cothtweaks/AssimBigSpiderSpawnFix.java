@@ -14,6 +14,6 @@ public abstract class AssimBigSpiderSpawnFix {
             remap = false
     )
     private int srpmixins_fixSimSpiderMinAssimilations(int original) {
-        return SRPMixinsConfigHandler.coth.assimBigSpiderMinAssimilations;
+        return SRPMixinsConfigHandler.tweaks.coth.assimBigSpiderMinAssimilations;
     }
 }

@@ -17,6 +17,6 @@ public class ReduceInfestedGrassSpawnrate {
             remap = false
     )
     private static int srpmixins_startPropagatingStagedInfestation(Random instance, int i, Operation<Integer> original) {
-        return original.call(instance, (int) (i * SRPMixinsConfigHandler.deterrents.infestedGrassSpawnRateMultiplier));
+        return original.call(instance, (int) (i * SRPMixinsConfigHandler.tweaks.infestation.infestedGrassSpawnRateMultiplier));
     }
 }

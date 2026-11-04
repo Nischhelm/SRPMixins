@@ -9,12 +9,7 @@
     "BogleMeleeFix",
     "WraithMeleeFix",
     "DreadnaughtMeleeFix",
-    "OverlordHaunterRangedFix",
-    "SuccorFix",
-    "statmultis.BombFix",
-    "statmultis.SpineballFix",
-    "statmultis.EntityProjFix",
-    "statmultis.EntityLivingBaseProjFix"
+    "OverlordHaunterRangedFix"
   ],
   "injectors": {
     "maxShiftBy": 10

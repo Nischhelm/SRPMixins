@@ -10,7 +10,7 @@ import srpmixins.config.SRPMixinsConfigHandler;
 public abstract class BlockInfestedRemainMixin {
     @WrapMethod(method = "getEvoResidue", remap = false)
     private int srpmixins_getEvoResidue(byte phase, Operation<Integer> original) {
-        if(phase < 0 || phase > SRPMixinsConfigHandler.morephases.maxEvolutionPhase) return -5;
-        return SRPMixinsConfigHandler.morephases.phaseResidue[phase];
+        if(phase < 0 || phase > SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase) return -5;
+        return SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).residueOdds;
     }
 }

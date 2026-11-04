@@ -20,7 +20,7 @@ minecraft {
         client {
             args "--username=Nischhelm"
 
-            jvmArg "-Dfml.coreMods.load=${mixin_loader_class}"
+            jvmArg "-Dfml.coreMods.load=meldexun.betterconfig.asm.BetterConfigPlugin,${mixin_loader_class}"
 //            jvmArg "-Dmixin.hotSwap=true"
             jvmArg "-Dmixin.checks.interfaces=true"
             jvmArg "-Dmixin.debug.export=true"
@@ -33,7 +33,7 @@ minecraft {
 
         server {
 
-            jvmArg "-Dfml.coreMods.load=${mixin_loader_class}"
+            jvmArg "-Dfml.coreMods.load=meldexun.betterconfig.asm.BetterConfigPlugin,${mixin_loader_class}"
 //            jvmArg "-Dmixin.hotSwap=true"
             jvmArg "-Dmixin.checks.interfaces=true"
             jvmArg "-Dmixin.debug.export=true"
@@ -64,6 +64,7 @@ dependencies {
 
     implementation fg.deobf("curse.maven:scape-and-run-parasites-348025:5370258")
     implementation fg.deobf("curse.maven:fermiumbooter-${fermiumbooter_version}")
+    implementation fg.deobf("curse.maven:betterconfig-${betterconfig_version}")
 
     compileOnly fg.deobf("curse.maven:lycanitesmobs-${lycanites_version}")
     compileOnly fg.deobf("curse.maven:bloodmoon-${bloodmoon_version}")
@@ -172,6 +173,7 @@ publishMods {
             server = true
 
             requires("fermiumbooter")
+            requires("better-config")
             requires("scape-and-run-parasites")
             optional("bloodmoon")
             optional("lycanites-mobs")
@@ -197,6 +199,7 @@ publishMods {
             modLoaders.add("forge")
 
             requires("fermiumbooter")
+            requires("better-config")
             requires("scapeandrunparasites")
             optional("blood-moon")
             optional("lycanites-mobs")

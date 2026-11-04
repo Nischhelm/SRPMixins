@@ -1,5 +1,6 @@
 package srpmixins.block;
 
+import srpmixins.Tags;
 import com.dhanantry.scapeandrunparasites.block.IMetaName;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
@@ -9,7 +10,6 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
-import srpmixins.SRPMixins;
 
 import java.util.Random;
 
@@ -22,8 +22,8 @@ public class BlockBleachedBone extends Block implements IMetaName {
 
     public BlockBleachedBone() {
         super(Material.ROCK, MapColor.SAND);
-        this.setRegistryName(SRPMixins.MODID, "bleached_bone");
-        this.setTranslationKey(SRPMixins.MODID + ".bleached_bone");
+        this.setRegistryName(Tags.MODID, "bleached_bone");
+        this.setTranslationKey(Tags.MODID + ".bleached_bone");
         this.setHardness(2.0F);
         this.setSoundType(SoundType.STONE);
     }

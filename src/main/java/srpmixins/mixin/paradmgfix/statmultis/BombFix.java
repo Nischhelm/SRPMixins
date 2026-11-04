@@ -12,7 +12,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import srpmixins.config.providers.DimensionMultiConfigProvider;
 
 import javax.annotation.Nullable;
 
@@ -34,18 +33,13 @@ public abstract class BombFix {
         if(tntPlacedBy instanceof EntityOmboo || tntPlacedBy instanceof EntityHost || tntPlacedBy instanceof EntityHostII) {
             IAttributeInstance atkAttr = tntPlacedBy.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE);
             double baseValue = atkAttr.getBaseValue();
-            if (baseValue != 0) {
-                atkAttr.setBaseValue(in);
-                float returnValue = (float) atkAttr.getAttributeValue();
-                atkAttr.setBaseValue(baseValue);
-                return returnValue;
-            } else {
-                //ignore stat rules
-                int dimension = tntPlacedBy.dimension;
-                return in * DimensionMultiConfigProvider.getDmgMap().getOrDefault(dimension, 1F);
-            }
+            if (baseValue == 0) return in;
+            atkAttr.setBaseValue(in);
+            float returnValue = (float) atkAttr.getAttributeValue();
+            atkAttr.setBaseValue(baseValue);
+            return returnValue;
         } else
-            //Will auto use stat rules and dimension multis for all nexus paras and for prim vermin (iki)
+            //Will auto use stat rules for all nexus paras and for prim vermin (iki)
             return (float) tntPlacedBy.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue();
     }
 }

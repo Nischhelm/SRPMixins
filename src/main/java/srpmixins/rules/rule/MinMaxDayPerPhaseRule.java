@@ -1,6 +1,7 @@
 package srpmixins.rules.rule;
 
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.rules.conditions.DimensionCondition;
 import srpmixins.rules.conditions.EvoPhaseCondition;
 import srpmixins.rules.conditions.GenericCondition;
@@ -36,7 +37,7 @@ public class MinMaxDayPerPhaseRule extends GenericRule {
                 if (this.min != Integer.MAX_VALUE && this.max != 0 && this.min > this.max)
                     this.max = this.min; //If min > max, set them equal
             } catch (Exception e){
-                SRPMixins.LOGGER.warn("SRPMixins unable to parse Days Per Phase Rule {}", s);
+                Tags.LOGGER.warn("SRPMixins unable to parse Days Per Phase Rule {}", s);
             }
         }
     }

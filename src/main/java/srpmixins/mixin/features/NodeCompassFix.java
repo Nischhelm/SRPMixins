@@ -28,7 +28,7 @@ public abstract class NodeCompassFix {
     private BlockPos srpmixins_fixNodeCompass(SRPWorldData instance, BlockPos currentPos, int zeroAnyway, Operation<BlockPos> original){
         List<Integer> x = instance.getNodes("x");
         if(x.isEmpty()) return null;
-        if(SRPMixinsConfigHandler.various.nodeCompassMaxDist.length != 3) return original.call(instance, currentPos, zeroAnyway);
+        if(SRPMixinsConfigHandler.tweaks.items.nodeCompassMaxDist.length != 3) return original.call(instance, currentPos, zeroAnyway);
 
         //This is so stupid
         List<Integer> y = instance.getNodes("y");
@@ -42,7 +42,7 @@ public abstract class NodeCompassFix {
             BlockPos nodePos = new BlockPos(x.get(i), y.get(i), z.get(i));
             double currDist = Math.sqrt(nodePos.distanceSq(currentPos));
             int stage = ((SRPWorldDataAccessor) instance).invokeConvertDayToAgeNode(zeroAnyway,a.get(i));
-            if(currDist <= SRPMixinsConfigHandler.various.nodeCompassMaxDist[stage-1] && currDist < minDist) {
+            if(currDist <= SRPMixinsConfigHandler.tweaks.items.nodeCompassMaxDist[stage-1] && currDist < minDist) {
                 minDist = currDist;
                 nearestNodePos = nodePos;
             }

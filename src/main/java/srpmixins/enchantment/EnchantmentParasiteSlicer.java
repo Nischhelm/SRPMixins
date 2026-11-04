@@ -6,7 +6,7 @@ import net.minecraft.enchantment.EnumEnchantmentType;
 import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.util.text.TextFormatting;
-import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.util.ParasiteCreatureAttribute;
 
@@ -17,12 +17,12 @@ public class EnchantmentParasiteSlicer extends Enchantment {
     public EnchantmentParasiteSlicer(String name, Rarity rarity, EnumEnchantmentType type, EntityEquipmentSlot... slots) {
         super(rarity, type, slots);
         this.name = name;
-        this.setRegistryName(SRPMixins.MODID, name);
+        this.setRegistryName(Tags.MODID, name);
     }
 
     @Override
     public int getMaxLevel() {
-        return SRPMixinsConfigHandler.enchantments.slicer.maxLvl;
+        return SRPMixinsConfigHandler.tweaks.enchantments.slicer.maxLvl;
     }
 
     @Override
@@ -38,12 +38,12 @@ public class EnchantmentParasiteSlicer extends Enchantment {
     @Override
     public boolean isTreasureEnchantment()
     {
-        return SRPMixinsConfigHandler.enchantments.slicer.isTreasure;
+        return SRPMixinsConfigHandler.tweaks.enchantments.slicer.isTreasure;
     }
 
     @Override
     public float calcDamageByCreature(int level, @Nonnull EnumCreatureAttribute creatureType) {
-        return creatureType == ParasiteCreatureAttribute.PARASITE ? SRPMixinsConfigHandler.enchantments.slicer.dmg * level : 0;
+        return creatureType == ParasiteCreatureAttribute.PARASITE ? SRPMixinsConfigHandler.tweaks.enchantments.slicer.dmg * level : 0;
     }
 
     @Override
@@ -54,7 +54,7 @@ public class EnchantmentParasiteSlicer extends Enchantment {
 
     @Override
     public boolean canApplyTogether(@Nonnull Enchantment ench) {
-        return (!SRPMixinsConfigHandler.enchantments.slicer.incompatible || !(ench instanceof EnchantmentDamage)) && super.canApplyTogether(ench);
+        return (!SRPMixinsConfigHandler.tweaks.enchantments.slicer.incompatible || !(ench instanceof EnchantmentDamage)) && super.canApplyTogether(ench);
     }
 
     public String getPrefix() {

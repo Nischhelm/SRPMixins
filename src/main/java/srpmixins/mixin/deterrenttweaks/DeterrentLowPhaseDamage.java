@@ -19,7 +19,7 @@ public abstract class DeterrentLowPhaseDamage {
         int paraId = instance.getParasiteIDRegister();
 
         boolean listContainsThis = SRPMixinsConfigProvider.whiteListedDeterrents.contains(paraId);
-        if(listContainsThis == SRPMixinsConfigHandler.deterrents.blackListDeterrents)
+        if(listContainsThis == SRPMixinsConfigHandler.tweaks.infestation.blackListDeterrents)
             return false; //don't attack
 
         return original.call(instance, source, amount); //this.attackEntityFrom(source, amount);

@@ -1,5 +1,6 @@
 package srpmixins.block;
 
+import srpmixins.Tags;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockFaceShape;
@@ -16,7 +17,6 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import srpmixins.SRPMixins;
 import srpmixins.sourcedim.portal.SourcePortals;
 
 import javax.annotation.Nullable;
@@ -30,8 +30,8 @@ public class BlockSourcePortal extends Block {
 
     public BlockSourcePortal() {
         super(Material.PORTAL);
-        this.setRegistryName(SRPMixins.MODID, "source_portal");
-        this.setTranslationKey(SRPMixins.MODID + ".source_portal");
+        this.setRegistryName(Tags.MODID, "source_portal");
+        this.setTranslationKey(Tags.MODID + ".source_portal");
         this.setBlockUnbreakable();
         this.setResistance(6000000.0F);
         this.setLightLevel(0.6F);

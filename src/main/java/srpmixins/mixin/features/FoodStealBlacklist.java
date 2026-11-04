@@ -36,7 +36,7 @@ public abstract class FoodStealBlacklist {
 
         //if item is listed with its metadata (or any) and it's a blacklist, return AIR, fail the isFood test after this
         //or if item is not listed at all or listed with different metadata and it's a whitelist, return AIR to also fail
-        if(SRPMixinsConfigHandler.various.foodBlacklistIsWhitelist != metadataIsListed) return Items.AIR;
+        if(SRPMixinsConfigHandler.tweaks.items.foodBlacklistIsWhitelist != metadataIsListed) return Items.AIR;
         //otherwise just continue on
         return item;
     }

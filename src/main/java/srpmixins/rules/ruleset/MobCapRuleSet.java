@@ -1,5 +1,7 @@
 package srpmixins.rules.ruleset;
 
+import java.util.List;
+
 import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.rules.rule.MobCapRule;
 
@@ -9,8 +11,8 @@ public class MobCapRuleSet extends GenericRuleSet<MobCapRule> {
     public static MobCapRuleSet INSTANCE;
 
     @Override
-    public String[] getConfigEntry() {
-        return SRPMixinsConfigHandler.rules.mobCapRules;
+    public List<String> getConfigEntry() {
+        return SRPMixinsConfigHandler.tweaks.spawning.mobCaps.mobCapRules;
     }
 
     @Override

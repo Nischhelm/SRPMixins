@@ -66,7 +66,7 @@ public abstract class BiomePurifierTweak extends Block {
         Set<EntityPStationaryArchitect> nexus = new HashSet<>();
 
         ChunkPos cPos = new ChunkPos(pos);
-        int chunkRange = SRPMixinsConfigHandler.parabiome.biomePurifPotionRange;
+        int chunkRange = SRPMixinsConfigHandler.tweaks.biomePurifier.biomePurifPotionRange;
 
         for (int dx = -chunkRange; dx <= chunkRange; dx++)
             for (int dz = -chunkRange; dz <= chunkRange; dz++){
@@ -82,18 +82,18 @@ public abstract class BiomePurifierTweak extends Block {
             }
 
         for (EntityParasiteBase mob : parasites)
-            mob.addPotionEffect(new PotionEffect(SRPPotions.RAGE_E, SRPMixinsConfigHandler.parabiome.biomePurifRageDuration, 1, false, false));
+            mob.addPotionEffect(new PotionEffect(SRPPotions.RAGE_E, SRPMixinsConfigHandler.tweaks.biomePurifier.biomePurifRageDuration, 1, false, false));
 
-        if (SRPMixinsConfigHandler.parabiome.biomePurifApplyGlowingToAll)
+        if (SRPMixinsConfigHandler.tweaks.biomePurifier.biomePurifApplyGlowingToAll)
             for (EntityPStationaryArchitect mob : nexus)
-                mob.addPotionEffect(new PotionEffect(MobEffects.GLOWING, SRPMixinsConfigHandler.parabiome.biomePurifGlowingDuration, 0, false, false));
+                mob.addPotionEffect(new PotionEffect(MobEffects.GLOWING, SRPMixinsConfigHandler.tweaks.biomePurifier.biomePurifGlowingDuration, 0, false, false));
         else
-            nexus.stream().findFirst().ifPresent(nex -> nex.addPotionEffect(new PotionEffect(MobEffects.GLOWING, SRPMixinsConfigHandler.parabiome.biomePurifGlowingDuration, 0, false, false)));
+            nexus.stream().findFirst().ifPresent(nex -> nex.addPotionEffect(new PotionEffect(MobEffects.GLOWING, SRPMixinsConfigHandler.tweaks.biomePurifier.biomePurifGlowingDuration, 0, false, false)));
     }
 
     @Override
     public void onBlockPlacedBy(@Nonnull World worldIn, BlockPos startPos, @Nonnull IBlockState state, @Nonnull EntityLivingBase placer, @Nonnull ItemStack stack) {
-        int purifyRange = SRPMixinsConfigHandler.parabiome.biomePurifReversionRange;
+        int purifyRange = SRPMixinsConfigHandler.tweaks.biomePurifier.biomePurifReversionRange;
 
         for (BlockPos.MutableBlockPos pos : BlockPos.getAllInBoxMutable(startPos.add(-purifyRange, -purifyRange*2, -purifyRange), startPos.add(purifyRange, purifyRange*2, purifyRange))) {
             IBlockState iblockstate = worldIn.getBlockState(pos);

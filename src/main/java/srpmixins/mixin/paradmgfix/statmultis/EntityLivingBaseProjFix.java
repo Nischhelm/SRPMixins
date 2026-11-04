@@ -11,7 +11,6 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import srpmixins.config.providers.DimensionMultiConfigProvider;
 
 @Mixin(value = {
         EntityProjectileAlafhaBall.class,
@@ -29,9 +28,9 @@ public abstract class EntityLivingBaseProjFix extends EntityFireball {
     )
     private float srpmixins_fixProjDmg(float original, @Local EntityLivingBase target) {
         if(this.shootingEntity != null){
-            //Automatically has dimension multis and stat multis
+            //Automatically has stat increase rules
             return (float) this.shootingEntity.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue();
         } else
-            return original * DimensionMultiConfigProvider.getDmgMap().getOrDefault(target.dimension,1F);
+            return original;
     }
 }

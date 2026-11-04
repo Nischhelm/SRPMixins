@@ -1,5 +1,7 @@
 package srpmixins.rules.ruleset;
 
+import java.util.List;
+
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
@@ -12,8 +14,8 @@ public class StatIncreaseRuleSet extends GenericRuleSet<StatIncreaseRule> {
     public static StatIncreaseRuleSet INSTANCE;
 
     @Override
-    public String[] getConfigEntry() {
-        return SRPMixinsConfigHandler.rules.statIncreaseRules;
+    public List<String> getConfigEntry() {
+        return SRPMixinsConfigHandler.tweaks.mobs.statIncreaseRules;
     }
 
     @Override

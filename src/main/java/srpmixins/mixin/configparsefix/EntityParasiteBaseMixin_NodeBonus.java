@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +30,7 @@ public abstract class EntityParasiteBaseMixin_NodeBonus {
             for(String s : SRPConfigWorld.potionEffectForNodes){
                 String[] split = s.split(";");
                 if(split.length < 3) {
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP node potion effect, expected pattern: node lvl; modid:potionname; amplifier, provided was: {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP node potion effect, expected pattern: node lvl; modid:potionname; amplifier, provided was: {}", s);
                     continue;
                 }
                 try {
@@ -40,11 +41,11 @@ public abstract class EntityParasiteBaseMixin_NodeBonus {
                     if (potion != null) srpmixins$configEffects.add(new PotionEffect(potion, nodeLimit, amp));
                     else {
                         srpmixins$configEffects.add(null);
-                        SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP node potion effect, expected numbers in first and last line entry, provided was: {}", s);
+                        Tags.LOGGER.warn("SRPMixins unable to parse SRP node potion effect, expected numbers in first and last line entry, provided was: {}", s);
                     }
                 } catch (Exception e) {
                     srpmixins$configEffects.add(null);
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP node potion effect, potion doesn't exist, provided was: {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP node potion effect, potion doesn't exist, provided was: {}", s);
                 }
             }
         }

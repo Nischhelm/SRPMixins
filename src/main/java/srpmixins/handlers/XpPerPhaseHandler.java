@@ -16,9 +16,9 @@ public class XpPerPhaseHandler {
         World world = event.getEntity().world;
         byte phase = SRPSaveDataInterface.get(world, event.getAttackingPlayer(), null, EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(world.provider.getDimension());
         if(phase < 0) return;
-        if(phase >= SRPMixinsConfigHandler.phasepoints.xpMultis.length) return;
+        if(phase >= SRPMixinsConfigHandler.tweaks.phases.points.xpMultis.length) return;
 
-        float multi = SRPMixinsConfigHandler.phasepoints.xpMultis[phase];
+        float multi = SRPMixinsConfigHandler.tweaks.phases.points.xpMultis[phase];
         if(multi == 1) return;
 
         event.setDroppedExperience((int) (event.getDroppedExperience() * multi));

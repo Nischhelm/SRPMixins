@@ -46,7 +46,7 @@ public abstract class NeedlerFix {
     )
     private boolean srpmixins_dontCheckForPlayer(String mobId, String[] blackList, boolean isWhitelist, Operation<Boolean> original, @Local(argsOnly = true) EntityLivingBase entity){
         //If it's a player, use the custom config instead of SRP blacklist
-        if(entity instanceof EntityPlayer) return !SRPMixinsConfigHandler.potions.allowPlayerNeedler;
+        if(entity instanceof EntityPlayer) return !SRPMixinsConfigHandler.fixes.potions.allowPlayerNeedler;
         return original.call(mobId, blackList, isWhitelist);
     }
 

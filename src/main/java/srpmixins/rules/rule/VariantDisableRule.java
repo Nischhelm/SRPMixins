@@ -1,6 +1,7 @@
 package srpmixins.rules.rule;
 
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.rules.conditions.*;
 
 import java.util.*;
@@ -28,12 +29,12 @@ public class VariantDisableRule extends GenericRule {
         this.variantsToDisable = new HashSet<>();
 
         if (remainingEntries.size() != 1){
-            SRPMixins.LOGGER.warn("SRPMixins unable to parse Variant Disable Rule, no variant to disable");
+            Tags.LOGGER.warn("SRPMixins unable to parse Variant Disable Rule, no variant to disable");
             return;
         }
         String s = remainingEntries.get(0).trim();
         if(!s.startsWith("variant")){
-            SRPMixins.LOGGER.warn("SRPMixins unable to parse Variant Disable Rule, no variant to disable in {}", s);
+            Tags.LOGGER.warn("SRPMixins unable to parse Variant Disable Rule, no variant to disable in {}", s);
             return;
         }
         s = s.replaceFirst("variant *=", "").trim();
@@ -44,7 +45,7 @@ public class VariantDisableRule extends GenericRule {
                     .map(EnumVariant::valueOf)
                     .collect(Collectors.toSet()));
         } catch (Exception e) {
-            SRPMixins.LOGGER.warn("SRPMixins unable to parse Variant Rule entry {}", s);
+            Tags.LOGGER.warn("SRPMixins unable to parse Variant Rule entry {}", s);
         }
     }
 

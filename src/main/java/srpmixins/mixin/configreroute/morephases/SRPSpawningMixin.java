@@ -14,7 +14,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.folders.tweaks.MorePhasesConfig;
 import srpmixins.config.providers.MorePhasesConfigProvider;
 
 import java.util.ArrayList;
@@ -39,35 +41,18 @@ public abstract class SRPSpawningMixin {
     )
     @SuppressWarnings("unchecked")
     private static void srpmixins_initSpawnLists(CallbackInfo ci){
-        for(String s : SRPMixinsConfigHandler.morephases.phaseSpawnList) {
-            String[] split = s.split(";");
-            if(split.length < 5){
-                SRPMixins.LOGGER.warn("SRPMixins unable to parse \"More Phases\" Spawn List entry, too few arguments (expected 6): {}", s);
-                continue;
-            }
-
-            ResourceLocation mobId = new ResourceLocation(split[1].trim());
+        for(MorePhasesConfig.PhaseSpawnEntry spawnEntry : SRPMixinsConfigHandler.tweaks.phases.morePhases.phaseSpawnList) {
+            ResourceLocation mobId = new ResourceLocation(spawnEntry.mob.trim());
             Class<? extends Entity> mobClass = EntityList.getClass(mobId);
             if(mobClass == null || !EntityLiving.class.isAssignableFrom(mobClass)){
-                SRPMixins.LOGGER.warn("SRPMixins unable to parse \"More Phases\" Spawn List entry, mob doesn't exist or is not EntityLiving: {}", mobId.toString());
+                Tags.LOGGER.warn("SRPMixins unable to parse \"More Phases\" Spawn List entry, mob doesn't exist or is not EntityLiving: {}", mobId.toString());
                 continue;
             }
 
-            List<Byte> spawnPhases = MorePhasesConfigProvider.parsePhaseList(split[0]);
-
-            try {
-                int minGroup = Integer.parseInt(split[2].trim());
-                int maxGroup = Integer.parseInt(split[3].trim());
-                int weight = Integer.parseInt(split[4].trim());
-
-                Biome.SpawnListEntry entry = new Biome.SpawnListEntry((Class<? extends EntityLiving>) mobClass, weight, minGroup, maxGroup);
-
-                for (byte i : spawnPhases) {
-                    srpmixins$spawnLists.computeIfAbsent(i, k -> new ArrayList<>());
-                    srpmixins$spawnLists.get(i).add(entry);
-                }
-            } catch (Exception e) {
-                SRPMixins.LOGGER.warn("SRPMixins unable to parse \"More Phases\" Spawn List entry, expected pattern minPhase; maxPhase; modid:mobName; minGroupCount; maxGroupCount; spawnWeight. Provided was: {}", s);
+            Biome.SpawnListEntry entry = new Biome.SpawnListEntry((Class<? extends EntityLiving>) mobClass, spawnEntry.weight, spawnEntry.minGroup, spawnEntry.maxGroup);
+            for (byte i : MorePhasesConfigProvider.parsePhaseList(spawnEntry.phases)) {
+                srpmixins$spawnLists.computeIfAbsent(i, k -> new ArrayList<>());
+                srpmixins$spawnLists.get(i).add(entry);
             }
         }
         ci.cancel();

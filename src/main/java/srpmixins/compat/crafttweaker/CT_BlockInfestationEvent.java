@@ -7,7 +7,7 @@ import crafttweaker.api.world.IFacing;
 import crafttweaker.mc1120.events.handling.MCBlockEvent;
 import crafttweaker.mc1120.world.MCFacing;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.event.BlockInfestationEvent;
 import stanhebben.zenscript.annotations.ZenClass;
 import stanhebben.zenscript.annotations.ZenGetter;
@@ -16,7 +16,7 @@ import stanhebben.zenscript.annotations.ZenSetter;
 
 @SuppressWarnings("unused")
 @ZenRegister
-@ZenClass(SRPMixins.MODID + ".BlockInfestationEvent")
+@ZenClass(Tags.MODID + ".BlockInfestationEvent")
 public class CT_BlockInfestationEvent extends MCBlockEvent {
     private final BlockInfestationEvent internal;
 

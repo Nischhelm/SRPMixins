@@ -20,8 +20,6 @@ public abstract class SuccorFix extends EntityMob {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/ai/attributes/IAttributeInstance;setBaseValue(D)V")
     )
     private double srpmixins_fixSuccorDamageMixin(double original) {
-        if (SRPMixinsConfigHandler.dmgfix.fixSuccorDamage)
-            return SRPMixinsConfigHandler.dmgfix.fixedSuccorDamage * SRPConfig.globalDamageMultiplier;
-        return original;
+        return SRPMixinsConfigHandler.tweaks.mobs.fixedSuccorDamage * SRPConfig.globalDamageMultiplier;
     }
 }

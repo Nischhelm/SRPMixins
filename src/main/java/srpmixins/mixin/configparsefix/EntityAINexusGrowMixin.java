@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import scala.tools.asm.Opcodes;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -29,7 +30,7 @@ public abstract class EntityAINexusGrowMixin {
             for(String s : SRPConfigSystems.maximumStageList){
                 String[] split = s.split(";");
                 if(split.length < 2){
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP Reinforcement System Maximum Stage entry, expected pattern: dimension; max stage, provided was: {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP Reinforcement System Maximum Stage entry, expected pattern: dimension; max stage, provided was: {}", s);
                     continue;
                 }
                 try {
@@ -37,7 +38,7 @@ public abstract class EntityAINexusGrowMixin {
                     int maxStage = Integer.parseInt(split[1].trim());
                     srpmixins$configValues.put(dim,maxStage);
                 } catch (Exception e){
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP Reinforcement System Maximum Stage entry, expected semicolon separated numbers, provided was: {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP Reinforcement System Maximum Stage entry, expected semicolon separated numbers, provided was: {}", s);
                 }
             }
         }

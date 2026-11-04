@@ -10,7 +10,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import srpmixins.config.providers.DimensionMultiConfigProvider;
 
 @Mixin(EntityProjectileSpineball.class)
 public abstract class SpineballFix {
@@ -23,7 +22,6 @@ public abstract class SpineballFix {
     )
     private void srpmixins_fixProjDmg(World worldIn, EntityLivingBase shooter, double accelX, double accelY, double accelZ, float projDamage, CallbackInfo ci){
         //Used by Prim Yelloweye, Ada Yelloweye, Herd, Vermin, Sentry
-        int dimension = worldIn.provider.getDimension();
         if(shooter != null) {
             IAttributeInstance atkAttr = shooter.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE);
             double baseValue = atkAttr.getBaseValue();
@@ -32,11 +30,7 @@ public abstract class SpineballFix {
                 atkAttr.setBaseValue(projDamage);
                 this.damage = (float) atkAttr.getAttributeValue();
                 atkAttr.setBaseValue(baseValue);
-                return;
             }
         }
-
-        //else ignore stat increase rules
-        this.damage = projDamage * DimensionMultiConfigProvider.getDmgMap().getOrDefault(dimension,1F);
     }
 }

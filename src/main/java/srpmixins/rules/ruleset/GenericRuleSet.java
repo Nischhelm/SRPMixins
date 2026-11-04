@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * RuleSets are basically wrappers for a config String[] list.
+ * RuleSets are basically wrappers for a config string list.
  * They hold Rules, which are wrappers for all conditions and results from a single line in that config list
  * Conditions are just basically predicates that check a given config value against a currently observed value
  */
@@ -26,7 +26,7 @@ public abstract class GenericRuleSet<T extends GenericRule> {
         return this.allRules.isEmpty();
     }
 
-    public abstract String[] getConfigEntry();
+    public abstract List<String> getConfigEntry();
     public abstract T constructRule(String configLine);
 
     public GenericRuleSet(){

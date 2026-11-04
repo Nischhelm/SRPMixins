@@ -23,7 +23,7 @@ public abstract class ArachnidaProjectileHitRange extends EntitySRPProjectile {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getEntitiesWithinAABB(Ljava/lang/Class;Lnet/minecraft/util/math/AxisAlignedBB;)Ljava/util/List;")
     )
     private List srpmixins_primArachPullballHitscanSize(World instance, Class classEntity, AxisAlignedBB bb, Operation<List> original){
-        return original.call(instance, classEntity, this.getEntityBoundingBox().grow(SRPMixinsConfigHandler.dmgfix.primArachPullBallHit));
+        return original.call(instance, classEntity, this.getEntityBoundingBox().grow(SRPMixinsConfigHandler.tweaks.mobs.primArachPullBallHit));
     }
 
     @WrapOperation(
@@ -31,6 +31,6 @@ public abstract class ArachnidaProjectileHitRange extends EntitySRPProjectile {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getEntitiesWithinAABB(Ljava/lang/Class;Lnet/minecraft/util/math/AxisAlignedBB;)Ljava/util/List;")
     )
     private List srpmixins_adaArachPullballHitscanSize(World instance, Class classEntity, AxisAlignedBB bb, Operation<List> original){
-        return original.call(instance, classEntity, this.getEntityBoundingBox().grow(SRPMixinsConfigHandler.dmgfix.adaArachPullBallHit));
+        return original.call(instance, classEntity, this.getEntityBoundingBox().grow(SRPMixinsConfigHandler.tweaks.mobs.adaArachPullBallHit));
     }
 }

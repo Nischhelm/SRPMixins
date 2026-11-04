@@ -39,7 +39,7 @@ public class SentientArmorEvolution extends ItemArmor {
             at = @At("TAIL")
     )
     public void srpmixins_countKillsOnArmor(ItemStack oldStack, World worldIn, Entity entityIn, int itemSlot, boolean isSelected, CallbackInfo ci) {
-        if (SRPMixinsConfigHandler.weapons.disableSentientEvolution) return;
+        if (SRPMixinsConfigHandler.tweaks.weapons.disableSentientEvolution) return;
         if (!worldIn.isRemote && entityIn.ticksExisted % 80 == 0) {
             NBTTagCompound compound = oldStack.getTagCompound();
             if (compound != null && this.getArmorMaterial() == SRPItems.ARMOR_LIVING) {
@@ -48,15 +48,15 @@ public class SentientArmorEvolution extends ItemArmor {
                 if (srpkills > SRPConfig.weapon_livingSentient_HP_needed) {
                     compound.setInteger("srpkills", 0);
                     ItemStack newStack = new ItemStack(this.srpmixins$getNext(), 1);
-                    if (SRPMixinsConfigHandler.weapons.fixSentientEvolutionNBT) {
+                    if (SRPMixinsConfigHandler.fixes.weapons.fixSentientEvolutionNBT) {
                         newStack.setTagCompound(oldStack.getTagCompound().copy());
-                        if(SRPMixinsConfigHandler.adaptation.overhaulAdaptation){
+                        if(SRPMixinsConfigHandler.tweaks.adaptation.overhaulAdaptation){
                             ICapabilityAdaptation adaCap = oldStack.getCapability(CapabilityAdaptationHandler.CAP_ADAPTATION, null);
                             ICapabilityAdaptation adaCapNew = newStack.getCapability(CapabilityAdaptationHandler.CAP_ADAPTATION, null);
                             if(adaCap != null && adaCapNew != null) adaCapNew.copyAdaptationsFrom(adaCap);
                         }
                     }
-                    if(!SRPMixinsConfigHandler.weapons.keepEvolvedGear || oldStack.getCount() > 1 || !(entityIn instanceof EntityPlayer)) { //default behavior
+                    if(!SRPMixinsConfigHandler.tweaks.weapons.keepEvolvedGear || oldStack.getCount() > 1 || !(entityIn instanceof EntityPlayer)) { //default behavior
                         oldStack.shrink(1);
                         EntityItem entityitem = new EntityItem(worldIn, entityIn.posX, entityIn.posY, entityIn.posZ, newStack);
                         entityitem.setDefaultPickupDelay();
@@ -100,9 +100,9 @@ public class SentientArmorEvolution extends ItemArmor {
     @SideOnly(Side.CLIENT)
     public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn, CallbackInfo ci) {
         super.addInformation(stack, worldIn, tooltip, flagIn);
-        if (SRPMixinsConfigHandler.weapons.disableSentientEvolution) return;
+        if (SRPMixinsConfigHandler.tweaks.weapons.disableSentientEvolution) return;
         NBTTagCompound compound = stack.getTagCompound();
-        if (compound != null && (this.getArmorMaterial() == SRPItems.ARMOR_LIVING || !SRPMixinsConfigHandler.weapons.removeSentientSRPKillsTooltip)) {
+        if (compound != null && (this.getArmorMaterial() == SRPItems.ARMOR_LIVING || !SRPMixinsConfigHandler.tweaks.weapons.removeSentientSRPKillsTooltip)) {
             tooltip.add(TextFormatting.BLUE + "---> " + compound.getInteger("srpkills"));
             tooltip.add(TextFormatting.BLUE + "  ");
         }

@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -27,7 +28,7 @@ public abstract class ParasiteEventEntityMixin_Conversion {
             for(String s : SRPConfigSystems.COTHVictimParasite){
                 String[] split = s.split(";");
                 if(split.length < 2)
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP COTH conversion entry, expected pattern: modid:victim_mobname; modid:assimilated_mobname, provided was {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP COTH conversion entry, expected pattern: modid:victim_mobname; modid:assimilated_mobname, provided was {}", s);
                 else
                     srpmixins$cothConversions.put(split[0].trim(), split[1].trim());
             }
@@ -37,7 +38,7 @@ public abstract class ParasiteEventEntityMixin_Conversion {
             for(String s : SRPConfigSystems.HIJACKVictimParasite){
                 String[] split = s.split(";");
                 if(split.length < 2)
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP Hijack conversion entry, expected pattern: modid:victim_mobname; modid:assimilated_mobname, provided was {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRP Hijack conversion entry, expected pattern: modid:victim_mobname; modid:assimilated_mobname, provided was {}", s);
                 else
                     srpmixins$hijackConversions.put(split[0].trim(), split[1].trim());
             }

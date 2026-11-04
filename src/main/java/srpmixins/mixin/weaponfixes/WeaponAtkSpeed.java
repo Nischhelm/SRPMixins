@@ -38,9 +38,9 @@ public abstract class WeaponAtkSpeed {
     )
     private double srpmixins_modifyAtkSpeed(double origAttackSpeed, @Local(argsOnly = true) byte id) {
         String weaponName = SRPMIXINS$WEAPONNAMES.get(id-1);
-        if(!SRPMixinsConfigHandler.weapons.attackSpeeds.containsKey(weaponName))
+        if(!SRPMixinsConfigHandler.tweaks.weapons.attackSpeeds.containsKey(weaponName))
             return origAttackSpeed;
         else
-            return SRPMixinsConfigHandler.weapons.attackSpeeds.get(weaponName) - 4.0D;
+            return SRPMixinsConfigHandler.tweaks.weapons.attackSpeeds.get(weaponName) - 4.0D;
     }
 }

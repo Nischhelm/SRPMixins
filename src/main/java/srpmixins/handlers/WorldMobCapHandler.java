@@ -98,9 +98,9 @@ public class WorldMobCapHandler {
 
         int dimId = event.world.provider.getDimension();
 
-        if (SRPMixinsConfigHandler.deterrents.nexusCap >= 0)
+        if (SRPMixinsConfigHandler.tweaks.spawning.mobCaps.nexusCap >= 0)
             nexusCount.put(dimId, event.world.countEntities(EntityPStationaryArchitect.class));
-        if (SRPMixinsConfigHandler.waterparas.waterParasiteCap >= 0)
+        if (SRPMixinsConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap >= 0)
             waterCount.put(dimId,
                     event.world.countEntities(EntityInfSquid.class) +
                     event.world.countEntities(EntityLum.class) +
@@ -109,7 +109,7 @@ public class WorldMobCapHandler {
         gnatCount.put(dimId, event.world.countEntities(EntityAta.class));
         scentCount.put(dimId, event.world.countEntities(EntityParasiticScent.class));
 
-        if(SRPMixinsConfigHandler.simmermen.endSimmermenCap > 0 && dimId == 1)
+        if(SRPMixinsConfigHandler.tweaks.spawning.mobCaps.endSimmermenCap > 0 && dimId == 1)
             end_simmermanCount = event.world.countEntities(EntityInfEnderman.class) + event.world.countEntities(EntityInfEndermanHead.class) + event.world.countEntities(EntityFerEnderman.class);
     }
 
@@ -123,9 +123,9 @@ public class WorldMobCapHandler {
         EntityParasiteBase parasite = (EntityParasiteBase) event.getEntity();
         int dimId = event.getWorld().provider.getDimension();
 
-        if (SRPMixinsConfigHandler.deterrents.nexusCap >= 0 && parasite instanceof EntityPStationaryArchitect)
+        if (SRPMixinsConfigHandler.tweaks.spawning.mobCaps.nexusCap >= 0 && parasite instanceof EntityPStationaryArchitect)
             nexusCount.put(dimId, nexusCount.getOrDefault(dimId, 0));
-        else if (SRPMixinsConfigHandler.waterparas.waterParasiteCap >= 0 && (parasite instanceof EntityInfSquid || parasite instanceof EntityLum || (CompatUtil.srpextra.isLoaded() && SRPExtraCompat.isWaterParasite(parasite))))
+        else if (SRPMixinsConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap >= 0 && (parasite instanceof EntityInfSquid || parasite instanceof EntityLum || (CompatUtil.srpextra.isLoaded() && SRPExtraCompat.isWaterParasite(parasite))))
             waterCount.put(dimId, waterCount.getOrDefault(dimId, 0));
         else if(parasite instanceof EntityAta)
             gnatCount.put(dimId, gnatCount.getOrDefault(dimId, 0));

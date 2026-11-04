@@ -1,7 +1,7 @@
 package srpmixins.sourcedim.biomes;
 
+import srpmixins.Tags;
 import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
-import srpmixins.SRPMixins;
 
 /**
  * A biome of the source dimension. Extends SRP's parasite biome class, so everything that checks for
@@ -14,6 +14,6 @@ public class SourceBiome extends BiomeParasite {
     public SourceBiome(String name, BiomeProperties properties, SourceBiomes.Settings settings) {
         super(properties);
         this.settings = settings;
-        this.setRegistryName(SRPMixins.MODID, name);
+        this.setRegistryName(Tags.MODID, name);
     }
 }

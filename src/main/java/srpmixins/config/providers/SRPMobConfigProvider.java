@@ -1,8 +1,10 @@
 package srpmixins.config.providers;
 
+import meldexun.betterconfig.api.BetterConfigManager;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import net.minecraftforge.fml.common.Loader;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.rules.rule.VariantDisableRule;
 
@@ -27,10 +29,10 @@ public class SRPMobConfigProvider {
 
     public static boolean init() {
         String unused = "---";
-        for (String s : SRPMixinsConfigHandler.mobConfig.mobConfig) {
+        for (String s : SRPMixinsConfigHandler.tweaks.mobs.mobConfig) {
             List<String> split = Arrays.stream(s.split("\t")).map(String::trim).collect(Collectors.toList());
             if (split.size() < 7)
-                SRPMixins.LOGGER.warn("SRPMixins unable to parse SRPMixins Mob Config entry, too few entries, provided was {}", s);
+                Tags.LOGGER.warn("SRPMixins unable to parse SRPMixins Mob Config entry, too few entries, provided was {}", s);
             else {
                 try {
                     Boolean enabled = split.get(0).equals(unused) ? null : Boolean.parseBoolean(split.get(0));
@@ -42,7 +44,7 @@ public class SRPMobConfigProvider {
                     String mobName = split.get(6);
                     srpMobConfig.put(mobName, new SRPMobConfig(enabled, dmgMulti, armorMulti, healthMulti, kbresMulti, spawnRate));
                 } catch (Exception e) {
-                    SRPMixins.LOGGER.warn("SRPMixins unable to parse SRPMixins Mob Config entry, expected numbers, provided was {}", s);
+                    Tags.LOGGER.warn("SRPMixins unable to parse SRPMixins Mob Config entry, expected numbers, provided was {}", s);
                 }
             }
         }
@@ -135,11 +137,8 @@ public class SRPMobConfigProvider {
                             entry.getKey()
             );
 
-        String[] configArray = configList.toArray(configList.toArray(new String[0]));
-        SRPMixins.CONFIG.get("general.SRP Mob Config", "SRP Mob Config", SRPMixinsConfigHandler.mobConfig.mobConfig).set(configArray);
-        SRPMixinsConfigHandler.mobConfig.mobConfig = configArray;
-
-        SRPMixins.CONFIG.save();
+        SRPMixinsConfigHandler.tweaks.mobs.mobConfig = configList;
+        BetterConfigManager.sync(Tags.MODID);
     }
 
     private static class SRPMobConfig {
@@ -284,7 +283,7 @@ public class SRPMobConfigProvider {
         registerParasite("wraith", 85, "PREEMINENT", (byte) 61);
         registerParasite("bogle", 86, "PREEMINENT", (byte) 61);
         registerParasite("haunter", 87, "PREEMINENT", (byte) 63, Collections.singletonList(SPECIAL));
-        registerParasite("carrier_colony", 88, "PREEMINENT", SRPMixinsConfigHandler.spawns.fixColonyCarrierTypeId ? (byte) 63 : (byte) 31, Collections.singletonList(SPECIAL));
+        registerParasite("carrier_colony", 88, "PREEMINENT", SRPMixinsConfigHandler.fixes.spawning.fixColonyCarrierTypeId ? (byte) 63 : (byte) 31, Collections.singletonList(SPECIAL));
         registerParasite("succor", 89, "PREEMINENT", (byte) 61);
         registerParasite("architect", 90, "PREEMINENT", (byte) 51);
         registerParasite("gnat", 91, "INBORN", (byte) 5);

@@ -47,6 +47,6 @@ public abstract class LightLevelTwoFix extends EntityLivingBase {
             remap = false
     )
     private int srpmixins_varyBlocklightThreshold(int constant) {
-        return SRPMixinsConfigHandler.spawns.blockLightThresholdTwo;
+        return SRPMixinsConfigHandler.tweaks.spawning.blockLightThresholdTwo;
     }
 }

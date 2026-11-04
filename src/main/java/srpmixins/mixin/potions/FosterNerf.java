@@ -15,6 +15,6 @@ public abstract class FosterNerf {
             remap = false
     )
     private boolean srpmixins_nerfFoster(EntityPMalleable instance){
-        return SRPMixinsConfigHandler.potions.fosterChance < 0 || instance.getRNG().nextFloat() < SRPMixinsConfigHandler.potions.fosterChance;
+        return SRPMixinsConfigHandler.tweaks.potions.fosterChance < 0 || instance.getRNG().nextFloat() < SRPMixinsConfigHandler.tweaks.potions.fosterChance;
     }
 }

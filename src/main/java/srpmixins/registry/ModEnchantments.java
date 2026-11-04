@@ -17,7 +17,7 @@ public class ModEnchantments {
 
     @SubscribeEvent
     public static void registerEnchantments(RegistryEvent.Register<Enchantment> event) {
-        if(SRPMixinsConfigHandler.enchantments.piercer.enabled) event.getRegistry().register(parasitePiercer);
-        if(SRPMixinsConfigHandler.enchantments.slicer.enabled) event.getRegistry().register(parasiteSlicer);
+        if(SRPMixinsConfigHandler.tweaks.enchantments.piercer.enabled) event.getRegistry().register(parasitePiercer);
+        if(SRPMixinsConfigHandler.tweaks.enchantments.slicer.enabled) event.getRegistry().register(parasiteSlicer);
     }
 }

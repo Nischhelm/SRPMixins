@@ -23,6 +23,6 @@ public abstract class BogleMeleeFix extends EntityMob {
             at = @At(value = "TAIL")
     )
     private void srpmixins_fixMeleeAuraDmg(CallbackInfo ci){
-        this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(SRPMixinsConfigHandler.dmgfix.bogleMeleeDamage * SRPConfig.globalDamageMultiplier);
+        this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(SRPMixinsConfigHandler.fixes.damage.bogleMeleeDamage * SRPConfig.globalDamageMultiplier);
     }
 }

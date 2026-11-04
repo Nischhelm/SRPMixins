@@ -33,8 +33,8 @@ public abstract class SpawnListEntryGrabber {
     private static boolean srpmixins$canSpawnInPhase(byte phase, byte type) {
         if(phase < 0) return false;
         if(phase > SRPConfigProvider.getMaxPhase()) return false;
-        if(SRPMixinsConfigHandler.morephases.enableMorePhases) {
-            return SRPMixinsConfigHandler.morephases.phaseMinParasiteID[phase] < type && type < SRPMixinsConfigHandler.morephases.phaseMaxParasiteID[phase];
+        if(SRPMixinsConfigHandler.tweaks.phases.morePhases.enableMorePhases) {
+            return SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).minParasiteId < type && type < SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).maxParasiteId;
         } else {
             if(srpmixins$phaseMinParasiteID == null) {
                 srpmixins$phaseMinParasiteID = new int[]{SRPConfigSystems.phaseCancelParasiteIDZero, SRPConfigSystems.phaseCancelParasiteIDOne, SRPConfigSystems.phaseCancelParasiteIDTwo, SRPConfigSystems.phaseCancelParasiteIDThree, SRPConfigSystems.phaseCancelParasiteIDFour, SRPConfigSystems.phaseCancelParasiteIDFive, SRPConfigSystems.phaseCancelParasiteIDSix, SRPConfigSystems.phaseCancelParasiteIDSeven, SRPConfigSystems.phaseCancelParasiteIDEight, SRPConfigSystems.phaseCancelParasiteIDNine, SRPConfigSystems.phaseCancelParasiteIDTen};

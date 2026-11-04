@@ -5,7 +5,7 @@ import net.minecraft.enchantment.EnumEnchantmentType;
 import net.minecraft.init.Enchantments;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.util.text.TextFormatting;
-import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.config.SRPMixinsConfigHandler;
 
 import javax.annotation.Nonnull;
@@ -15,12 +15,12 @@ public class EnchantmentParasitePiercer extends Enchantment {
     public EnchantmentParasitePiercer(String name, Rarity rarity, EnumEnchantmentType type, EntityEquipmentSlot... slots) {
         super(rarity, type, slots);
         this.name = name;
-        this.setRegistryName(SRPMixins.MODID, name);
+        this.setRegistryName(Tags.MODID, name);
     }
 
     @Override
     public int getMaxLevel() {
-        return SRPMixinsConfigHandler.enchantments.piercer.maxLvl;
+        return SRPMixinsConfigHandler.tweaks.enchantments.piercer.maxLvl;
     }
 
     @Override
@@ -36,7 +36,7 @@ public class EnchantmentParasitePiercer extends Enchantment {
     @Override
     public boolean isTreasureEnchantment()
     {
-        return SRPMixinsConfigHandler.enchantments.piercer.isTreasure;
+        return SRPMixinsConfigHandler.tweaks.enchantments.piercer.isTreasure;
     }
 
     @Override
@@ -47,7 +47,7 @@ public class EnchantmentParasitePiercer extends Enchantment {
 
     @Override
     public boolean canApplyTogether(@Nonnull Enchantment ench) {
-        return (!SRPMixinsConfigHandler.enchantments.piercer.incompatible || !ench.equals(Enchantments.FIRE_ASPECT)) && super.canApplyTogether(ench);
+        return (!SRPMixinsConfigHandler.tweaks.enchantments.piercer.incompatible || !ench.equals(Enchantments.FIRE_ASPECT)) && super.canApplyTogether(ench);
     }
 
     public String getPrefix() {

@@ -16,8 +16,8 @@ public abstract class EntityParasiteBaseMixin {
             at = @At(value = "FIELD", target = "Lcom/dhanantry/scapeandrunparasites/entity/ai/misc/EntityParasiteBase;phaseCreated:B", remap = false)
     )
     private byte srpmixins_addKillCount(byte phase) {
-        if(phase >= 0 && phase <= SRPMixinsConfigHandler.morephases.maxEvolutionPhase)
-            this.killcount += SRPMixinsConfigHandler.morephases.phaseKillCountPlus[phase];
+        if(phase >= 0 && phase <= SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase)
+            this.killcount += SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).killCountPlus;
         return -69; //don't run original code
     }
 }

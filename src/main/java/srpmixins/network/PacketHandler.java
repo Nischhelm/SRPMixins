@@ -2,7 +2,7 @@ package srpmixins.network;
 
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
-import srpmixins.SRPMixins;
+import srpmixins.Tags;
 
 public class PacketHandler {
     public static SimpleNetworkWrapper NETWORK;
@@ -11,6 +11,6 @@ public class PacketHandler {
     public static final int POINT_CHANGE = 1;
 
     public static void init() {
-        NETWORK = NetworkRegistry.INSTANCE.newSimpleChannel(SRPMixins.MODID);
+        NETWORK = NetworkRegistry.INSTANCE.newSimpleChannel(Tags.MODID);
     }
 }

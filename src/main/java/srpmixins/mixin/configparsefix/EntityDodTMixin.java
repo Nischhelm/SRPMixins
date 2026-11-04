@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -42,7 +43,7 @@ public abstract class EntityDodTMixin {
                 for (String s : configList.getValue()) {
                     String[] split = s.split(";");
                     if(split.length < 3){
-                        SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP Dispatcher Stage {} effect list entry, expected pattern: duration; modid:potionname; amplifier, provided was: {}", configList.getKey(), s);
+                        Tags.LOGGER.warn("SRPMixins unable to parse SRP Dispatcher Stage {} effect list entry, expected pattern: duration; modid:potionname; amplifier, provided was: {}", configList.getKey(), s);
                         continue;
                     }
                     Potion potion = Potion.getPotionFromResourceLocation(split[1].trim());
@@ -53,11 +54,11 @@ public abstract class EntityDodTMixin {
                             srpmixins$effectsFromConfig.get(configList.getKey()).add(new PotionEffect(potion, duration, amp));
                         } catch (Exception e){
                             srpmixins$effectsFromConfig.get(configList.getKey()).add(null);
-                            SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP Dispatcher Stage {} effect list entry, expected numbers in first and last line entry, provided was: {}", configList.getKey(), s);
+                            Tags.LOGGER.warn("SRPMixins unable to parse SRP Dispatcher Stage {} effect list entry, expected numbers in first and last line entry, provided was: {}", configList.getKey(), s);
                         }
                     } else {
                         srpmixins$effectsFromConfig.get(configList.getKey()).add(null);
-                        SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP Dispatcher Stage {} effect list entry, potion doesn't exist, provided was: {}", configList.getKey(), s);
+                        Tags.LOGGER.warn("SRPMixins unable to parse SRP Dispatcher Stage {} effect list entry, potion doesn't exist, provided was: {}", configList.getKey(), s);
                     }
                 }
             }

@@ -1,6 +1,7 @@
 package srpmixins.rules.rule;
 
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.rules.conditions.*;
 
 import java.util.HashMap;
@@ -27,12 +28,12 @@ public class DespawnTimerRule extends GenericRule {
     protected void parseRemainingConfigEntries(List<String> remainingEntries) {
         this.timerAdd = 0;
 
-        if(remainingEntries.size() != 1) SRPMixins.LOGGER.warn("SRPMixins unable to parse Despawn Timer Rule, no timer value");
+        if(remainingEntries.size() != 1) Tags.LOGGER.warn("SRPMixins unable to parse Despawn Timer Rule, no timer value");
         else {
             try {
                 this.timerAdd = Integer.parseInt(remainingEntries.get(0).trim());
             } catch (Exception e) {
-                SRPMixins.LOGGER.warn("SRPMixins unable to parse Despawn Timer Rule {}", remainingEntries.get(0));
+                Tags.LOGGER.warn("SRPMixins unable to parse Despawn Timer Rule {}", remainingEntries.get(0));
             }
         }
     }

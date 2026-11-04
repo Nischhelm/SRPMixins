@@ -15,12 +15,12 @@ public abstract class SRPCommandEvolutionMixin {
             constant = @Constant(intValue = 11)
     )
     private int srpmixins_modifyMaxPhase(int constant){
-        return SRPMixinsConfigHandler.morephases.maxEvolutionPhase + 1;
+        return SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase + 1;
     }
 
     @WrapMethod(method = "getNeededPoints", remap = false)
     private static int srpmixins_getNeededPoints(byte phase, Operation<Integer> original){
-        if(phase < 0 || phase > SRPMixinsConfigHandler.morephases.maxEvolutionPhase) return 0;
-        return SRPMixinsConfigHandler.morephases.phaseKills[phase];
+        if(phase < 0 || phase > SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase) return 0;
+        return SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).points;
     }
 }

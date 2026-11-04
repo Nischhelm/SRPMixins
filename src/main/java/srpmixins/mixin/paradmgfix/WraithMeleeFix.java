@@ -23,6 +23,6 @@ public abstract class WraithMeleeFix extends EntityMob {
             at = @At(value = "TAIL")
     )
     private void srpmixins_fixMeleeAuraDmg(CallbackInfo ci){
-        this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(SRPMixinsConfigHandler.dmgfix.wraithMeleeDamage * SRPConfig.globalDamageMultiplier);
+        this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(SRPMixinsConfigHandler.fixes.damage.wraithMeleeDamage * SRPConfig.globalDamageMultiplier);
     }
 }

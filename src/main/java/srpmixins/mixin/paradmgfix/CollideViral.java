@@ -36,6 +36,6 @@ public abstract class CollideViral {
             at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/init/SRPPotions;applyStackPotion(Lnet/minecraft/potion/Potion;Lnet/minecraft/entity/EntityLivingBase;II)V", remap = false)
     )
     private boolean srpmixins_applyViralLessOften(Potion effect, EntityLivingBase entity, int duration, int amp){
-        return SRPMixinsConfigHandler.dmgfix.viralStackSpeedOnTouch == 0 || entity.ticksExisted % SRPMixinsConfigHandler.dmgfix.viralStackSpeedOnTouch == 0;
+        return SRPMixinsConfigHandler.tweaks.mobs.viralStackSpeedOnTouch == 0 || entity.ticksExisted % SRPMixinsConfigHandler.tweaks.mobs.viralStackSpeedOnTouch == 0;
     }
 }

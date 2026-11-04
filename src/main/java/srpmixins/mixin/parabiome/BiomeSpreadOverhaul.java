@@ -48,7 +48,7 @@ public abstract class BiomeSpreadOverhaul {
     public static void spreadBiomeBlockStain(World worldIn, BlockPos startPos, Random rand) {
         if(CompatUtil.cotesia.isLoaded()) if(CotesiaCompat.spreadBiomeInject(worldIn, startPos, rand)) return;
 
-        if(SRPMixinsConfigHandler.parabiome.fixBiomeSpreadingLimit && blockParasiteCount > SRPConfig.BlockParasiteLimit) return;
+        if(SRPMixinsConfigHandler.fixes.parabiome.fixBiomeSpreadingLimit && blockParasiteCount > SRPConfig.BlockParasiteLimit) return;
 
         int convertedCount = 0;
 
@@ -89,7 +89,7 @@ public abstract class BiomeSpreadOverhaul {
 
             if (SRPConfigSystems.useEvolution){
                 SRPSaveData data = SRPSaveDataInterface.get(worldIn, null, startPos, EnumSRPSaveDataMethod.ADD_POINTS);
-                int lock = SRPMixinsConfigHandler.phasepoints.biomeSpreadingPenaltyPhase;
+                int lock = SRPMixinsConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase;
                 int dimId = worldIn.provider.getDimension();
                 int points = SRPConfigSystems.valueBlock * convertedCount;
                 SRPSaveDataCombined.forEachSide(data, dimId, side ->
@@ -157,7 +157,7 @@ public abstract class BiomeSpreadOverhaul {
             blockParasiteCount += convertedCount;
             if (SRPConfigSystems.useEvolution) {
                 SRPSaveData data = SRPSaveDataInterface.get(worldIn, null, startPos, EnumSRPSaveDataMethod.ADD_POINTS);
-                int lock = SRPMixinsConfigHandler.phasepoints.biomeSpreadingPenaltyPhase;
+                int lock = SRPMixinsConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase;
                 int dimId = worldIn.provider.getDimension();
                 int points = SRPConfigSystems.valueBlock * convertedCount;
                 SRPSaveDataCombined.forEachSide(data, dimId, side ->

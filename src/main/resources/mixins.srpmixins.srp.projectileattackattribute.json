@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "srpmixins.mixin.paradmgfix",
+  "refmap": "mixins.srpmixins.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "mixins": [
+    "statmultis.BombFix",
+    "statmultis.SpineballFix",
+    "statmultis.EntityProjFix",
+    "statmultis.EntityLivingBaseProjFix"
+  ],
+  "injectors": {
+    "maxShiftBy": 10
+  }
+}

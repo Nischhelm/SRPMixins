@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -40,7 +41,7 @@ public abstract class EntityParasiteBaseMixin_DamageWeakness {
         for (String s : list) {
             String[] split = s.split(";");
             if(split.length < 2) {
-                SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP parasite weakness list entry, expected pattern: damage type; multiplier, provided was: {}", s);
+                Tags.LOGGER.warn("SRPMixins unable to parse SRP parasite weakness list entry, expected pattern: damage type; multiplier, provided was: {}", s);
                 continue;
             }
             try {
@@ -48,7 +49,7 @@ public abstract class EntityParasiteBaseMixin_DamageWeakness {
                 float multi = Float.parseFloat(split[1].trim());
                 map.put(dmgName, multi);
             } catch (Exception e) {
-                SRPMixins.LOGGER.warn("SRPMixins unable to parse SRP parasite weakness list entry, expected number after semicolon, provided was: {}", s);
+                Tags.LOGGER.warn("SRPMixins unable to parse SRP parasite weakness list entry, expected number after semicolon, provided was: {}", s);
             }
         }
         return map;

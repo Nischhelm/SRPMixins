@@ -1,5 +1,7 @@
 package srpmixins.rules.ruleset;
 
+import java.util.List;
+
 import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.rules.rule.MinMaxDayPerPhaseRule;
 
@@ -9,8 +11,8 @@ public class MinMaxDayPerPhaseRuleSet extends GenericRuleSet<MinMaxDayPerPhaseRu
     public static MinMaxDayPerPhaseRuleSet INSTANCE;
 
     @Override
-    public String[] getConfigEntry() {
-        return SRPMixinsConfigHandler.rules.minMaxDaysPerPhase;
+    public List<String> getConfigEntry() {
+        return SRPMixinsConfigHandler.tweaks.phases.points.minMaxDaysPerPhase;
     }
 
     @Override

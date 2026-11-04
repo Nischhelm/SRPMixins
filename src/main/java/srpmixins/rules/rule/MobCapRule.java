@@ -1,6 +1,7 @@
 package srpmixins.rules.rule;
 
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.rules.conditions.*;
 
 import java.util.HashMap;
@@ -27,12 +28,12 @@ public class MobCapRule extends GenericRule {
     protected void parseRemainingConfigEntries(List<String> remainingEntries) {
         this.multi = 1;
 
-        if(remainingEntries.size() != 1) SRPMixins.LOGGER.warn("SRPMixins unable to parse Mob Cap Rule, no multiplier");
+        if(remainingEntries.size() != 1) Tags.LOGGER.warn("SRPMixins unable to parse Mob Cap Rule, no multiplier");
         else {
             try {
                 this.multi = Double.parseDouble(remainingEntries.get(0).trim());
             } catch (Exception e) {
-                SRPMixins.LOGGER.warn("SRPMixins unable to parse Mob Cap Rule {}", remainingEntries.get(0));
+                Tags.LOGGER.warn("SRPMixins unable to parse Mob Cap Rule {}", remainingEntries.get(0));
             }
         }
     }

@@ -1,6 +1,7 @@
 package srpmixins.rules.rule;
 
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.rules.conditions.GenericCondition;
 
 import java.util.ArrayList;
@@ -31,7 +32,7 @@ public abstract class GenericRule {
                         conditions.add(constructorMapEntry.getValue().apply(s));
                         continue splitLoop;
                     } catch (Exception e) {
-                        SRPMixins.LOGGER.warn("SRPMixins unable to parse Rule {}", s);
+                        Tags.LOGGER.warn("SRPMixins unable to parse Rule {}", s);
                     }
                 }
             }

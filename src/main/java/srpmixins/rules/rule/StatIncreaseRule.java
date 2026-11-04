@@ -4,6 +4,7 @@ import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 import srpmixins.rules.conditions.*;
 
 import java.util.HashMap;
@@ -35,7 +36,7 @@ public class StatIncreaseRule extends GenericRule {
     @Override
     protected void parseRemainingConfigEntries(List<String> remainingEntries) {
         if(remainingEntries.isEmpty()){
-            SRPMixins.LOGGER.warn("SRPMixins unable to parse Stat Increase Rule, no stat modifiers given.");
+            Tags.LOGGER.warn("SRPMixins unable to parse Stat Increase Rule, no stat modifiers given.");
             return;
         }
 
@@ -44,7 +45,7 @@ public class StatIncreaseRule extends GenericRule {
         for(String s : remainingEntries){
             String[] split = s.split("=");
             if(split.length != 2){
-                SRPMixins.LOGGER.warn("SRPMixins unable to parse Stat Increase Rule Modifier, didn't name modifying value in {}", s);
+                Tags.LOGGER.warn("SRPMixins unable to parse Stat Increase Rule Modifier, didn't name modifying value in {}", s);
                 continue;
             }
             String attributeName = split[0].trim();
@@ -61,7 +62,7 @@ public class StatIncreaseRule extends GenericRule {
                     if(operationAliases.containsKey(opString))
                         operation = operationAliases.get(opString);
                     else {
-                        SRPMixins.LOGGER.warn("SRPMixins unable to parse Stat Increase Rule Modifier, operation needs to be 0 (ADD) 1 (MULT_BASE) or 2 (MULT_TOTAL)");
+                        Tags.LOGGER.warn("SRPMixins unable to parse Stat Increase Rule Modifier, operation needs to be 0 (ADD) 1 (MULT_BASE) or 2 (MULT_TOTAL)");
                         continue;
                     }
 
@@ -81,7 +82,7 @@ public class StatIncreaseRule extends GenericRule {
 
                 this.modifiers.put(attributeName, mod);
             } catch (Exception e){
-                SRPMixins.LOGGER.warn("SRPMixins unable to parse Stat Increase Rule Modifier, parsing number(s) failed in {}", s);
+                Tags.LOGGER.warn("SRPMixins unable to parse Stat Increase Rule Modifier, parsing number(s) failed in {}", s);
             }
         }
     }

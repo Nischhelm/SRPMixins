@@ -18,6 +18,7 @@ import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
 
 import javax.annotation.Nullable;
 import java.io.File;
@@ -51,10 +52,10 @@ public class LootPoolProvider {
     }
 
     public static void setupLootPoolFolders(File modConfig){
-        File modFolder = new File(modConfig, SRPMixins.MODID);
+        File modFolder = new File(modConfig, Tags.MODID);
         if(!modFolder.exists() || !modFolder.isDirectory()) {
             if(!modFolder.mkdir()) {
-                SRPMixins.LOGGER.error("SRPMixins: Could not create general configuration folder");
+                Tags.LOGGER.error("SRPMixins: Could not create general configuration folder");
                 return;
             }
         }
@@ -62,7 +63,7 @@ public class LootPoolProvider {
         lootTablesFolder = new File(modFolder, "loot_tables");
         if(!lootTablesFolder.exists() || !lootTablesFolder.isDirectory()) {
             if(!lootTablesFolder.mkdir()) {
-                SRPMixins.LOGGER.error("SRPMixins: Could not create loot table configuration folder");
+                Tags.LOGGER.error("SRPMixins: Could not create loot table configuration folder");
             }
         }
     }
@@ -75,7 +76,7 @@ public class LootPoolProvider {
             lootTables.put(lootTableLoc, table);
             LootTableList.register(lootTableLoc); //register the pool in vanilla logic
         } else {
-            SRPMixins.LOGGER.warn("SRPMixins unable to register parasite loot table, no parasite id registered for {}", paraName);
+            Tags.LOGGER.warn("SRPMixins unable to register parasite loot table, no parasite id registered for {}", paraName);
         }
     }
 
@@ -90,15 +91,15 @@ public class LootPoolProvider {
 
         File[] files = lootTablesFolder.listFiles();
         if(files == null) {
-            SRPMixins.LOGGER.error("Failed to load loot table, folder is invalid");
-            SRPMixins.LOGGER.info("=== Finishing SRPMixins loot table Data Loading ===");
+            Tags.LOGGER.error("Failed to load loot table, folder is invalid");
+            Tags.LOGGER.info("=== Finishing SRPMixins loot table Data Loading ===");
             return readNames;
         }
         for(File file : files) {
             if(file.isDirectory()) continue;
             JsonElement elem = getJson(file);
             if(elem == null) {
-                SRPMixins.LOGGER.warn("Failed to parse loot table file: {}", file.getName());
+                Tags.LOGGER.warn("Failed to parse loot table file: {}", file.getName());
                 continue;
             }
             try {
@@ -106,7 +107,7 @@ public class LootPoolProvider {
                 LootTable lootTable = gson.fromJson(elem, LootTable.class);
                 readingFromSRPMixinsConfig.set(false);
 
-                if(lootTable == null) SRPMixins.LOGGER.warn("Failed to load loot table file, invalid file: {}", file.getName());
+                if(lootTable == null) Tags.LOGGER.warn("Failed to load loot table file, invalid file: {}", file.getName());
                 else {
                     String paraName = file.getName().split("\\.json")[0];
                     registerLootTable(paraName, lootTable);
@@ -114,7 +115,7 @@ public class LootPoolProvider {
                 }
             }
             catch(Exception e) {
-                SRPMixins.LOGGER.warn("Failed to load loot table file: {}, {}", file.getName(), e);
+                Tags.LOGGER.warn("Failed to load loot table file: {}, {}", file.getName(), e);
                 e.printStackTrace(System.out);
             }
         }
@@ -126,20 +127,20 @@ public class LootPoolProvider {
     @SuppressWarnings("UnstableApiUsage")
     private static JsonElement getJson(File file) {
         if(file == null || !file.exists()) {
-            SRPMixins.LOGGER.warn("Failed to load SRPMixins config file, file does not exist");
+            Tags.LOGGER.warn("Failed to load SRPMixins config file, file does not exist");
             return null;
         }
 
         try {
             if(!file.setReadable(true)) {
-                SRPMixins.LOGGER.warn("Failed to load SRPMixins config file, no permission to read the file: {}", file.getName());
+                Tags.LOGGER.warn("Failed to load SRPMixins config file, no permission to read the file: {}", file.getName());
                 return null;
             }
             String fileString = Files.toString(file, Charset.defaultCharset());
             return new JsonParser().parse(fileString);
         }
         catch(Exception e) {
-            SRPMixins.LOGGER.warn("Failed to load SRPMixins config file: {}, {}", file.getName(), e);
+            Tags.LOGGER.warn("Failed to load SRPMixins config file: {}, {}", file.getName(), e);
         }
         return null;
     }
@@ -257,19 +258,19 @@ public class LootPoolProvider {
 
             String paraName = entry.getKey();
             if(paraName == null){
-                SRPMixins.LOGGER.error("SRPMixins unable to find parasite {}", entry.getKey());
+                Tags.LOGGER.error("SRPMixins unable to find parasite {}", entry.getKey());
                 continue;
             }
 
             for (String s : entry.getValue()) {
                 String[] split = s.split(";");
                 if(split.length < 4){
-                    SRPMixins.LOGGER.warn("SRPMixins: Unable to parse SRP Loot Pool line for {}, too few entries (Expected pattern: modid:itemname;oddsIn100;maxQuantity;alwaysDrop): {}", paraName, s);
+                    Tags.LOGGER.warn("SRPMixins: Unable to parse SRP Loot Pool line for {}, too few entries (Expected pattern: modid:itemname;oddsIn100;maxQuantity;alwaysDrop): {}", paraName, s);
                     continue;
                 }
                 Item item = Item.getByNameOrId(split[0].trim());
 
-                if (item == null) SRPMixins.LOGGER.warn("SRPMixins: Unable to parse SRP Loot Pool line for {}, item {} doesn't exist: {}", paraName, split[0], s);
+                if (item == null) Tags.LOGGER.warn("SRPMixins: Unable to parse SRP Loot Pool line for {}, item {} doesn't exist: {}", paraName, split[0], s);
                 else {
                     try {
                         int chance = Integer.parseInt(split[1].trim());
@@ -286,7 +287,7 @@ public class LootPoolProvider {
                             pool_dropOnlyOne.addEntry(lastDropOnlyOneEntry);
                         }
                     } catch (Exception e) {
-                        SRPMixins.LOGGER.warn("SRPMixins: Unable to parse SRP Loot Pool line for {}, expected String; int; int; boolean: {}", paraName, s);
+                        Tags.LOGGER.warn("SRPMixins: Unable to parse SRP Loot Pool line for {}, expected String; int; int; boolean: {}", paraName, s);
                     }
                 }
             }
@@ -302,8 +303,8 @@ public class LootPoolProvider {
             try {
                 File file = new File(lootTablesFolder, String.format("%s.json", paraName));
                 if(file.exists()) continue; //don't write if the file already exists, shouldn't happen
-                else if(!file.createNewFile()) SRPMixins.LOGGER.error("SRPMixins: Failed to create new loot table file, {}", paraName);
-                else if(!file.setWritable(true)) SRPMixins.LOGGER.error("SRPMixins: Failed to set new loot table file writeable, {}", paraName);
+                else if(!file.createNewFile()) Tags.LOGGER.error("SRPMixins: Failed to create new loot table file, {}", paraName);
+                else if(!file.setWritable(true)) Tags.LOGGER.error("SRPMixins: Failed to set new loot table file writeable, {}", paraName);
                 else {
                     JsonObject elem = cleanUpJson(gson.toJsonTree(mobLoot).getAsJsonObject());
                     String entryString = gson.toJson(elem);
@@ -313,7 +314,7 @@ public class LootPoolProvider {
                     writer.close();
                 }
             } catch (Exception e) {
-                SRPMixins.LOGGER.error("SRPMixins: Failed to generate default loot table file, {}, {}", paraName, e);
+                Tags.LOGGER.error("SRPMixins: Failed to generate default loot table file, {}, {}", paraName, e);
             }
         }
     }
