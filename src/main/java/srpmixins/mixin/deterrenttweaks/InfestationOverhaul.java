@@ -36,6 +36,7 @@ import srpmixins.compat.CotesiaCompat;
 import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.event.BlockInfestationEvent;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
+import srpmixins.util.customphasemechanics.SRPSaveDataCombined;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.*;
@@ -166,17 +167,21 @@ public abstract class InfestationOverhaul {
         if (convertedCount != 0) {
             blockInfestedCount += convertedCount;
             if (SRPConfigSystems.useEvolution) {
-                SRPSaveData data = SRPSaveDataInterface.get(worldIn, null, startPos, EnumSRPSaveDataMethod.MULTIPLE_BOTH);
+                SRPSaveData data = SRPSaveDataInterface.get(worldIn, null, startPos, EnumSRPSaveDataMethod.ADD_POINTS);
 
                 int dimId = worldIn.provider.getDimension();
-                if(SRPMixinsConfigHandler.phasepoints.infestationPenaltyPhase >= 0 && data.getEvolutionPhase(dimId) < SRPMixinsConfigHandler.phasepoints.infestationPenaltyPhase) return;
+                int lock = SRPMixinsConfigHandler.phasepoints.infestationPenaltyPhase;
+                if(lock >= 0 && SRPSaveDataCombined.playerSide(data).getEvolutionPhase(dimId) < lock) return;
 
                 int pointsToAdd = SRPConfigSystems.valueBlock * convertedCount;
                 if (maxPivotLvl != 0) pointsToAdd *= SRPConfigSystems.pivotPointMultiplier * maxPivotLvl;
 
                 if(CompatUtil.cotesia.isLoaded()) CotesiaCompat.countInfestationPointsToPlayer(data, dimId, pointsToAdd, true, worldIn, true, true);
 
-                data.setTotalKills(dimId, pointsToAdd, true, worldIn, true);
+                int points = pointsToAdd;
+                SRPSaveDataCombined.forEachSide(data, side ->
+                        (lock < 0 || side.getEvolutionPhase(dimId) >= lock)
+                        && side.setTotalKills(dimId, points, true, worldIn, true));
             }
         }
     }

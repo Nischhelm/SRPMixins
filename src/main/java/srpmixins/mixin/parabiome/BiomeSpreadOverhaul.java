@@ -26,6 +26,7 @@ import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.event.BlockInfestationEvent;
 import srpmixins.rules.BlockTransformationRule;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
+import srpmixins.util.customphasemechanics.SRPSaveDataCombined;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.Arrays;
@@ -87,10 +88,13 @@ public abstract class BiomeSpreadOverhaul {
             blockParasiteCount += convertedCount;
 
             if (SRPConfigSystems.useEvolution){
-                SRPSaveData data = SRPSaveDataInterface.get(worldIn, null, startPos, EnumSRPSaveDataMethod.MULTIPLE_BOTH);
+                SRPSaveData data = SRPSaveDataInterface.get(worldIn, null, startPos, EnumSRPSaveDataMethod.ADD_POINTS);
                 int lock = SRPMixinsConfigHandler.phasepoints.biomeSpreadingPenaltyPhase;
-                if (lock < 0 || data.getEvolutionPhase(worldIn.provider.getDimension()) >= lock)
-                    data.setTotalKills(worldIn.provider.getDimension(), SRPConfigSystems.valueBlock * convertedCount, true, worldIn, true);
+                int dimId = worldIn.provider.getDimension();
+                int points = SRPConfigSystems.valueBlock * convertedCount;
+                SRPSaveDataCombined.forEachSide(data, side ->
+                        (lock < 0 || side.getEvolutionPhase(dimId) >= lock)
+                        && side.setTotalKills(dimId, points, true, worldIn, true));
             }
         }
     }
@@ -152,10 +156,13 @@ public abstract class BiomeSpreadOverhaul {
         if(convertedCount != 0) {
             blockParasiteCount += convertedCount;
             if (SRPConfigSystems.useEvolution) {
-                SRPSaveData data = SRPSaveDataInterface.get(worldIn, null, startPos, EnumSRPSaveDataMethod.MULTIPLE_BOTH);
+                SRPSaveData data = SRPSaveDataInterface.get(worldIn, null, startPos, EnumSRPSaveDataMethod.ADD_POINTS);
                 int lock = SRPMixinsConfigHandler.phasepoints.biomeSpreadingPenaltyPhase;
-                if (lock < 0 || data.getEvolutionPhase(worldIn.provider.getDimension()) >= lock)
-                    data.setTotalKills(worldIn.provider.getDimension(), SRPConfigSystems.valueBlock * convertedCount, true, worldIn, true);
+                int dimId = worldIn.provider.getDimension();
+                int points = SRPConfigSystems.valueBlock * convertedCount;
+                SRPSaveDataCombined.forEachSide(data, side ->
+                        (lock < 0 || side.getEvolutionPhase(dimId) >= lock)
+                        && side.setTotalKills(dimId, points, true, worldIn, true));
             }
         }
     }

@@ -8,6 +8,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.config.SRPMixinsConfigProvider;
+import srpmixins.util.customphasemechanics.SRPSaveDataCombined;
 
 @Mixin(BlockEvolutionLure.class)
 public abstract class CarcassValuePerPhase {
@@ -16,7 +17,7 @@ public abstract class CarcassValuePerPhase {
             at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;setTotalKills(IIZLnet/minecraft/world/World;Z)Z", remap = false)
     )
     private boolean srpmixins_lurePhaseMultiplier(SRPSaveData data, int dimId, int points, boolean isAdding, World world, boolean canChangePhase, Operation<Boolean> original) {
-        int multi = SRPMixinsConfigProvider.getLurePhaseMultiplier(data.getEvolutionPhase(dimId));
-        return original.call(data, dimId, points * multi, isAdding, world, canChangePhase);
+        int multi = SRPMixinsConfigProvider.getLurePhaseMultiplier(SRPSaveDataCombined.playerSide(data).getEvolutionPhase(dimId));
+        return SRPSaveDataCombined.forEachSide(data, side -> original.call(side, dimId, points * multi, isAdding, world, canChangePhase));
     }
 }
