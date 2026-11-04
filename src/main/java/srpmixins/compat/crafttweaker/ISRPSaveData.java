@@ -49,7 +49,7 @@ public class ISRPSaveData {
     @ZenDoc("Returns a phase/point/cooldown container for the chunk in the provided world at the provided IBlockPos or nearest player to the provided IBlockPos (only useful if chunk phases or player phases are enabled)")
     public static ISRPSaveData getForBlockPos(IWorld iworld, IBlockPos pos){
         World world = (World) iworld.getInternal();
-        return new ISRPSaveData(SRPSaveDataInterface.get(world, null, (BlockPos) pos.getInternal()), world.provider.getDimension());
+        return new ISRPSaveData(SRPSaveDataInterface.get(world, null, (BlockPos) pos.getInternal(), EnumSRPSaveDataMethod.MULTIPLE_BOTH), world.provider.getDimension());
     }
 
     @ZenMethod("get")

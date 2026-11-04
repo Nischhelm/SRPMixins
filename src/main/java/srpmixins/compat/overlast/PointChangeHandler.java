@@ -16,6 +16,7 @@ import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import srpmixins.network.PacketHandler;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.ArrayDeque;
@@ -53,7 +54,7 @@ public class PointChangeHandler {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof EntityPlayerMP)) return;
         EntityPlayer player = event.player;
 
-        SRPSaveData data = SRPSaveDataInterface.get(player.world, player, null);
+        SRPSaveData data = SRPSaveDataInterface.get(player.world, player, null, EnumSRPSaveDataMethod.MULTIPLE_PLAYER);
         int dimension = player.world.provider.getDimension();
         int points = data.getTotalKills(dimension);
 
