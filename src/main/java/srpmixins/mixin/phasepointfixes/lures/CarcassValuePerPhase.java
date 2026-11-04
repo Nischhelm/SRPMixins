@@ -18,6 +18,6 @@ public abstract class CarcassValuePerPhase {
     )
     private boolean srpmixins_lurePhaseMultiplier(SRPSaveData data, int dimId, int points, boolean isAdding, World world, boolean canChangePhase, Operation<Boolean> original) {
         int multi = SRPMixinsConfigProvider.getLurePhaseMultiplier(SRPSaveDataCombined.playerSide(data).getEvolutionPhase(dimId));
-        return SRPSaveDataCombined.forEachSide(data, side -> original.call(side, dimId, points * multi, isAdding, world, canChangePhase));
+        return SRPSaveDataCombined.forEachSide(data, dimId, side -> original.call(side, dimId, points * multi, isAdding, world, canChangePhase));
     }
 }

@@ -41,11 +41,13 @@ public class SRPSaveDataCombined extends SRPSaveData {
     }
 
     //Player first, chunk only if the player side returned true. Data that isn't combined just runs once.
-    public static boolean forEachSide(SRPSaveData data, Predicate<SRPSaveData> addToSide) {
+    //Nothing changes if either side is at phase -2.
+    public static boolean forEachSide(SRPSaveData data, int dimId, Predicate<SRPSaveData> addToSide) {
         if (!(data instanceof SRPSaveDataCombined)) return addToSide.test(data);
         SRPSaveDataCombined combined = (SRPSaveDataCombined) data;
 
         if (combined.player == null) return false;
+        if (combined.getEvolutionPhase(dimId) == -2) return false;
         if (!addToSide.test(combined.player)) return false;
 
         SRPSaveData previousPlayer = currentPlayer;
@@ -93,7 +95,7 @@ public class SRPSaveDataCombined extends SRPSaveData {
     public boolean setTotalKills(int id, int in, boolean plus, World worldIn, boolean canChangePhase) {
         //Setting points directly is player only
         if (!plus) return this.player != null && this.player.setTotalKills(id, in, false, worldIn, canChangePhase);
-        return forEachSide(this, side -> side.setTotalKills(id, in, true, worldIn, canChangePhase));
+        return forEachSide(this, id, side -> side.setTotalKills(id, in, true, worldIn, canChangePhase));
     }
 
     //---------- Player only ----------

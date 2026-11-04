@@ -92,7 +92,7 @@ public abstract class BiomeSpreadOverhaul {
                 int lock = SRPMixinsConfigHandler.phasepoints.biomeSpreadingPenaltyPhase;
                 int dimId = worldIn.provider.getDimension();
                 int points = SRPConfigSystems.valueBlock * convertedCount;
-                SRPSaveDataCombined.forEachSide(data, side ->
+                SRPSaveDataCombined.forEachSide(data, dimId, side ->
                         (lock < 0 || side.getEvolutionPhase(dimId) >= lock)
                         && side.setTotalKills(dimId, points, true, worldIn, true));
             }
@@ -160,7 +160,7 @@ public abstract class BiomeSpreadOverhaul {
                 int lock = SRPMixinsConfigHandler.phasepoints.biomeSpreadingPenaltyPhase;
                 int dimId = worldIn.provider.getDimension();
                 int points = SRPConfigSystems.valueBlock * convertedCount;
-                SRPSaveDataCombined.forEachSide(data, side ->
+                SRPSaveDataCombined.forEachSide(data, dimId, side ->
                         (lock < 0 || side.getEvolutionPhase(dimId) >= lock)
                         && side.setTotalKills(dimId, points, true, worldIn, true));
             }

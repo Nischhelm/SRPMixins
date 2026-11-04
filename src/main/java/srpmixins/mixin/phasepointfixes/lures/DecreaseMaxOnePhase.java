@@ -21,7 +21,7 @@ public class DecreaseMaxOnePhase {
             int id, int addedPoints, boolean plus, World worldIn, boolean canChangePhase,
             Operation<Boolean> original
     ) {
-        return SRPSaveDataCombined.forEachSide(instance, side -> {
+        return SRPSaveDataCombined.forEachSide(instance, id, side -> {
             byte evoPhase = side.getEvolutionPhase(worldIn.provider.getDimension());
             int cappedPoints = addedPoints;
             //cap addedPoints with max the distance to lowest points of next lower phase (phase5 99% --> phase4 0%)

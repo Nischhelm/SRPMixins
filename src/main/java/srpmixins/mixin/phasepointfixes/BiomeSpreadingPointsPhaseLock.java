@@ -20,7 +20,7 @@ public abstract class BiomeSpreadingPointsPhaseLock {
     )
     private static boolean srpmixins_phaseLockBlock(SRPSaveData data, int id, int in, boolean plus, World world, boolean canChangePhase, Operation<Boolean> original) {
         int startPhase = SRPMixinsConfigHandler.phasepoints.biomeSpreadingPenaltyPhase;
-        return SRPSaveDataCombined.forEachSide(data, side ->
+        return SRPSaveDataCombined.forEachSide(data, id, side ->
                 side.getEvolutionPhase(world.provider.getDimension()) >= startPhase
                 && original.call(side, id, in, plus, world, canChangePhase));
     }

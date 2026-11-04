@@ -179,7 +179,7 @@ public abstract class InfestationOverhaul {
                 if(CompatUtil.cotesia.isLoaded()) CotesiaCompat.countInfestationPointsToPlayer(data, dimId, pointsToAdd, true, worldIn, true, true);
 
                 int points = pointsToAdd;
-                SRPSaveDataCombined.forEachSide(data, side ->
+                SRPSaveDataCombined.forEachSide(data, dimId, side ->
                         (lock < 0 || side.getEvolutionPhase(dimId) >= lock)
                         && side.setTotalKills(dimId, points, true, worldIn, true));
             }
