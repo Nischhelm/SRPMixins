@@ -110,11 +110,7 @@ public abstract class SRPSaveDataMixin implements SRPSaveDataInterface {
     public SRPSaveData srpmixins$getByBlock(World world, BlockPos blockPos) {
         if(!world.playerEntities.isEmpty()) {
             if (blockPos != null) {    //TODO: are spawning mobs always at null for parasitetask?
-                int x = blockPos.getX();
-                int y = blockPos.getY();
-                int z = blockPos.getZ();
-
-                EntityPlayer player = srpmixins$getClosestPlayer(world, x, y, z, 256);
+                EntityPlayer player = SRPSaveDataInterface.getClosestPlayer(world, blockPos);
 
                 if (player != null)
                     return srpmixins$getByPlayer(world, player.getUniqueID());
@@ -131,33 +127,6 @@ public abstract class SRPSaveDataMixin implements SRPSaveDataInterface {
             }
         }
         return SRPSaveData.get(world);
-    }
-
-    @Unique
-    public EntityPlayer srpmixins$getClosestPlayer(World world, double x, double y, double z, double maxDist) {
-        double minDist = -1.0D;
-        EntityPlayer closestPlayer = null;
-
-        for (EntityPlayer player: world.playerEntities){
-            if (!player.isSpectator()){
-                double currDistXZ = srpmixins$distSq(player,x,z);
-                double currDist = player.getDistanceSq(x,y,z);
-
-                if ((maxDist < 0.0D || currDistXZ < maxDist*maxDist) && (minDist == -1.0D || currDist < minDist)){
-                    minDist = currDist;
-                    closestPlayer = player;
-                }
-            }
-        }
-
-        return closestPlayer;
-    }
-
-    @Unique
-    private double srpmixins$distSq(EntityPlayer player, double x, double z) {
-        double xD = Math.abs(player.posX-x);
-        double zD = Math.abs(player.posZ-z);
-        return Math.max(xD,zD);
     }
 
     @WrapWithCondition(

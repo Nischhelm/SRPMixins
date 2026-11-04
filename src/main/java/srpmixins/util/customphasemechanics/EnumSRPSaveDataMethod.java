@@ -28,10 +28,10 @@ public enum EnumSRPSaveDataMethod {
 
     ;
 
-    public final HandledBy handledByPlayer;
+    public final HandledBy handledBy;
 
-    EnumSRPSaveDataMethod(HandledBy handledByPlayer) {
-        this.handledByPlayer = handledByPlayer;
+    EnumSRPSaveDataMethod(HandledBy handledBy) {
+        this.handledBy = handledBy;
     }
 
     public enum HandledBy {

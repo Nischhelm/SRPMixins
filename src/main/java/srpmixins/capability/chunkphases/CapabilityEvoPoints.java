@@ -9,6 +9,7 @@ import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.config.SRPMixinsConfigProvider;
 import srpmixins.config.providers.ChunkPhaseConfigProvider;
 import srpmixins.mixin.customphases.SRPSaveDataAccessor;
+import srpmixins.util.customphasemechanics.CustomPhaseModes;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -139,6 +140,9 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
         if(this.evoPhase == -2) nextPhaseMin = null;
         if(this.evoPhase == SRPConfigProvider.getMaxPhase()) nextPhaseMin = SRPConfigSystems.phaseTenTotalPoints+1;
 
+        //Combined with player phases, cooldown and unlocks are player only
+        if(CustomPhaseModes.combined()) return;
+
         // Cooldown, only for the current chunk
         int phaseCooldownSeconds = SRPConfigProvider.getPhaseCooldown(this.evoPhase);
         setCooldown(20 * phaseCooldownSeconds, chunk.getWorld().getWorldTime(), false);
@@ -258,6 +262,9 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
         if (SRPConfigSystems.evolutionNoPlayerMultipler && worldIn.playerEntities.isEmpty()) return false;
 
         if (isAddingNotSetting) {
+            //Combined with player phases, the player already accepted these points
+            if (CustomPhaseModes.combined()) return addEvoPoints(points, worldIn.getWorldTime(), canChangePhase);
+
             //Dimension can't gain points
             if (!getCanGain(dimId) && points > 0) return false;
             //Dimension can't lose points
