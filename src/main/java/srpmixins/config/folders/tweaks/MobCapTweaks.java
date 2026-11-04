@@ -1,13 +1,24 @@
 package srpmixins.config.folders.tweaks;
 
+import fermiumbooter.FermiumRegistryAPI;
+import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
+import srpmixins.Tags;
+import srpmixins.config.SRPMixinsConfigHandler;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class MobCapTweaks {
+    static {
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.infsquidcap.json", () -> SRPMixinsConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap > -1);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.nexuscap.json", () -> SRPMixinsConfigHandler.tweaks.spawning.mobCaps.nexusCap > -1);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.simmermancap.json", () -> SRPMixinsConfigHandler.tweaks.spawning.mobCaps.endSimmermenCap > -1);
+    }
+
     @Config.Comment("Requires \"Fix Spawning Entirely\"\n" +
             "Parasite Mob Cap multipliers per phase and dimension (and bloodmoon). \n" +
             "Format: [dim = xxx] [phase><= xxx] [bloodmoon = true/false] [nodes ><= xxx] mobCapMulti\n" +

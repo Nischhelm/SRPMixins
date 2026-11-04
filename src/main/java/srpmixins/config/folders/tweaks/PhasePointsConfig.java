@@ -1,20 +1,29 @@
 package srpmixins.config.folders.tweaks;
 
+import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
+import srpmixins.config.SRPMixinsConfigHandler;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-@MixinConfig(name = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class PhasePointsConfig {
+    static {
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.minmaxphasedays.json", () -> !SRPMixinsConfigHandler.tweaks.phases.points.minMaxDaysPerPhase.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.adapteddespawnlock.json", () -> SRPMixinsConfigHandler.tweaks.phases.points.adaptedDespawnPenaltyPhase > -1);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.infestationpenalty.json", () -> !SRPMixinsConfigHandler.tweaks.infestation.infestationOverhaul && SRPMixinsConfigHandler.tweaks.phases.points.infestationPenaltyPhase > -1);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.biomespreadpenalty.json", () -> !SRPMixinsConfigHandler.fixes.parabiome.biomeSpreadOverhaul && SRPMixinsConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase > -1);
+    }
+
     @Config.Comment("Bloody Clock also displays progress to next phase in percent")
     @Config.Name("Bloody Clock percentage")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.modifiedclock.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.modifiedclock.json", defaultValue = true)
     @Order(0)
     public boolean modifyBloodyClock = true;
 
@@ -26,7 +35,7 @@ public class PhasePointsConfig {
     @Config.Comment("Only give one penalty of evolution phase points when players sleep instead of a penalty per sleeping player (if player phases off)")
     @Config.Name("Flat sleep point penalty")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.flatsleeppenalty.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.flatsleeppenalty.json", defaultValue = true)
     @Order(2)
     public boolean flatSleepPenalty = true;
 
@@ -50,7 +59,7 @@ public class PhasePointsConfig {
             "This also automatically allows using a lang key instead. Add the %s flag inside the lang key translation then.")
     @Config.Name("Allow Parasite Name in Unlock Message")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.unlockmessagewithname.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.unlockmessagewithname.json", defaultValue = true)
     @Order(6)
     public boolean unlockWithParaName = true;
 
@@ -88,7 +97,7 @@ public class PhasePointsConfig {
             "Intended for custom phases where otherwise players/chunks with low phase would still experience stronger parasites from nodes/colonies at other spots in the world.")
     @Config.Name("Phaselocked Node/Colony Bonuses")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.customphasemechanics_nodecolonyphaselock.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.customphasemechanics_nodecolonyphaselock.json", defaultValue = false)
     @Order(9)
     public boolean nodeColonyPhaseLock = false;
 

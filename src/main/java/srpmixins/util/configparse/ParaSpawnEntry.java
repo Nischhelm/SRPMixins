@@ -1,6 +1,5 @@
 package srpmixins.util.configparse;
 
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
 
 import java.util.ArrayList;

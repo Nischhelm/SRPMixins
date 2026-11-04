@@ -1,17 +1,23 @@
 package srpmixins.config.folders.tweaks;
 
+import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
+import srpmixins.config.SRPMixinsConfigHandler;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-@MixinConfig(name = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class MobTweaks {
+    static {
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.stackcollidingviralslower.json", () -> SRPMixinsConfigHandler.tweaks.mobs.viralStackSpeedOnTouch > -1);
+    }
+
     @Config.Comment("Same thing as the other rules, just using basically all of the possible conditions and more\n" +
             "Available Conditions: mob (list), group, phase, dim, bloodmoon, variant, nodes\n" +
             "(Multiple) Attribute modifiers can be listed per line as [attributename = value @operation]\n" +
@@ -31,7 +37,7 @@ public class MobTweaks {
             "NOTE: You need to restart the game after first enable to have the ingame list be filled.")
     @Config.Name("Enable Mob Configs")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.mobconfigs.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.mobconfigs.json", defaultValue = false)
     @Order(1)
     public boolean enableMobConfig = false;
 
@@ -56,7 +62,7 @@ public class MobTweaks {
     @Config.Comment("Makes Succors deal fixed damage instead of 2 times their creator's damage")
     @Config.Name("Succor Fixed Damage")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.succordamage.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.succordamage.json", defaultValue = true)
     @Order(4)
     public boolean succorFixedDamage = true;
 
@@ -69,7 +75,7 @@ public class MobTweaks {
     @Config.Comment("Makes Arachnida Pullballs have modifiable hit range sizes")
     @Config.Name("Arachnida Pull Hit Range")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.arachnidapullballhit.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.arachnidapullballhit.json", defaultValue = true)
     @Order(6)
     public boolean changeArachnidaPull = true;
 
@@ -97,7 +103,7 @@ public class MobTweaks {
     @Config.Comment("Restores the behavior where rupters in low phases will not just ignore players but actively avoid them just like they avoid other mobs.")
     @Config.Name("Rupters Avoid Players")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.ruptersavoidplayers.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.ruptersavoidplayers.json", defaultValue = true)
     @Order(10)
     public boolean ruptersAvoidPlayers = true;
 

@@ -14,7 +14,7 @@ public class BiomePurifierTweaks {
             "\t- Applies potion effects on block interact instead of on random tick")
     @Config.Name("Tweak Biome Purifier")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.biomepurifier.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.biomepurifier.json", defaultValue = true)
     @Order(0)
     public boolean fixBiomePurifier = true;
 

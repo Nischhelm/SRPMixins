@@ -5,7 +5,6 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.math.MathHelper;
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.util.configparse.ParaOrbEffect;

@@ -17,7 +17,6 @@ import net.minecraft.world.storage.loot.functions.SetCount;
 import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
 
 import javax.annotation.Nullable;

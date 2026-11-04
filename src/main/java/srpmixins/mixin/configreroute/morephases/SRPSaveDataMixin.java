@@ -6,7 +6,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import srpmixins.SRPMixinsPlugin;
 import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.network.PhaseWarningOverhaul;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
@@ -22,7 +21,7 @@ public abstract class SRPSaveDataMixin {
     @WrapMethod(method = "checkKills", remap = false)
     private boolean srpmixins_checkKills(int dimId, int currPoints, World worldIn, boolean canChangePhase, Operation<Boolean> original){
         byte currPhase = getEvolutionPhase(dimId);
-        UUID playerUUID = SRPMixinsPlugin.areCustomPhasesEnabled() ? ((SRPSaveDataInterface) this).srpmixins$getUUID() : null;
+        UUID playerUUID = SRPMixinsConfigHandler.tweaks.phases.custom.isEnabled() ? ((SRPSaveDataInterface) this).srpmixins$getUUID() : null;
 
         //Phase up
         if(currPhase >= -1 && currPhase < SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase && currPoints >= SRPMixinsConfigHandler.tweaks.phases.morePhases.get(currPhase+1).points) {

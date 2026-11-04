@@ -1,7 +1,6 @@
 package srpmixins.config;
 
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
 import srpmixins.config.providers.SRPMobConfigProvider;
 

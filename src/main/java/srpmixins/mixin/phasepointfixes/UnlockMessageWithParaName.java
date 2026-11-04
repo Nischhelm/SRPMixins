@@ -7,7 +7,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.SRPMixinsPlugin;
+import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.network.PhaseWarningOverhaul;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
@@ -21,7 +21,7 @@ public abstract class UnlockMessageWithParaName {
             remap = false
     )
     private void srpmixins_allowParaName(String message, World world, Operation<Void> original, @Local(name = "id") int paraId){
-        UUID playerUUID = SRPMixinsPlugin.areCustomPhasesEnabled() ? ((SRPSaveDataInterface) this).srpmixins$getUUID() : null;
+        UUID playerUUID = SRPMixinsConfigHandler.tweaks.phases.custom.isEnabled() ? ((SRPSaveDataInterface) this).srpmixins$getUUID() : null;
         PhaseWarningOverhaul.sendUnlockMessage(world, playerUUID, message, paraId);
     }
 }

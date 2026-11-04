@@ -1,15 +1,21 @@
 package srpmixins.config.folders.tweaks;
 
+import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
+import srpmixins.config.SRPMixinsConfigHandler;
 
 import java.util.LinkedHashMap;
 
-@MixinConfig(name = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class CothTweaks {
+    static {
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.minferalisations.json", () -> !SRPMixinsConfigHandler.tweaks.coth.minFeralisations.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.simbigspiderassimfix.json", () -> SRPMixinsConfigHandler.tweaks.coth.assimBigSpiderMinAssimilations > -1);
+    }
+
     @Config.Comment({
             "SRP uses the min assimilation values of the corresponding assimilated mob to allow feral mobs to spawn naturally. Use this list to override that with custom values. Remove entries to use default assimilated values.",
             "Pattern: feralmobname=minFeralisations"
@@ -40,7 +46,7 @@ public class CothTweaks {
     @Config.Comment("Makes bosses not be affected by COTH removing drops")
     @Config.Name("Boss loot ignores COTH")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.cothbossdrops.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.cothbossdrops.json", defaultValue = true)
     @Order(2)
     public boolean fixCOTHBossDrops = true;
 }

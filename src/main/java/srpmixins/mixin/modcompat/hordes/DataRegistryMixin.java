@@ -6,7 +6,6 @@ import net.smileycorp.atlas.api.data.DataType;
 import net.smileycorp.hordes.config.data.DataRegistry;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
 
 @Mixin(DataRegistry.class)

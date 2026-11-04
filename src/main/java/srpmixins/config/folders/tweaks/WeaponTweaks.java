@@ -1,5 +1,6 @@
 package srpmixins.config.folders.tweaks;
 
+import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
@@ -7,26 +8,30 @@ import srpmixins.Tags;
 
 import java.util.LinkedHashMap;
 
-@MixinConfig(name = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class WeaponTweaks {
+    static {
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.weaponatkspeed.json");
+    }
+
     @Config.Comment("Fully disable the sentient evolution mechanic where living weapons/armor/bow evolve to sentient after x kills")
     @Config.Name("Disable Sentient Evolution Mechanic")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.sentevodisable.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.sentevodisable.json", defaultValue = false)
     @Order(0)
     public boolean disableSentientEvolution = false;
 
     @Config.Comment("Sentient weapons keep counting parasite kills(/HP) even though it doesn't do anything for them. Set to true to remove this Tooltip")
     @Config.Name("Remove Parasite Kills tooltip from sentient weapons")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.senttooltipremove.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.senttooltipremove.json", defaultValue = true)
     @Order(1)
     public boolean removeSentientSRPKillsTooltip = true;
 
     @Config.Comment("Copy the same sentient evolution handling of living weapons to living armor and living bow")
     @Config.Name("Sentient Armor+Bow Evolution")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.armorbowevo.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.armorbowevo.json", defaultValue = true)
     @Order(2)
     public boolean addArmorBowEvolution = true;
 
@@ -37,14 +42,14 @@ public class WeaponTweaks {
     })
     @Config.Name("Keep Evolved Gear")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.keepevolvedgear.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.keepevolvedgear.json", defaultValue = false)
     @Order(3)
     public boolean keepEvolvedGear = false;
 
     @Config.Comment("Will allow living and sentient gear to be repaired by the items they are created with. Vile Shell for Armor, Infectious Blade Fragment for Weapons, Dried Tendons for Bows.")
     @Config.Name("Repairable Gear")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.repairableweapons.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.repairableweapons.json", defaultValue = true)
     @Order(4)
     public boolean repairableGear = true;
 
@@ -59,7 +64,7 @@ public class WeaponTweaks {
     @Config.Comment("If enabled, living gear will only get points when interacting (killing/taking dmg from) parasites, not just any mob.")
     @Config.Name("Evolution Only From Parasites")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.weaponevoonlyonparas.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.weaponevoonlyonparas.json", defaultValue = false)
     @Order(6)
     public boolean onlyParasites = false;
 

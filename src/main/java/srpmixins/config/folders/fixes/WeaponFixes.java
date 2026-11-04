@@ -10,14 +10,14 @@ public class WeaponFixes {
     @Config.Comment("Fix parasites getting hit by sentient weapons not doing the correct things")
     @Config.Name("Fix parasite weapon damage")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.weapondamage.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.weapondamage.json", defaultValue = true)
     @Order(0)
     public boolean fixParasiteDmg = true;
 
     @Config.Comment("Make living weapons evolving to sentient keep their NBT")
     @Config.Name("Fix parasite weapon evolution NBT loss")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.sentnbtlossfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.sentnbtlossfix.json", defaultValue = true)
     @Order(1)
     public boolean fixSentientEvolutionNBT = true;
 
@@ -27,7 +27,7 @@ public class WeaponFixes {
     })
     @Config.Name("Fix Sentient Maul Lang Key")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.sentientmaullangkeyfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.sentientmaullangkeyfix.json", defaultValue = true)
     @Order(2)
     public boolean fixSentMaulLangKey = true;
 }

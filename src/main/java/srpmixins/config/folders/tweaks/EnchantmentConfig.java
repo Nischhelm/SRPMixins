@@ -18,7 +18,7 @@ public class EnchantmentConfig {
         @Config.Comment("Register Parasite Piercer Enchantment")
         @Config.Name("Parasite Piercer - Enabled")
         @Config.RequiresMcRestart
-        @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.enchantment_piercer.json", defaultValue = true)
+        @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.enchantment_piercer.json", defaultValue = true)
         public boolean enabled = true;
 
         @Config.Comment("Max Lvl of Parasite Piercer Enchantment")
@@ -43,7 +43,7 @@ public class EnchantmentConfig {
         @Config.Comment("Register Parasite Slicer Enchantment")
         @Config.Name("Parasite Slicer - Enabled")
         @Config.RequiresMcRestart
-        @MixinConfig.MixinToggle(earlyMixin = "mixins.srpmixins.vanilla.enumcreatureattribute.json", lateMixin = "mixins.srpmixins.enchantment_slicer.json", defaultValue = true)
+        @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.enchantment_slicer.json", defaultValue = true)
         public boolean enabled = true;
 
         @Config.Comment("Max Lvl of Parasite Slicer Enchantment")

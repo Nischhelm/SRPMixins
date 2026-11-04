@@ -10,14 +10,14 @@ public class CothFixes {
     @Config.Comment("Fixes the srpcothimmunity tag (basically counting coth lvls) getting incremented for coth immune mobs, making them not immune anymore")
     @Config.Name("Fix srpcothimmunity tag")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.cothimmunityfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.cothimmunityfix.json", defaultValue = true)
     @Order(0)
     public boolean fixSrpCothImmunity = true;
 
     @Config.Comment("If setting SRP config min assimilations required to spawn for a specific parasite, setting it to 0 will still not auto allow that spawn. This fixes it.")
     @Config.Name("Fix Min Assimilations Zero")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.minassimilations.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.minassimilations.json", defaultValue = true)
     @Order(1)
     public boolean fixMinAssimilations = true;
 
@@ -25,7 +25,7 @@ public class CothFixes {
     @Config.Comment("Feral Bears couldn't get created from assimilated ones upgrading or from gnats. This fixes it.")
     @Config.Name("Fix Feral Bear Creation")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.feraliseferbears.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.feraliseferbears.json", defaultValue = true)
     @Order(2)
     public boolean fixFeralBearCreation = true;
 
@@ -33,7 +33,7 @@ public class CothFixes {
             "Also fixes assimilated mobs never checking for visibility when infecting nearby mobs")
     @Config.Name("Fix Infect Nearby Visibility")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.infectnearbyfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.infectnearbyfix.json", defaultValue = true)
     @Order(3)
     public boolean fixInfectNearby = true;
 
@@ -42,7 +42,7 @@ public class CothFixes {
             "This fix calls onDeath and cancels the normal mob drops that would result in calling onDeath.")
     @Config.Name("Call OnDeath when converting")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.cothondeath.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.cothondeath.json", defaultValue = true)
     @Order(4)
     public boolean fixCothOnDeath = true;
 
@@ -55,7 +55,7 @@ public class CothFixes {
             "- mobs & assimilated paras spreading COTH to nearby")
     @Config.Name("Fix Camouflage")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.camouflagefix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.camouflagefix.json", defaultValue = true)
     @Order(5)
     public boolean fixCamouflage = true;
 
@@ -63,7 +63,7 @@ public class CothFixes {
             "Note: this will still only rarely happen, as the more usual thing is the assimilated mob having enough killcount to melt with 3 other nearby Assimilateds to moving flesh.")
     @Config.Name("Fix Assim turn to Feral")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.simturntoferalfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.simturntoferalfix.json", defaultValue = true)
     @Order(6)
     public boolean fixSimTurnToFeral = true;
 
@@ -72,7 +72,7 @@ public class CothFixes {
             "However, this doesn't increase the number of total assimilations for Assimilated Adventurers, leading to them being unable to spawn naturally if their config min assimilation value is not 0.")
     @Config.Name("Fix Sim Adventurer Points")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.assimplayerfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.assimplayerfix.json", defaultValue = true)
     @Order(7)
     public boolean fixSimPlayerCount = true;
 

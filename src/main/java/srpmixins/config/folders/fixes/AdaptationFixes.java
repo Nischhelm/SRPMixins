@@ -15,7 +15,7 @@ public class AdaptationFixes {
     })
     @Config.Name("Fix Adaptation While Burning")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.adaptwhileburningfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.adaptwhileburningfix.json", defaultValue = true)
     @Order(0)
     public boolean fixAdaptationWhileBurning = true;
 
@@ -32,14 +32,14 @@ public class AdaptationFixes {
     @Config.Comment("SRPConfig has a list \"Adaptation Bonus\" which isn't read properly and will crash if filled with entries. This fixes it.")
     @Config.Name("Fix Adaptation Bonus Config")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.adaptationbonusfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.adaptationbonusfix.json", defaultValue = true)
     @Order(3)
     public boolean fixAdaptationBonusList = true;
 
     @Config.Comment("Adaptable parasites will adapt to the players mainhand weapon when hit by indirect dmgs (harming splash potions, arrows, modded indirect dmg sources). Enable this to make them adapt to the indirect dmg source instead (so magic, arrow etc). Moved from RLMixins (thanks Kotlin!)")
     @Config.Name("Fix Adaptation to Indirect Damages")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.adapttoindirect.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.adapttoindirect.json", defaultValue = true)
     @Order(4)
     public boolean fixAdaptationToIndirect = true;
 }

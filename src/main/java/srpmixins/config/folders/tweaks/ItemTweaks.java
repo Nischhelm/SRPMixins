@@ -1,15 +1,23 @@
 package srpmixins.config.folders.tweaks;
 
+import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
+import srpmixins.config.SRPMixinsConfigHandler;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 
-@MixinConfig(name = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class ItemTweaks {
+    static {
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.blockbreakblacklist.json", () -> !SRPMixinsConfigHandler.tweaks.items.blockBreakBlacklist.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.foodstealblacklist.json", () -> !SRPMixinsConfigHandler.tweaks.items.foodBlacklist.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.nodecompassfix.json", () -> SRPMixinsConfigHandler.tweaks.items.nodeCompassMaxDist.length != 0);
+    }
+
     @Config.Comment("Max distance to a node of stage 1,2,3 to be found by the node compass. Will be disabled if its not exactly three entries. Clear the list if you want to disable it.")
     @Config.Name("Node Compass max distance")
     @Order(0)
@@ -48,11 +56,7 @@ public class ItemTweaks {
             "You can optionally use the loot condition srp_phase (member: \"phase_range\" (value: min & max or just an integer)) to vary the loot tables over evolution phase")
     @Config.Name("Use Vanilla Loot Tables")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(
-            earlyMixin = "mixins.srpmixins.vanilla.lootpoolparser.json",
-            lateMixin = "mixins.srpmixins.srp.loottables.json",
-            defaultValue = false
-    )
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.loottables.json", defaultValue = false)
     @Order(4)
     public boolean useLootTables = false;
 }

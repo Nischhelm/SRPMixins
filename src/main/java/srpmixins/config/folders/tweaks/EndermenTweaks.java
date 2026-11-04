@@ -1,12 +1,17 @@
 package srpmixins.config.folders.tweaks;
 
+import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
 
-@MixinConfig(name = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class EndermenTweaks {
+    static {
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.simmermantp.json");
+    }
+
     @Config.Comment("Distance from which Assimilated and Feral Endermen search for mobs to tp, default 64 (performance)")
     @Config.Name("Assimilated/Feral Endermen tp radius")
     @Config.RangeDouble(min = 0.0)
@@ -16,7 +21,7 @@ public class EndermenTweaks {
     @Config.Comment("Disable this to not use min and max target tp radius config on Simmermen and Feral Endermen.")
     @Config.Name("Modify Assim/Feral Endermen target tp radius")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.simmermantptarget.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.simmermantptarget.json", defaultValue = true)
     @Order(1)
     public boolean simmermenUseTargetTpRadius = true;
 

@@ -3,7 +3,6 @@ package srpmixins.config.folders.tweaks;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
 
 import java.util.ArrayList;
@@ -37,7 +36,7 @@ public class MoreScentsConfig {
     })
     @Config.Name("Enable More Scents")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.morescents.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.morescents.json", defaultValue = false)
     @Order(0)
     public boolean enableMoreScents = false;
 

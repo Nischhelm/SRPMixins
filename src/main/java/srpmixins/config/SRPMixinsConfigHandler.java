@@ -1,6 +1,7 @@
 package srpmixins.config;
 
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
+import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.BetterConfig;
 import meldexun.betterconfig.api.BetterConfigManager;
 import meldexun.betterconfig.api.LoadEarly;
@@ -32,6 +33,7 @@ import srpmixins.sourcedim.biomes.SourceBiomes;
 		removeDeprecatedEntries = true
 )
 @LoadEarly
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class SRPMixinsConfigHandler {
 	@Config.Comment({
 			"Bug fixes for SRP",
@@ -56,11 +58,6 @@ public class SRPMixinsConfigHandler {
 	@Order(3)
 	public static DebugConfig debug = new DebugConfig();
 
-	/**
-	 * Initializing this class loads the config (@LoadEarly)
-	 */
-	public static void loadEarly() {}
-
 	@SuppressWarnings("unused")
 	@BetterConfig.AfterRead
 	public static <T extends IConfigContext<T>> void migrateConfigs(IConfigCategory<T> category, T context, ArtifactVersion version) {
@@ -68,7 +65,7 @@ public class SRPMixinsConfigHandler {
 	}
 
 	/**
-	 * FermiumBooter reads mixin toggles directly from the cfg file, so a migrated config needs to be written before that happens
+	 * FermiumBooter classloads this early (classloadEarly), before it reads mixin toggles directly from the cfg file, so a migrated config needs to be written here
 	 */
 	@SuppressWarnings("unused")
 	@LoadEarly.Callback

@@ -10,7 +10,7 @@ public class PotionFixes {
     @Config.Comment("SRP always incorrectly applies max dmg ( on mobs getting Needler, no matter the potion effect lvl. It also never applies it on players. This fixes both.")
     @Config.Name("Needler Fix")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.needlerfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.needlerfix.json", defaultValue = true)
     @Order(0)
     public boolean fixNeedler = true;
 
@@ -28,14 +28,14 @@ public class PotionFixes {
     @Config.Comment("Potions should always be applied serverside, otherwise there can be desyncs. This fixes a few spots where SRP applies potions on clientside")
     @Config.Name("Fix clientside potions")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.clientpotions.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.clientpotions.json", defaultValue = true)
     @Order(3)
     public boolean fixClientPotions = true;
 
     @Config.Comment("SRP Potions Rage and Heightened Senses use random UUIDs, making them stack on every restart. This fixes it.")
     @Config.Name("Fix attribute potions")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.potionuuidfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.potionuuidfix.json", defaultValue = true)
     @Order(4)
     public boolean fixPotionUUIDs = true;
 }

@@ -3,7 +3,6 @@ package srpmixins.config.folders.tweaks;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
 
 import java.util.ArrayList;
@@ -19,7 +18,7 @@ public class MorePhasesConfig {
     })
     @Config.Name("Enable More Phases")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.morephases.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.morephases.json", defaultValue = false)
     @Order(0)
     public boolean enableMorePhases = false;
 

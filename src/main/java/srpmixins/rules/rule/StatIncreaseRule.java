@@ -3,7 +3,6 @@ package srpmixins.rules.rule;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
 import srpmixins.rules.conditions.*;
 

@@ -3,7 +3,6 @@ package srpmixins.config.folders;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
 
 @MixinConfig(name = Tags.MODID)
@@ -21,7 +20,7 @@ public class DebugConfig {
     @Config.Comment("Enable detailed logging for dispatcher storage.")
     @Config.Name("Enable Dispatcher Store Logging")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.logdispatcher.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.logdispatcher.json", defaultValue = false)
     @Order(2)
     public boolean dispatcherEnabled = false;
 }

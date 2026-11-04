@@ -3,7 +3,6 @@ package srpmixins.config.folders.tweaks;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
 
 import java.util.ArrayList;
@@ -20,7 +19,7 @@ public class AdaptationTweaks {
     })
     @Config.Name("Overhaul Adaptation")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(earlyMixin = "mixins.srpmixins.vanilla.adaptationoverhaul.json", lateMixin = "mixins.srpmixins.srp.adaptationoverhaul.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.adaptationoverhaul.json", defaultValue = true)
     @Order(0)
     public boolean overhaulAdaptation = true;
 

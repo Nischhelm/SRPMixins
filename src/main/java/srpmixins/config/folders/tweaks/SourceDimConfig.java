@@ -10,7 +10,7 @@ public class SourceDimConfig {
     @Config.Comment("Global toggle for the source dimension WIP")
     @Config.Name("Enable Source Dimension")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(earlyMixin = "mixins.srpmixins.sourcedim.spawning.json", lateMixin = "mixins.srpmixins.sourcedim.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.sourcedim.json", defaultValue = false)
     @Order(0)
     public boolean isEnabled = false;
 

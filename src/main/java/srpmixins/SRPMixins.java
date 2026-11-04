@@ -50,7 +50,7 @@ import srpmixins.util.customphasemechanics.CustomPhaseModes;
         modid = Tags.MODID,
         version = Tags.VERSION,
         name = Tags.NAME,
-        dependencies = "required-after:fermiumbooter@[1.3.2,);required-after:betterconfig@[1.3.0,);required-after:srparasites@[1.9.21]",
+        dependencies = "required-after:fermiumbooter@[1.6.0,);required-after:betterconfig@[1.3.0,);required-after:srparasites@[1.9.21]",
         acceptableRemoteVersions = "*"
 )
 public class SRPMixins {

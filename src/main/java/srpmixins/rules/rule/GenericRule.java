@@ -1,6 +1,5 @@
 package srpmixins.rules.rule;
 
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
 import srpmixins.rules.conditions.GenericCondition;
 

@@ -10,7 +10,7 @@ public class DamageFixes {
     @Config.Comment("The melee auras of Ancient Dreadnaughts, Bogles and Wraiths and the homing missiles of Ancient Overlords and Haunters use fixed damage values that ignore damage multipliers. This fixes it, using the base damages below.")
     @Config.Name("Fix Melee Aura and Homing Missile Damage")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.damagefix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.damagefix.json", defaultValue = true)
     @Order(0)
     public boolean fixMeleeAuraAndMissileDamage = true;
 
@@ -50,14 +50,14 @@ public class DamageFixes {
     })
     @Config.Name("Projectiles Use Attack Attribute")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.projectileattackattribute.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.projectileattackattribute.json", defaultValue = true)
     @Order(6)
     public boolean projectilesUseAttackAttribute = true;
 
     @Config.Comment("Prevent spineballs (green projectiles shot by various parasites) from damaging armor if the hit failed, for example due to iframes.")
     @Config.Name("Fix Spineball Armor Damage")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.spineballarmorfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.spineballarmorfix.json", defaultValue = true)
     @Order(7)
     public boolean fixSpineballArmorDamage = true;
 }

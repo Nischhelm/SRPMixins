@@ -1,22 +1,28 @@
 package srpmixins.config.folders.tweaks;
 
+import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
+import srpmixins.config.SRPMixinsConfigHandler;
 
 import java.util.LinkedHashMap;
 
-@MixinConfig(name = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class CustomPhasesConfig {
+    static {
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.customphasesnoinfestationoverhaul.json", () -> !SRPMixinsConfigHandler.tweaks.infestation.infestationOverhaul && SRPMixinsConfigHandler.tweaks.phases.custom.isEnabled());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.customphasesnobiomespreadoverhaul.json", () -> !SRPMixinsConfigHandler.fixes.parabiome.biomeSpreadOverhaul && SRPMixinsConfigHandler.tweaks.phases.custom.isEnabled());
+    }
+
     @Config.Comment({
             "Do the evolution mechanic per player instead of per dimension, allowing better multiplayer.",
             "Can be combined with \"Use Chunk Phases\", see the description of this section."
     })
     @Config.Name("Use Player Phases")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.customphasemechanics.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.customphasemechanics.json", defaultValue = false)
     @Order(0)
     public boolean usePlayerPhases = false;
 
@@ -27,7 +33,7 @@ public class CustomPhasesConfig {
     })
     @Config.Name("Use Chunk Phases")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.customphasemechanics.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.customphasemechanics.json", defaultValue = false)
     @Order(1)
     public boolean useChunkPhases = false;
 
@@ -42,7 +48,7 @@ public class CustomPhasesConfig {
     @Config.Comment("Allows to define dimension and targeted player name in all /srpevolution subcommands. Usage: /srpevolution xyz [optional:dimid] [optional:playername]")
     @Config.Name("Modify srpevolution Command")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.extendedevocommand.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.extendedevocommand.json", defaultValue = true)
     @Order(3)
     public boolean extendedEvoCommand = true;
 
@@ -52,7 +58,7 @@ public class CustomPhasesConfig {
     })
     @Config.Name("Tick cooldowns individually")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.individualtick.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.individualtick.json", defaultValue = true)
     @Order(4)
     public boolean individualTicks = true;
 
@@ -93,4 +99,8 @@ public class CustomPhasesConfig {
     @Config.Name("Chunk Phases Dimension Blacklist is Whitelist")
     @Order(9)
     public boolean dimensionBlacklistIsWhitelist = false;
+
+    public boolean isEnabled() {
+        return this.usePlayerPhases || this.useChunkPhases;
+    }
 }

@@ -1,12 +1,22 @@
 package srpmixins.config.folders;
 
+import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
 import net.minecraftforge.common.config.Config;
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
+import srpmixins.compat.overlast.OverLastCompat;
+import srpmixins.config.SRPMixinsConfigHandler;
 
-@MixinConfig(name = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class ModCompatConfig {
+    static {
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.overlast.json", () -> FermiumRegistryAPI.isModPresent("overlast"));
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.overlast_customphases.json", () -> OverLastCompat.shouldEnqueueOverLastMixins(OverLastCompat.OverLastVersion.FULL));
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.overlastlite_customphases.json", () -> OverLastCompat.shouldEnqueueOverLastMixins(OverLastCompat.OverLastVersion.LITE));
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.deepseadanger_customphases.json", () -> FermiumRegistryAPI.isModPresent("srpdeepseadanger") && SRPMixinsConfigHandler.tweaks.phases.custom.isEnabled());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srpextra_customphases.json", () -> FermiumRegistryAPI.isModPresent("srpextra") && SRPMixinsConfigHandler.tweaks.phases.custom.isEnabled());
+    }
+
     @Config.Comment("SRPMixins has compat with OverLast when using custom phases (player phases or chunk phases). \n" +
             "Use this to toggle off the compatibility.\n" +
             "It is auto disabled anyway if you dont use custom phases or OverLast.\n" +
@@ -17,7 +27,7 @@ public class ModCompatConfig {
 
     @Config.Comment("Remove point display from overlast phase HUD for more immersion and uncertainty.")
     @Config.Name("OverLast HUD Without Points")
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.overlast.nopointsinhud.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.overlast.nopointsinhud.json", defaultValue = false)
     @MixinConfig.CompatHandling(
             modid = "overlast",
             desired = true,
@@ -28,7 +38,7 @@ public class ModCompatConfig {
 
     @Config.Comment("Fixes the OpenGL State before rendering the OverLast evolution bar so it doesn't take on the color of the gui that was rendered before it.")
     @Config.Name("OverLast HUD GL State Fix")
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.overlast.glstatefix.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.overlast.glstatefix.json", defaultValue = false)
     @MixinConfig.CompatHandling(
             modid = "overlast",
             desired = true,
@@ -41,7 +51,7 @@ public class ModCompatConfig {
     @Config.Comment("Shows changes of the evolution points as rising and fading numbers (+1, +5, -100) above the phase number of the OverLast evolution bar.\n" +
             "Needs to be enabled on the server as well.")
     @Config.Name("OverLast HUD Point Changes")
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.overlast.pointchanges.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.overlast.pointchanges.json", defaultValue = true)
     @MixinConfig.CompatHandling(
             modid = "overlast",
             desired = true,
@@ -55,7 +65,7 @@ public class ModCompatConfig {
             "NOTE: This property works without SRPMixins as well, this just streamlines the handling a bit. \n" +
             "I kinda thought it didn't work - without actually testing it...")
     @Config.Name("Scape and Spartan: Parasites Compat - Ignore Dmg Cap")
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.swparasites.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.swparasites.json", defaultValue = true)
     @MixinConfig.CompatHandling(
             modid = "swparasites",
             desired = true,
@@ -70,7 +80,7 @@ public class ModCompatConfig {
             "All rules take a single integer number as comparison and can be used in any incontrol json.\n" +
             "Note: Nodes and Colonies are counted over all dimensions, thats just how SRP works")
     @Config.Name("In Control Compat - Add Rules")
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.incontrol.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.incontrol.json", defaultValue = true)
     @MixinConfig.CompatHandling(
             modid = "incontrol",
             modName = "InControl",
@@ -83,7 +93,7 @@ public class ModCompatConfig {
 
     @Config.Comment("Renders custom tiles in the Antique Atlas for parasite biomes.")
     @Config.Name("Antique Atlas Compat - Render Biome Tile")
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.antiqueatlas.renderbiometile.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.antiqueatlas.renderbiometile.json", defaultValue = true)
     @MixinConfig.CompatHandling(
             modid = "antiqueatlas",
             desired = true,
@@ -96,7 +106,7 @@ public class ModCompatConfig {
     @Config.Comment("Registers \"srparasites:phase\", \"srparasites:kills\" and \"srparasites:nodes\" value getters and more importantly  \"srpmixins:phase\", \"srpmixins:kills\" and \"srpmixins:nodes\" conditions for The Hordes mod.\n" +
             "Note: i prefixed the conditions with srpmixins modid to not compete with Hordes unreleased SRP compat conditions srparasites:phase and srparasites:kills which work slightly differently and don't have srpmixins custom phase compat.")
     @Config.Name("Hordes Compat - Register Conditions & ValueGetters")
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.hordes.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.hordes.json", defaultValue = true)
     @MixinConfig.CompatHandling(
             modid = "hordes",
             desired = true,
@@ -112,7 +122,7 @@ public class ModCompatConfig {
             "For SRPExtra 0.6.x, will probably crash in other versions"
     })
     @Config.Name("SRPExtra Compat - Fix serverside damageAni issues")
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srpextra_damageanifix.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srpextra_damageanifix.json", defaultValue = false)
     @MixinConfig.CompatHandling(
             modid = "srpextra",
             desired = true,

@@ -1,12 +1,18 @@
 package srpmixins.config.folders.tweaks;
 
+import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
+import srpmixins.config.SRPMixinsConfigHandler;
 
-@MixinConfig(name = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class PotionTweaks {
+    static {
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.fosternerf.json", () -> SRPMixinsConfigHandler.tweaks.potions.fosterChance >= 0);
+    }
+
     @Config.Comment({
             "Base SRP Foster effect (only given by Colony Carriers) is op.",
             "It makes adaptable parasites increase their resistances by one step about once every second (more exactly: 25 ticks)",
@@ -25,7 +31,7 @@ public class PotionTweaks {
     })
     @Config.Name("Fear Damage Only When Flying")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.feardmgcondition.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.feardmgcondition.json", defaultValue = false)
     @Order(1)
     public boolean fearDmgOnlyWhenFlying = false;
 }

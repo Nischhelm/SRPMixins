@@ -2,7 +2,6 @@ package srpmixins.config.providers;
 
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import meldexun.betterconfig.api.BetterConfigManager;
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
 import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.config.folders.tweaks.MorePhasesConfig;

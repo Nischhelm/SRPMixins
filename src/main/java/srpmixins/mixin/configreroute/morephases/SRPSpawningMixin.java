@@ -13,7 +13,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import srpmixins.SRPMixins;
 import srpmixins.Tags;
 import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.config.folders.tweaks.MorePhasesConfig;

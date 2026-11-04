@@ -10,7 +10,7 @@ public class ClientFixes {
     @Config.Comment("Disables non-SRP armor models from rendering in SRPLayerBipedArmor to avoid crashes")
     @Config.Name("SRPModelBiped Render Crash Fix")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.armorcrash.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.armorcrash.json", defaultValue = true)
     @Order(0)
     public boolean srpModelBipedRenderCrashFix = true;
 
@@ -20,21 +20,21 @@ public class ClientFixes {
     })
     @Config.Name("Fix Gnat Client Crash")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.gnatclientfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.gnatclientfix.json", defaultValue = true)
     @Order(1)
     public boolean gnatClientFix = true;
 
     @Config.Comment("Fixes SRP playing multiple phase increase warning sounds at the same time if there is multiple players in the dimension it happens in.")
     @Config.Name("Fix Multiple Phase Warnings")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.movingsoundfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.movingsoundfix.json", defaultValue = true)
     @Order(2)
     public boolean fixMovingSound = true;
 
     @Config.Comment("Using RenderLib makes the head entity of Stage 4 Dispatchers not render. This fixes it.")
     @Config.Name("Fix Dispatcher Stage IV Head")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.renderdispatcherhead.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.renderdispatcherhead.json", defaultValue = true)
     @Order(3)
     public boolean fixDispatcher4Head = true;
 }

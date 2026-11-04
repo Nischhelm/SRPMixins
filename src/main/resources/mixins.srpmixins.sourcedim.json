@@ -12,7 +12,9 @@
     "sourcedim.NoNodesInSourceMixin",
     "sourcedim.SlowSourceSpreadMixin",
     "sourcedim.NodeCompassRootMixin",
-    "sourcedim.NodeCompassSpinMixin"
+    "sourcedim.NodeCompassSpinMixin",
+    "sourcedim.SourceDimSpawningMixin",
+    "sourcedim.ChunkCacheAccessor"
   ],
   "injectors": {
     "maxShiftBy": 10

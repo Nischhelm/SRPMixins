@@ -1,6 +1,5 @@
 package srpmixins.config.providers;
 
-import srpmixins.SRPMixins;
 import srpmixins.config.SRPMixinsConfigHandler;
 
 import java.util.ArrayList;

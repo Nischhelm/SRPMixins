@@ -1,22 +1,25 @@
 {
   "required": true,
-  "package": "srpmixins.mixin.spawning.entirefix",
+  "package": "srpmixins.mixin",
   "refmap": "mixins.srpmixins.refmap.json",
   "compatibilityLevel": "JAVA_8",
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
-    "CheckSpawnHandlerDisable",
-    "CountParasiteBaseMobs",
-    "NoMoreCustomSpawnLogic",
-    "PrimVerminSummonFix",
-    "SpawnListEntryGrabber",
-    "SRPBiomesMixin",
-    "SRPCommandEvolutionMixin",
-    "SRPCommandRootMixin",
-    "scentspawn.EntityHeed_SooMixin",
-    "scentspawn.ParasiteEventEntityMixin",
-    "scentspawn.SRPEffectBaseMixin"
+    "vanilla.EnumCreatureTypeMixin",
+    "vanilla.WorldEntitySpawnerMixin",
+    "vanilla.WorldMixin",
+    "spawning.entirefix.CheckSpawnHandlerDisable",
+    "spawning.entirefix.CountParasiteBaseMobs",
+    "spawning.entirefix.NoMoreCustomSpawnLogic",
+    "spawning.entirefix.PrimVerminSummonFix",
+    "spawning.entirefix.SpawnListEntryGrabber",
+    "spawning.entirefix.SRPBiomesMixin",
+    "spawning.entirefix.SRPCommandEvolutionMixin",
+    "spawning.entirefix.SRPCommandRootMixin",
+    "spawning.entirefix.scentspawn.EntityHeed_SooMixin",
+    "spawning.entirefix.scentspawn.ParasiteEventEntityMixin",
+    "spawning.entirefix.scentspawn.SRPEffectBaseMixin"
   ],
   "injectors": {
     "maxShiftBy": 10

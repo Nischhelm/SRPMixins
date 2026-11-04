@@ -12,7 +12,7 @@ public class ConfigFixes {
     @Config.Comment("SRP parses its config list every single time instead of caching the result. For performance this stores the results instead.")
     @Config.Name("Fix Config List Parsing")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.configlistfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.configlistfix.json", defaultValue = true)
     @Order(0)
     public boolean fixConfigListParse = true;
 
@@ -28,14 +28,14 @@ public class ConfigFixes {
             "- Min phase for Beckons ignoring summoning cooldown")
     @Config.Name("Use Forgotten Configs")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.forgottenconfigs.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.forgottenconfigs.json", defaultValue = true)
     @Order(1)
     public boolean useForgottenConfigs = true;
 
     @Config.Comment("SRP always uses the same method to treat its various config blacklists. In the case of an empty whitelist (list empty & treatAsWhitelist = true) the list is incorrectly treated as an empty BLACKlist, so instead of \"deny all\" its treated as \"allow all\". This fixes it.")
     @Config.Name("Fix Empty Whitelists read as Blacklists")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.emptywhitelistfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.emptywhitelistfix.json", defaultValue = true)
     @Order(2)
     public boolean fixEmptyWhitelist = true;
 }

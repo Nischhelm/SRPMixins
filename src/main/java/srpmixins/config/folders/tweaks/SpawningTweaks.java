@@ -1,17 +1,29 @@
 package srpmixins.config.folders.tweaks;
 
+import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
+import srpmixins.config.SRPMixinsConfigHandler;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-@MixinConfig(name = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class SpawningTweaks {
+    static {
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.biomespawnblacklist.json"); //Empty whitelist doesn't really make sense here, so no toggle
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.conversionpathways.json", () -> !SRPMixinsConfigHandler.tweaks.spawning.conversionRules.isEmpty());
+        //VariantMixin also stops SRP from applying its own variant stats, so it's needed whenever Stat Increase Rules are used too (otherwise those stats get applied twice)
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.variantrules.json", () -> !SRPMixinsConfigHandler.tweaks.spawning.variantDisableRules.isEmpty() || !SRPMixinsConfigHandler.tweaks.mobs.statIncreaseRules.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.despawntimer.json", () -> !SRPMixinsConfigHandler.tweaks.spawning.despawnTimerRules.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.summoningoverhaul.json", () -> !SRPMixinsConfigHandler.tweaks.spawning.summoningOverhaul.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.spawninglight.json", () -> SRPMixinsConfigHandler.tweaks.spawning.blockLightThresholdTwo != 7);
+    }
+
     @Config.Comment({
             "Blacklist of biomes and dimensions in which no parasites will spawn.",
             "This works only for phases on + custom spawner on, except if \"Fix Spawning Entirely\" is enabled, in which case it always works.",
@@ -159,7 +171,7 @@ public class SpawningTweaks {
     @Config.Comment("Make Assimilated+Feral Endermen be able to despawn if they got converted in the end (performance)")
     @Config.Name("End Simmermen despawn")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.simmermandespawn.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.simmermandespawn.json", defaultValue = true)
     @Order(8)
     public boolean despawnEndSimmermen = true;
 

@@ -3,9 +3,11 @@
   "package": "srpmixins.mixin.parabiome",
   "refmap": "mixins.srpmixins.refmap.json",
   "compatibilityLevel": "JAVA_8",
-  "target": "@env(CLIENT)",
+  "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "client": [
+    "SRPFogRendererMixin",
+    "SRPFogContextMixin",
     "SRPFogMixin",
     "SRPFogPacketMixin"
   ],

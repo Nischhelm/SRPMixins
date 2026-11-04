@@ -1,16 +1,22 @@
 package srpmixins.config.folders.tweaks;
 
+import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
+import srpmixins.config.SRPMixinsConfigHandler;
 
-@MixinConfig(name = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class ParaBiomeTweaks {
+    static {
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.nodecolonyreset.json", () -> SRPMixinsConfigHandler.tweaks.parabiome.nodeColonyResetCheckFrequency > -1);
+    }
+
     @Config.Comment("Smooths client fog color and density updates and prevents unrelated world loads from clearing rendered fog.") //by landon and claude i don't understand shit about this but it works well enough now
     @Config.Name("Smooth Parasitic Biome Fog")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(earlyMixin = "mixins.srpmixins.vanilla.smoothfog.json", lateMixin = "mixins.srpmixins.srp.smoothfog.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.smoothfog.json", defaultValue = true)
     @Order(0)
     public boolean smoothBiomeFog = true;
 
@@ -19,7 +25,7 @@ public class ParaBiomeTweaks {
             "This makes the fog density per player instead.")
     @Config.Name("Per Player Parasitic Biome Fog")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.fogmultiplayerfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.fogmultiplayerfix.json", defaultValue = true)
     @Order(1)
     public boolean fixBiomeFog = true;
 
