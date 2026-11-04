@@ -88,7 +88,7 @@ public class SRPMixins {
         ChunkPhaseConfigProvider.init();
         DimensionMultiConfigProvider.init();
 
-        if(SRPMixinsConfigHandler.chunkphases.enabled && CompatUtil.cotesia.isLoaded())
+        if(CustomPhaseModes.chunkPhasesConfig() && CompatUtil.cotesia.isLoaded())
             LOGGER.warn("SRPMixins: Chunk Phases are incompatible with SRP Cotesia and got disabled");
         if(CustomPhaseModes.chunkPhases() && SRPConfigSystems.useEvolution) {
             CapabilityEvoPointsHandler.registerCapability();
@@ -111,7 +111,7 @@ public class SRPMixins {
         registerEventSubscriberIf(StatIncreaseRuleHandler.class, SRPMixinsConfigHandler.rules.statIncreaseRules.length > 0);
         registerEventSubscriberIf(CamouflageHandler.class, SRPMixinsConfigHandler.coth.fixCamouflage);
         registerEventSubscriberIf(TendrilSyncHandler.class, SRPMixinsConfigHandler.various.fixTendrilRegain);
-        registerEventSubscriberIf(TickSRPDataHandler.class, SRPMixinsConfigHandler.playerphases.enabled && SRPMixinsConfigHandler.playerphases.individualTicks);
+        registerEventSubscriberIf(TickSRPDataHandler.class, CustomPhaseModes.playerPhases() && SRPMixinsConfigHandler.playerphases.individualTicks);
         registerEventSubscriberIf(FogDensityHandler.class, SRPMixinsConfigHandler.parabiome.fixBiomeFog);
         if(Loader.isModLoaded("overlast") && SRPMixinsConfigHandler.modcompat.overlastHUDPointChanges) PointChangeHandler.init();
         registerEventSubscriberIf(CT_BlockInfestationEvent.CT_EventForwarder.class, Loader.isModLoaded("crafttweaker"));

@@ -1,5 +1,6 @@
 package srpmixins.mixin.features.commandfix;
 
+import srpmixins.util.customphasemechanics.CustomPhaseModes;
 import com.dhanantry.scapeandrunparasites.network.SRPCommandEvolution;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -16,7 +17,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
@@ -56,7 +56,7 @@ public abstract class IndividualSRPEvoCommand {
             World world, Operation<SRPSaveData> original,
             @Share("playerName") LocalRef<String> playerName
     ){
-        if(!SRPMixinsConfigHandler.playerphases.enabled) return original.call(world);
+        if(!CustomPhaseModes.playerPhases()) return original.call(world);
         String player =  playerName.get();
         if(player == null || player.isEmpty()) return original.call(world);
         EntityPlayer entityPlayer = world.getPlayerEntityByName(player);

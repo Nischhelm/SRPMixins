@@ -1,5 +1,6 @@
 package srpmixins.mixin.phasepointfixes;
 
+import srpmixins.util.customphasemechanics.CustomPhaseModes;
 import com.dhanantry.scapeandrunparasites.util.handlers.SRPEventHandlerBus;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
@@ -7,7 +8,6 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.config.SRPMixinsConfigHandler;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -22,7 +22,7 @@ public abstract class FlatSleepPenalty {
             remap = false
     )
     private boolean srpmixins_flatSleepPenaltyMixin(SRPSaveData data, int id, int in, boolean plus, World world, boolean canChangePhase){
-        if(!SRPMixinsConfigHandler.playerphases.enabled) {
+        if(!CustomPhaseModes.playerPhases()) {
             int dimension = world.provider.getDimension();
             long currTime = world.getTotalWorldTime();
 

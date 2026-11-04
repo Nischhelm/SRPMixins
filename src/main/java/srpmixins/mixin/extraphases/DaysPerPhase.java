@@ -1,5 +1,6 @@
 package srpmixins.mixin.extraphases;
 
+import srpmixins.util.customphasemechanics.CustomPhaseModes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
@@ -51,7 +52,7 @@ public abstract class DaysPerPhase extends WorldSavedData {
         }
         original.setTag("srpmixins_phaseTicks", list);
 
-        if(SRPMixinsConfigHandler.playerphases.enabled && SRPMixinsConfigHandler.playerphases.individualTicks) {
+        if(CustomPhaseModes.playerPhases() && SRPMixinsConfigHandler.playerphases.individualTicks) {
             list = new NBTTagList();
             for(Map.Entry<Integer, Long> entry : srpmixins$lastPhaseChangePlayerTick.entrySet()){
                 NBTTagCompound nbt = new NBTTagCompound();
@@ -151,7 +152,7 @@ public abstract class DaysPerPhase extends WorldSavedData {
     private void srpmixins_resetDays(int id, byte in, boolean override, World worldIn, boolean canChangePhase, CallbackInfoReturnable<Boolean> cir){
         srpmixins$lastPhaseChangeTick.put(id, worldIn.getWorldTime());
 
-        if(SRPMixinsConfigHandler.playerphases.enabled && SRPMixinsConfigHandler.playerphases.individualTicks)
+        if(CustomPhaseModes.playerPhases() && SRPMixinsConfigHandler.playerphases.individualTicks)
             srpmixins$lastPhaseChangePlayerTick.put(id, ((IIsTicking) this).srpmixins$getTick());
     }
 }

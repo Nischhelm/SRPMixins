@@ -1,5 +1,6 @@
 package srpmixins.network;
 
+import srpmixins.util.customphasemechanics.CustomPhaseModes;
 import com.dhanantry.scapeandrunparasites.SRPMain;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
@@ -23,7 +24,7 @@ import java.util.UUID;
 public class PhaseWarningOverhaul {
 
     public static void alertOnePlayer(World worldIn, UUID playerUUID, String message, int warning) {
-        boolean sendToAll = !SRPMixinsConfigHandler.playerphases.enabled || playerUUID == null;
+        boolean sendToAll = !CustomPhaseModes.playerPhases() || playerUUID == null;
 
         if(sendToAll) ParasiteEventEntity.alertAllPlayerDim(worldIn, message, warning);
         else {
@@ -39,7 +40,7 @@ public class PhaseWarningOverhaul {
     }
 
     public static void sendUnlockMessage(World world, UUID playerUUID, String message, int paraId){
-        boolean sendToAll = !SRPMixinsConfigHandler.playerphases.enabled || playerUUID == null;
+        boolean sendToAll = !CustomPhaseModes.playerPhases() || playerUUID == null;
 
         String paraName = SRPMobConfigProvider.paraIdToMobName.get(paraId);
         String customMsg = SRPMixinsConfigHandler.phasepoints.customUnlockMessages.getOrDefault(paraName, message);
