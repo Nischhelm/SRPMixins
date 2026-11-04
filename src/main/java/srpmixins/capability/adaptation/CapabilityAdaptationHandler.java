@@ -24,8 +24,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import srpmixins.SRPMixins;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
-import srpmixins.config.SRPMixinsConfigProvider;
+import srpmixins.config.ConfigHandler;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -104,7 +103,7 @@ public class CapabilityAdaptationHandler {
                             String name = nameCmpnd.getString("resistance" + i);
                             int count = countCmpnd.getInteger("resistance" + i);
 
-                            if(!SRPMixinsConfigHandler.fixes.adaptation.fixNullAdaptation || !name.isEmpty()) {
+                            if(!ConfigHandler.fixes.adaptation.fixNullAdaptation || !name.isEmpty()) {
                                 oldNames.add(name);
                                 oldCounts.add(count);
                             }
@@ -134,14 +133,14 @@ public class CapabilityAdaptationHandler {
             DamageSource source = event.getSource();
             Entity immediateSource = source.getImmediateSource();
 
-            boolean isFireDamage = SRPMixinsConfigProvider.fireMultiDmgTypes.contains(source.damageType) ||
-                    SRPMixinsConfigProvider.fireMultiDmgTypes.contains("isBurning") && player.isBurning();
+            boolean isFireDamage = ConfigHandler.tweaks.adaptation.fireMultiDmgTypes.contains(source.damageType) ||
+                    ConfigHandler.tweaks.adaptation.fireMultiDmgTypes.contains("isBurning") && player.isBurning();
 
             if (isFireDamage) {
-                amount *= (float) SRPMixinsConfigHandler.tweaks.adaptation.fireDamageMultiplier;
+                amount *= (float) ConfigHandler.tweaks.adaptation.fireDamageMultiplier;
 
                 // default SRP behavior
-                if (SRPMixinsConfigHandler.tweaks.adaptation.burningAdaptationEffectiveness <= 0.0) {
+                if (ConfigHandler.tweaks.adaptation.burningAdaptationEffectiveness <= 0.0) {
                     event.setAmount(amount);
                     return;
                 }
@@ -151,7 +150,7 @@ public class CapabilityAdaptationHandler {
 
             String damageTypeName = "";
             byte blackListType = 0;
-            if (immediateSource != null || SRPMixinsConfigHandler.fixes.adaptation.fixNullAdaptation) {
+            if (immediateSource != null || ConfigHandler.fixes.adaptation.fixNullAdaptation) {
                 if (immediateSource instanceof EntityPlayer) damageTypeName = immediateSource.getName();
                 else if (immediateSource instanceof EntityLivingBase) {
                     ResourceLocation loc = EntityList.getKey(immediateSource);
@@ -163,7 +162,7 @@ public class CapabilityAdaptationHandler {
                 }
             }
 
-            damageTypeName = SRPMixinsConfigProvider.adaptationOverrides.getOrDefault(damageTypeName, damageTypeName);
+            damageTypeName = ConfigHandler.tweaks.adaptation.adaptationTypeOverrides.getOrDefault(damageTypeName, damageTypeName);
             if(damageTypeName.equals("NONE")) return;
 
             for (ItemStack stack : player.inventory.armorInventory) {
@@ -189,8 +188,8 @@ public class CapabilityAdaptationHandler {
             }
 
             // Apply reduction effectiveness multiplier when burning
-            if (isFireDamage && SRPMixinsConfigHandler.tweaks.adaptation.burningAdaptationEffectiveness < 1.0)
-                reductionAmount *= (float) SRPMixinsConfigHandler.tweaks.adaptation.burningAdaptationEffectiveness;
+            if (isFireDamage && ConfigHandler.tweaks.adaptation.burningAdaptationEffectiveness < 1.0)
+                reductionAmount *= (float) ConfigHandler.tweaks.adaptation.burningAdaptationEffectiveness;
 
             event.setAmount(Math.max(amount * (1 - reductionAmount), 0.0F));
 

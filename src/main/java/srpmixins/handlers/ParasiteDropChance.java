@@ -12,7 +12,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 public class ParasiteDropChance {
 
@@ -21,7 +21,7 @@ public class ParasiteDropChance {
         EntityLivingBase victim = event.getEntityLiving();
         if(!(victim instanceof EntityParasiteBase)) return;
         int dim = victim.world.provider.getDimension();
-        Float dropChance = SRPMixinsConfigHandler.tweaks.mobs.dropChanceMultipliers.get(dim);
+        Float dropChance = ConfigHandler.tweaks.mobs.dropChanceMultipliers.get(dim);
         if(dropChance == null) return;
 
         for (EntityItem drop : event.getDrops()) {

@@ -33,31 +33,24 @@ public class VariousFixes {
     @Order(2)
     public boolean fixZeroHardness = true;
 
-    @Config.Comment("Will make scent entities unable to push players and other entities.")
-    @Config.Name("Scents NoClip")
-    @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.scentsnoclip.json", defaultValue = true)
-    @Order(3)
-    public boolean scentsDontClip = true;
-
     @Config.Comment("Disables the automatic debug log spam for Scent Entities")
     @Config.Name("Disable Scent Debug")
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.disablescentdebug.json", defaultValue = true)
-    @Order(4)
+    @Order(3)
     public boolean disableScentDebug = true;
 
     @Config.Comment("All crafting ingredient parasite drops stack to 16 except for strange bones. This makes them also stack to 16. Reintroduced after moving it to RLMixins")
     @Config.Name("Make Strange Bones stack to 16")
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.strangebonestacking.json", defaultValue = true)
-    @Order(5)
+    @Order(4)
     public boolean strangeBoneStacking = true;
 
     @Config.Comment("SRP Commands don't have proper autocompletion. This fixes it. Also fixes the /help command for them.")
     @Config.Name("Fix SRP Command Autocompletion")
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.commandfix.json", defaultValue = true)
-    @Order(6)
+    @Order(5)
     public boolean fixCommandOverrides = true;
 }

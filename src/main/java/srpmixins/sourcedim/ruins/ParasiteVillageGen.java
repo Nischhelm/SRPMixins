@@ -1,6 +1,6 @@
 package srpmixins.sourcedim.ruins;
 
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import com.dhanantry.scapeandrunparasites.block.BlockBase;
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteBush;
@@ -34,7 +34,7 @@ public class ParasiteVillageGen extends MapGenVillage {
 
     /** Villages are this many chunks apart on average. Vanilla uses 32. Has to be more than 8. */
     private static int villageDistance() {
-        return Math.max(MIN_SEPARATION + 1, SRPMixinsConfigHandler.tweaks.sourcedim.structures.villageDistance);
+        return Math.max(MIN_SEPARATION + 1, ConfigHandler.tweaks.sourcedim.structures.villageDistance);
     }
     private static final int MIN_SEPARATION = 8;
     /** Own seed, so the villages don't line up with the overworld's. */
@@ -119,7 +119,7 @@ public class ParasiteVillageGen extends MapGenVillage {
                             }
                             if (!isBuildingBlock(state)) continue;
 
-                            double chance = Math.min(DECAY_MAX_CHANCE, SRPMixinsConfigHandler.tweaks.sourcedim.structures.villageDecay + SRPMixinsConfigHandler.tweaks.sourcedim.structures.villageDecayPerHeight * (y - box.minY));
+                            double chance = Math.min(DECAY_MAX_CHANCE, ConfigHandler.tweaks.sourcedim.structures.villageDecay + ConfigHandler.tweaks.sourcedim.structures.villageDecayPerHeight * (y - box.minY));
                             if (rand.nextDouble() < chance) {
                                 world.setBlockState(pos, air, 2);
                             } else if (block == SRPBlocks.ParasiteRubble && state.getValue(BlockParasiteRubble.VARIANT) == BlockParasiteRubble.EnumType.STONE

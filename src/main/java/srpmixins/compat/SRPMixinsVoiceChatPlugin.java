@@ -13,7 +13,7 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.registry.ModPotions;
 
 import java.util.HashMap;
@@ -36,7 +36,7 @@ public class SRPMixinsVoiceChatPlugin implements VoicechatPlugin {
 
     @Override
     public void registerEvents(EventRegistration registration) {
-        if(SRPMixinsConfigHandler.modcompat.enableVoiceChatCompat)
+        if(ConfigHandler.modcompat.voicechat.enableVoiceChatCompat)
             registration.registerEvent(MicrophonePacketEvent.class, this::onMicrophonePacket);
     }
 
@@ -55,16 +55,16 @@ public class SRPMixinsVoiceChatPlugin implements VoicechatPlugin {
         double newVol = 0.9 * oldVol + 0.1 * maxLvl; //rolling avg
         meanVolumes.put(player.getUniqueID(), newVol);
 
-        if(newVol < SRPMixinsConfigHandler.modcompat.voiceChatThreshold) return;
+        if(newVol < ConfigHandler.modcompat.voicechat.voiceChatThreshold) return;
         if(player.world.getTotalWorldTime() % 20 != 0) return;
 
-        for(EntityParasiteBase entity : player.world.getEntitiesWithinAABB(EntityParasiteBase.class, player.getEntityBoundingBox().grow(SRPMixinsConfigHandler.modcompat.voiceChatThreshold))) {
+        for(EntityParasiteBase entity : player.world.getEntitiesWithinAABB(EntityParasiteBase.class, player.getEntityBoundingBox().grow(ConfigHandler.modcompat.voicechat.voiceChatThreshold))) {
             entity.setAttackTarget(player);
             entity.addPotionEffect(new PotionEffect(ModPotions.hunting, 100, 0, false, false));
         }
 
         // TODO: notify player somehow less intrusively if they choose to fight
-        if(SRPMixinsConfigHandler.modcompat.voiceChatNotify)
+        if(ConfigHandler.modcompat.voicechat.voiceChatNotify)
             player.sendStatusMessage(new TextComponentString("They can hear you").setStyle(new Style().setColor(TextFormatting.GOLD)), true);
     }
 }

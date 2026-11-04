@@ -4,7 +4,7 @@ import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerEnderman
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 @Mixin(EntityFerEnderman.class)
 public abstract class FeralEndermanTp {
@@ -15,6 +15,6 @@ public abstract class FeralEndermanTp {
             remap = false
     )
     private double srpmixins_changeSimmermanTPDistance(double constant){
-        return SRPMixinsConfigHandler.tweaks.mobs.endermen.simmermenTpDistance;
+        return ConfigHandler.tweaks.mobs.endermen.simmermenTpDistance;
     }
 }

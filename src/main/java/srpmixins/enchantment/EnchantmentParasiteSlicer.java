@@ -7,7 +7,7 @@ import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.util.text.TextFormatting;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.util.ParasiteCreatureAttribute;
 
 import javax.annotation.Nonnull;
@@ -22,7 +22,7 @@ public class EnchantmentParasiteSlicer extends Enchantment {
 
     @Override
     public int getMaxLevel() {
-        return SRPMixinsConfigHandler.tweaks.enchantments.slicer.maxLvl;
+        return ConfigHandler.tweaks.enchantments.slicer.maxLvl;
     }
 
     @Override
@@ -38,12 +38,12 @@ public class EnchantmentParasiteSlicer extends Enchantment {
     @Override
     public boolean isTreasureEnchantment()
     {
-        return SRPMixinsConfigHandler.tweaks.enchantments.slicer.isTreasure;
+        return ConfigHandler.tweaks.enchantments.slicer.isTreasure;
     }
 
     @Override
     public float calcDamageByCreature(int level, @Nonnull EnumCreatureAttribute creatureType) {
-        return creatureType == ParasiteCreatureAttribute.PARASITE ? SRPMixinsConfigHandler.tweaks.enchantments.slicer.dmg * level : 0;
+        return creatureType == ParasiteCreatureAttribute.PARASITE ? ConfigHandler.tweaks.enchantments.slicer.dmg * level : 0;
     }
 
     @Override
@@ -54,7 +54,7 @@ public class EnchantmentParasiteSlicer extends Enchantment {
 
     @Override
     public boolean canApplyTogether(@Nonnull Enchantment ench) {
-        return (!SRPMixinsConfigHandler.tweaks.enchantments.slicer.incompatible || !(ench instanceof EnchantmentDamage)) && super.canApplyTogether(ench);
+        return (!ConfigHandler.tweaks.enchantments.slicer.incompatible || !(ench instanceof EnchantmentDamage)) && super.canApplyTogether(ench);
     }
 
     public String getPrefix() {

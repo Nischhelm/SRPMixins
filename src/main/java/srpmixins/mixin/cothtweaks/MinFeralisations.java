@@ -10,7 +10,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.config.SRPMixinsConfigProvider;
+import srpmixins.config.ConfigProvider;
 
 @Mixin(SRPSpawning.DimensionHandler.class)
 public abstract class MinFeralisations {
@@ -21,7 +21,7 @@ public abstract class MinFeralisations {
     )
     private static int srpmixins_minFeralisations(EntityCanSpawn instance, Operation<Integer> original, @Local EntityParasiteBase parasite){
         if(parasite instanceof EntityPFeral)
-            return SRPMixinsConfigProvider.minFeralisations.getOrDefault(parasite.getParasiteIDRegister(), original.call(instance));
+            return ConfigProvider.minFeralisations.getOrDefault(parasite.getParasiteIDRegister(), original.call(instance));
         return original.call(instance);
     }
 
@@ -32,7 +32,7 @@ public abstract class MinFeralisations {
     )
     private static int srpmixins_minFeralisations(SRPSaveData instance, int i, Operation<Integer> original, @Local EntityParasiteBase parasite){
         //Overwrites the behavior where for ferals it would check how many assims got created
-        if(parasite instanceof EntityPFeral && SRPMixinsConfigProvider.minFeralisations.containsKey(parasite.getParasiteIDRegister()))
+        if(parasite instanceof EntityPFeral && ConfigProvider.minFeralisations.containsKey(parasite.getParasiteIDRegister()))
             return original.call(instance, parasite.getParasiteIDRegister());
         return original.call(instance, i);
     }

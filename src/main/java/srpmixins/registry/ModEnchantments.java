@@ -6,7 +6,7 @@ import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.enchantment.EnchantmentParasitePiercer;
 import srpmixins.enchantment.EnchantmentParasiteSlicer;
 
@@ -17,7 +17,7 @@ public class ModEnchantments {
 
     @SubscribeEvent
     public static void registerEnchantments(RegistryEvent.Register<Enchantment> event) {
-        if(SRPMixinsConfigHandler.tweaks.enchantments.piercer.enabled) event.getRegistry().register(parasitePiercer);
-        if(SRPMixinsConfigHandler.tweaks.enchantments.slicer.enabled) event.getRegistry().register(parasiteSlicer);
+        if(ConfigHandler.tweaks.enchantments.piercer.enabled) event.getRegistry().register(parasitePiercer);
+        if(ConfigHandler.tweaks.enchantments.slicer.enabled) event.getRegistry().register(parasiteSlicer);
     }
 }

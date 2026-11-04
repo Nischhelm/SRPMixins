@@ -15,8 +15,8 @@ import java.util.stream.Collectors;
 public class SRPConfigProvider {
     private static List<Integer> phaseCooldowns = null;
     public static int getPhaseCooldown(byte phase){
-        if(SRPMixinsConfigHandler.tweaks.phases.morePhases.enableMorePhases)
-            return phase >= 0 && phase <= getMaxPhase() ? SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).delay : 0;
+        if(ConfigHandler.tweaks.phases.morePhases.enableMorePhases)
+            return phase >= 0 && phase <= getMaxPhase() ? ConfigHandler.tweaks.phases.morePhases.get(phase).delay : 0;
 
         if(phaseCooldowns == null){
             phaseCooldowns = Arrays.asList(
@@ -38,8 +38,8 @@ public class SRPConfigProvider {
 
     private static List<Integer> phasePointThresholds = null;
     public static int getPhaseMinPoints(byte phase){
-        if(SRPMixinsConfigHandler.tweaks.phases.morePhases.enableMorePhases)
-            return SRPMixinsConfigHandler.tweaks.phases.morePhases.get(MathHelper.clamp(phase, 0, getMaxPhase())).points;
+        if(ConfigHandler.tweaks.phases.morePhases.enableMorePhases)
+            return ConfigHandler.tweaks.phases.morePhases.get(MathHelper.clamp(phase, 0, getMaxPhase())).points;
 
         if(phasePointThresholds == null) {
             phasePointThresholds = Arrays.asList(
@@ -60,14 +60,14 @@ public class SRPConfigProvider {
     }
 
     public static byte getMaxPhase(){
-        if(SRPMixinsConfigHandler.tweaks.phases.morePhases.enableMorePhases) return SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase;
+        if(ConfigHandler.tweaks.phases.morePhases.enableMorePhases) return ConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase;
         return 10;
     }
 
     private static List<Double> reinforcementChancePerPhase;
     public static double getReinforcementChance(byte phase){
-        if(SRPMixinsConfigHandler.tweaks.phases.morePhases.enableMorePhases)
-            return phase >= 0 && phase <= getMaxPhase() ? SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).reinforcementChance : 0;
+        if(ConfigHandler.tweaks.phases.morePhases.enableMorePhases)
+            return phase >= 0 && phase <= getMaxPhase() ? ConfigHandler.tweaks.phases.morePhases.get(phase).reinforcementChance : 0;
 
         if(reinforcementChancePerPhase == null)
             reinforcementChancePerPhase = Arrays.asList(
@@ -88,8 +88,8 @@ public class SRPConfigProvider {
     }
 
     public static int getScentPoints(int scentLvl){
-        if(SRPMixinsConfigHandler.tweaks.scents.enableMoreScents)
-            return SRPMixinsConfigHandler.tweaks.scents.get(scentLvl).pointsRequired;
+        if(ConfigHandler.tweaks.scents.enableMoreScents)
+            return ConfigHandler.tweaks.scents.get(scentLvl).pointsRequired;
         else {
             switch (scentLvl) {
                 case 1: return SRPConfigSystems.scentLevelPointsOne;
@@ -156,7 +156,7 @@ public class SRPConfigProvider {
     }
 
     public static void postInit(){
-        if(SRPMixinsConfigHandler.fixes.configs.fixConfigListParse) {
+        if(ConfigHandler.fixes.configs.fixConfigListParse) {
             Map<Integer, String[]> orbConfigData = new HashMap<>();
 
             orbConfigData.put(1, SRPConfigMobs.shycoOrbEffects);

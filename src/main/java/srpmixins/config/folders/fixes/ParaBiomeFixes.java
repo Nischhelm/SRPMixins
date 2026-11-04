@@ -5,12 +5,12 @@ import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class ParaBiomeFixes {
     static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.biomespreadlimit.json", () -> !SRPMixinsConfigHandler.fixes.parabiome.biomeSpreadOverhaul && SRPMixinsConfigHandler.fixes.parabiome.fixBiomeSpreadingLimit);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.biomespreadlimit.json", () -> !ConfigHandler.fixes.parabiome.biomeSpreadOverhaul && ConfigHandler.fixes.parabiome.fixBiomeSpreadingLimit);
     }
 
     @Config.Comment("Fully overhauls the parasite biome spread logic to make it more performant. If there are other mods that use mixins with the biome spread system, there will be incompatibilities.\n" +

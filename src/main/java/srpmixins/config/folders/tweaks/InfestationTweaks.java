@@ -5,7 +5,7 @@ import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -16,8 +16,8 @@ public class InfestationTweaks {
     static {
         FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.deterrentlowphasedmg.json"); //ability for empty whitelist doesn't allow disabling
         FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.infestedgrassrarity.json");
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.circularinfestationarea.json", () -> !SRPMixinsConfigHandler.tweaks.infestation.infestationOverhaul && SRPMixinsConfigHandler.tweaks.infestation.infestationAreaIsCircular);
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.stopinfestedbeckondespawn.json", () -> !SRPMixinsConfigHandler.tweaks.infestation.infestationOverhaul && SRPMixinsConfigHandler.tweaks.infestation.stopRemainBeckonDespawn);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.circularinfestationarea.json", () -> !ConfigHandler.tweaks.infestation.infestationOverhaul && ConfigHandler.tweaks.infestation.infestationAreaIsCircular);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.stopinfestedbeckondespawn.json", () -> !ConfigHandler.tweaks.infestation.infestationOverhaul && ConfigHandler.tweaks.infestation.stopRemainBeckonDespawn);
     }
 
     @Config.Comment({

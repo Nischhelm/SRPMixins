@@ -5,7 +5,7 @@ import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -14,10 +14,10 @@ import java.util.List;
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class PhasePointsConfig {
     static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.minmaxphasedays.json", () -> !SRPMixinsConfigHandler.tweaks.phases.points.minMaxDaysPerPhase.isEmpty());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.adapteddespawnlock.json", () -> SRPMixinsConfigHandler.tweaks.phases.points.adaptedDespawnPenaltyPhase > -1);
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.infestationpenalty.json", () -> !SRPMixinsConfigHandler.tweaks.infestation.infestationOverhaul && SRPMixinsConfigHandler.tweaks.phases.points.infestationPenaltyPhase > -1);
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.biomespreadpenalty.json", () -> !SRPMixinsConfigHandler.fixes.parabiome.biomeSpreadOverhaul && SRPMixinsConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase > -1);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.minmaxphasedays.json", () -> !ConfigHandler.tweaks.phases.points.minMaxDaysPerPhase.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.adapteddespawnlock.json", () -> ConfigHandler.tweaks.phases.points.adaptedDespawnPenaltyPhase > -1);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.infestationpenalty.json", () -> !ConfigHandler.tweaks.infestation.infestationOverhaul && ConfigHandler.tweaks.phases.points.infestationPenaltyPhase > -1);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.biomespreadpenalty.json", () -> !ConfigHandler.fixes.parabiome.biomeSpreadOverhaul && ConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase > -1);
     }
 
     @Config.Comment("Bloody Clock also displays progress to next phase in percent")

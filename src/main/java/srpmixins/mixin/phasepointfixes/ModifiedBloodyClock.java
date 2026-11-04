@@ -15,7 +15,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.config.SRPConfigProvider;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import static java.lang.Math.min;
 import static java.lang.Math.round;
@@ -49,7 +49,7 @@ public abstract class ModifiedBloodyClock {
 
         int cooldown = saveData.getCooldown(worldIn, dimension);
 
-        if (SRPMixinsConfigHandler.tweaks.phases.points.bloodyClockShowsCooldown && cooldown > 0) {
+        if (ConfigHandler.tweaks.phases.points.bloodyClockShowsCooldown && cooldown > 0) {
             int hours = cooldown / 3600;    cooldown -= 3600 * hours;
             int minutes = (cooldown) / 60;  cooldown -= 60 * minutes;
             int seconds = cooldown;

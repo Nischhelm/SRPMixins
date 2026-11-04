@@ -4,7 +4,7 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 @Mixin(SRPConfigSystems.class)
 public abstract class SRPConfigSystemsMixin {
@@ -14,7 +14,7 @@ public abstract class SRPConfigSystemsMixin {
             remap = false
     )
     private static int srpmixins_increaseMaxPhase(int constant){
-        return SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase + 1;
+        return ConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase + 1;
     }
 
     @ModifyConstant(
@@ -23,6 +23,6 @@ public abstract class SRPConfigSystemsMixin {
             remap = false
     )
     private static int srpmixins_increaseMaxPhase_fromOld8(int constant){
-        return SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase + 1;
+        return ConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase + 1;
     }
 }

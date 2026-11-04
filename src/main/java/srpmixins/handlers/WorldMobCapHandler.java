@@ -21,7 +21,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import srpmixins.compat.CompatUtil;
 import srpmixins.compat.SRPExtraCompat;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.event.WorldMobCapEvent;
 import srpmixins.rules.ruleset.MobCapRuleSet;
 import srpmixins.util.ParasiteCreatureType;
@@ -98,9 +98,9 @@ public class WorldMobCapHandler {
 
         int dimId = event.world.provider.getDimension();
 
-        if (SRPMixinsConfigHandler.tweaks.spawning.mobCaps.nexusCap >= 0)
+        if (ConfigHandler.tweaks.spawning.mobCaps.nexusCap >= 0)
             nexusCount.put(dimId, event.world.countEntities(EntityPStationaryArchitect.class));
-        if (SRPMixinsConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap >= 0)
+        if (ConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap >= 0)
             waterCount.put(dimId,
                     event.world.countEntities(EntityInfSquid.class) +
                     event.world.countEntities(EntityLum.class) +
@@ -109,7 +109,7 @@ public class WorldMobCapHandler {
         gnatCount.put(dimId, event.world.countEntities(EntityAta.class));
         scentCount.put(dimId, event.world.countEntities(EntityParasiticScent.class));
 
-        if(SRPMixinsConfigHandler.tweaks.spawning.mobCaps.endSimmermenCap > 0 && dimId == 1)
+        if(ConfigHandler.tweaks.spawning.mobCaps.endSimmermenCap > 0 && dimId == 1)
             end_simmermanCount = event.world.countEntities(EntityInfEnderman.class) + event.world.countEntities(EntityInfEndermanHead.class) + event.world.countEntities(EntityFerEnderman.class);
     }
 
@@ -123,9 +123,9 @@ public class WorldMobCapHandler {
         EntityParasiteBase parasite = (EntityParasiteBase) event.getEntity();
         int dimId = event.getWorld().provider.getDimension();
 
-        if (SRPMixinsConfigHandler.tweaks.spawning.mobCaps.nexusCap >= 0 && parasite instanceof EntityPStationaryArchitect)
+        if (ConfigHandler.tweaks.spawning.mobCaps.nexusCap >= 0 && parasite instanceof EntityPStationaryArchitect)
             nexusCount.put(dimId, nexusCount.getOrDefault(dimId, 0));
-        else if (SRPMixinsConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap >= 0 && (parasite instanceof EntityInfSquid || parasite instanceof EntityLum || (CompatUtil.srpextra.isLoaded() && SRPExtraCompat.isWaterParasite(parasite))))
+        else if (ConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap >= 0 && (parasite instanceof EntityInfSquid || parasite instanceof EntityLum || (CompatUtil.srpextra.isLoaded() && SRPExtraCompat.isWaterParasite(parasite))))
             waterCount.put(dimId, waterCount.getOrDefault(dimId, 0));
         else if(parasite instanceof EntityAta)
             gnatCount.put(dimId, gnatCount.getOrDefault(dimId, 0));

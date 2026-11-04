@@ -14,20 +14,20 @@ import net.minecraftforge.fml.common.eventhandler.Event;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 @Mixin(SRPEventHandlerBus.class)
 public abstract class SRPEventHandlerBusMixin {
     @WrapMethod(method = "getSleepPointP", remap = false)
     private int srpmixins_getSleepPointP(byte phase, Operation<Integer> original){
-        if(phase < 0 || phase > SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase) return 0;
-        return SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).sleepPenalty;
+        if(phase < 0 || phase > ConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase) return 0;
+        return ConfigHandler.tweaks.phases.morePhases.get(phase).sleepPenalty;
     }
 
     @WrapMethod(method = "setCOTH", remap = false)
     private void srpmixins_setCOTH(EntityLivingBase target, byte phase, Operation<Void> original) {
-        if(phase >= 0 && phase <= SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase)
-            if (!target.isChild() && target.getRNG().nextFloat() < SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).cothSpawnChance)
+        if(phase >= 0 && phase <= ConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase)
+            if (!target.isChild() && target.getRNG().nextFloat() < ConfigHandler.tweaks.phases.morePhases.get(phase).cothSpawnChance)
                 target.addPotionEffect(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
     }
 
@@ -37,8 +37,8 @@ public abstract class SRPEventHandlerBusMixin {
             remap = false
     )
     private byte srpmixins_cropGrow(byte phase, @Local(argsOnly = true) BlockEvent.CropGrowEvent.Pre event, @Cancellable CallbackInfo ci){
-        if(phase >= 0 && phase <= SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase)
-            if (event.getWorld().rand.nextFloat() < SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).cropGrowStunned)
+        if(phase >= 0 && phase <= ConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase)
+            if (event.getWorld().rand.nextFloat() < ConfigHandler.tweaks.phases.morePhases.get(phase).cropGrowStunned)
                 event.setResult(Event.Result.DENY);
         ci.cancel();
         return phase;

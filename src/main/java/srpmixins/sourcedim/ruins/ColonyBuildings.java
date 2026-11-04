@@ -1,6 +1,6 @@
 package srpmixins.sourcedim.ruins;
 
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import com.dhanantry.scapeandrunparasites.block.BlockBase;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteColonyB1;
@@ -52,7 +52,7 @@ public class ColonyBuildings {
      * @param surfaceMinY lowest y that counts as surface
      */
     public static void generate(World world, Random rand, BlockPos chunkCorner, int surfaceMinY, double chanceMultiplier) {
-        if (rand.nextDouble() >= SRPMixinsConfigHandler.tweaks.sourcedim.structures.colonyBuildingChance * chanceMultiplier) return;
+        if (rand.nextDouble() >= ConfigHandler.tweaks.sourcedim.structures.colonyBuildingChance * chanceMultiplier) return;
         boolean small = rand.nextDouble() < SMALL_CHANCE;
         int pillar = small ? SMALL_PILLAR : BIG_PILLAR;
         boolean cavern = rand.nextDouble() < CAVERN_CHANCE;

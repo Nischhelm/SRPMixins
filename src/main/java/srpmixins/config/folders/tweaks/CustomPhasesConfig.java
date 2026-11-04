@@ -5,15 +5,15 @@ import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import java.util.LinkedHashMap;
 
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class CustomPhasesConfig {
     static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.customphasesnoinfestationoverhaul.json", () -> !SRPMixinsConfigHandler.tweaks.infestation.infestationOverhaul && SRPMixinsConfigHandler.tweaks.phases.custom.isEnabled());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.customphasesnobiomespreadoverhaul.json", () -> !SRPMixinsConfigHandler.fixes.parabiome.biomeSpreadOverhaul && SRPMixinsConfigHandler.tweaks.phases.custom.isEnabled());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.customphasesnoinfestationoverhaul.json", () -> !ConfigHandler.tweaks.infestation.infestationOverhaul && ConfigHandler.tweaks.phases.custom.isEnabled());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.customphasesnobiomespreadoverhaul.json", () -> !ConfigHandler.fixes.parabiome.biomeSpreadOverhaul && ConfigHandler.tweaks.phases.custom.isEnabled());
     }
 
     @Config.Comment({

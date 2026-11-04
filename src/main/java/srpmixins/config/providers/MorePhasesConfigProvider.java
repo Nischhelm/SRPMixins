@@ -3,7 +3,7 @@ package srpmixins.config.providers;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import meldexun.betterconfig.api.BetterConfigManager;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.MorePhasesConfig;
 
 import java.util.ArrayList;
@@ -76,8 +76,8 @@ public class MorePhasesConfigProvider {
             }
         }
 
-        SRPMixinsConfigHandler.tweaks.phases.morePhases.phases = phases;
-        SRPMixinsConfigHandler.tweaks.phases.morePhases.phaseSpawnList = spawnList;
+        ConfigHandler.tweaks.phases.morePhases.phases = phases;
+        ConfigHandler.tweaks.phases.morePhases.phaseSpawnList = spawnList;
         BetterConfigManager.sync(Tags.MODID);
     }
 

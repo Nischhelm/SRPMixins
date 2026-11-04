@@ -30,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import javax.annotation.Nonnull;
 import java.util.HashSet;
@@ -66,7 +66,7 @@ public abstract class BiomePurifierTweak extends Block {
         Set<EntityPStationaryArchitect> nexus = new HashSet<>();
 
         ChunkPos cPos = new ChunkPos(pos);
-        int chunkRange = SRPMixinsConfigHandler.tweaks.biomePurifier.biomePurifPotionRange;
+        int chunkRange = ConfigHandler.tweaks.biomePurifier.biomePurifPotionRange;
 
         for (int dx = -chunkRange; dx <= chunkRange; dx++)
             for (int dz = -chunkRange; dz <= chunkRange; dz++){
@@ -82,18 +82,18 @@ public abstract class BiomePurifierTweak extends Block {
             }
 
         for (EntityParasiteBase mob : parasites)
-            mob.addPotionEffect(new PotionEffect(SRPPotions.RAGE_E, SRPMixinsConfigHandler.tweaks.biomePurifier.biomePurifRageDuration, 1, false, false));
+            mob.addPotionEffect(new PotionEffect(SRPPotions.RAGE_E, ConfigHandler.tweaks.biomePurifier.biomePurifRageDuration, 1, false, false));
 
-        if (SRPMixinsConfigHandler.tweaks.biomePurifier.biomePurifApplyGlowingToAll)
+        if (ConfigHandler.tweaks.biomePurifier.biomePurifApplyGlowingToAll)
             for (EntityPStationaryArchitect mob : nexus)
-                mob.addPotionEffect(new PotionEffect(MobEffects.GLOWING, SRPMixinsConfigHandler.tweaks.biomePurifier.biomePurifGlowingDuration, 0, false, false));
+                mob.addPotionEffect(new PotionEffect(MobEffects.GLOWING, ConfigHandler.tweaks.biomePurifier.biomePurifGlowingDuration, 0, false, false));
         else
-            nexus.stream().findFirst().ifPresent(nex -> nex.addPotionEffect(new PotionEffect(MobEffects.GLOWING, SRPMixinsConfigHandler.tweaks.biomePurifier.biomePurifGlowingDuration, 0, false, false)));
+            nexus.stream().findFirst().ifPresent(nex -> nex.addPotionEffect(new PotionEffect(MobEffects.GLOWING, ConfigHandler.tweaks.biomePurifier.biomePurifGlowingDuration, 0, false, false)));
     }
 
     @Override
     public void onBlockPlacedBy(@Nonnull World worldIn, BlockPos startPos, @Nonnull IBlockState state, @Nonnull EntityLivingBase placer, @Nonnull ItemStack stack) {
-        int purifyRange = SRPMixinsConfigHandler.tweaks.biomePurifier.biomePurifReversionRange;
+        int purifyRange = ConfigHandler.tweaks.biomePurifier.biomePurifReversionRange;
 
         for (BlockPos.MutableBlockPos pos : BlockPos.getAllInBoxMutable(startPos.add(-purifyRange, -purifyRange*2, -purifyRange), startPos.add(purifyRange, purifyRange*2, purifyRange))) {
             IBlockState iblockstate = worldIn.getBlockState(pos);

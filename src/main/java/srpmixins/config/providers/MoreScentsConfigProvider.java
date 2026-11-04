@@ -5,7 +5,7 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import meldexun.betterconfig.api.BetterConfigManager;
 import net.minecraft.util.WeightedRandom;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.MoreScentsConfig;
 
 import java.util.*;
@@ -56,9 +56,9 @@ public final class MoreScentsConfigProvider {
         for(int i = 0; i < pointsRequired.length; i++)
             levels.add(new MoreScentsConfig.ScentLevelSettings(pointsRequired[i], waveMin[i], waveMax[i], mobMin[i], mobMax[i]));
 
-        SRPMixinsConfigHandler.tweaks.scents.levels = levels;
-        SRPMixinsConfigHandler.tweaks.scents.waveSpawnList = waveSpawnList;
-        SRPMixinsConfigHandler.tweaks.scents.deathValues = sortedDeathValues;
+        ConfigHandler.tweaks.scents.levels = levels;
+        ConfigHandler.tweaks.scents.waveSpawnList = waveSpawnList;
+        ConfigHandler.tweaks.scents.deathValues = sortedDeathValues;
         BetterConfigManager.sync(Tags.MODID);
     }
 
@@ -69,7 +69,7 @@ public final class MoreScentsConfigProvider {
 
     private static final Map<Integer, List<SpawnEntryItem>> spawnLists = new HashMap<>();
     private static void initSpawnLists(){
-        for(MoreScentsConfig.WaveSpawnEntry spawnEntry : SRPMixinsConfigHandler.tweaks.scents.waveSpawnList) {
+        for(MoreScentsConfig.WaveSpawnEntry spawnEntry : ConfigHandler.tweaks.scents.waveSpawnList) {
             String mobid = spawnEntry.mob.trim();
             if(!mobid.contains(":")) mobid = "srparasites:" + mobid;
 
@@ -83,7 +83,7 @@ public final class MoreScentsConfigProvider {
 
     public static final Map<String, Integer> deathValues = new HashMap<>();
     public static void initDeathValues(){
-        SRPMixinsConfigHandler.tweaks.scents.deathValues.forEach((mobOrGroup, value) -> {
+        ConfigHandler.tweaks.scents.deathValues.forEach((mobOrGroup, value) -> {
             String mobOrGroupId = mobOrGroup.trim();
             if(!SRPMobConfigProvider.mobGroupToParaIdMap.containsKey(mobOrGroupId) && !mobOrGroupId.contains(":"))
                 mobOrGroupId = "srparasites:" + mobOrGroupId;

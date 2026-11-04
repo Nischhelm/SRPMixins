@@ -5,15 +5,15 @@ import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import java.util.LinkedHashMap;
 
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class CothTweaks {
     static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.minferalisations.json", () -> !SRPMixinsConfigHandler.tweaks.coth.minFeralisations.isEmpty());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.simbigspiderassimfix.json", () -> SRPMixinsConfigHandler.tweaks.coth.assimBigSpiderMinAssimilations > -1);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.minferalisations.json", () -> !ConfigHandler.tweaks.coth.minFeralisations.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.simbigspiderassimfix.json", () -> ConfigHandler.tweaks.coth.assimBigSpiderMinAssimilations > -1);
     }
 
     @Config.Comment({

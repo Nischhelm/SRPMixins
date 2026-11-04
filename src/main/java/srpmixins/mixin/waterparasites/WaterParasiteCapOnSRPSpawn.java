@@ -10,7 +10,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.common.eventhandler.Event;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 @Mixin(SRPWorldEntitySpawner.class)
 public abstract class WaterParasiteCapOnSRPSpawn {
@@ -23,7 +23,7 @@ public abstract class WaterParasiteCapOnSRPSpawn {
     private static Event.Result srpmixins_waterParasiteCap(EntityLiving entity, World world, float x, float y, float z, boolean isSpawner, Operation<Event.Result> original) {
         if(entity instanceof EntityInfSquid || entity instanceof EntityLum) {
             int waterCounter = (int) world.loadedEntityList.stream().filter(v -> v instanceof EntityInfSquid || v instanceof EntityLum).count();
-            if (waterCounter > SRPMixinsConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap) return Event.Result.DENY;
+            if (waterCounter > ConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap) return Event.Result.DENY;
         }
 
         return original.call(entity, world, x, y, z, isSpawner);

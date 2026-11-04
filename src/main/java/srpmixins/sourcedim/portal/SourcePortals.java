@@ -1,6 +1,6 @@
 package srpmixins.sourcedim.portal;
 
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteTrunk;
 import com.dhanantry.scapeandrunparasites.init.SRPBiomes;
@@ -159,7 +159,7 @@ public class SourcePortals {
     public static void onEntityInPortal(World world, Entity entity) {
         if (world.isRemote || !(entity instanceof EntityLivingBase)) return;
         if (entity.isRiding() || entity.isBeingRidden() || !entity.isNonBoss()) return;
-        if (!(entity instanceof EntityPlayer) && !SRPMixinsConfigHandler.tweaks.sourcedim.portals.mobsCanUsePortals) return;
+        if (!(entity instanceof EntityPlayer) && !ConfigHandler.tweaks.sourcedim.portals.mobsCanUsePortals) return;
 
         if (entity.timeUntilPortal > 0) {
             entity.timeUntilPortal = entity.getPortalCooldown();

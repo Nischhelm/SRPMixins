@@ -12,7 +12,7 @@ import net.minecraftforge.common.crafting.IShapedRecipe;
 import net.minecraftforge.registries.IForgeRegistryEntry;
 import srpmixins.capability.adaptation.CapabilityAdaptationHandler;
 import srpmixins.capability.adaptation.ICapabilityAdaptation;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import javax.annotation.Nonnull;
 
@@ -26,12 +26,12 @@ public class RemoveAdaptationRecipe extends IForgeRegistryEntry.Impl<IRecipe> im
         if(armor.getArmorMaterial() != SRPItems.ARMOR_LIVING && armor.getArmorMaterial() != SRPItems.ARMOR_SENTIENT) return false;
         for(int i : new int[]{0,2,6,8}) {
             ItemStack stack = inv.getStackInSlot(i);
-            if(stack.isEmpty() && SRPMixinsConfigHandler.tweaks.adaptation.adaptationResetItemTwo.isEmpty()) continue;
-            if(!matchesConfigItem(stack, SRPMixinsConfigHandler.tweaks.adaptation.adaptationResetItemTwo)) return false;
+            if(stack.isEmpty() && ConfigHandler.tweaks.adaptation.adaptationResetItemTwo.isEmpty()) continue;
+            if(!matchesConfigItem(stack, ConfigHandler.tweaks.adaptation.adaptationResetItemTwo)) return false;
         }
         for(int i : new int[]{1,3,5,7}) {
             ItemStack stack = inv.getStackInSlot(i);
-            if(!matchesConfigItem(stack, SRPMixinsConfigHandler.tweaks.adaptation.adaptationResetItem)) return false;
+            if(!matchesConfigItem(stack, ConfigHandler.tweaks.adaptation.adaptationResetItem)) return false;
         }
 
         outputStack = inv.getStackInSlot(4).copy();

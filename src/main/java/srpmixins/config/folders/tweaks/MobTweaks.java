@@ -5,7 +5,7 @@ import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -15,7 +15,7 @@ import java.util.List;
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class MobTweaks {
     static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.stackcollidingviralslower.json", () -> SRPMixinsConfigHandler.tweaks.mobs.viralStackSpeedOnTouch > -1);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.stackcollidingviralslower.json", () -> ConfigHandler.tweaks.mobs.viralStackSpeedOnTouch > -1);
     }
 
     @Config.Comment("Same thing as the other rules, just using basically all of the possible conditions and more\n" +

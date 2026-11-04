@@ -20,7 +20,7 @@ import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.mixin.sourcedim.SRPWorldDataAccessor;
 import srpmixins.sourcedim.SRPWorldProvider;
 import srpmixins.sourcedim.SourceWorldUtil;
@@ -62,7 +62,7 @@ public class SourceRoots {
 
     public static boolean isRootDimension(int dimension) {
         if (dimension == SRPWorldProvider.DIMENSION_ID) return false;
-        for (int dim : SRPMixinsConfigHandler.tweaks.sourcedim.roots.rootDimensions) if (dim == dimension) return true;
+        for (int dim : ConfigHandler.tweaks.sourcedim.roots.rootDimensions) if (dim == dimension) return true;
         return false;
     }
 
@@ -155,7 +155,7 @@ public class SourceRoots {
         BlockPos core = root.corePos;
         if (!world.isAreaLoaded(core, NODE_BALL_LOADED_RADIUS)) return;
         if (!isCore(world.getBlockState(core).getBlock())) return;
-        int[] distance = SourceWorldUtil.configRange(SRPMixinsConfigHandler.tweaks.sourcedim.roots.portalBallDistance, 0, 14, 8);
+        int[] distance = SourceWorldUtil.configRange(ConfigHandler.tweaks.sourcedim.roots.portalBallDistance, 0, 14, 8);
         root.nodePortalPos = SourcePortals.growPortalBallNear(world, core.getX(), core.getY(), core.getZ(), distance[0], distance[1]);
         //Marked done even if no ball fit, so it doesn't try (and carve) again every few seconds
         root.converted = true;
@@ -216,7 +216,7 @@ public class SourceRoots {
      * appears, and plays SRP's warning sound reversed and fading out for each of them.
      */
     private static void announceDeath(World nodeWorld, boolean colony) {
-        String message = colony ? SRPMixinsConfigHandler.tweaks.sourcedim.roots.colonyDeathMessage : SRPMixinsConfigHandler.tweaks.sourcedim.roots.nodeDeathMessage;
+        String message = colony ? ConfigHandler.tweaks.sourcedim.roots.colonyDeathMessage : ConfigHandler.tweaks.sourcedim.roots.nodeDeathMessage;
         SoundEvent sound = colony ? ModSounds.COLONY_DEATH : ModSounds.NODE_DEATH;
         List<EntityPlayer> players = new ArrayList<>(nodeWorld.playerEntities);
         World source = DimensionManager.getWorld(SRPWorldProvider.DIMENSION_ID);

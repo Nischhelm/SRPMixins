@@ -33,7 +33,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import srpmixins.compat.CompatUtil;
 import srpmixins.compat.CotesiaCompat;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.event.BlockInfestationEvent;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataCombined;
@@ -68,7 +68,7 @@ public abstract class InfestationOverhaul {
 
         int range = SRPConfigMobs.venkrolsiiiRange - 1;
         int rangeY = SRPConfigMobs.venkrolsiiiRangeY;
-        if(SRPMixinsConfigHandler.fixes.infestation.fixInfestedBlockLimit) {
+        if(ConfigHandler.fixes.infestation.fixInfestedBlockLimit) {
             switch (beckonStage) {
                 case 1:
                     range = SRPConfigMobs.venkrolRange - 1;
@@ -100,7 +100,7 @@ public abstract class InfestationOverhaul {
 
                     if (mob.getStageV() >= beckonStage && !anyBeckonInDarkness) {
                         BlockPos venPosUp = mob.getPosition().up();
-                        if(SRPMixinsConfigHandler.tweaks.infestation.infestationAreaIsCircular) distSqToNearestBeckon = Math.min(distSqToNearestBeckon, startPos.distanceSq(mob.getPosition()));
+                        if(ConfigHandler.tweaks.infestation.infestationAreaIsCircular) distSqToNearestBeckon = Math.min(distSqToNearestBeckon, startPos.distanceSq(mob.getPosition()));
                         if (
                             worldIn.getLightBrightness(venPosUp) < (float) SRPConfigSystems.rsBlockLight / 15.0F &&
                             worldIn.getLightFor(EnumSkyBlock.BLOCK, venPosUp) < SRPConfigSystems.rsBlockLight
@@ -109,7 +109,7 @@ public abstract class InfestationOverhaul {
                     }
                 }
 
-                if (!anyBeckonInDarkness || SRPMixinsConfigHandler.tweaks.infestation.infestationAreaIsCircular && distSqToNearestBeckon > range * range) return;
+                if (!anyBeckonInDarkness || ConfigHandler.tweaks.infestation.infestationAreaIsCircular && distSqToNearestBeckon > range * range) return;
             }
         }
 
@@ -170,7 +170,7 @@ public abstract class InfestationOverhaul {
                 SRPSaveData data = SRPSaveDataInterface.get(worldIn, null, startPos, EnumSRPSaveDataMethod.ADD_POINTS);
 
                 int dimId = worldIn.provider.getDimension();
-                int lock = SRPMixinsConfigHandler.tweaks.phases.points.infestationPenaltyPhase;
+                int lock = ConfigHandler.tweaks.phases.points.infestationPenaltyPhase;
                 if(lock >= 0 && SRPSaveDataCombined.playerSide(data).getEvolutionPhase(dimId) < lock) return;
 
                 int pointsToAdd = SRPConfigSystems.valueBlock * convertedCount;
@@ -237,7 +237,7 @@ public abstract class InfestationOverhaul {
         EntityVenkrol newBeckon = new EntityVenkrol(worldIn);
         newBeckon.setLocationAndAngles(startPos.getX(), startPos.getY() + 1, startPos.getZ(), 0.0F, 0.0F);
         worldIn.spawnEntity(newBeckon);
-        newBeckon.cannotDespawn(!SRPMixinsConfigHandler.tweaks.infestation.stopRemainBeckonDespawn);
+        newBeckon.cannotDespawn(!ConfigHandler.tweaks.infestation.stopRemainBeckonDespawn);
         if(CompatUtil.cotesia.isLoaded()) CotesiaCompat.handleSpawnedBeckon(worldIn, true, newBeckon);
     }
 

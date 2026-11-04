@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.compat.CompatUtil;
 import srpmixins.compat.SRPExtraCompat;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.handlers.WorldMobCapHandler;
 
 @Mixin(ParasiteEventEntity.class)
@@ -21,11 +21,11 @@ public abstract class WaterParasiteCapOnConversion {
     )
     private static boolean srpmixins_infSquidCap(World world, Entity entity){
         if(srpmixins$isWaterPara(entity)) {
-            if(SRPMixinsConfigHandler.fixes.spawning.fixSpawningEntirely)
-                return WorldMobCapHandler.waterCount.get(world.provider.getDimension()) < SRPMixinsConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap * 1.5;
+            if(ConfigHandler.fixes.spawning.fixSpawningEntirely)
+                return WorldMobCapHandler.waterCount.get(world.provider.getDimension()) < ConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap * 1.5;
             else {
                 int infSquidCount = (int) world.loadedEntityList.stream().filter(e -> e instanceof EntityInfSquid).count();
-                return infSquidCount < SRPMixinsConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap;
+                return infSquidCount < ConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap;
             }
         }
         return true;

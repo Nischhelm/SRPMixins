@@ -9,10 +9,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import srpmixins.config.SRPMixinsConfigHandler;
-import srpmixins.config.SRPMixinsConfigProvider;
+import srpmixins.config.ConfigHandler;
 
-import java.util.Set;
+import java.util.List;
 
 @Mixin(SRPWorldEntitySpawner.class)
 public abstract class SpawningBlacklistByBiome {
@@ -25,10 +24,10 @@ public abstract class SpawningBlacklistByBiome {
     )
     private static void srpmixins_blacklistBiomesAndDimensions(WorldServer worldServerIn, BlockPos pos, CallbackInfoReturnable<Biome.SpawnListEntry> cir){
         int dim = worldServerIn.provider.getDimension();
-        Set<String> biomeBlacklist = SRPMixinsConfigProvider.biomeSpawningBlacklists.get(dim);
+        List<String> biomeBlacklist = ConfigHandler.tweaks.spawning.biomeBlacklist.get(dim);
         if(biomeBlacklist == null) return;
         if(biomeBlacklist.isEmpty()) {
-            if(!SRPMixinsConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist)
+            if(!ConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist)
                 cir.setReturnValue(null);
             return;
         }
@@ -40,7 +39,7 @@ public abstract class SpawningBlacklistByBiome {
         boolean isInList = biomeBlacklist.contains(currBiome) ||
                 biomeBlacklist.contains(currBiomeMod);
 
-        if(isInList != SRPMixinsConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist)
+        if(isInList != ConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist)
             cir.setReturnValue(null);
     }
 }

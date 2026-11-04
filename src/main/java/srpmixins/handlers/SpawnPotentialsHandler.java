@@ -21,8 +21,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import srpmixins.compat.CompatUtil;
 import srpmixins.compat.SRPExtraCompat;
 import srpmixins.config.SRPConfigProvider;
-import srpmixins.config.SRPMixinsConfigHandler;
-import srpmixins.config.SRPMixinsConfigProvider;
+import srpmixins.config.ConfigHandler;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.util.ParasiteCreatureType;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
@@ -94,7 +93,7 @@ public class SpawnPotentialsHandler {
             if(isInList != SRPConfig.blackListedDimensionsWhite) return;
         }
 
-        Set<String> biomeBlacklist = SRPMixinsConfigProvider.biomeSpawningBlacklists.get(currDim);
+        List<String> biomeBlacklist = ConfigHandler.tweaks.spawning.biomeBlacklist.get(currDim);
         if(biomeBlacklist != null && isDimensionBlacklisted(biomeBlacklist)) return;
 
         Biome biome = world.getBiome(event.getPos());
@@ -141,12 +140,12 @@ public class SpawnPotentialsHandler {
 
     private static boolean isSubCapLocked(Class<? extends EntityLiving> entityClass, int dimId) {
         if(entityClass == EntityLum.class || entityClass == EntityInfSquid.class || CompatUtil.srpextra.isLoaded() && SRPExtraCompat.isWaterParasite(entityClass)){
-            if(SRPMixinsConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap < 0) return false;
-            return WorldMobCapHandler.waterCount.getOrDefault(dimId, 0) >= SRPMixinsConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap * playerCount;
+            if(ConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap < 0) return false;
+            return WorldMobCapHandler.waterCount.getOrDefault(dimId, 0) >= ConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap * playerCount;
         }
         else if(EntityPStationaryArchitect.class.isAssignableFrom(entityClass)){
-            if(SRPMixinsConfigHandler.tweaks.spawning.mobCaps.nexusCap < 0) return false;
-            return WorldMobCapHandler.nexusCount.getOrDefault(dimId,0) >= SRPMixinsConfigHandler.tweaks.spawning.mobCaps.nexusCap * playerCount;
+            if(ConfigHandler.tweaks.spawning.mobCaps.nexusCap < 0) return false;
+            return WorldMobCapHandler.nexusCount.getOrDefault(dimId,0) >= ConfigHandler.tweaks.spawning.mobCaps.nexusCap * playerCount;
         }
         else if(entityClass == EntityAta.class)
             return WorldMobCapHandler.gnatCount.getOrDefault(dimId, 0) >= SRPConfig.worldGnatCap * playerCount;
@@ -160,7 +159,7 @@ public class SpawnPotentialsHandler {
         if(paraIdToCheck == 90 && !SRPConfigWorld.coloniesActivated) return false;
 
         //ColonyLockFix: don't check for colony points if colonies are not enabled
-        if(SRPMixinsConfigHandler.fixes.spawning.fixColonyLock && !SRPConfigWorld.coloniesActivated) return false;
+        if(ConfigHandler.fixes.spawning.fixColonyLock && !SRPConfigWorld.coloniesActivated) return false;
 
         //This already includes the ColonyLockFix_ParaBiome
         if (isParaBiome && !SRPConfigWorld.preeValuesBiome) return false; //No colony lock in parasite biomes if srp config "Colony Parasite Values Biome" is on false
@@ -172,13 +171,13 @@ public class SpawnPotentialsHandler {
         return currColoPoints < minColoPointsRequired;
     }
 
-    private static boolean isDimensionBlacklisted(Set<String> biomeBlacklist){
+    private static boolean isDimensionBlacklisted(List<String> biomeBlacklist){
         if(biomeBlacklist.isEmpty()) //early return to not do string manipulation if whole dimension is disabled
-            return !SRPMixinsConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist;
+            return !ConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist;
         else return false;
     }
 
-    private static boolean isBiomeBlacklisted(Set<String> biomeBlacklist, Biome biome){
+    private static boolean isBiomeBlacklisted(List<String> biomeBlacklist, Biome biome){
         if(biomeBlacklist.isEmpty()) return false; //if its empty it gets handled by isDimensionBlacklisted
         ResourceLocation biomeLoc = biome.getRegistryName();
         if(biomeLoc == null) return false;
@@ -186,7 +185,7 @@ public class SpawnPotentialsHandler {
         String biomeModId = biomeLoc.getNamespace();
         boolean isInList = biomeBlacklist.contains(biomeId) || biomeBlacklist.contains(biomeModId);
 
-        return isInList != SRPMixinsConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist;
+        return isInList != ConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist;
     }
 
     public static class BiomeSpawnListEntryWrapper {

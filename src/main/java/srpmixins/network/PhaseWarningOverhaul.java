@@ -16,7 +16,7 @@ import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.config.providers.SRPMobConfigProvider;
 
 import java.util.UUID;
@@ -43,7 +43,7 @@ public class PhaseWarningOverhaul {
         boolean sendToAll = !CustomPhaseModes.playerPhases() || playerUUID == null;
 
         String paraName = SRPMobConfigProvider.paraIdToMobName.get(paraId);
-        String customMsg = SRPMixinsConfigHandler.tweaks.phases.points.customUnlockMessages.getOrDefault(paraName, message);
+        String customMsg = ConfigHandler.tweaks.phases.points.customUnlockMessages.getOrDefault(paraName, message);
 
         ITextComponent msg;
         if(customMsg.contains("%")) {

@@ -1,6 +1,6 @@
 package srpmixins.sourcedim.roots;
 
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteBush;
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteRubble;
@@ -64,7 +64,7 @@ public class RootGenerator {
 
     /** How far (horizontally) the portal ball is from the spike (min, max). */
     static int[] portalDistance() {
-        return SourceWorldUtil.configRange(SRPMixinsConfigHandler.tweaks.sourcedim.roots.rootPortalBallDistance, 0, 50, 8);
+        return SourceWorldUtil.configRange(ConfigHandler.tweaks.sourcedim.roots.rootPortalBallDistance, 0, 50, 8);
     }
 
     public static class Result {
@@ -90,7 +90,7 @@ public class RootGenerator {
         int floorY = findFloorBelow(world, x, airTop, z);
 
         //The spike reaches down almost to the floor. In low caverns, the hollow around it digs the floor deeper.
-        int[] spikeLength = SourceWorldUtil.configRange(SRPMixinsConfigHandler.tweaks.sourcedim.roots.rootSpikeLength, 4, 45, 0);
+        int[] spikeLength = SourceWorldUtil.configRange(ConfigHandler.tweaks.sourcedim.roots.rootSpikeLength, 4, 45, 0);
         int minLength = spikeLength[0], maxLength = spikeLength[1];
         int length = Math.min(maxLength, airTop - floorY - GAP_ABOVE_FLOOR);
         if (length < minLength) {

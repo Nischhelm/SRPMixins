@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 // fixed in SRP 1.10.x
 @Mixin(EntityProjectileHomming.class)
@@ -29,8 +29,8 @@ public abstract class OverlordHaunterRangedFix {
     )
     private void srpmixins_fixRangedDmg(World worldIn, EntityLivingBase ownerIn, Entity targetIn, float damage, CallbackInfo ci){
         float baseDamage;
-        if (this.owner instanceof EntityTerla) baseDamage = SRPMixinsConfigHandler.fixes.damage.overlordProjectileDamage * SRPConfig.globalDamageMultiplier;
-        else if (this.owner instanceof EntityPheon) baseDamage = SRPMixinsConfigHandler.fixes.damage.haunterProjectileDamage * SRPConfig.globalDamageMultiplier;
+        if (this.owner instanceof EntityTerla) baseDamage = ConfigHandler.fixes.damage.overlordProjectileDamage * SRPConfig.globalDamageMultiplier;
+        else if (this.owner instanceof EntityPheon) baseDamage = ConfigHandler.fixes.damage.haunterProjectileDamage * SRPConfig.globalDamageMultiplier;
         else return;
 
         //Applies the owners attack damage modifiers (Stat Increase Rules) to the configured damage

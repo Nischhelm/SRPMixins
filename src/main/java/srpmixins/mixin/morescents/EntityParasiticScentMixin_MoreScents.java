@@ -6,8 +6,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import srpmixins.config.SRPMixinsConfigHandler;
-import srpmixins.config.providers.SRPMobConfigProvider;
+import srpmixins.config.ConfigHandler;
 
 @Mixin(EntityParasiticScent.class)
 public abstract class EntityParasiticScentMixin_MoreScents {
@@ -21,13 +20,13 @@ public abstract class EntityParasiticScentMixin_MoreScents {
     // After SRP computes its default wave/mob numbers, override from More Scents if enabled
     @Inject(method = "updateScentOLevel", at = @At("HEAD"), cancellable = true, remap = false)
     private void srpmixins_overrideWaveSizes(CallbackInfo ci) {
-        for (byte scentPhase = SRPMixinsConfigHandler.tweaks.scents.maxScentLevel; scentPhase >= 0; scentPhase--) {
-            if (this.dangerToUs >= SRPMixinsConfigHandler.tweaks.scents.get(scentPhase).pointsRequired) {
+        for (byte scentPhase = ConfigHandler.tweaks.scents.maxScentLevel; scentPhase >= 0; scentPhase--) {
+            if (this.dangerToUs >= ConfigHandler.tweaks.scents.get(scentPhase).pointsRequired) {
                 this.scentLevel = scentPhase;
-                this.maxmob = SRPMixinsConfigHandler.tweaks.scents.get(scentPhase).maxMobs;
-                this.minmob = SRPMixinsConfigHandler.tweaks.scents.get(scentPhase).minMobs;
-                this.maxwave = SRPMixinsConfigHandler.tweaks.scents.get(scentPhase).maxWaves;
-                this.minwave = SRPMixinsConfigHandler.tweaks.scents.get(scentPhase).minWaves;
+                this.maxmob = ConfigHandler.tweaks.scents.get(scentPhase).maxMobs;
+                this.minmob = ConfigHandler.tweaks.scents.get(scentPhase).minMobs;
+                this.maxwave = ConfigHandler.tweaks.scents.get(scentPhase).maxWaves;
+                this.minwave = ConfigHandler.tweaks.scents.get(scentPhase).minWaves;
 
                 ci.cancel();
                 return;

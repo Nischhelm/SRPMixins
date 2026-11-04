@@ -5,12 +5,12 @@ import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class InfestationFixes {
     static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.beckoninfestationlimit.json", () -> !SRPMixinsConfigHandler.tweaks.infestation.infestationOverhaul && SRPMixinsConfigHandler.fixes.infestation.fixInfestedBlockLimit);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.beckoninfestationlimit.json", () -> !ConfigHandler.tweaks.infestation.infestationOverhaul && ConfigHandler.fixes.infestation.fixInfestedBlockLimit);
     }
 
     @Config.Comment("Fix beckons reverting all the infested blocks around them on stage increase if evolution is disabled.\n" +

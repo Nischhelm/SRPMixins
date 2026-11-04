@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.config.SRPConfigProvider;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.handlers.SpawnPotentialsHandler;
 
@@ -33,8 +33,8 @@ public abstract class SpawnListEntryGrabber {
     private static boolean srpmixins$canSpawnInPhase(byte phase, byte type) {
         if(phase < 0) return false;
         if(phase > SRPConfigProvider.getMaxPhase()) return false;
-        if(SRPMixinsConfigHandler.tweaks.phases.morePhases.enableMorePhases) {
-            return SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).minParasiteId < type && type < SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).maxParasiteId;
+        if(ConfigHandler.tweaks.phases.morePhases.enableMorePhases) {
+            return ConfigHandler.tweaks.phases.morePhases.get(phase).minParasiteId < type && type < ConfigHandler.tweaks.phases.morePhases.get(phase).maxParasiteId;
         } else {
             if(srpmixins$phaseMinParasiteID == null) {
                 srpmixins$phaseMinParasiteID = new int[]{SRPConfigSystems.phaseCancelParasiteIDZero, SRPConfigSystems.phaseCancelParasiteIDOne, SRPConfigSystems.phaseCancelParasiteIDTwo, SRPConfigSystems.phaseCancelParasiteIDThree, SRPConfigSystems.phaseCancelParasiteIDFour, SRPConfigSystems.phaseCancelParasiteIDFive, SRPConfigSystems.phaseCancelParasiteIDSix, SRPConfigSystems.phaseCancelParasiteIDSeven, SRPConfigSystems.phaseCancelParasiteIDEight, SRPConfigSystems.phaseCancelParasiteIDNine, SRPConfigSystems.phaseCancelParasiteIDTen};

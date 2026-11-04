@@ -6,8 +6,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.util.DamageSource;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.config.SRPMixinsConfigHandler;
-import srpmixins.config.SRPMixinsConfigProvider;
+import srpmixins.config.ConfigHandler;
+import srpmixins.config.ConfigProvider;
 
 @Mixin(EntityPStationary.class)
 public abstract class DeterrentLowPhaseDamage {
@@ -18,8 +18,8 @@ public abstract class DeterrentLowPhaseDamage {
     private boolean srpmixins_onlyDamageWhitelistedDeterrents(EntityPStationary instance, DamageSource source, float amount, Operation<Boolean> original){
         int paraId = instance.getParasiteIDRegister();
 
-        boolean listContainsThis = SRPMixinsConfigProvider.whiteListedDeterrents.contains(paraId);
-        if(listContainsThis == SRPMixinsConfigHandler.tweaks.infestation.blackListDeterrents)
+        boolean listContainsThis = ConfigProvider.whiteListedDeterrents.contains(paraId);
+        if(listContainsThis == ConfigHandler.tweaks.infestation.blackListDeterrents)
             return false; //don't attack
 
         return original.call(instance, source, amount); //this.attackEntityFrom(source, amount);

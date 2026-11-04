@@ -1,6 +1,6 @@
 package srpmixins.sourcedim;
 
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import net.minecraft.world.ChunkCache;
 import net.minecraft.world.IBlockAccess;
@@ -12,7 +12,7 @@ public class SourceDimAtmosphere {
 
     /** Light level of eye bushes in the source dimension (0-15). Torches are 14. 0 turns it off. */
     public static int eyeBushLight() {
-        return SRPMixinsConfigHandler.tweaks.sourcedim.atmosphere.eyeBushLight;
+        return ConfigHandler.tweaks.sourcedim.atmosphere.eyeBushLight;
     }
 
     /** Works for real worlds and for the ChunkCache the client renders chunks with. */

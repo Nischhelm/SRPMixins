@@ -8,7 +8,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 @Mixin(EntityPAdapted.class)
 public abstract class AdaptedPenaltyPhaseLock extends Entity {
@@ -21,7 +21,7 @@ public abstract class AdaptedPenaltyPhaseLock extends Entity {
             at = @At(value = "FIELD", target = "Lcom/dhanantry/scapeandrunparasites/util/config/SRPConfigSystems;valueEvolutionDespawn:I", remap = false)
     )
     private int srpmixins_phaseLockMixin(int original, @Local SRPSaveData data) {
-        int startPhase = SRPMixinsConfigHandler.tweaks.phases.points.adaptedDespawnPenaltyPhase;
+        int startPhase = ConfigHandler.tweaks.phases.points.adaptedDespawnPenaltyPhase;
         if (data.getEvolutionPhase(this.world.provider.getDimension()) < startPhase)
             return 0;
 

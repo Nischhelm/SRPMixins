@@ -5,12 +5,12 @@ import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class WaterParasiteTweaks {
     static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.infsquidreach.json", () -> SRPMixinsConfigHandler.tweaks.mobs.waterParasites.infSquidAttackRange >= 0);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.infsquidreach.json", () -> ConfigHandler.tweaks.mobs.waterParasites.infSquidAttackRange >= 0);
     }
 
     @Config.Comment("Make Water Parasites (Assim Squid + Prim Devourer) target Squids")

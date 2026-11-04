@@ -13,8 +13,7 @@ import net.minecraft.util.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import srpmixins.config.SRPMixinsConfigHandler;
-import srpmixins.config.SRPMixinsConfigProvider;
+import srpmixins.config.ConfigHandler;
 
 // fixed in SRP 1.10.x
 @Mixin(SRPEffectBase.class)
@@ -46,7 +45,7 @@ public abstract class NeedlerFix {
     )
     private boolean srpmixins_dontCheckForPlayer(String mobId, String[] blackList, boolean isWhitelist, Operation<Boolean> original, @Local(argsOnly = true) EntityLivingBase entity){
         //If it's a player, use the custom config instead of SRP blacklist
-        if(entity instanceof EntityPlayer) return !SRPMixinsConfigHandler.fixes.potions.allowPlayerNeedler;
+        if(entity instanceof EntityPlayer) return !ConfigHandler.fixes.potions.allowPlayerNeedler;
         return original.call(mobId, blackList, isWhitelist);
     }
 
@@ -57,7 +56,8 @@ public abstract class NeedlerFix {
     )
     private float srpmixins_varyMultiplierForPlayer(float original, @Local(argsOnly = true) EntityLivingBase entity){
         //If it's a player, use the custom config instead of SRP health percentage (for first aid for example)
-        if(entity instanceof EntityPlayer) return SRPMixinsConfigProvider.playerNeedlerMulti;
+        //Negative values use the SRP health percentage
+        if(entity instanceof EntityPlayer && ConfigHandler.fixes.potions.playerNeedlerMulti >= 0) return ConfigHandler.fixes.potions.playerNeedlerMulti;
         return original;
     }
 }

@@ -1,7 +1,7 @@
 package srpmixins.compat.overlast;
 
 import fermiumbooter.FermiumRegistryAPI;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 public class OverLastCompat {
     public enum OverLastVersion {
@@ -23,8 +23,8 @@ public class OverLastCompat {
         OverLastVersion version = getOverLastVersion();
         if(version != versionCompare) return false;
 
-        boolean customPhases = SRPMixinsConfigHandler.tweaks.phases.custom.isEnabled();
-        boolean overlastEnabled = SRPMixinsConfigHandler.modcompat.enableOverLastCustomPhases;
+        boolean customPhases = ConfigHandler.tweaks.phases.custom.isEnabled();
+        boolean overlastEnabled = ConfigHandler.modcompat.overlast.enableOverLastCustomPhases;
 
         return customPhases && overlastEnabled;
     }

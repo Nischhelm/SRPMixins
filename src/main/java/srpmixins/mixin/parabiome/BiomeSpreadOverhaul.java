@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import srpmixins.compat.CompatUtil;
 import srpmixins.compat.CotesiaCompat;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.event.BlockInfestationEvent;
 import srpmixins.rules.BlockTransformationRule;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
@@ -48,7 +48,7 @@ public abstract class BiomeSpreadOverhaul {
     public static void spreadBiomeBlockStain(World worldIn, BlockPos startPos, Random rand) {
         if(CompatUtil.cotesia.isLoaded()) if(CotesiaCompat.spreadBiomeInject(worldIn, startPos, rand)) return;
 
-        if(SRPMixinsConfigHandler.fixes.parabiome.fixBiomeSpreadingLimit && blockParasiteCount > SRPConfig.BlockParasiteLimit) return;
+        if(ConfigHandler.fixes.parabiome.fixBiomeSpreadingLimit && blockParasiteCount > SRPConfig.BlockParasiteLimit) return;
 
         int convertedCount = 0;
 
@@ -89,7 +89,7 @@ public abstract class BiomeSpreadOverhaul {
 
             if (SRPConfigSystems.useEvolution){
                 SRPSaveData data = SRPSaveDataInterface.get(worldIn, null, startPos, EnumSRPSaveDataMethod.ADD_POINTS);
-                int lock = SRPMixinsConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase;
+                int lock = ConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase;
                 int dimId = worldIn.provider.getDimension();
                 int points = SRPConfigSystems.valueBlock * convertedCount;
                 SRPSaveDataCombined.forEachSide(data, dimId, side ->
@@ -157,7 +157,7 @@ public abstract class BiomeSpreadOverhaul {
             blockParasiteCount += convertedCount;
             if (SRPConfigSystems.useEvolution) {
                 SRPSaveData data = SRPSaveDataInterface.get(worldIn, null, startPos, EnumSRPSaveDataMethod.ADD_POINTS);
-                int lock = SRPMixinsConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase;
+                int lock = ConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase;
                 int dimId = worldIn.provider.getDimension();
                 int points = SRPConfigSystems.valueBlock * convertedCount;
                 SRPSaveDataCombined.forEachSide(data, dimId, side ->

@@ -5,7 +5,7 @@ import com.dhanantry.scapeandrunparasites.potion.SRPEffectBase;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 @Mixin(SRPEffectBase.class)
 public abstract class FosterNerf {
@@ -15,6 +15,6 @@ public abstract class FosterNerf {
             remap = false
     )
     private boolean srpmixins_nerfFoster(EntityPMalleable instance){
-        return SRPMixinsConfigHandler.tweaks.potions.fosterChance < 0 || instance.getRNG().nextFloat() < SRPMixinsConfigHandler.tweaks.potions.fosterChance;
+        return ConfigHandler.tweaks.potions.fosterChance < 0 || instance.getRNG().nextFloat() < ConfigHandler.tweaks.potions.fosterChance;
     }
 }

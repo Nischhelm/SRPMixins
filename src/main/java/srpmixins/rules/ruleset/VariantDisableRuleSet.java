@@ -1,6 +1,6 @@
 package srpmixins.rules.ruleset;
 
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.rules.rule.VariantDisableRule;
 
 import java.util.List;
@@ -12,7 +12,7 @@ public class VariantDisableRuleSet extends GenericRuleSet<VariantDisableRule> {
 
     @Override
     public List<String> getConfigEntry() {
-        return SRPMixinsConfigHandler.tweaks.spawning.variantDisableRules;
+        return ConfigHandler.tweaks.spawning.variantDisableRules;
     }
 
     @Override

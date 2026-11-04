@@ -5,12 +5,12 @@ import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class ParaBiomeTweaks {
     static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.nodecolonyreset.json", () -> SRPMixinsConfigHandler.tweaks.parabiome.nodeColonyResetCheckFrequency > -1);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.nodecolonyreset.json", () -> ConfigHandler.tweaks.parabiome.nodeColonyResetCheckFrequency > -1);
     }
 
     @Config.Comment("Smooths client fog color and density updates and prevents unrelated world loads from clearing rendered fog.") //by landon and claude i don't understand shit about this but it works well enough now

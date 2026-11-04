@@ -7,7 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.util.customphasemechanics.SRPSaveDataCombined;
 
 @Mixin(ParasiteEventWorld.class)
@@ -19,7 +19,7 @@ public abstract class InfestationPointsPhaseLock {
             remap = false
     )
     private static boolean srpmixins_phaseLockBlock(SRPSaveData data, int id, int in, boolean plus, World world, boolean canChangePhase, Operation<Boolean> original) {
-        int startPhase = SRPMixinsConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase;
+        int startPhase = ConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase;
         return SRPSaveDataCombined.forEachSide(data, id, side ->
                 side.getEvolutionPhase(world.provider.getDimension()) >= startPhase
                 && original.call(side, id, in, plus, world, canChangePhase));

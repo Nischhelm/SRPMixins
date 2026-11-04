@@ -5,12 +5,12 @@ import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class PotionTweaks {
     static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.fosternerf.json", () -> SRPMixinsConfigHandler.tweaks.potions.fosterChance >= 0);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.fosternerf.json", () -> ConfigHandler.tweaks.potions.fosterChance >= 0);
     }
 
     @Config.Comment({

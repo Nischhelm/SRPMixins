@@ -1,7 +1,6 @@
 package srpmixins.config;
 
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.BetterConfig;
 import meldexun.betterconfig.api.BetterConfigManager;
 import meldexun.betterconfig.api.LoadEarly;
@@ -18,7 +17,6 @@ import srpmixins.config.folders.DebugConfig;
 import srpmixins.config.folders.FixesConfig;
 import srpmixins.config.folders.ModCompatConfig;
 import srpmixins.config.folders.TweaksConfig;
-import srpmixins.config.providers.ChunkPhaseConfigProvider;
 import srpmixins.config.providers.MoreScentsConfigProvider;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.rules.ConversionPathways;
@@ -29,12 +27,10 @@ import srpmixins.sourcedim.biomes.SourceBiomes;
 		modid = Tags.MODID,
 		version = Tags.CFG_VERSION,
 		bigCategoryComments = false,
-		lowerCaseCategories = false,
-		removeDeprecatedEntries = true
+		lowerCaseCategories = false
 )
 @LoadEarly
-@MixinConfig(name = Tags.MODID, classloadEarly = true)
-public class SRPMixinsConfigHandler {
+public class ConfigHandler {
 	@Config.Comment({
 			"Bug fixes for SRP",
 			"Every option in here is a fix for something that doesn't work as intended in SRP"
@@ -64,15 +60,6 @@ public class SRPMixinsConfigHandler {
 		ConfigMigrator.handleMigration(category, context, version);
 	}
 
-	/**
-	 * FermiumBooter classloads this early (classloadEarly), before it reads mixin toggles directly from the cfg file, so a migrated config needs to be written here
-	 */
-	@SuppressWarnings("unused")
-	@LoadEarly.Callback
-	public static void afterEarlyLoad() {
-		if (ConfigMigrator.migrated) BetterConfigManager.sync(Tags.MODID);
-	}
-
 	@Mod.EventBusSubscriber(modid = Tags.MODID)
 	private static class EventHandler {
 
@@ -82,8 +69,7 @@ public class SRPMixinsConfigHandler {
 				BetterConfigManager.sync(Tags.MODID);
 				SourceBiomes.applyConfig();
 
-				SRPMixinsConfigProvider.reset();
-				ChunkPhaseConfigProvider.reset();
+				ConfigProvider.reset();
 				MoreScentsConfigProvider.reset();
 
 				MobCapRuleSet.INSTANCE.reset();
@@ -93,7 +79,7 @@ public class SRPMixinsConfigHandler {
 				StatIncreaseRuleSet.INSTANCE.reset();
 				ConversionPathways.reset();
 
-				if (SRPMixinsConfigHandler.tweaks.mobs.enableMobConfig && !SRPMixinsConfigHandler.tweaks.mobs.mobConfig.isEmpty()) {
+				if (ConfigHandler.tweaks.mobs.enableMobConfig && !ConfigHandler.tweaks.mobs.mobConfig.isEmpty()) {
 					SRPMobConfigProvider.reset();
 					SRPAttributes.reset();
 					SRPAttributes.init(); // runs SRPMobConfigProvider.init() via mixin

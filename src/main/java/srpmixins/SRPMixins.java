@@ -29,8 +29,8 @@ import srpmixins.compat.crafttweaker.CT_BlockInfestationEvent;
 import srpmixins.compat.hordes.HordesCompat;
 import srpmixins.compat.overlast.PointChangeHandler;
 import srpmixins.config.SRPConfigProvider;
-import srpmixins.config.SRPMixinsConfigHandler;
-import srpmixins.config.SRPMixinsConfigProvider;
+import srpmixins.config.ConfigHandler;
+import srpmixins.config.ConfigProvider;
 import srpmixins.config.providers.*;
 import srpmixins.handlers.*;
 import srpmixins.loot.SRPPhaseLootCondition;
@@ -68,14 +68,13 @@ public class SRPMixins {
 
         SRPMobConfigProvider.registerMobs();
 
-        SRPMixinsConfigProvider.init();
+        ConfigProvider.init();
         ConversionPathways.init();
         MobCapRuleSet.INSTANCE = new MobCapRuleSet();
         MinMaxDayPerPhaseRuleSet.INSTANCE = new MinMaxDayPerPhaseRuleSet();
         VariantDisableRuleSet.INSTANCE = new VariantDisableRuleSet();
         DespawnTimerRuleSet.INSTANCE = new DespawnTimerRuleSet();
         StatIncreaseRuleSet.INSTANCE = new StatIncreaseRuleSet();
-        ChunkPhaseConfigProvider.init();
 
         if(CustomPhaseModes.chunkPhasesConfig() && CompatUtil.cotesia.isLoaded())
             Tags.LOGGER.warn("SRPMixins: Chunk Phases are incompatible with SRP Cotesia and got disabled");
@@ -84,29 +83,29 @@ public class SRPMixins {
             MinecraftForge.EVENT_BUS.register(CapabilityEvoPointsHandler.AttachCapabilityHandler.class);
         }
 
-        if(SRPMixinsConfigHandler.tweaks.adaptation.overhaulAdaptation) {
+        if(ConfigHandler.tweaks.adaptation.overhaulAdaptation) {
             CapabilityAdaptationHandler.registerCapability();
             MinecraftForge.EVENT_BUS.register(CapabilityAdaptationHandler.EventHandler.class);
         }
 
-        registerEventSubscriberIf(NexusSpawnSounds.class, SRPMixinsConfigHandler.tweaks.infestation.playsounds);
-        registerEventSubscriberIf(ParasiteDropChance.class, !SRPMixinsConfigHandler.tweaks.mobs.dropChanceMultipliers.isEmpty());
-        registerEventSubscriberIf(CothNoDropsOnConversion.class, SRPMixinsConfigHandler.fixes.coth.fixCothOnDeath);
-        registerEventSubscriberIf(SRPArmorBowEvolutionHandler.class, SRPMixinsConfigHandler.tweaks.weapons.addArmorBowEvolution && !SRPMixinsConfigHandler.tweaks.weapons.disableSentientEvolution);
-        registerEventSubscriberIf(ConversionPathways.class, SRPMixinsConfigHandler.tweaks.spawning.autoFillConversionRules);
-        registerEventSubscriberIf(SpawnPotentialsHandler.class, SRPMixinsConfigHandler.fixes.spawning.fixSpawningEntirely);
-        registerEventSubscriberIf(WorldMobCapHandler.class, SRPMixinsConfigHandler.fixes.spawning.fixSpawningEntirely);
-        registerEventSubscriberIf(XpPerPhaseHandler.class, SRPMixinsConfigHandler.tweaks.phases.points.xpMultis.length > 0); //TODO: maybe a toggle idk
-        registerEventSubscriberIf(StatIncreaseRuleHandler.class, !SRPMixinsConfigHandler.tweaks.mobs.statIncreaseRules.isEmpty());
-        registerEventSubscriberIf(CamouflageHandler.class, SRPMixinsConfigHandler.fixes.coth.fixCamouflage);
-        registerEventSubscriberIf(TendrilSyncHandler.class, SRPMixinsConfigHandler.fixes.various.fixTendrilRegain);
-        registerEventSubscriberIf(TickSRPDataHandler.class, CustomPhaseModes.playerPhases() && SRPMixinsConfigHandler.tweaks.phases.custom.individualTicks);
-        registerEventSubscriberIf(FogDensityHandler.class, SRPMixinsConfigHandler.tweaks.parabiome.fixBiomeFog);
-        if(Loader.isModLoaded("overlast") && SRPMixinsConfigHandler.modcompat.overlastHUDPointChanges) PointChangeHandler.init();
+        registerEventSubscriberIf(NexusSpawnSounds.class, ConfigHandler.tweaks.infestation.playsounds);
+        registerEventSubscriberIf(ParasiteDropChance.class, !ConfigHandler.tweaks.mobs.dropChanceMultipliers.isEmpty());
+        registerEventSubscriberIf(CothNoDropsOnConversion.class, ConfigHandler.fixes.coth.fixCothOnDeath);
+        registerEventSubscriberIf(SRPArmorBowEvolutionHandler.class, ConfigHandler.tweaks.weapons.addArmorBowEvolution && !ConfigHandler.tweaks.weapons.disableSentientEvolution);
+        registerEventSubscriberIf(ConversionPathways.class, ConfigHandler.tweaks.spawning.autoFillConversionRules);
+        registerEventSubscriberIf(SpawnPotentialsHandler.class, ConfigHandler.fixes.spawning.fixSpawningEntirely);
+        registerEventSubscriberIf(WorldMobCapHandler.class, ConfigHandler.fixes.spawning.fixSpawningEntirely);
+        registerEventSubscriberIf(XpPerPhaseHandler.class, ConfigHandler.tweaks.phases.points.xpMultis.length > 0); //TODO: maybe a toggle idk
+        registerEventSubscriberIf(StatIncreaseRuleHandler.class, !ConfigHandler.tweaks.mobs.statIncreaseRules.isEmpty());
+        registerEventSubscriberIf(CamouflageHandler.class, ConfigHandler.fixes.coth.fixCamouflage);
+        registerEventSubscriberIf(TendrilSyncHandler.class, ConfigHandler.fixes.various.fixTendrilRegain);
+        registerEventSubscriberIf(TickSRPDataHandler.class, CustomPhaseModes.playerPhases() && ConfigHandler.tweaks.phases.custom.individualTicks);
+        registerEventSubscriberIf(FogDensityHandler.class, ConfigHandler.tweaks.parabiome.fixBiomeFog);
+        if(Loader.isModLoaded("overlast") && ConfigHandler.modcompat.overlast.overlastHUDPointChanges) PointChangeHandler.init();
         registerEventSubscriberIf(CT_BlockInfestationEvent.CT_EventForwarder.class, Loader.isModLoaded("crafttweaker"));
 
         LootConditionManager.registerCondition(new SRPPhaseLootCondition.Serializer());
-        if(SRPMixinsConfigHandler.tweaks.items.useLootTables) LootPoolProvider.setupLootPoolFolders(event.getModConfigurationDirectory());
+        if(ConfigHandler.tweaks.items.useLootTables) LootPoolProvider.setupLootPoolFolders(event.getModConfigurationDirectory());
     }
 
     private static void registerEventSubscriberIf(Object subscriber, boolean condition){
@@ -117,8 +116,8 @@ public class SRPMixins {
     public void init(FMLInitializationEvent event) {
         SRPConfigProvider.init();
 
-        if(SRPMixinsConfigHandler.tweaks.sourcedim.isEnabled) {
-            SRPWorldProvider.DIMENSION_ID = SRPMixinsConfigHandler.tweaks.sourcedim.dimensionId;
+        if(ConfigHandler.tweaks.sourcedim.isEnabled) {
+            SRPWorldProvider.DIMENSION_ID = ConfigHandler.tweaks.sourcedim.dimensionId;
             DimensionType.register("The Source", "_srpsource", SRPWorldProvider.DIMENSION_ID, SRPWorldProvider.class, false);
             DimensionManager.registerDimension(SRPWorldProvider.DIMENSION_ID, DimensionType.getById(SRPWorldProvider.DIMENSION_ID));
             RuinHandler ruinHandler = new RuinHandler();
@@ -131,24 +130,24 @@ public class SRPMixins {
         }
 
         //These only run once on the first startup when ppl enabled more phases or mob config
-        if(SRPMixinsConfigHandler.tweaks.phases.morePhases.enableMorePhases && SRPMixinsConfigHandler.tweaks.phases.morePhases.phases.isEmpty())
+        if(ConfigHandler.tweaks.phases.morePhases.enableMorePhases && ConfigHandler.tweaks.phases.morePhases.phases.isEmpty())
             MorePhasesConfigProvider.initMorePhasesConfig();
-        if (SRPMixinsConfigHandler.tweaks.mobs.enableMobConfig && SRPMixinsConfigHandler.tweaks.mobs.mobConfig.isEmpty())
+        if (ConfigHandler.tweaks.mobs.enableMobConfig && ConfigHandler.tweaks.mobs.mobConfig.isEmpty())
             SRPMobConfigProvider.initMobConfigs();
 
-        if(SRPMixinsConfigHandler.tweaks.scents.enableMoreScents) {
-            if(SRPMixinsConfigHandler.tweaks.scents.levels.isEmpty())
+        if(ConfigHandler.tweaks.scents.enableMoreScents) {
+            if(ConfigHandler.tweaks.scents.levels.isEmpty())
                 //This only runs once on the first startup when ppl enabled more scents
                 MoreScentsConfigProvider.initMoreScentsConfig();
             MoreScentsConfigProvider.init();
         }
 
-        if(Loader.isModLoaded("antiqueatlas") && SRPMixinsConfigHandler.modcompat.enableAntiqueAtlasCompat && event.getSide() == Side.CLIENT)
+        if(Loader.isModLoaded("antiqueatlas") && ConfigHandler.modcompat.antiqueatlas.enableAntiqueAtlasCompat && event.getSide() == Side.CLIENT)
             AntiqueAtlasCompat.initTiles();
 
-        if(Loader.isModLoaded("hordes") && SRPMixinsConfigHandler.modcompat.enableHordesCompat) HordesCompat.init();
+        if(Loader.isModLoaded("hordes") && ConfigHandler.modcompat.hordes.enableHordesCompat) HordesCompat.init();
 
-        if(SRPMixinsConfigHandler.tweaks.weapons.repairableGear) {
+        if(ConfigHandler.tweaks.weapons.repairableGear) {
             SRPItems.MATERIAL_LIVING.setRepairItem(new ItemStack(SRPItems.infblade));
             SRPItems.ARMOR_LIVING.setRepairItem(new ItemStack(SRPItems.vileshell));
             SRPItems.ARMOR_SENTIENT.setRepairItem(new ItemStack(SRPItems.vileshell));
@@ -163,11 +162,11 @@ public class SRPMixins {
             LycanitesMobsCompat.reloadLycaniteSpawnerManager();
 
         SRPConfigProvider.postInit();
-        if(SRPMixinsConfigHandler.tweaks.items.useLootTables) LootPoolProvider.getLootPoolsFromConfigOrFile();
+        if(ConfigHandler.tweaks.items.useLootTables) LootPoolProvider.getLootPoolsFromConfigOrFile();
 
         completedLoading = true;
 
-        if(SRPMixinsConfigHandler.fixes.spawning.enableWaterSpawns) {
+        if(ConfigHandler.fixes.spawning.enableWaterSpawns) {
             EntitySpawnPlacementRegistry.setPlacementType(EntityInfSquid.class, EntityLiving.SpawnPlacementType.IN_WATER);
             EntitySpawnPlacementRegistry.setPlacementType(EntityLum.class, EntityLiving.SpawnPlacementType.IN_WATER);
         }

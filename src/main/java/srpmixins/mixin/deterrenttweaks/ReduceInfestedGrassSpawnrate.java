@@ -5,7 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import java.util.Random;
 
@@ -17,6 +17,6 @@ public class ReduceInfestedGrassSpawnrate {
             remap = false
     )
     private static int srpmixins_startPropagatingStagedInfestation(Random instance, int i, Operation<Integer> original) {
-        return original.call(instance, (int) (i * SRPMixinsConfigHandler.tweaks.infestation.infestedGrassSpawnRateMultiplier));
+        return original.call(instance, (int) (i * ConfigHandler.tweaks.infestation.infestedGrassSpawnRateMultiplier));
     }
 }

@@ -5,9 +5,8 @@ import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 import srpmixins.config.SRPConfigProvider;
-import srpmixins.config.SRPMixinsConfigHandler;
-import srpmixins.config.SRPMixinsConfigProvider;
-import srpmixins.config.providers.ChunkPhaseConfigProvider;
+import srpmixins.config.ConfigHandler;
+import srpmixins.config.ConfigProvider;
 import srpmixins.mixin.customphases.SRPSaveDataAccessor;
 import srpmixins.util.customphasemechanics.CustomPhaseModes;
 
@@ -30,7 +29,7 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
     }
 
     //buffers in both directions +-, balanced against min possible reduction with carcasses (yep, carcasses use luredValueXCool for whatever reason)
-    private static final int evoPointsBufferOverflow = SRPMixinsConfigProvider.getLurePhaseMultiplier((byte) 0) * SRPConfigSystems.luredValueOneCool;
+    private static final int evoPointsBufferOverflow = ConfigProvider.getLurePhaseMultiplier((byte) 0) * SRPConfigSystems.luredValueOneCool;
     private static boolean recursionStarted = false;
 
     public CapabilityEvoPoints(){
@@ -47,8 +46,8 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
         if(recursionStarted) return;
         recursionStarted = true;
 
-        int chunkRadius = SRPMixinsConfigHandler.tweaks.phases.custom.regionUpdateRadius;
-        int chunkSpacing = ChunkPhaseConfigProvider.chunkPhasesSpacing;
+        int chunkRadius = ConfigHandler.tweaks.phases.custom.regionUpdateRadius;
+        int chunkSpacing = ChunkPhasesUtil.SPACING;
         for (int i = -chunkRadius; i <= chunkRadius; i++) {
             for (int j = -chunkRadius; j <= chunkRadius; j++) {
                 if(i == 0 && j == 0) continue; //Don't update the current chunk again
@@ -73,7 +72,7 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
 
         //Reducing during cooldown allowed, increasing isn't.
         // This will also stop nearby chunks from getting the points
-        if (addedPoints > 0 || !SRPMixinsConfigHandler.fixes.lures.fixCarcassDuringCooldown)
+        if (addedPoints > 0 || !ConfigHandler.fixes.lures.fixCarcassDuringCooldown)
             if (getCooldownTicks(currentTime) > 0) return false;
 
         //only buffer for genuine point additions via setTotalKills, not for updateNearby
@@ -101,7 +100,7 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
                 //Don't reduce further than 0 if phase is not -1 or -2
                 this.evoPoints = Math.max(this.evoPoints, 0);
                 //Don't reduce further than phase min if config is enabled
-                if (SRPMixinsConfigHandler.fixes.phases.limitPointReduction && !canChangePhase && addedPoints < 0)
+                if (ConfigHandler.fixes.phases.limitPointReduction && !canChangePhase && addedPoints < 0)
                     this.evoPoints = Math.max(this.evoPoints, SRPConfigProvider.getPhaseMinPoints(this.evoPhase));
             }
 
@@ -392,7 +391,7 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
         int index = instanceAccessor().getSimRegId().indexOf((byte) id);
         if(index != -1)
             return instanceAccessor().getSimRegIdTimes().get(index);
-        return SRPMixinsConfigHandler.fixes.coth.fixMinAssimilations ? 0 : -1;
+        return ConfigHandler.fixes.coth.fixMinAssimilations ? 0 : -1;
     }
 
     @Override

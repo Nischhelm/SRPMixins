@@ -8,7 +8,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
-import srpmixins.config.SRPMixinsConfigProvider;
+import srpmixins.config.ConfigProvider;
 import srpmixins.util.ISummonsByUUID;
 
 import java.util.*;
@@ -34,7 +34,7 @@ public abstract class SummoningOverhaul extends EntityParasiteBase implements En
 
         if(this.srpmixins$maxPoints == Integer.MAX_VALUE) {
             int paraId = this.getParasiteIDRegister();
-            this.srpmixins$maxPoints = SRPMixinsConfigProvider.summonLimits.getOrDefault(paraId, 3);
+            this.srpmixins$maxPoints = ConfigProvider.summonLimits.getOrDefault(paraId, 3);
         }
 
         this.srpmixins$idToPointsMap.put(id, points);

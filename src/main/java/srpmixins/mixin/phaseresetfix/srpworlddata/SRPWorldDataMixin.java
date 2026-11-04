@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 // fixed in SRP 1.10.x
 @Mixin(SRPWorldData.class)
@@ -46,7 +46,7 @@ public abstract class SRPWorldDataMixin extends WorldSavedData {
 
         //Send log + msg
         long currTime = world.getTotalWorldTime();
-        if (SRPMixinsConfigHandler.debug.phaseResetDebugMode && (currTime - srpmixins$lastMsgTick > 100)) {
+        if (ConfigHandler.debug.phaseResetDebugMode && (currTime - srpmixins$lastMsgTick > 100)) {
             srpmixins$lastMsgTick = currTime;
             try {
                 throw (new Exception("SRP tried to reset your node data"));

@@ -11,8 +11,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.config.SRPMixinsConfigHandler;
-import srpmixins.config.SRPMixinsConfigProvider;
+import srpmixins.config.ConfigHandler;
 
 @Mixin(EntityPMalleable.class)
 public abstract class FoodStealBlacklist {
@@ -27,8 +26,8 @@ public abstract class FoodStealBlacklist {
         if(loc == null) return item;
         String name = loc.toString();
         int metadata = stack.getMetadata();
-        boolean isInList = SRPMixinsConfigProvider.foodBlacklist.containsKey(name);
-        int listedMetadata = SRPMixinsConfigProvider.foodBlacklist.getOrDefault(name, -2);
+        boolean isInList = ConfigHandler.tweaks.items.foodBlacklist.containsKey(name);
+        int listedMetadata = ConfigHandler.tweaks.items.foodBlacklist.getOrDefault(name, -2);
 
         //true if item is in list with either metadata -1 (no metadata defined, any) or listed with the current metadata
         //false if item is not in list or listed but with different metadata
@@ -36,7 +35,7 @@ public abstract class FoodStealBlacklist {
 
         //if item is listed with its metadata (or any) and it's a blacklist, return AIR, fail the isFood test after this
         //or if item is not listed at all or listed with different metadata and it's a whitelist, return AIR to also fail
-        if(SRPMixinsConfigHandler.tweaks.items.foodBlacklistIsWhitelist != metadataIsListed) return Items.AIR;
+        if(ConfigHandler.tweaks.items.foodBlacklistIsWhitelist != metadataIsListed) return Items.AIR;
         //otherwise just continue on
         return item;
     }

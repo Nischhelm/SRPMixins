@@ -8,7 +8,7 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 @Mixin(EntityFerEnderman.class)
 public abstract class FeralEndermanTpTargetDistance extends EntityLivingBase {
@@ -20,7 +20,7 @@ public abstract class FeralEndermanTpTargetDistance extends EntityLivingBase {
 
     @WrapMethod(method = "teleportToPos", remap = false)
     protected boolean srpmixins_teleportToPos(double x, double y, double z, double dis, Operation<Boolean> original) {
-        double radius = MathHelper.nextDouble(this.rand, SRPMixinsConfigHandler.tweaks.mobs.endermen.fermenTpDistanceFromTargetMin, SRPMixinsConfigHandler.tweaks.mobs.endermen.fermenTpDistanceFromTargetMax);
+        double radius = MathHelper.nextDouble(this.rand, ConfigHandler.tweaks.mobs.endermen.fermenTpDistanceFromTargetMin, ConfigHandler.tweaks.mobs.endermen.fermenTpDistanceFromTargetMax);
         double angle = this.rand.nextDouble() * Math.PI * 2.;
 
         double xNew = x + radius * Math.cos(angle);

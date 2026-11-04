@@ -2,12 +2,11 @@ package srpmixins.mixin.weaponfixes;
 
 import com.dhanantry.scapeandrunparasites.item.tool.WeaponToolMeleeBase;
 import com.llamalad7.mixinextras.sugar.Local;
-import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import java.util.Arrays;
 import java.util.List;
@@ -38,9 +37,9 @@ public abstract class WeaponAtkSpeed {
     )
     private double srpmixins_modifyAtkSpeed(double origAttackSpeed, @Local(argsOnly = true) byte id) {
         String weaponName = SRPMIXINS$WEAPONNAMES.get(id-1);
-        if(!SRPMixinsConfigHandler.tweaks.weapons.attackSpeeds.containsKey(weaponName))
+        if(!ConfigHandler.tweaks.weapons.attackSpeeds.containsKey(weaponName))
             return origAttackSpeed;
         else
-            return SRPMixinsConfigHandler.tweaks.weapons.attackSpeeds.get(weaponName) - 4.0D;
+            return ConfigHandler.tweaks.weapons.attackSpeeds.get(weaponName) - 4.0D;
     }
 }

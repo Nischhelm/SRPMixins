@@ -4,7 +4,7 @@ import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfPlaye
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 // fixed in SRP 1.10.x
 @Mixin(EntityInfPlayer.class)
@@ -15,6 +15,6 @@ public abstract class AssimPlayerFix_Threshold {
             remap = false
     )
     private int srpmixins_fixSimSpiderMinAssimilations(int original) {
-        return SRPMixinsConfigHandler.fixes.coth.assimPlayerMinAssimilations;
+        return ConfigHandler.fixes.coth.assimPlayerMinAssimilations;
     }
 }

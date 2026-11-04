@@ -5,12 +5,12 @@ import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class SpawningFixes {
     static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.bloodmoon.entirespawnfix.json", () -> FermiumRegistryAPI.isModPresent("bloodmoon") && SRPMixinsConfigHandler.fixes.spawning.fixSpawningEntirely);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.bloodmoon.entirespawnfix.json", () -> FermiumRegistryAPI.isModPresent("bloodmoon") && ConfigHandler.fixes.spawning.fixSpawningEntirely);
     }
 
     @Config.Comment("Fully overhauls the SRP spawning system.\n" +

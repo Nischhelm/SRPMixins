@@ -14,7 +14,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.WeaponTweaks;
 
 public class SRPArmorBowEvolutionHandler {
@@ -22,12 +22,12 @@ public class SRPArmorBowEvolutionHandler {
     public static void onLivingDeath(LivingDeathEvent event){
         EntityLivingBase victim = event.getEntityLiving();
         if(victim == null || victim.world.isRemote) return;
-        if(SRPMixinsConfigHandler.tweaks.weapons.onlyParasites && !(victim instanceof EntityParasiteBase)) return;
+        if(ConfigHandler.tweaks.weapons.onlyParasites && !(victim instanceof EntityParasiteBase)) return;
         DamageSource source = event.getSource();
         if(source == null) return;
         if(!(source.getTrueSource() instanceof EntityPlayer)) return;
 
-        addPointsToEquipment((EntityPlayer) source.getTrueSource(), (int) victim.getMaxHealth(), SRPMixinsConfigHandler.tweaks.weapons.armorEvoType == WeaponTweaks.EnumArmorEvolution.DEAL_DAMAGE, true);
+        addPointsToEquipment((EntityPlayer) source.getTrueSource(), (int) victim.getMaxHealth(), ConfigHandler.tweaks.weapons.armorEvoType == WeaponTweaks.EnumArmorEvolution.DEAL_DAMAGE, true);
 
         ItemStack offhandStack = ((EntityPlayer) source.getTrueSource()).getHeldItemOffhand();
         if(offhandStack.getItem() instanceof WeaponToolMeleeBase){ //by default, only mainhand weapons get points
@@ -39,10 +39,10 @@ public class SRPArmorBowEvolutionHandler {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLivingHurt(LivingHurtEvent event){
-        if(SRPMixinsConfigHandler.tweaks.weapons.armorEvoType != WeaponTweaks.EnumArmorEvolution.TAKE_DAMAGE) return;
+        if(ConfigHandler.tweaks.weapons.armorEvoType != WeaponTweaks.EnumArmorEvolution.TAKE_DAMAGE) return;
         if(!(event.getEntityLiving() instanceof EntityPlayer)) return;
         if(event.getSource().isUnblockable()) return;
-        if(SRPMixinsConfigHandler.tweaks.weapons.onlyParasites && !(event.getSource().getTrueSource() instanceof EntityParasiteBase)) return;
+        if(ConfigHandler.tweaks.weapons.onlyParasites && !(event.getSource().getTrueSource() instanceof EntityParasiteBase)) return;
 
         addPointsToEquipment((EntityPlayer) event.getEntityLiving(), (int) event.getAmount(), true, false);
     }

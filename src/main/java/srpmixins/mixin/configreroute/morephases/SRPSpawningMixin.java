@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.MorePhasesConfig;
 import srpmixins.config.providers.MorePhasesConfigProvider;
 
@@ -40,7 +40,7 @@ public abstract class SRPSpawningMixin {
     )
     @SuppressWarnings("unchecked")
     private static void srpmixins_initSpawnLists(CallbackInfo ci){
-        for(MorePhasesConfig.PhaseSpawnEntry spawnEntry : SRPMixinsConfigHandler.tweaks.phases.morePhases.phaseSpawnList) {
+        for(MorePhasesConfig.PhaseSpawnEntry spawnEntry : ConfigHandler.tweaks.phases.morePhases.phaseSpawnList) {
             ResourceLocation mobId = new ResourceLocation(spawnEntry.mob.trim());
             Class<? extends Entity> mobClass = EntityList.getClass(mobId);
             if(mobClass == null || !EntityLiving.class.isAssignableFrom(mobClass)){

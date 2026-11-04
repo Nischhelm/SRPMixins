@@ -4,7 +4,7 @@ import meldexun.betterconfig.api.BetterConfigManager;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import net.minecraftforge.fml.common.Loader;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.rules.rule.VariantDisableRule;
 
 import javax.annotation.Nullable;
@@ -28,7 +28,7 @@ public class SRPMobConfigProvider {
 
     public static boolean init() {
         String unused = "---";
-        for (String s : SRPMixinsConfigHandler.tweaks.mobs.mobConfig) {
+        for (String s : ConfigHandler.tweaks.mobs.mobConfig) {
             List<String> split = Arrays.stream(s.split("\t")).map(String::trim).collect(Collectors.toList());
             if (split.size() < 7)
                 Tags.LOGGER.warn("SRPMixins unable to parse SRPMixins Mob Config entry, too few entries, provided was {}", s);
@@ -136,7 +136,7 @@ public class SRPMobConfigProvider {
                             entry.getKey()
             );
 
-        SRPMixinsConfigHandler.tweaks.mobs.mobConfig = configList;
+        ConfigHandler.tweaks.mobs.mobConfig = configList;
         BetterConfigManager.sync(Tags.MODID);
     }
 
@@ -282,7 +282,7 @@ public class SRPMobConfigProvider {
         registerParasite("wraith", 85, "PREEMINENT", (byte) 61);
         registerParasite("bogle", 86, "PREEMINENT", (byte) 61);
         registerParasite("haunter", 87, "PREEMINENT", (byte) 63, Collections.singletonList(SPECIAL));
-        registerParasite("carrier_colony", 88, "PREEMINENT", SRPMixinsConfigHandler.fixes.spawning.fixColonyCarrierTypeId ? (byte) 63 : (byte) 31, Collections.singletonList(SPECIAL));
+        registerParasite("carrier_colony", 88, "PREEMINENT", ConfigHandler.fixes.spawning.fixColonyCarrierTypeId ? (byte) 63 : (byte) 31, Collections.singletonList(SPECIAL));
         registerParasite("succor", 89, "PREEMINENT", (byte) 61);
         registerParasite("architect", 90, "PREEMINENT", (byte) 51);
         registerParasite("gnat", 91, "INBORN", (byte) 5);

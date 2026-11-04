@@ -2,7 +2,7 @@ package srpmixins.sourcedim.biomes;
 
 import com.dhanantry.scapeandrunparasites.init.SRPBiomes;
 import net.minecraft.block.state.IBlockState;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.SourceDimConfig;
 import srpmixins.sourcedim.SourceBlocks;
 import net.minecraft.entity.EnumCreatureType;
@@ -105,13 +105,13 @@ public class SourceBiomes {
      * Called on startup and when the config gets changed in game.
      */
     public static void applyConfig() {
-        SourceDimConfig.BiomeConfig config = SRPMixinsConfigHandler.tweaks.sourcedim.biomes;
+        SourceDimConfig.BiomeConfig config = ConfigHandler.tweaks.sourcedim.biomes;
         apply(DEFAULT_SETTINGS, config.parasite);
         apply(BONE_SETTINGS, config.boneFields);
         apply(FLESH_SETTINGS, config.fleshSwamp);
         apply(BROOD_SETTINGS, config.broodHollows);
         apply(COLONY_SETTINGS, config.colonyWastes);
-        BONE_SETTINGS.giantJawChance = SRPMixinsConfigHandler.tweaks.sourcedim.structures.giantJawChance;
+        BONE_SETTINGS.giantJawChance = ConfigHandler.tweaks.sourcedim.structures.giantJawChance;
     }
 
     private static void apply(Settings settings, SourceDimConfig.SingleBiome config) {
@@ -179,12 +179,12 @@ public class SourceBiomes {
     private static final double SECOND_THRESHOLD = 1.9D;
 
     public static double regionNoiseScale() {
-        return REGION_NOISE_SCALE / Math.max(0.1D, SRPMixinsConfigHandler.tweaks.sourcedim.biomes.regionSize);
+        return REGION_NOISE_SCALE / Math.max(0.1D, ConfigHandler.tweaks.sourcedim.biomes.regionSize);
     }
 
     /** Picks the biome from the two region noise values at a position. */
     public static Biome pick(double first, double second) {
-        double amount = Math.max(0.1D, SRPMixinsConfigHandler.tweaks.sourcedim.biomes.specialBiomeAmount);
+        double amount = Math.max(0.1D, ConfigHandler.tweaks.sourcedim.biomes.specialBiomeAmount);
         double firstThreshold = FIRST_THRESHOLD / amount, secondThreshold = SECOND_THRESHOLD / amount;
         if (first > firstThreshold) return BONE_FIELDS;
         if (first < -firstThreshold) return FLESH_SWAMP;

@@ -16,14 +16,11 @@ import java.util.List;
 import java.util.Locale;
 
 public class ConfigMigrator {
-    public static boolean migrated = false;
-
     public static <T extends IConfigContext<T>> void handleMigration(IConfigCategory<T> general, T context, @Nullable ArtifactVersion fileVersion) {
         if (general.getElements().isEmpty() && general.getSubCategories().isEmpty()) return; // fresh config
         if (fileVersion == null && general.getSubCategories().containsKey("adaptation")) {
             try {
                 migrateToBetterConfig(general, context);
-                migrated = true;
             } catch (Exception e) {
                 Tags.LOGGER.error("SRPMixins config migration failed", e);
                 throw new RuntimeException("SRPMixins config migration failed", e);
@@ -104,7 +101,6 @@ public class ConfigMigrator {
         move(general, context, "various", "Fix Right Clicking Parasite Entities", "Fix Right Clicking Parasite Entities", "Fixes", "Various");
         move(general, context, "various", "Fix Paras Regaining Tendrils", "Fix Paras Regaining Tendrils", "Fixes", "Various");
         move(general, context, "various", "Fix Zero Hardness Break", "Fix Zero Hardness Break", "Fixes", "Various");
-        move(general, context, "various", "Scents NoClip", "Scents NoClip", "Fixes", "Various");
         move(general, context, "various", "Disable Scent Debug", "Disable Scent Debug", "Fixes", "Various");
         move(general, context, "various", "Make Strange Bones stack to 16", "Make Strange Bones stack to 16", "Fixes", "Various");
         move(general, context, "various", "Fix SRP Command Autocompletion", "Fix SRP Command Autocompletion", "Fixes", "Various");
@@ -213,12 +209,24 @@ public class ConfigMigrator {
             renameCategory(enchantments, "parasite piercer", "Parasite Piercer");
             renameCategory(enchantments, "parasite slicer", "Parasite Slicer");
         }
-        renameCategory(general, "mod compats", "Mod Compat");
+        move(general, context, "mod compats", "Enable OverLast custom phases", "Custom Phases Compat", "Mod Compat", "OverLast");
+        move(general, context, "mod compats", "OverLast HUD Without Points", "HUD Without Points", "Mod Compat", "OverLast");
+        move(general, context, "mod compats", "OverLast HUD GL State Fix", "HUD GL State Fix", "Mod Compat", "OverLast");
+        move(general, context, "mod compats", "OverLast HUD Point Changes", "HUD Point Changes", "Mod Compat", "OverLast");
+        move(general, context, "mod compats", "Scape and Spartan: Parasites Compat - Ignore Dmg Cap", "Ignore Dmg Cap", "Mod Compat", "Scape and Spartan Parasites");
+        move(general, context, "mod compats", "In Control Compat - Add Rules", "Add SRP Rules", "Mod Compat", "In Control");
+        move(general, context, "mod compats", "Antique Atlas Compat - Render Biome Tile", "Render Biome Tile", "Mod Compat", "Antique Atlas");
+        move(general, context, "mod compats", "Hordes Compat - Register Conditions & ValueGetters", "Register Conditions & ValueGetters", "Mod Compat", "The Hordes");
+        move(general, context, "mod compats", "SRPExtra Compat - Fix serverside damageAni issues", "Fix serverside damageAni issues", "Mod Compat", "SRPExtra");
+        move(general, context, "mod compats", "Simple Voice Chat Compat", "Parasites Hear Players", "Mod Compat", "Simple Voice Chat");
+        move(general, context, "mod compats", "Simple Voice Chat Compat - Volume Threshold", "Volume Threshold", "Mod Compat", "Simple Voice Chat");
+        move(general, context, "mod compats", "Simple Voice Chat Compat - Max Distance", "Max Distance", "Mod Compat", "Simple Voice Chat");
+        move(general, context, "mod compats", "Simple Voice Chat Compat - Notify Player", "Notify Player", "Mod Compat", "Simple Voice Chat");
 
         // Everything left in old categories doesn't exist anymore
         for (String oldCategory : new String[]{"adaptation", "chunk phases", "coth", "damage fixes", "deterrents and nexus", "dimension multipliers",
                 "lures and carcasses", "more phases", "parasite biome", "player phases", "evolution phase points", "potions", "rules",
-                "assimilated and feral endermen", "spawning", "srp mob config", "various", "water parasites", "srp weapons", "source dim", "more scents"})
+                "assimilated and feral endermen", "spawning", "srp mob config", "various", "water parasites", "srp weapons", "source dim", "more scents", "mod compats"})
             general.getSubCategories().remove(oldCategory);
     }
 
@@ -541,7 +549,7 @@ public class ConfigMigrator {
      */
     @SuppressWarnings("unchecked")
     private static <T extends IConfigContext<T>> IConfigElement<T> asElement(IConfigCategory<T> category) {
-        return (IConfigElement<T>) (Object) category;
+        return (IConfigElement<T>) category;
     }
 
     /**

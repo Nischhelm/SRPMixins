@@ -5,7 +5,7 @@ import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -16,12 +16,12 @@ import java.util.List;
 public class SpawningTweaks {
     static {
         FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.biomespawnblacklist.json"); //Empty whitelist doesn't really make sense here, so no toggle
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.conversionpathways.json", () -> !SRPMixinsConfigHandler.tweaks.spawning.conversionRules.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.conversionpathways.json", () -> !ConfigHandler.tweaks.spawning.conversionRules.isEmpty());
         //VariantMixin also stops SRP from applying its own variant stats, so it's needed whenever Stat Increase Rules are used too (otherwise those stats get applied twice)
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.variantrules.json", () -> !SRPMixinsConfigHandler.tweaks.spawning.variantDisableRules.isEmpty() || !SRPMixinsConfigHandler.tweaks.mobs.statIncreaseRules.isEmpty());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.despawntimer.json", () -> !SRPMixinsConfigHandler.tweaks.spawning.despawnTimerRules.isEmpty());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.summoningoverhaul.json", () -> !SRPMixinsConfigHandler.tweaks.spawning.summoningOverhaul.isEmpty());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.spawninglight.json", () -> SRPMixinsConfigHandler.tweaks.spawning.blockLightThresholdTwo != 7);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.variantrules.json", () -> !ConfigHandler.tweaks.spawning.variantDisableRules.isEmpty() || !ConfigHandler.tweaks.mobs.statIncreaseRules.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.despawntimer.json", () -> !ConfigHandler.tweaks.spawning.despawnTimerRules.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.summoningoverhaul.json", () -> !ConfigHandler.tweaks.spawning.summoningOverhaul.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.spawninglight.json", () -> ConfigHandler.tweaks.spawning.blockLightThresholdTwo != 7);
     }
 
     @Config.Comment({

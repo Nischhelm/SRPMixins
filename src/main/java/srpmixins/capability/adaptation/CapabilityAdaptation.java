@@ -6,7 +6,7 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import java.util.*;
 
@@ -81,7 +81,7 @@ public class CapabilityAdaptation implements ICapabilityAdaptation {
             case 0:
                 if (ParasiteEventEntity.checkName(damage, SRPConfig.armorDamageTypeBlackListMob, SRPConfig.armorDamageTypeBlackListWhite))
                     return true;
-                if(SRPMixinsConfigHandler.fixes.adaptation.fixBlacklistCheck)
+                if(ConfigHandler.fixes.adaptation.fixBlacklistCheck)
                     break;
             case 2:
                 if (ParasiteEventEntity.checkName(damage, SRPConfig.armorDamageTypeBlackListElse, SRPConfig.armorDamageTypeBlackListWhite))

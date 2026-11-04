@@ -1,6 +1,6 @@
 package srpmixins.sourcedim.ruins;
 
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
@@ -57,7 +57,7 @@ public class CavernFossils {
      * @param chanceMultiplier from the biome, see {@link srpmixins.sourcedim.biomes.SourceBiomes.Settings#fossilMultiplier}
      */
     public static void generate(World world, Random rand, BlockPos chunkCorner, int minY, int maxY, double chanceMultiplier) {
-        if (rand.nextDouble() >= SRPMixinsConfigHandler.tweaks.sourcedim.structures.fossilChance * chanceMultiplier) return;
+        if (rand.nextDouble() >= ConfigHandler.tweaks.sourcedim.structures.fossilChance * chanceMultiplier) return;
         MinecraftServer server = world.getMinecraftServer();
         if (server == null) return;
         TemplateManager templates = world.getSaveHandler().getStructureTemplateManager();

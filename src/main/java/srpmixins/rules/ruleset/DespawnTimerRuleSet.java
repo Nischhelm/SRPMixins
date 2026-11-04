@@ -2,7 +2,7 @@ package srpmixins.rules.ruleset;
 
 import java.util.List;
 
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.rules.rule.DespawnTimerRule;
 
 import java.util.Map;
@@ -12,7 +12,7 @@ public class DespawnTimerRuleSet extends GenericRuleSet<DespawnTimerRule> {
 
     @Override
     public List<String> getConfigEntry() {
-        return SRPMixinsConfigHandler.tweaks.spawning.despawnTimerRules;
+        return ConfigHandler.tweaks.spawning.despawnTimerRules;
     }
 
     @Override

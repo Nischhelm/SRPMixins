@@ -11,7 +11,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.handlers.WorldMobCapHandler;
 
 @Mixin(ParasiteEventEntity.class)
@@ -23,12 +23,12 @@ public abstract class EndSimEndermanCap {
     private static boolean srpmixins_simmermanCap(World world, Entity entity, Operation<Boolean> original){
         if(srpmixins$isSimmerman(entity))
             if(world.provider.getDimension() == 1) {
-                if (SRPMixinsConfigHandler.fixes.spawning.fixSpawningEntirely)
-                    if (WorldMobCapHandler.end_simmermanCount >= SRPMixinsConfigHandler.tweaks.spawning.mobCaps.endSimmermenCap * world.playerEntities.size())
+                if (ConfigHandler.fixes.spawning.fixSpawningEntirely)
+                    if (WorldMobCapHandler.end_simmermanCount >= ConfigHandler.tweaks.spawning.mobCaps.endSimmermenCap * world.playerEntities.size())
                         return false;
                     else {
                         int simmermancount = (int) world.loadedEntityList.stream().filter(EndSimEndermanCap::srpmixins$isSimmerman).count();
-                        if (simmermancount >= SRPMixinsConfigHandler.tweaks.spawning.mobCaps.endSimmermenCap) return false;
+                        if (simmermancount >= ConfigHandler.tweaks.spawning.mobCaps.endSimmermenCap) return false;
                     }
             }
         return original.call(world, entity); //world.spawnEntity(entity)

@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import java.io.PrintStream;
 
@@ -52,7 +52,7 @@ public abstract class SRPSaveDataMixin {
 
         //Send log + msg
         long currTime = world.getTotalWorldTime();
-        if (SRPMixinsConfigHandler.debug.phaseResetDebugMode && (currTime - srpmixins$lastMsgTick > 100)) {
+        if (ConfigHandler.debug.phaseResetDebugMode && (currTime - srpmixins$lastMsgTick > 100)) {
             srpmixins$lastMsgTick = currTime;
             try {
                 throw (new Exception("SRP tried to reset your phase"));

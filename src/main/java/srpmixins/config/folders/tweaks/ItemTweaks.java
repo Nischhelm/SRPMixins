@@ -5,7 +5,7 @@ import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -13,9 +13,9 @@ import java.util.LinkedHashMap;
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class ItemTweaks {
     static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.blockbreakblacklist.json", () -> !SRPMixinsConfigHandler.tweaks.items.blockBreakBlacklist.isEmpty());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.foodstealblacklist.json", () -> !SRPMixinsConfigHandler.tweaks.items.foodBlacklist.isEmpty());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.nodecompassfix.json", () -> SRPMixinsConfigHandler.tweaks.items.nodeCompassMaxDist.length != 0);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.blockbreakblacklist.json", () -> !ConfigHandler.tweaks.items.blockBreakBlacklist.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.foodstealblacklist.json", () -> !ConfigHandler.tweaks.items.foodBlacklist.isEmpty());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.nodecompassfix.json", () -> ConfigHandler.tweaks.items.nodeCompassMaxDist.length != 0);
     }
 
     @Config.Comment("Max distance to a node of stage 1,2,3 to be found by the node compass. Will be disabled if its not exactly three entries. Clear the list if you want to disable it.")

@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import java.util.List;
 
@@ -34,7 +34,7 @@ public class SentientBowEvolution extends ItemBow {
             at = @At("TAIL")
     )
     public void srpmixins_countKillsOnBow(ItemStack stack, World worldIn, Entity entityIn, int itemSlot, boolean isSelected, CallbackInfo ci) {
-        if (SRPMixinsConfigHandler.tweaks.weapons.disableSentientEvolution) return;
+        if (ConfigHandler.tweaks.weapons.disableSentientEvolution) return;
         if (!worldIn.isRemote && entityIn.ticksExisted % 80 == 0) {
             NBTTagCompound compound = stack.getTagCompound();
             if (compound != null && this == SRPItems.weapon_bow) {
@@ -43,10 +43,10 @@ public class SentientBowEvolution extends ItemBow {
                 if (srpkills > SRPConfig.weapon_livingSentient_HP_needed) {
                     compound.setInteger("srpkills", 0);
                     ItemStack newStack = new ItemStack(this.srpmixins$getNext(), 1);
-                    if (SRPMixinsConfigHandler.fixes.weapons.fixSentientEvolutionNBT)
+                    if (ConfigHandler.fixes.weapons.fixSentientEvolutionNBT)
                         newStack.setTagCompound(stack.getTagCompound().copy());
 
-                    if(!SRPMixinsConfigHandler.tweaks.weapons.keepEvolvedGear || stack.getCount() > 1) { //default behavior
+                    if(!ConfigHandler.tweaks.weapons.keepEvolvedGear || stack.getCount() > 1) { //default behavior
                         stack.shrink(1);
                         EntityItem entityitem = new EntityItem(worldIn, entityIn.posX, entityIn.posY, entityIn.posZ, newStack);
                         entityitem.setDefaultPickupDelay();
@@ -84,9 +84,9 @@ public class SentientBowEvolution extends ItemBow {
     @SideOnly(Side.CLIENT)
     public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn, CallbackInfo ci) {
         super.addInformation(stack, worldIn, tooltip, flagIn);
-        if (SRPMixinsConfigHandler.tweaks.weapons.disableSentientEvolution) return;
+        if (ConfigHandler.tweaks.weapons.disableSentientEvolution) return;
         NBTTagCompound compound = stack.getTagCompound();
-        if (compound != null && (this == SRPItems.weapon_bow || !SRPMixinsConfigHandler.tweaks.weapons.removeSentientSRPKillsTooltip)) {
+        if (compound != null && (this == SRPItems.weapon_bow || !ConfigHandler.tweaks.weapons.removeSentientSRPKillsTooltip)) {
             tooltip.add(TextFormatting.BLUE + "---> " + compound.getInteger("srpkills"));
             tooltip.add(TextFormatting.BLUE + "  ");
         }

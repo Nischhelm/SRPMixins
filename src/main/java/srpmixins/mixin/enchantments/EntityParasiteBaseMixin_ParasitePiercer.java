@@ -10,7 +10,7 @@ import net.minecraft.util.DamageSource;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.registry.ModEnchantments;
 
 @Mixin(EntityParasiteBase.class)
@@ -33,7 +33,7 @@ public abstract class EntityParasiteBaseMixin_ParasitePiercer {
         if (level <= 0) return true;
 
         //20% chance per lvl to ignore dmg cap
-        return player.getRNG().nextFloat() >= level * SRPMixinsConfigHandler.tweaks.enchantments.piercer.ignoreChance;
+        return player.getRNG().nextFloat() >= level * ConfigHandler.tweaks.enchantments.piercer.ignoreChance;
     }
 
 }

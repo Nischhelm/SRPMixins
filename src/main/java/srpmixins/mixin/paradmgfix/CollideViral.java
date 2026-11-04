@@ -11,8 +11,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.Potion;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.config.SRPMixinsConfigHandler;
-import srpmixins.config.SRPMixinsConfigProvider;
+import srpmixins.config.ConfigHandler;
 
 @Mixin(value = {
         EntityBanoAdapted.class,
@@ -36,6 +35,6 @@ public abstract class CollideViral {
             at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/init/SRPPotions;applyStackPotion(Lnet/minecraft/potion/Potion;Lnet/minecraft/entity/EntityLivingBase;II)V", remap = false)
     )
     private boolean srpmixins_applyViralLessOften(Potion effect, EntityLivingBase entity, int duration, int amp){
-        return SRPMixinsConfigHandler.tweaks.mobs.viralStackSpeedOnTouch == 0 || entity.ticksExisted % SRPMixinsConfigHandler.tweaks.mobs.viralStackSpeedOnTouch == 0;
+        return ConfigHandler.tweaks.mobs.viralStackSpeedOnTouch == 0 || entity.ticksExisted % ConfigHandler.tweaks.mobs.viralStackSpeedOnTouch == 0;
     }
 }

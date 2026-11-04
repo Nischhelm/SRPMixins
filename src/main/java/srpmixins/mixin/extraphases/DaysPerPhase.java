@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import srpmixins.config.SRPConfigProvider;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 import srpmixins.rules.ruleset.MinMaxDayPerPhaseRuleSet;
 import srpmixins.util.IIsTicking;
 
@@ -52,7 +52,7 @@ public abstract class DaysPerPhase extends WorldSavedData {
         }
         original.setTag("srpmixins_phaseTicks", list);
 
-        if(CustomPhaseModes.playerPhases() && SRPMixinsConfigHandler.tweaks.phases.custom.individualTicks) {
+        if(CustomPhaseModes.playerPhases() && ConfigHandler.tweaks.phases.custom.individualTicks) {
             list = new NBTTagList();
             for(Map.Entry<Integer, Long> entry : srpmixins$lastPhaseChangePlayerTick.entrySet()){
                 NBTTagCompound nbt = new NBTTagCompound();
@@ -121,7 +121,7 @@ public abstract class DaysPerPhase extends WorldSavedData {
         int maxDays = MinMaxDayPerPhaseRuleSet.INSTANCE.getTotalMax(actualValues);
         if(maxDays != 0 || minDays != Integer.MAX_VALUE) { // a rule exists for the current situation
             int days;
-            if(SRPMixinsConfigHandler.tweaks.phases.custom.individualTicks) {
+            if(ConfigHandler.tweaks.phases.custom.individualTicks) {
                 long ticksElapsed = ((IIsTicking) this).srpmixins$getTick() - srpmixins$lastPhaseChangePlayerTick.getOrDefault(dimId, 0L);
                 days = (int) (ticksElapsed / SRPConfig.dayTickValue);
             } else {
@@ -152,7 +152,7 @@ public abstract class DaysPerPhase extends WorldSavedData {
     private void srpmixins_resetDays(int id, byte in, boolean override, World worldIn, boolean canChangePhase, CallbackInfoReturnable<Boolean> cir){
         srpmixins$lastPhaseChangeTick.put(id, worldIn.getWorldTime());
 
-        if(CustomPhaseModes.playerPhases() && SRPMixinsConfigHandler.tweaks.phases.custom.individualTicks)
+        if(CustomPhaseModes.playerPhases() && ConfigHandler.tweaks.phases.custom.individualTicks)
             srpmixins$lastPhaseChangePlayerTick.put(id, ((IIsTicking) this).srpmixins$getTick());
     }
 }

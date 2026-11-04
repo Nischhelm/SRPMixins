@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 import java.util.Random;
 
@@ -47,6 +47,6 @@ public abstract class LightLevelTwoFix extends EntityLivingBase {
             remap = false
     )
     private int srpmixins_varyBlocklightThreshold(int constant) {
-        return SRPMixinsConfigHandler.tweaks.spawning.blockLightThresholdTwo;
+        return ConfigHandler.tweaks.spawning.blockLightThresholdTwo;
     }
 }

@@ -13,21 +13,21 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.config.ConfigHandler;
 
 @Mixin(ParasiteEventEntity.class)
 public abstract class ParasiteEventEntityMixin {
     @WrapMethod(method = "getScentBonus", remap = false)
     private static int srpmixins_getScentBonus(byte phase, Operation<Integer> original) {
-        if(!SRPConfigSystems.useEvolution || phase < 0 || phase > SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase) return 1;
-        return SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).scentDeathBonus;
+        if(!SRPConfigSystems.useEvolution || phase < 0 || phase > ConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase) return 1;
+        return ConfigHandler.tweaks.phases.morePhases.get(phase).scentDeathBonus;
     }
 
     @WrapMethod(method = "getScentReactionBonus", remap = false)
     private static byte srpmixins_getScentReactionBonus(byte phase, Operation<Integer> original) {
         if(!SRPConfigSystems.useEvolution) return SRPConfigSystems.scentGoActive;
-        if(phase < 0 || phase > SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase) return 127;
-        return (byte) SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).scentReactionBonus;
+        if(phase < 0 || phase > ConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase) return 127;
+        return (byte) ConfigHandler.tweaks.phases.morePhases.get(phase).scentReactionBonus;
     }
 
     @ModifyExpressionValue(
@@ -36,10 +36,10 @@ public abstract class ParasiteEventEntityMixin {
             remap = false
     )
     private static byte srpmixins_getRSchance(byte phase, @Cancellable CallbackInfoReturnable<Double> cir) {
-        if(phase < 0 || phase > SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase)
+        if(phase < 0 || phase > ConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase)
             cir.setReturnValue(0.0);
         else
-            cir.setReturnValue(SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).reinforcementChance);
+            cir.setReturnValue(ConfigHandler.tweaks.phases.morePhases.get(phase).reinforcementChance);
 
         return -69; //don't run original code
     }
@@ -50,8 +50,8 @@ public abstract class ParasiteEventEntityMixin {
             remap = false
     )
     private static byte srpmixins_spawnBeckonE(byte phase, @Local(argsOnly = true) SRPWorldData data, @Local(argsOnly = true) World world, @Local(argsOnly = true) EntityParasiteBase parasite) {
-        if(phase >= 0 && phase <= SRPMixinsConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase)
-            ParasiteEventEntity.spawnBeckonNE(data, SRPMixinsConfigHandler.tweaks.phases.morePhases.get(phase).reinforcementChance, world, parasite);
+        if(phase >= 0 && phase <= ConfigHandler.tweaks.phases.morePhases.maxEvolutionPhase)
+            ParasiteEventEntity.spawnBeckonNE(data, ConfigHandler.tweaks.phases.morePhases.get(phase).reinforcementChance, world, parasite);
         return -69; //don't run original code
     }
 }
