@@ -1,4 +1,4 @@
-package srpmixins.mixin.modcompat.lostcitytweaks.bloodmoon;
+package srpmixins.mixin.modcompat.bloodmoon;
 
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.llamalad7.mixinextras.sugar.Local;

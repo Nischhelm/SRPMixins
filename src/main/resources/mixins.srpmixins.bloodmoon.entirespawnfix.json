@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "srpmixins.mixin.modcompat.lostcitytweaks.bloodmoon",
+  "package": "srpmixins.mixin.modcompat.bloodmoon",
   "refmap": "mixins.srpmixins.refmap.json",
   "compatibilityLevel": "JAVA_8",
   "target": "@env(DEFAULT)",

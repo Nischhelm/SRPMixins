@@ -66,7 +66,6 @@ dependencies {
     implementation fg.deobf("curse.maven:fermiumbooter-${fermiumbooter_version}")
 
     compileOnly fg.deobf("curse.maven:lycanitesmobs-${lycanites_version}")
-    compileOnly fg.deobf("curse.maven:lostcity-${lostcity_version}")
     compileOnly fg.deobf("curse.maven:bloodmoon-${bloodmoon_version}")
     compileOnly fg.deobf("curse.maven:parasites-addon-overlastlite-${srpoverlastlite_version}")
     compileOnly fg.deobf("curse.maven:parasites-addon-overlast-${srpoverlast_version}")
@@ -174,7 +173,6 @@ publishMods {
 
             requires("fermiumbooter")
             requires("scape-and-run-parasites")
-            optional("the-lost-cities")
             optional("bloodmoon")
             optional("lycanites-mobs")
             optional("in-control")
@@ -200,7 +198,6 @@ publishMods {
 
             requires("fermiumbooter")
             requires("scapeandrunparasites")
-            optional("the-lost-cities")
             optional("blood-moon")
             optional("lycanites-mobs")
             optional("in-control")

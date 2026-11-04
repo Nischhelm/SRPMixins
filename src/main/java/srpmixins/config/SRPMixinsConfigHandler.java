@@ -51,7 +51,7 @@ public class SRPMixinsConfigHandler {
 	@Config.Name("Lures and Carcasses")
 	public static final LureConfig lures = new LureConfig();
 
-	@Config.Comment("Compatibility with Lost Cities and Bloodmoon mods")
+	@Config.Comment("Compatibility with other mods")
 	@Config.Name("Mod Compats")
 	public static final ModCompatConfig modcompat = new ModCompatConfig();
 

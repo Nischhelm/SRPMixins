@@ -63,9 +63,6 @@ Originally intended for SRParasites to work better with RLCraft
 - For performance, SRPMixins saves various results of String operations in cache instead of doing them over and over
 
 ### Tweaks intended for RLCraft
-- Lures are disabled in Lost Cities Dimension and turn to Dispatcher Nidus when trying to use them
-- LC Portal only enabled from Phase 6, unlock Preeminents and Beckon+Dispatcher spawns everywhere from Phase 6 after entering (config)
-- Bloodmoon in LC (increased Parasite Mob Cap + increased Parasite spawning speed)
 - Fix Lycanite spawner jsons not picking up SRP mobs
 
 Suggested Config Files for running SRPMixins with RLCraft in RLCraft Parasited.zip
