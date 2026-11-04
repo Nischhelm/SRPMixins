@@ -7,8 +7,11 @@
   "minVersion": "0.8",
   "mixins": [
     "EntityInjectMixin",
+    "EntityInjectMixin_Enderman",
+    "SRPEAI_SpawnNextMixin",
     "SRPEWorldSpawnMobMixin",
     "SRPExtraCommandMixin",
+    "SRPETransformMixin",
     "SRPStructuresCommandMixin",
     "WorldGenCenterMixin"
   ],

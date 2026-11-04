@@ -14,7 +14,7 @@ import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 @Mixin(SRPExtraCommand.class)
 public abstract class SRPExtraCommandMixin {
     @Redirect(
-            method = "getTabCompletions",
+            method = {"getTabCompletions", "execute"},
             at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;get(Lnet/minecraft/world/World;)Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;", remap = false)
     )
     private SRPSaveData srpmixins_useCustomPhases(World world, @Local(argsOnly = true) ICommandSender sender){
