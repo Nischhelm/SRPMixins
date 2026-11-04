@@ -5,7 +5,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.config.SRPMixinsConfigHandler;
+import srpmixins.util.customphasemechanics.CustomPhaseModes;
 
 // fixed in SRP 1.10.x
 @Mixin(SRPSaveData.class)
@@ -17,7 +17,7 @@ public abstract class CarcassCooldownBypass {
     )
     private int srpmixins_cancelIfMinus(int original, @Local(argsOnly = true, ordinal = 1) int points, @Local(argsOnly = true, ordinal = 0) boolean isAdding) {
         //Chunk Phases handles it internally in CapabilityEvoPoints
-        if(SRPMixinsConfigHandler.chunkphases.enabled) return original;
+        if(CustomPhaseModes.chunkPhasesOnly()) return original;
 
         //No cooldown point change block if reducing points
         if (original != 0 && points < 0 && isAdding) return 0;

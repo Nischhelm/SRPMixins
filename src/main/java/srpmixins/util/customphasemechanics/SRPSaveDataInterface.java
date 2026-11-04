@@ -28,7 +28,7 @@ public interface SRPSaveDataInterface {
             else if(blockPos != null) return ((SRPSaveDataInterface) data).srpmixins$getByBlock(world, blockPos);
             //else return data
         }
-        else if(SRPMixinsConfigHandler.chunkphases.enabled) {
+        else if(CustomPhaseModes.chunkPhases()) {
             //Get by player
             if(blockPos == null && player != null) blockPos = player.getPosition();
             //Neither player nor blockPos are set, should not happen
@@ -45,7 +45,7 @@ public interface SRPSaveDataInterface {
             else if(blockPos != null) return ((SRPSaveDataInterface) data).srpmixins$getByBlock(world, blockPos);
             //else return data
         }
-        else if(SRPMixinsConfigHandler.chunkphases.enabled) {
+        else if(CustomPhaseModes.chunkPhases()) {
             //Get by player
             if(blockPos == null && player != null) blockPos = player.getPosition();
             //Neither player nor blockPos are set, should not happen

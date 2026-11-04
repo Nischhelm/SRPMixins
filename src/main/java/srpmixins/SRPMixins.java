@@ -47,6 +47,7 @@ import srpmixins.sourcedim.ruins.LargeFeatures;
 import srpmixins.sourcedim.ruins.RuinHandler;
 import srpmixins.sourcedim.roots.RootAlert;
 import srpmixins.sourcedim.roots.SourceRoots;
+import srpmixins.util.customphasemechanics.CustomPhaseModes;
 
 @Mod(
         modid = SRPMixins.MODID,
@@ -87,7 +88,9 @@ public class SRPMixins {
         ChunkPhaseConfigProvider.init();
         DimensionMultiConfigProvider.init();
 
-        if(SRPMixinsConfigHandler.chunkphases.enabled && SRPConfigSystems.useEvolution) {
+        if(SRPMixinsConfigHandler.chunkphases.enabled && CompatUtil.cotesia.isLoaded())
+            LOGGER.warn("SRPMixins: Chunk Phases are incompatible with SRP Cotesia and got disabled");
+        if(CustomPhaseModes.chunkPhases() && SRPConfigSystems.useEvolution) {
             CapabilityEvoPointsHandler.registerCapability();
             MinecraftForge.EVENT_BUS.register(CapabilityEvoPointsHandler.AttachCapabilityHandler.class);
         }

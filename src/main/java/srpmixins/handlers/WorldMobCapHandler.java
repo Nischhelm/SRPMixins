@@ -25,6 +25,7 @@ import srpmixins.config.SRPMixinsConfigHandler;
 import srpmixins.event.WorldMobCapEvent;
 import srpmixins.rules.ruleset.MobCapRuleSet;
 import srpmixins.util.ParasiteCreatureType;
+import srpmixins.util.customphasemechanics.CustomPhaseModes;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
@@ -39,7 +40,7 @@ public class WorldMobCapHandler {
 
         if (event.getType() != ParasiteCreatureType.PARASITE) {
             //For player phases and chunk phases the normal SRP checkspawn event handler blocks the spawns, this is just for performance
-            if (!SRPMixinsConfigHandler.playerphases.enabled && !SRPMixinsConfigHandler.chunkphases.enabled)
+            if (!CustomPhaseModes.playerPhases() && !CustomPhaseModes.chunkPhases())
                 if (SRPSaveData.get(event.getWorld()).getEvolutionPhase(dimId) >= SRPConfigSystems.evolutionNoParasiteSpawnDenied)
                     event.setMobCap(0);
             return;
@@ -52,7 +53,7 @@ public class WorldMobCapHandler {
         actualValues.put("nodes", SRPWorldData.get(event.getWorld()).getNodes("x").size());
 
         double multi = 0;
-        if (SRPMixinsConfigHandler.playerphases.enabled) {
+        if (CustomPhaseModes.playerPhases()) {
             //Avg over all players
             int counter = 0;
             for (EntityPlayer player : event.getWorld().playerEntities) {
@@ -64,7 +65,7 @@ public class WorldMobCapHandler {
             if (counter != 0) multi /= counter;
             else multi = 1;
         }
-        else if (SRPMixinsConfigHandler.chunkphases.enabled) {
+        else if (CustomPhaseModes.chunkPhases()) {
             //Avg over all loaded chunks
             int counter = 0;
             for (ChunkPos pos : event.getEligibleChunks()) {

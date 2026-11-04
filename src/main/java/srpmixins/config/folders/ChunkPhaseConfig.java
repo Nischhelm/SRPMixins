@@ -6,7 +6,7 @@ import srpmixins.SRPMixins;
 
 @MixinConfig(name = SRPMixins.MODID)
 public class ChunkPhaseConfig {
-    @Config.Comment("Do Evolution mechanic by chunk. World areas that are inhabited longer will have higher phases. Can't be used together with player phases.")
+    @Config.Comment("Do Evolution mechanic by chunk. World areas that are inhabited longer will have higher phases. If player phases are also enabled, the phase is the higher one of player and chunk (except phase -2 overrides), points always go to the player and the chunk where they happen. Incompatible with SRP Cotesia, gets disabled if Cotesia is loaded.")
     @Config.Name("Use Chunk Phases")
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.customphasemechanics.json", defaultValue = false)
