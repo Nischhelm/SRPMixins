@@ -15,6 +15,7 @@ import srpmixins.config.providers.MoreScentsConfigProvider;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.rules.ConversionPathways;
 import srpmixins.rules.ruleset.*;
+import srpmixins.sourcedim.biomes.SourceBiomes;
 
 @Config(modid = SRPMixins.MODID)
 public class SRPMixinsConfigHandler {
@@ -138,6 +139,7 @@ public class SRPMixinsConfigHandler {
 		public static void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
 			if(event.getModID().equals(SRPMixins.MODID)) {
 				ConfigManager.sync(SRPMixins.MODID, Config.Type.INSTANCE);
+				SourceBiomes.applyConfig();
 
 				SRPMixinsConfigProvider.reset();
 				MorePhasesConfigProvider.reset();

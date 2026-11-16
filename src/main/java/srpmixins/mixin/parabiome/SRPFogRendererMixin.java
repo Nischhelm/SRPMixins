@@ -1,5 +1,6 @@
 package srpmixins.mixin.parabiome;
 
+import srpmixins.sourcedim.client.SourceDimFog;
 import net.minecraft.client.renderer.EntityRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -27,7 +28,7 @@ public abstract class SRPFogRendererMixin implements FogRendererAccess {
     @Inject(method = "setupFog", at = @At("RETURN"))
     private void srpmixins$composeAmbientFog(int startCoords, float partialTicks, CallbackInfo ci) {
         if (!srpmixins$ambientFog) return;
-        float density = SRPFog.State.density();
+        float density = SRPFog.State.density() * SourceDimFog.densityMultiplier();
         if (density > 0.0F) SRPFog.applyAmbientFog((EntityRenderer) (Object) this, density);
     }
 }

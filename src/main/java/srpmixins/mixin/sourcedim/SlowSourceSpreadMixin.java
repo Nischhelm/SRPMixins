@@ -1,0 +1,31 @@
+package srpmixins.mixin.sourcedim;
+
+import com.dhanantry.scapeandrunparasites.block.BlockParasiteStain;
+import com.dhanantry.scapeandrunparasites.block.BlockParasiteTrunk;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import srpmixins.sourcedim.SourceDimAtmosphere;
+
+import java.util.Random;
+
+/**
+ * Infested blocks spread a lot less in the source dimension. Everything there is infested already,
+ * so their random ticks mostly just cost server time. See {@link SlowSourceSpreadMixin#BLOCK_SPREAD_CHANCE}.
+ */
+@Mixin({BlockParasiteStain.class, BlockParasiteTrunk.class})
+public abstract class SlowSourceSpreadMixin {
+    @Unique
+    private static final double BLOCK_SPREAD_CHANCE = 0.1D;
+
+    @WrapMethod(method = "updateTick")
+    private void srpmixins_slowSourceSpread(World world, BlockPos pos, IBlockState state, Random rand, Operation<Void> original) {
+        if (SourceDimAtmosphere.isSourceDimension(world) && rand.nextDouble() >= BLOCK_SPREAD_CHANCE)
+            return; // don't run the block tick
+        original.call(world, pos, state, rand);
+    }
+}

@@ -40,7 +40,13 @@ import srpmixins.loot.SRPPhaseLootCondition;
 import srpmixins.network.PacketHandler;
 import srpmixins.rules.ConversionPathways;
 import srpmixins.rules.ruleset.*;
-import srpmixins.world.SRPWorldProvider;
+import srpmixins.sourcedim.SRPWorldProvider;
+import srpmixins.sourcedim.biomes.SourceBiomes;
+import srpmixins.sourcedim.biomes.SourceSpawnHandler;
+import srpmixins.sourcedim.ruins.LargeFeatures;
+import srpmixins.sourcedim.ruins.RuinHandler;
+import srpmixins.sourcedim.roots.RootAlert;
+import srpmixins.sourcedim.roots.SourceRoots;
 
 @Mod(
         modid = SRPMixins.MODID,
@@ -120,8 +126,16 @@ public class SRPMixins {
         SRPConfigProvider.init();
 
         if(SRPMixinsConfigHandler.sourcedim.isEnabled) {
+            SRPWorldProvider.DIMENSION_ID = SRPMixinsConfigHandler.sourcedim.dimensionId;
             DimensionType.register("The Source", "_srpsource", SRPWorldProvider.DIMENSION_ID, SRPWorldProvider.class, false);
             DimensionManager.registerDimension(SRPWorldProvider.DIMENSION_ID, DimensionType.getById(SRPWorldProvider.DIMENSION_ID));
+            RuinHandler ruinHandler = new RuinHandler();
+            MinecraftForge.TERRAIN_GEN_BUS.register(ruinHandler);
+            MinecraftForge.EVENT_BUS.register(ruinHandler);
+            MinecraftForge.EVENT_BUS.register(new SourceRoots());
+            MinecraftForge.EVENT_BUS.register(new RootAlert());
+            MinecraftForge.EVENT_BUS.register(new SourceSpawnHandler());
+            MinecraftForge.EVENT_BUS.register(new LargeFeatures());
         }
 
         //These only run once on the first startup when ppl enabled more phases or mob config
@@ -151,6 +165,8 @@ public class SRPMixins {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
+        SourceBiomes.copySpawnsFromParasiteBiome();
+        SourceBiomes.applyConfig();
         if(CompatUtil.lycanitesmobs.isLoaded())
             LycanitesMobsCompat.reloadLycaniteSpawnerManager();
 

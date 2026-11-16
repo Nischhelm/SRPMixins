@@ -80,6 +80,20 @@ public class ParaBiomeConfig {
     @Config.RangeInt(min = 0)
     public int biomePurifPotionRange = 2;
 
+    @Config.Comment("Colony buildings (and the flesh pillars they stand on) no longer overwrite node/colony cores or source portals.\n" +
+            "Without this, colonies can replace their own core while building.")
+    @Config.Name("Fix Colony Buildings Replacing Cores")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.colonycoreprotection.json", defaultValue = true)
+    public boolean fixColonyBuildingsReplacingCores = true;
+
+    @Config.Comment("Colony buildings fill their floors by walking outwards until they hit their own wall.\n" +
+            "If that wall has a gap, the walk never ends and freezes the server. This limits it to 14 blocks.")
+    @Config.Name("Fix Colony Building Endless Floor")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(lateMixin = "mixins.srpmixins.srp.colonyfloorloopfix.json", defaultValue = true)
+    public boolean fixColonyBuildingEndlessFloor = true;
+
     @Config.Comment("How often (in ticks) the server checks whether nodes/colonies have been removed (default: 24000). Set to -1 to disable the mixin.")
     @Config.Name("Node/Colony Removal Check Frequency")
     @Config.RangeInt(min = -1)

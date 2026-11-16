@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "particle": "srpmixins:blocks/colonyheart_down",
+    "down": "srpmixins:blocks/colonyheart_down",
+    "up": "srpmixins:blocks/colonyheart_up",
+    "east": "srpmixins:blocks/colonyheart_side",
+    "west": "srpmixins:blocks/colonyheart_side",
+    "north": "srpmixins:blocks/colonyheart_side",
+    "south": "srpmixins:blocks/colonyheart_side"
+  }
+}

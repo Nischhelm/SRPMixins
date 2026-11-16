@@ -1,12 +1,15 @@
-package srpmixins.world;
+package srpmixins.sourcedim;
+
+import srpmixins.config.SRPMixinsConfigHandler;
 
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteBush;
+import com.dhanantry.scapeandrunparasites.block.BlockParasiteStain;
 import com.dhanantry.scapeandrunparasites.init.SRPBiomes;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.init.SRPFluids;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
-import com.dhanantry.scapeandrunparasites.world.gen.feature.*;
+import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteBigBall;
 import net.minecraft.block.BlockFalling;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -22,15 +25,20 @@ import net.minecraft.world.gen.IChunkGenerator;
 import net.minecraft.world.gen.MapGenBase;
 import net.minecraft.world.gen.MapGenCaves;
 import net.minecraft.world.gen.NoiseGeneratorOctaves;
-import net.minecraft.world.gen.feature.WorldGenAbstractTree;
+import net.minecraft.world.gen.feature.WorldGenLakes;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.terraingen.*;
 import net.minecraftforge.fml.common.eventhandler.Event;
 
+import srpmixins.sourcedim.biomes.SourceBiomes;
+import srpmixins.sourcedim.ruins.CavernFossils;
+import srpmixins.sourcedim.ruins.ColonyBuildings;
+import srpmixins.sourcedim.ruins.SourceFeatures;
+import srpmixins.sourcedim.ruins.ParasiteVillageGen;
+
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -52,14 +60,24 @@ public class SRPChunkGenerator implements IChunkGenerator {
     private static int HEIGHT_CELLS = 32;
 
     /**
-     * Sea level of the dimension. It isn't a real sea. It's the reference height for the rubble band
+     * Sea level of the generator. It isn't a real sea. It's the reference height for the rubble band
      * ({@link #RUBBLE_MIN_Y}/{@link #RUBBLE_MAX_Y}) and for where cleared surface blocks turn into deadblood
-     * instead of air.
+     * instead of air. Minecraft itself gets {@link #LIGHTING_SEA_LEVEL} instead.
      */
     private static int SEA_LEVEL = 63;
 
-    /** Every empty block below this y becomes deadblood, making the deadblood sea at the bottom. The nether uses 32 (lava). */
-    private static int DEADBLOOD_LEVEL = SEA_LEVEL / 2 + 1;
+    /**
+     * Every empty block below this y becomes deadblood. The nether uses 32 (lava) for its lava sea. This is kept low
+     * so only the deepest pits get some deadblood, most of it comes from the lakes instead (see the structure config).
+     */
+    private static int DEADBLOOD_LEVEL = 12;
+
+    // ---------------------------------------------------------------------------------------------------------------
+    // Deadblood lakes
+    // ---------------------------------------------------------------------------------------------------------------
+
+    /** Attempts are dropped if they don't find any cavern air in this many random heights. */
+    private static int CAVERN_LAKE_HEIGHT_TRIES = 8;
 
     // ---------------------------------------------------------------------------------------------------------------
     // Density noise
@@ -111,13 +129,82 @@ public class SRPChunkGenerator implements IChunkGenerator {
     private static double LAYER_STRENGTH = 2.0D;
 
     /**
-     * How many noise cells at the bottom and top get pushed towards solid. That's 32 blocks each with the default of 4.
-     * The push grows cubically towards the edge, which makes the solid floor and ceiling.
+     * How many noise cells at the bottom get pushed towards solid. That's 32 blocks with the default of 4.
+     * The push grows cubically towards the edge, which makes the solid floor. The top has no push anymore,
+     * the cavern ceiling comes from the surface crust instead (see {@link #CAVE_TOP_Y}).
      */
     private static double EDGE_SOLID_CELLS = 4.0D;
 
-    /** Strength of the floor/ceiling push. The outermost cell gets {@code EDGE_SOLID_STRENGTH * EDGE_SOLID_CELLS³} extra density. */
+    /** Strength of the floor push. The outermost cell gets {@code EDGE_SOLID_STRENGTH * EDGE_SOLID_CELLS³} extra density. */
     private static double EDGE_SOLID_STRENGTH = 10.0D;
+
+    // ---------------------------------------------------------------------------------------------------------------
+    // Surface world
+    // ---------------------------------------------------------------------------------------------------------------
+
+    /**
+     * Above this y, the cavern terrain starts blending into the surface terrain. Over {@link #CAVE_TRANSITION_HEIGHT}
+     * blocks it fully turns into surface terrain, whose density is strongly solid this far below the surface.
+     * That blend is what closes the caverns off with a ceiling (the crust).
+     */
+    private static int CAVE_TOP_Y = 160;
+
+    /** Height of the blend from cavern terrain to surface terrain, in blocks. */
+    private static int CAVE_TRANSITION_HEIGHT = 16;
+
+    /**
+     * Sea level that Minecraft gets told (World#setSeaLevel), separate from {@link #SEA_LEVEL}. When a chunk gets lit
+     * for the first time, Minecraft runs a light update for every air block under a solid block, from the top down to
+     * the sea level. At 63 that's all the cavern air, which made chunk loading very laggy. Inside the crust, the pass
+     * stops there. Lighting in the caverns still updates normally afterwards.
+     */
+    private static int LIGHTING_SEA_LEVEL = CAVE_TOP_Y + CAVE_TRANSITION_HEIGHT;
+
+    /** Average y of the overgrown surface. */
+    private static double SURFACE_BASE_Y = 200.0D;
+
+    /** How far the surface goes up and down from {@link #SURFACE_BASE_Y}, in blocks (roughly, for most of the terrain). */
+    private static double SURFACE_HEIGHT_VARIATION = 12.0D;
+
+    /**
+     * Horizontal scale of the surface height noise, per noise cell. The largest hills are roughly
+     * {@code 4 * 128 / SURFACE_NOISE_SCALE_XZ} blocks wide. Higher values mean smaller, bumpier hills.
+     */
+    private static double SURFACE_NOISE_SCALE_XZ = 4.0D;
+
+    /** The raw surface height noise is divided by this to get it into about -1..1. */
+    private static double SURFACE_NOISE_DIVISOR = 50.0D;
+
+    /**
+     * Density gained per block below the surface (and lost per block above). Higher values make a sharper,
+     * cleaner surface. Lower values let {@link #SURFACE_DETAIL_WEIGHT} create more overhangs and floating lumps.
+     */
+    private static double SURFACE_STEEPNESS = 2.0D;
+
+    /**
+     * How much of the 3D cavern noise gets mixed into the surface terrain. This makes the surface lumpy and organic
+     * instead of clean overworld hills. 0 gives a pure heightmap.
+     */
+    private static double SURFACE_DETAIL_WEIGHT = 0.3D;
+
+    // ---------------------------------------------------------------------------------------------------------------
+    // Tears (openings between surface and caverns)
+    // ---------------------------------------------------------------------------------------------------------------
+
+    /** Horizontal scale of the tear noise, per noise cell. Lower values mean bigger tears that are further apart. */
+    private static double TEAR_NOISE_SCALE_XZ = 0.35D;
+
+    /** Tear noise (about -5..5) has to be above this for a tear. Higher values mean fewer, smaller tears. */
+    private static double TEAR_THRESHOLD = 4.2D;
+
+    /** Over how much tear noise above the threshold a tear goes from just starting to fully open. Higher values give softer edges. */
+    private static double TEAR_EDGE_WIDTH = 0.6D;
+
+    /** Density removed in the middle of a tear. Has to beat the crust density to cut through it. */
+    private static double TEAR_STRENGTH = 120.0D;
+
+    /** Tears cut down to this y, into the top of the caverns. */
+    private static int TEAR_BOTTOM_Y = CAVE_TOP_Y - 24;
 
     /**
      * Number of top noise cells that fade linearly towards {@link #TOP_FADE_DENSITY}. With the default edge push,
@@ -162,6 +249,29 @@ public class SRPChunkGenerator implements IChunkGenerator {
     /** Carved tunnels fill with deadblood instead of air below this y. */
     private static int TUNNEL_DEADBLOOD_LEVEL = 10;
 
+    /**
+     * Horizontal scale of the stain variant noise, per block. It picks which {@link BlockParasiteStain} variant
+     * the top layer of a column gets. Higher values mean smaller, more scattered patches.
+     */
+    private static double STAIN_VARIANT_NOISE_SCALE = 0.04D;
+
+    /** Stain variant noise (about -5..5) above this makes the top layer FLESH. Lower values mean more flesh. */
+    private static double STAIN_FLESH_THRESHOLD = 1.5D;
+
+    // ---------------------------------------------------------------------------------------------------------------
+    // Decoration
+    // ---------------------------------------------------------------------------------------------------------------
+
+    /**
+     * Chance for each surface floor block (above {@link #CAVE_TOP_Y}) to roll SRP's biome features, the same way SRP
+     * does it for every block it infests in the overworld. The actual feature chances come from SRP's world config
+     * (Biome Tree chance etc). 1 matches the overworld infestation.
+     */
+    private static double SURFACE_FLOOR_FEATURE_CHANCE = 1.0D;
+
+    /** Same as {@link #SURFACE_FLOOR_FEATURE_CHANCE}, for cavern floor blocks. */
+    private static double CAVERN_FLOOR_FEATURE_CHANCE = 1.0D;
+
     private final World world;
     private final Random rand;
 
@@ -174,14 +284,23 @@ public class SRPChunkGenerator implements IChunkGenerator {
     private NoiseGeneratorOctaves minLimitNoise;
     private NoiseGeneratorOctaves maxLimitNoise;
     private NoiseGeneratorOctaves selectorNoise;
+    private NoiseGeneratorOctaves surfaceHeightNoise;
+    private NoiseGeneratorOctaves tearNoise;
+    private NoiseGeneratorOctaves stainVariantNoise;
+    private double[] surfaceHeightNoiseBuffer;
+    private double[] tearNoiseBuffer;
+    private double[] stainVariantNoiseBuffer = new double[256];
 
     private double[] densityField;
+    /** Biomes of the chunk being generated, indexed z * 16 + x. */
+    private Biome[] biomeBuffer;
 
     private double[] slowsandNoise = new double[256];
     private double[] depthBuffer = new double[256];
     private NoiseGeneratorOctaves slowsandGravelNoiseGen;
     private NoiseGeneratorOctaves parablockExculsivityNoiseGen;
     private MapGenBase genCaves = new MapGenSourceCaves();
+    private ParasiteVillageGen villageGen = new ParasiteVillageGen();
 
     public SRPChunkGenerator(World worldIn, long seed) {
         this.world = worldIn;
@@ -193,7 +312,11 @@ public class SRPChunkGenerator implements IChunkGenerator {
         this.parablockExculsivityNoiseGen = new NoiseGeneratorOctaves(this.rand, 4);
         this.scaleNoise = new NoiseGeneratorOctaves(this.rand, 10);
         this.depthNoise = new NoiseGeneratorOctaves(this.rand, 16);
-        worldIn.setSeaLevel(SEA_LEVEL);
+        //Created after the others so the existing noise keeps its seeds
+        this.surfaceHeightNoise = new NoiseGeneratorOctaves(this.rand, 8);
+        this.tearNoise = new NoiseGeneratorOctaves(this.rand, 4);
+        this.stainVariantNoise = new NoiseGeneratorOctaves(this.rand, 4);
+        worldIn.setSeaLevel(LIGHTING_SEA_LEVEL);
 
         InitNoiseGensEvent.ContextHell ctx = new InitNoiseGensEvent.ContextHell(minLimitNoise, maxLimitNoise, selectorNoise, slowsandGravelNoiseGen, parablockExculsivityNoiseGen, scaleNoise, depthNoise);
         ctx = TerrainGen.getModdedNoiseGenerators(worldIn, this.rand, ctx);
@@ -205,19 +328,26 @@ public class SRPChunkGenerator implements IChunkGenerator {
         this.scaleNoise = ctx.getScale();
         this.depthNoise = ctx.getDepth();
         this.genCaves = TerrainGen.getModdedMapGen(genCaves, InitMapGenEvent.EventType.CAVE);
+        //Other mods can swap the village generator, but the ruin decay needs ours, so only accept compatible ones
+        MapGenBase moddedVillageGen = TerrainGen.getModdedMapGen(villageGen, InitMapGenEvent.EventType.VILLAGE);
+        if (moddedVillageGen instanceof ParasiteVillageGen) this.villageGen = (ParasiteVillageGen) moddedVillageGen;
     }
 
     @Override @Nonnull
     public Chunk generateChunk(int x, int z) {
         this.rand.setSeed((long) x * 341873128712L + (long) z * 132897987541L);
         ChunkPrimer chunkprimer = new ChunkPrimer();
+        //Biomes first, the surface blocks depend on them
+        this.biomeBuffer = this.world.getBiomeProvider().getBiomes(this.biomeBuffer, x * 16, z * 16, 16, 16, false);
         this.fillTerrainFromDensity(x, z, chunkprimer);
         this.buildSurfaces(x, z, chunkprimer);
         this.genCaves.generate(this.world, x, z, chunkprimer);
+        this.villageGen.generate(this.world, x, z, chunkprimer);
 
         Chunk chunk = new Chunk(this.world, chunkprimer, x, z);
 
-        Arrays.fill(chunk.getBiomeArray(), (byte) Biome.getIdForBiome(SRPBiomes.biomeInfested));
+        byte[] biomeIds = chunk.getBiomeArray();
+        for (int i = 0; i < biomeIds.length; i++) biomeIds[i] = (byte) Biome.getIdForBiome(this.biomeBuffer[i]);
 
         chunk.resetRelightChecks();
         return chunk;
@@ -287,8 +417,10 @@ public class SRPChunkGenerator implements IChunkGenerator {
      * Calculates the coarse 3D density grid that {@link #fillTerrainFromDensity} interpolates between.
      * There is one grid point every 4 blocks horizontally and every 8 blocks vertically. A point's density
      * comes from blending the min and max limit noise with the selector noise and then subtracting a height-only
-     * offset, which stacks the caverns in layers and makes the floor and ceiling solid. The top {@link #TOP_FADE_CELLS}
-     * cells fade towards {@link #TOP_FADE_DENSITY}.
+     * offset, which stacks the caverns in layers and makes the floor solid. Above {@link #CAVE_TOP_Y} it blends into
+     * the surface terrain (a heightmap around {@link #SURFACE_BASE_Y} with some of the 3D noise mixed in), which makes
+     * the crust over the caverns and the overgrown surface on top. Tears cut through the crust in a few places.
+     * The top {@link #TOP_FADE_CELLS} cells fade towards {@link #TOP_FADE_DENSITY}.
      * A Forge {@link ChunkGeneratorEvent.InitNoiseField} listener can replace the whole field by denying the event.
      *
      * @param bufferIn array to reuse for the result; a new one is allocated if null
@@ -312,16 +444,14 @@ public class SRPChunkGenerator implements IChunkGenerator {
         this.selectorNoiseBuffer = this.selectorNoise.generateNoiseOctaves(this.selectorNoiseBuffer, nx, ny, nz, sizeX, sizeY, sizeZ, SELECTOR_NOISE_SCALE_XZ, SELECTOR_NOISE_SCALE_Y, SELECTOR_NOISE_SCALE_XZ);
         this.minLimitNoiseBuffer = this.minLimitNoise.generateNoiseOctaves(this.minLimitNoiseBuffer, nx, ny, nz, sizeX, sizeY, sizeZ, LIMIT_NOISE_SCALE_XZ, LIMIT_NOISE_SCALE_Y, LIMIT_NOISE_SCALE_XZ);
         this.maxLimitNoiseBuffer = this.maxLimitNoise.generateNoiseOctaves(this.maxLimitNoiseBuffer, nx, ny, nz, sizeX, sizeY, sizeZ, LIMIT_NOISE_SCALE_XZ, LIMIT_NOISE_SCALE_Y, LIMIT_NOISE_SCALE_XZ);
+        this.surfaceHeightNoiseBuffer = this.surfaceHeightNoise.generateNoiseOctaves(this.surfaceHeightNoiseBuffer, nx, 0, nz, sizeX, 1, sizeZ, SURFACE_NOISE_SCALE_XZ, 1.0D, SURFACE_NOISE_SCALE_XZ);
+        this.tearNoiseBuffer = this.tearNoise.generateNoiseOctaves(this.tearNoiseBuffer, nx, 0, nz, sizeX, 1, sizeZ, TEAR_NOISE_SCALE_XZ, 1.0D, TEAR_NOISE_SCALE_XZ);
         int unrolled_idx = 0;
         double[] verticalOffsets = new double[sizeY];
 
         for (int bigy = 0; bigy < sizeY; ++bigy) {
             verticalOffsets[bigy] = Math.cos((double) bigy * Math.PI * (2.0D * LAYER_WAVE_COUNT) / (double) sizeY) * LAYER_STRENGTH;
-            double distToEdge = bigy;
-
-            if (bigy > sizeY / 2) {
-                distToEdge = sizeY - 1 - bigy;
-            }
+            double distToEdge = bigy; //Only the bottom gets pushed solid
 
             if (distToEdge < EDGE_SOLID_CELLS) {
                 distToEdge = EDGE_SOLID_CELLS - distToEdge;
@@ -330,6 +460,10 @@ public class SRPChunkGenerator implements IChunkGenerator {
         }
 
         for (int bigx = 0; bigx < sizeX; ++bigx) for (int bigz = 0; bigz < sizeZ; ++bigz) {
+            int column = bigx * sizeZ + bigz;
+            double surfaceY = SURFACE_BASE_Y + this.surfaceHeightNoiseBuffer[column] / SURFACE_NOISE_DIVISOR * SURFACE_HEIGHT_VARIATION;
+            //0 outside of tears, 1 in the middle of a tear
+            double tear = Math.max(0.0D, Math.min(1.0D, (this.tearNoiseBuffer[column] - TEAR_THRESHOLD) / TEAR_EDGE_WIDTH));
 
             for (int bigy = 0; bigy < sizeY; ++bigy) {
                 double verticalOffset = verticalOffsets[bigy];
@@ -347,7 +481,22 @@ public class SRPChunkGenerator implements IChunkGenerator {
                     density = minLimit + (maxLimit - minLimit) * selector;
                 }
 
+                double rawNoise = density;
                 density -= verticalOffset;
+
+                //Above CAVE_TOP_Y, blend from cavern terrain into surface terrain. The surface terrain is strongly
+                //solid this far below the surface, which makes the crust and closes the caverns off.
+                int blockY = (ny + bigy) * 8;
+                double surfaceBlend = Math.max(0.0D, Math.min(1.0D, (double) (blockY - CAVE_TOP_Y) / CAVE_TRANSITION_HEIGHT));
+                if (surfaceBlend > 0.0D) {
+                    double surfaceDensity = (surfaceY - blockY) * SURFACE_STEEPNESS + rawNoise * SURFACE_DETAIL_WEIGHT;
+                    density = density * (1.0D - surfaceBlend) + surfaceDensity * surfaceBlend;
+                }
+
+                //Tears cut through the crust, connecting the surface with the caverns below
+                if (tear > 0.0D && blockY >= TEAR_BOTTOM_Y) {
+                    density -= tear * TEAR_STRENGTH;
+                }
 
                 //The top TOP_FADE_CELLS noise cells fade linearly towards TOP_FADE_DENSITY
                 int fadeStart = sizeY - 1 - TOP_FADE_CELLS;
@@ -376,21 +525,26 @@ public class SRPChunkGenerator implements IChunkGenerator {
      */
     public void buildSurfaces(int cx, int cz, ChunkPrimer primer) {
         if (!ForgeEventFactory.onReplaceBiomeBlocks(this, cx, cz, primer, this.world)) return;
-        int yAboveSeaLevel = this.world.getSeaLevel() + 1;
+        int yAboveSeaLevel = SEA_LEVEL + 1;
         this.slowsandNoise = this.slowsandGravelNoiseGen.generateNoiseOctaves(this.slowsandNoise, cx * 16, cz * 16, 0, 16, 16, 1, RUBBLE_NOISE_SCALE, RUBBLE_NOISE_SCALE, 1.0D);
         this.depthBuffer = this.parablockExculsivityNoiseGen.generateNoiseOctaves(this.depthBuffer, cx * 16, cz * 16, 0, 16, 16, 1, SURFACE_DEPTH_NOISE_SCALE, SURFACE_DEPTH_NOISE_SCALE, SURFACE_DEPTH_NOISE_SCALE);
+        this.stainVariantNoiseBuffer = this.stainVariantNoise.generateNoiseOctaves(this.stainVariantNoiseBuffer, cx * 16, cz * 16, 0, 16, 16, 1, STAIN_VARIANT_NOISE_SCALE, STAIN_VARIANT_NOISE_SCALE, 1.0D);
 
         for (int z = 0; z < 16; ++z) for (int x = 0; x < 16; ++x) {
             boolean shouldPlaceOtherBlock = this.slowsandNoise[z + x * 16] + this.rand.nextDouble() * RUBBLE_RANDOM_BIAS > 0.0D;
             int l = (int) (this.depthBuffer[z + x * 16] / SURFACE_DEPTH_NOISE_DIVISOR + SURFACE_DEPTH_BASE + this.rand.nextDouble() * 0.25D);
             int i1 = -1;
-            IBlockState iblockstate = PARABLOCK;
-            IBlockState iblockstate1 = PARABLOCK;
+            //Top layer of this column: plain stain, or a flesh patch
+            double variantNoise = this.stainVariantNoiseBuffer[z + x * 16];
+            SourceBiomes.Settings biomeSettings = SourceBiomes.settings(this.biomeBuffer[z * 16 + x]);
+            IBlockState topState = SourceBiomes.topBlock(biomeSettings.palette, variantNoise, STAIN_FLESH_THRESHOLD);
+            IBlockState iblockstate = topState;
+            IBlockState iblockstate1 = topState;
 
             int yMax = HEIGHT_CELLS * 8 - 1;
             for (int y = yMax; y >= 0; --y) {
-                if (y >= yMax - this.rand.nextInt(BEDROCK_MAX_THICKNESS) || y <= this.rand.nextInt(BEDROCK_MAX_THICKNESS)) {
-                    //Bedrock above and below
+                if (y <= this.rand.nextInt(BEDROCK_MAX_THICKNESS)) {
+                    //Bedrock below. The top is open to the sky.
                     primer.setBlockState(x, y, z, BEDROCK);
                 } else {
                     IBlockState primerState = primer.getBlockState(x, y, z);
@@ -401,10 +555,10 @@ public class SRPChunkGenerator implements IChunkGenerator {
                             if (i1 == -1) {
                                 if (l <= 0) {
                                     iblockstate = AIR;
-                                    iblockstate1 = PARABLOCK;
+                                    iblockstate1 = topState;
                                 } else if (y >= RUBBLE_MIN_Y && y <= RUBBLE_MAX_Y) {
-                                    iblockstate = PARABLOCK;
-                                    iblockstate1 = PARABLOCK;
+                                    iblockstate = topState;
+                                    iblockstate1 = topState;
 
                                     if (shouldPlaceOtherBlock) {
                                         iblockstate = PARABLOCK2;
@@ -436,175 +590,155 @@ public class SRPChunkGenerator implements IChunkGenerator {
         }
     }
 
-	@Override
+    @Override
     public void populate(int cx, int cz) {
         BlockFalling.fallInstantly = true;
         ForgeEventFactory.onChunkPopulate(true, this, this.world, this.rand, cx, cz, false);
 
-        int worldX = cx * 16;
-        int worldZ = cz * 16;
-        BlockPos chunkPos = new BlockPos(worldX, 0, worldZ);
+        BlockPos chunkPos = new BlockPos(cx * 16, 0, cz * 16);
         ChunkPos forgeChunkPos = new ChunkPos(cx, cz);
 
+        //Ruins and lakes go first, so nothing that gets decorated afterwards gets dug away by them
+        boolean hasVillage = this.villageGen.generateStructure(this.world, this.rand, forgeChunkPos);
+        if (hasVillage) this.villageGen.decay(this.world, this.rand, forgeChunkPos);
+
+        //Like vanilla, no lakes in chunks with a village
+        if (!hasVillage && TerrainGen.populate(this, this.world, this.rand, cx, cz, hasVillage, PopulateChunkEvent.Populate.EventType.LAKE)) {
+            this.generateDeadbloodLakes(chunkPos);
+        }
+
+        //Before decorating, so the fossils don't overwrite bushes. They aren't terrain blocks, so nothing grows on them.
+        SourceBiomes.Settings chunkBiome = SourceBiomes.settings(this.world.getBiome(chunkPos.add(16, 0, 16)));
+        CavernFossils.generate(this.world, this.rand, chunkPos, DEADBLOOD_LEVEL, CAVE_TOP_Y, chunkBiome.fossilMultiplier);
+
         MinecraftForge.EVENT_BUS.post(new DecorateBiomeEvent.Pre(this.world, this.rand, forgeChunkPos));
-
-        // PARASITE EVENT WORLD FEATURES - Using SRPConfigWorld default values
-        // These are rare, large features. Spawn many attempts per chunk at random heights.
-        for (int attempt = 0; attempt < 100; attempt++) {
-            int x = this.rand.nextInt(16) + 8;
-            int z = this.rand.nextInt(16) + 8;
-            int y = this.rand.nextInt(190) + 10; // Y: 10-200
-            BlockPos startPos = chunkPos.add(x, y, z);
-
-            // Find solid ground below the random position (max 30 blocks down)
-            BlockPos groundPos = findGroundBelow(startPos, 30);
-            if (groundPos == null) continue; // No solid ground found, skip this attempt
-
-            // TREES - 0.15% chance per attempt
-            if (this.rand.nextDouble() < SRPConfigWorld.biomeTree) {
-                WorldGenAbstractTree tree;
-                if (this.rand.nextDouble() < 0.2) {
-                    tree = new WorldGenParasiteTreeThin(false);
-                } else {
-                    tree = new WorldGenParasiteTree(false);
-                }
-                tree.setDecorationDefaults();
-                tree.generate(this.world, this.rand, groundPos);
-                continue;
-            }
-
-            // TALL FLOWERS - 0.1% chance per attempt
-            if (this.rand.nextDouble() < SRPConfigWorld.biomeFlower) {
-                new WorldGenParasiteTallFlower(false).generate(this.world, this.rand, groundPos);
-                continue;
-            }
-
-            // SPINES - 0.05% chance per attempt
-            if (this.rand.nextDouble() < SRPConfigWorld.biomeSpine) {
-                new WorldGenParasiteSpine(false).generate(this.world, this.rand, groundPos);
-                continue;
-            }
-
-            // TEN FLOWERS - 0.01% chance per attempt
-            if (this.rand.nextDouble() < SRPConfigWorld.biomeTenflower) {
-                new WorldGenParasiteTenFlower(false).generate(this.world, this.rand, groundPos);
-                continue;
-            }
-
-            // BALLS - 0.007% chance per attempt
-            if (this.rand.nextDouble() < SRPConfigWorld.biomeBall) {
-                new WorldGenParasiteBall(false).generate(this.world, this.rand, groundPos);
-                continue;
-            }
-
-            // BIG BALLS - 0.002% chance per attempt (bigMushroomsPerChunk=1 from decorator)
-            if (this.rand.nextDouble() < SRPConfigWorld.biomeBigBall) {
-                new WorldGenParasiteBigBall(false).generate(this.world, this.rand, groundPos);
-                continue;
-            }
-
-            // MOUTHS - 0.03% chance per attempt
-            if (this.rand.nextDouble() < SRPConfigWorld.biomeMouth) {
-                new WorldGenParasiteMouth(false).generate(this.world, this.rand, groundPos);
-                continue;
-            }
-        }
-
-        // BIOME DECORATOR FEATURES - Small vegetation at random heights
-        // These match BiomeInfestedPlain decorator settings
-
-        // GRASS/ARC (15 per chunk) - grassPerChunk = 15
-        if (TerrainGen.decorate(this.world, this.rand, forgeChunkPos, DecorateBiomeEvent.Decorate.EventType.GRASS)) {
-            for (int i = 0; i < 15; i++) {
-                int x = this.rand.nextInt(16) + 8;
-                int z = this.rand.nextInt(16) + 8;
-                int y = this.rand.nextInt(240) + 4; // Y: 4-244
-                BlockPos startPos = chunkPos.add(x, y, z);
-                BlockPos groundPos = findGroundBelow(startPos, 30);
-                if (groundPos == null) continue;
-
-                if (this.rand.nextInt(2) == 0) {
-                    new WorldGenParasiteBush(false, BlockParasiteBush.EnumType.POP, 2).generate(this.world, this.rand, groundPos);
-                } else {
-                    new WorldGenParasiteBush(false, BlockParasiteBush.EnumType.EYE, 1).generate(this.world, this.rand, groundPos);
-                }
-            }
-        }
-
-        // FLOWERS (4 per chunk) - flowersPerChunk = 4
-        if (TerrainGen.decorate(this.world, this.rand, forgeChunkPos, DecorateBiomeEvent.Decorate.EventType.FLOWERS)) {
-            for (int i = 0; i < 4; i++) {
-                int x = this.rand.nextInt(16) + 8;
-                int z = this.rand.nextInt(16) + 8;
-                int y = this.rand.nextInt(240) + 4; // Y: 4-244
-                BlockPos startPos = chunkPos.add(x, y, z);
-                BlockPos groundPos = findGroundBelow(startPos, 30);
-                if (groundPos == null) continue;
-
-                new WorldGenParasiteBush(false, BlockParasiteBush.EnumType.EYE, 2).generate(this.world, this.rand, groundPos);
-            }
-        }
-
-        // DEAD BUSH/ARC (2 per chunk) - deadBushPerChunk = 2
-        if (TerrainGen.decorate(this.world, this.rand, forgeChunkPos, DecorateBiomeEvent.Decorate.EventType.DEAD_BUSH)) {
-            for (int i = 0; i < 2; i++) {
-                int x = this.rand.nextInt(16) + 8;
-                int z = this.rand.nextInt(16) + 8;
-                int y = this.rand.nextInt(240) + 4; // Y: 4-244
-                BlockPos startPos = chunkPos.add(x, y, z);
-                BlockPos groundPos = findGroundBelow(startPos, 30);
-                if (groundPos == null) continue;
-
-                new WorldGenParasiteBush(false, BlockParasiteBush.EnumType.EYE, 2).generate(this.world, this.rand, groundPos);
-            }
-        }
-
-        // CACTUS/SPINE (15 per chunk) - cactiPerChunk = 15
-        if (TerrainGen.decorate(this.world, this.rand, forgeChunkPos, DecorateBiomeEvent.Decorate.EventType.CACTUS)) {
-            for (int i = 0; i < 15; i++) {
-                int x = this.rand.nextInt(16) + 8;
-                int z = this.rand.nextInt(16) + 8;
-                int y = this.rand.nextInt(240) + 4; // Y: 4-244
-                BlockPos startPos = chunkPos.add(x, y, z);
-                BlockPos groundPos = findGroundBelow(startPos, 30);
-                if (groundPos == null) continue;
-
-                new WorldGenParasiteBush(false, BlockParasiteBush.EnumType.TENDRIL, 4).generate(this.world, this.rand, groundPos);
-            }
-        }
-
+        this.decorateFloorsAndCeilings(chunkPos);
+        //After decorating: the buildings are mostly Fortified Bone, like the terrain, so they'd get trees and bushes otherwise
+        ColonyBuildings.generate(this.world, this.rand, chunkPos, CAVE_TOP_Y + CAVE_TRANSITION_HEIGHT, chunkBiome.colonyBuildingMultiplier);
+        SourceFeatures.generate(this.world, this.rand, chunkPos, chunkBiome, CAVE_TOP_Y);
         MinecraftForge.EVENT_BUS.post(new DecorateBiomeEvent.Post(this.world, this.rand, forgeChunkPos));
-        ForgeEventFactory.onChunkPopulate(false, this, this.world, this.rand, cx, cz, false);
 
+        ForgeEventFactory.onChunkPopulate(false, this, this.world, this.rand, cx, cz, false);
         BlockFalling.fallInstantly = false;
     }
 
     /**
-     * Finds the nearest solid ground below the given position, up to maxDistance blocks down.
-     * Returns the position directly above the solid block, or null if no solid ground found.
+     * Decorates every floor and ceiling of the terrain the way SRP decorates blocks it infests in the overworld.
+     * Each terrain block with air above rolls {@link ParasiteEventWorld#spawnGenFeatureParasite} (trees, flowers,
+     * spines, balls, mouths, bushes, with the chances from SRP's world config), and each terrain block with air below
+     * can get hanging bines from {@link ParasiteEventWorld#spawnGenRoofParasite}.
+     * Like vanilla decoration, this covers the 16x16 area offset by 8, so features stay inside the populated chunks.
+     *
+     * @param chunkPos block position of the chunk's corner (y = 0)
      */
-    @Nullable
-    private BlockPos findGroundBelow(BlockPos startPos, int maxDistance) {
-        for (int dy = 0; dy <= maxDistance; dy++) {
-            BlockPos checkPos = startPos.down(dy);
-            IBlockState stateBelow = this.world.getBlockState(checkPos);
-            IBlockState stateAbove = this.world.getBlockState(checkPos.up());
+    private void decorateFloorsAndCeilings(BlockPos chunkPos) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        int yMax = HEIGHT_CELLS * 8 - 1;
 
-            // Check if there's a solid block below and air/replaceable above
-            if (stateBelow.getMaterial().isSolid() &&
-                stateBelow.getMaterial() != Material.AIR &&
-                (stateAbove.getMaterial() == Material.AIR || stateAbove.getBlock().isReplaceable(this.world, checkPos.up()))) {
-                return checkPos.up(); // Return position above the solid block
+        for (int x = 8; x < 24; ++x) for (int z = 8; z < 24; ++z) {
+            int worldX = chunkPos.getX() + x;
+            int worldZ = chunkPos.getZ() + z;
+            SourceBiomes.Settings biome = SourceBiomes.settings(this.world.getBiome(pos.setPos(worldX, 0, worldZ)));
+            boolean airAbove = this.world.isAirBlock(pos.setPos(worldX, yMax, worldZ));
+
+            for (int y = yMax - 1; y > 0; --y) {
+                IBlockState state = this.world.getBlockState(pos.setPos(worldX, y, worldZ));
+                boolean air = state.getMaterial() == Material.AIR;
+
+                if (isTerrainBlock(state)) {
+                    if (airAbove) {
+                        double chance = (y >= CAVE_TOP_Y ? SURFACE_FLOOR_FEATURE_CHANCE : CAVERN_FLOOR_FEATURE_CHANCE) * biome.featureChance;
+                        if (this.rand.nextDouble() < chance) {
+                            BlockPos floor = new BlockPos(worldX, y + 1, worldZ);
+                            ParasiteEventWorld.spawnGenFeatureParasite(this.world, floor, this.rand);
+                            //SRP already rolled its own Big Ball chance once, this adds the rest of the multiplier
+                            if (this.rand.nextDouble() < (SRPMixinsConfigHandler.sourcedim.portals.bigBallMultiplier - 1.0D) * SRPConfigWorld.biomeBigBall)
+                                new WorldGenParasiteBigBall(false).generate(this.world, this.rand, floor);
+                        }
+                        decorateFloorForBiome(biome, new BlockPos(worldX, y + 1, worldZ));
+                    }
+                    if (this.world.isAirBlock(pos.setPos(worldX, y - 1, worldZ))) {
+                        if (this.rand.nextDouble() < biome.bineChance)
+                            ParasiteEventWorld.spawnGenRoofParasite(this.world, new BlockPos(worldX, y - 1, worldZ), this.rand);
+                        else decorateCeilingForBiome(biome, new BlockPos(worldX, y - 1, worldZ));
+                    }
+                }
+
+                airAbove = air;
             }
         }
-        return null; // No solid ground found within range
+    }
+
+    /** Extra things on a free floor spot, depending on the biome: glowing eye bushes, sacs and cysts. */
+    private void decorateFloorForBiome(SourceBiomes.Settings biome, BlockPos pos) {
+        if (!this.world.isAirBlock(pos)) return;
+        if (this.rand.nextDouble() < biome.eyeBushChance)
+            this.world.setBlockState(pos, SRPBlocks.ParasiteBush.getDefaultState().withProperty(BlockParasiteBush.VARIANT, BlockParasiteBush.EnumType.EYE), 2);
+        else if (this.rand.nextDouble() < biome.canisterChance)
+            this.world.setBlockState(pos, SourceBlocks.randomCanister(this.rand, false), 2);
+    }
+
+    /** Extra things hanging under a ceiling, depending on the biome: sacs. Cysts fall off ceilings, so no cysts. */
+    private void decorateCeilingForBiome(SourceBiomes.Settings biome, BlockPos pos) {
+        if (this.rand.nextDouble() < biome.canisterChance) {
+            this.world.setBlockState(pos, SourceBlocks.randomCanister(this.rand, true), 2);
+        }
+    }
+
+    /**
+     * Only the generated terrain gets decorated, not features that were placed on it (like tree crowns) or the ruins.
+     * The terrain only uses the default (bone) variant of rubble and colony stone, the ruins use other variants.
+     */
+    private static boolean isTerrainBlock(IBlockState state) {
+        return state.getBlock() == SRPBlocks.ParasiteStain || state == PARABLOCK2 || state == SourceBlocks.COLONY_STONE;
+    }
+
+    /**
+     * Places the deadblood lakes of one chunk. Cavern lakes start at a random air block below {@link #CAVE_TOP_Y},
+     * surface lakes start right above the highest block of a random column. {@link WorldGenLakes} then sinks to
+     * the floor below the start and digs the lake there. It skips spots where the lake wouldn't be closed off,
+     * for example on a ledge.
+     *
+     * @param chunkPos block position of the chunk's corner (y = 0)
+     */
+    private void generateDeadbloodLakes(BlockPos chunkPos) {
+        WorldGenLakes lakes = new WorldGenLakes(DEADBLOOD.getBlock());
+        double multiplier = SourceBiomes.settings(this.world.getBiome(chunkPos.add(16, 0, 16))).lakeMultiplier;
+
+        if (this.rand.nextDouble() < SRPMixinsConfigHandler.sourcedim.structures.cavernLakeChance * multiplier) {
+            int x = this.rand.nextInt(16) + 8;
+            int z = this.rand.nextInt(16) + 8;
+            for (int i = 0; i < CAVERN_LAKE_HEIGHT_TRIES; i++) {
+                BlockPos start = chunkPos.add(x, DEADBLOOD_LEVEL + this.rand.nextInt(CAVE_TOP_Y - DEADBLOOD_LEVEL), z);
+                if (this.world.isAirBlock(start)) {
+                    lakes.generate(this.world, this.rand, start);
+                    break;
+                }
+            }
+        }
+
+        if (this.rand.nextDouble() < SRPMixinsConfigHandler.sourcedim.structures.surfaceLakeChance * multiplier) {
+            int x = this.rand.nextInt(16) + 8;
+            int z = this.rand.nextInt(16) + 8;
+            BlockPos start = this.world.getHeight(chunkPos.add(x, 0, z));
+            //Tears have no surface, the column ends in the caverns
+            if (start.getY() > CAVE_TOP_Y) {
+                lakes.generate(this.world, this.rand, start);
+            }
+        }
     }
 
     @Override public boolean generateStructures(Chunk chunkIn, int x, int z) {return false;}
-	@Override @Nonnull public List<Biome.SpawnListEntry> getPossibleCreatures(EnumCreatureType creatureType, BlockPos pos) {return SRPBiomes.biomeInfested.getSpawnableList(creatureType);}
-	@Override @Nullable public BlockPos getNearestStructurePos(World worldIn, String structureName, BlockPos position, boolean findUnexplored) {return null;}
-	@Override public boolean isInsideStructure(World worldIn, String structureName, BlockPos pos) {return false;}
-    @Override public void recreateStructures(Chunk chunkIn, int x, int z) {}
+	@Override @Nonnull public List<Biome.SpawnListEntry> getPossibleCreatures(EnumCreatureType creatureType, BlockPos pos) {return this.world.getBiome(pos).getSpawnableList(creatureType);}
+	@Override @Nullable public BlockPos getNearestStructurePos(World worldIn, String structureName, BlockPos position, boolean findUnexplored) {
+        return "Village".equals(structureName) ? this.villageGen.getNearestStructurePos(worldIn, position, findUnexplored) : null;
+    }
+	@Override public boolean isInsideStructure(World worldIn, String structureName, BlockPos pos) {
+        return "Village".equals(structureName) && this.villageGen.isInsideStructure(pos);
+    }
+    @Override public void recreateStructures(Chunk chunkIn, int x, int z) {
+        this.villageGen.generate(this.world, x, z, null);
+    }
 
     private static class MapGenSourceCaves extends MapGenCaves {
         protected static final IBlockState BLK_DEADBLOOD = SRPFluids.DEADBLOOD_FLUID.getBlock().getDefaultState();

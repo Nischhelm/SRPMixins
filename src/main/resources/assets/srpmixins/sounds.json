@@ -1,0 +1,4 @@
+{
+  "node_death": { "category": "hostile", "sounds": [ { "name": "srpmixins:node_death", "stream": true } ] },
+  "colony_death": { "category": "hostile", "sounds": [ { "name": "srpmixins:colony_death", "stream": true } ] }
+}

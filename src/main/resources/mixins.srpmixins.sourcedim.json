@@ -6,7 +6,13 @@
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
-    "WoldGenParasiteTreeMixin"
+    "sourcedim.BigBallPortalMixin",
+    "sourcedim.EyeBushGlowMixin",
+    "sourcedim.SRPWorldDataAccessor",
+    "sourcedim.NoNodesInSourceMixin",
+    "sourcedim.SlowSourceSpreadMixin",
+    "sourcedim.NodeCompassRootMixin",
+    "sourcedim.NodeCompassSpinMixin"
   ],
   "injectors": {
     "maxShiftBy": 10

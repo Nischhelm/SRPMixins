@@ -26,3 +26,6 @@ tootip.srparasites.weaponm.110=Stick them with the §cpointy§f end.
 tootip.srparasites.weaponm.120=Stick them with the §cpointy§f end.
 tootip.srparasites.weaponm.1000=You can't hide anymore...
 tootip.srparasites.weaponm.1200=You can't hide anymore...
+tile.srpmixins.source_portal.name=Source Portal
+tile.srpmixins.bleached_bone.name=Bleached Bone
+tile.srpmixins.root_light.name=Root Light

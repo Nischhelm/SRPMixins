@@ -1,0 +1,22 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "blocks/portal",
+    "portal": "blocks/portal"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "shade": false,
+      "faces": {
+        "down":  { "texture": "#portal", "tintindex": 0 },
+        "up":    { "texture": "#portal", "tintindex": 0 },
+        "north": { "texture": "#portal", "tintindex": 0 },
+        "south": { "texture": "#portal", "tintindex": 0 },
+        "west":  { "texture": "#portal", "tintindex": 0 },
+        "east":  { "texture": "#portal", "tintindex": 0 }
+      }
+    }
+  ]
+}
