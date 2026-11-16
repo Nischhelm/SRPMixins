@@ -1,15 +1,19 @@
 package srpmixins.world;
 
+import com.dhanantry.scapeandrunparasites.block.BlockParasiteBush;
 import com.dhanantry.scapeandrunparasites.init.SRPBiomes;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.init.SRPFluids;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
+import com.dhanantry.scapeandrunparasites.world.gen.feature.*;
 import net.minecraft.block.BlockFalling;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.Chunk;
@@ -18,6 +22,7 @@ import net.minecraft.world.gen.IChunkGenerator;
 import net.minecraft.world.gen.MapGenBase;
 import net.minecraft.world.gen.MapGenCaves;
 import net.minecraft.world.gen.NoiseGeneratorOctaves;
+import net.minecraft.world.gen.feature.WorldGenAbstractTree;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.terraingen.*;
@@ -436,15 +441,163 @@ public class SRPChunkGenerator implements IChunkGenerator {
         BlockFalling.fallInstantly = true;
         ForgeEventFactory.onChunkPopulate(true, this, this.world, this.rand, cx, cz, false);
 
-        //lilys 0 trees 1 extratrees 0.0 flowers 4 grass 15 deadbush 2 mushroom 0 reeds 0 cacti 15 gravel 1 sand 3 clay 1
-        BlockPos startPos = new BlockPos(cx * 16, 0, cz * 16);
-        SRPBiomes.biomeInfested.decorate(this.world, this.rand, startPos);
-        ParasiteEventWorld.spawnGenFeatureParasite(this.world, startPos.add(8, 60, 8), this.rand);
-        ParasiteEventWorld.spawnGenRoofParasite(this.world, startPos.add(8, 60, 8), this.rand);
+        int worldX = cx * 16;
+        int worldZ = cz * 16;
+        BlockPos chunkPos = new BlockPos(worldX, 0, worldZ);
+        ChunkPos forgeChunkPos = new ChunkPos(cx, cz);
 
+        MinecraftForge.EVENT_BUS.post(new DecorateBiomeEvent.Pre(this.world, this.rand, forgeChunkPos));
+
+        // PARASITE EVENT WORLD FEATURES - Using SRPConfigWorld default values
+        // These are rare, large features. Spawn many attempts per chunk at random heights.
+        for (int attempt = 0; attempt < 100; attempt++) {
+            int x = this.rand.nextInt(16) + 8;
+            int z = this.rand.nextInt(16) + 8;
+            int y = this.rand.nextInt(190) + 10; // Y: 10-200
+            BlockPos startPos = chunkPos.add(x, y, z);
+
+            // Find solid ground below the random position (max 30 blocks down)
+            BlockPos groundPos = findGroundBelow(startPos, 30);
+            if (groundPos == null) continue; // No solid ground found, skip this attempt
+
+            // TREES - 0.15% chance per attempt
+            if (this.rand.nextDouble() < SRPConfigWorld.biomeTree) {
+                WorldGenAbstractTree tree;
+                if (this.rand.nextDouble() < 0.2) {
+                    tree = new WorldGenParasiteTreeThin(false);
+                } else {
+                    tree = new WorldGenParasiteTree(false);
+                }
+                tree.setDecorationDefaults();
+                tree.generate(this.world, this.rand, groundPos);
+                continue;
+            }
+
+            // TALL FLOWERS - 0.1% chance per attempt
+            if (this.rand.nextDouble() < SRPConfigWorld.biomeFlower) {
+                new WorldGenParasiteTallFlower(false).generate(this.world, this.rand, groundPos);
+                continue;
+            }
+
+            // SPINES - 0.05% chance per attempt
+            if (this.rand.nextDouble() < SRPConfigWorld.biomeSpine) {
+                new WorldGenParasiteSpine(false).generate(this.world, this.rand, groundPos);
+                continue;
+            }
+
+            // TEN FLOWERS - 0.01% chance per attempt
+            if (this.rand.nextDouble() < SRPConfigWorld.biomeTenflower) {
+                new WorldGenParasiteTenFlower(false).generate(this.world, this.rand, groundPos);
+                continue;
+            }
+
+            // BALLS - 0.007% chance per attempt
+            if (this.rand.nextDouble() < SRPConfigWorld.biomeBall) {
+                new WorldGenParasiteBall(false).generate(this.world, this.rand, groundPos);
+                continue;
+            }
+
+            // BIG BALLS - 0.002% chance per attempt (bigMushroomsPerChunk=1 from decorator)
+            if (this.rand.nextDouble() < SRPConfigWorld.biomeBigBall) {
+                new WorldGenParasiteBigBall(false).generate(this.world, this.rand, groundPos);
+                continue;
+            }
+
+            // MOUTHS - 0.03% chance per attempt
+            if (this.rand.nextDouble() < SRPConfigWorld.biomeMouth) {
+                new WorldGenParasiteMouth(false).generate(this.world, this.rand, groundPos);
+                continue;
+            }
+        }
+
+        // BIOME DECORATOR FEATURES - Small vegetation at random heights
+        // These match BiomeInfestedPlain decorator settings
+
+        // GRASS/ARC (15 per chunk) - grassPerChunk = 15
+        if (TerrainGen.decorate(this.world, this.rand, forgeChunkPos, DecorateBiomeEvent.Decorate.EventType.GRASS)) {
+            for (int i = 0; i < 15; i++) {
+                int x = this.rand.nextInt(16) + 8;
+                int z = this.rand.nextInt(16) + 8;
+                int y = this.rand.nextInt(240) + 4; // Y: 4-244
+                BlockPos startPos = chunkPos.add(x, y, z);
+                BlockPos groundPos = findGroundBelow(startPos, 30);
+                if (groundPos == null) continue;
+
+                if (this.rand.nextInt(2) == 0) {
+                    new WorldGenParasiteBush(false, BlockParasiteBush.EnumType.POP, 2).generate(this.world, this.rand, groundPos);
+                } else {
+                    new WorldGenParasiteBush(false, BlockParasiteBush.EnumType.EYE, 1).generate(this.world, this.rand, groundPos);
+                }
+            }
+        }
+
+        // FLOWERS (4 per chunk) - flowersPerChunk = 4
+        if (TerrainGen.decorate(this.world, this.rand, forgeChunkPos, DecorateBiomeEvent.Decorate.EventType.FLOWERS)) {
+            for (int i = 0; i < 4; i++) {
+                int x = this.rand.nextInt(16) + 8;
+                int z = this.rand.nextInt(16) + 8;
+                int y = this.rand.nextInt(240) + 4; // Y: 4-244
+                BlockPos startPos = chunkPos.add(x, y, z);
+                BlockPos groundPos = findGroundBelow(startPos, 30);
+                if (groundPos == null) continue;
+
+                new WorldGenParasiteBush(false, BlockParasiteBush.EnumType.EYE, 2).generate(this.world, this.rand, groundPos);
+            }
+        }
+
+        // DEAD BUSH/ARC (2 per chunk) - deadBushPerChunk = 2
+        if (TerrainGen.decorate(this.world, this.rand, forgeChunkPos, DecorateBiomeEvent.Decorate.EventType.DEAD_BUSH)) {
+            for (int i = 0; i < 2; i++) {
+                int x = this.rand.nextInt(16) + 8;
+                int z = this.rand.nextInt(16) + 8;
+                int y = this.rand.nextInt(240) + 4; // Y: 4-244
+                BlockPos startPos = chunkPos.add(x, y, z);
+                BlockPos groundPos = findGroundBelow(startPos, 30);
+                if (groundPos == null) continue;
+
+                new WorldGenParasiteBush(false, BlockParasiteBush.EnumType.EYE, 2).generate(this.world, this.rand, groundPos);
+            }
+        }
+
+        // CACTUS/SPINE (15 per chunk) - cactiPerChunk = 15
+        if (TerrainGen.decorate(this.world, this.rand, forgeChunkPos, DecorateBiomeEvent.Decorate.EventType.CACTUS)) {
+            for (int i = 0; i < 15; i++) {
+                int x = this.rand.nextInt(16) + 8;
+                int z = this.rand.nextInt(16) + 8;
+                int y = this.rand.nextInt(240) + 4; // Y: 4-244
+                BlockPos startPos = chunkPos.add(x, y, z);
+                BlockPos groundPos = findGroundBelow(startPos, 30);
+                if (groundPos == null) continue;
+
+                new WorldGenParasiteBush(false, BlockParasiteBush.EnumType.TENDRIL, 4).generate(this.world, this.rand, groundPos);
+            }
+        }
+
+        MinecraftForge.EVENT_BUS.post(new DecorateBiomeEvent.Post(this.world, this.rand, forgeChunkPos));
         ForgeEventFactory.onChunkPopulate(false, this, this.world, this.rand, cx, cz, false);
 
         BlockFalling.fallInstantly = false;
+    }
+
+    /**
+     * Finds the nearest solid ground below the given position, up to maxDistance blocks down.
+     * Returns the position directly above the solid block, or null if no solid ground found.
+     */
+    @Nullable
+    private BlockPos findGroundBelow(BlockPos startPos, int maxDistance) {
+        for (int dy = 0; dy <= maxDistance; dy++) {
+            BlockPos checkPos = startPos.down(dy);
+            IBlockState stateBelow = this.world.getBlockState(checkPos);
+            IBlockState stateAbove = this.world.getBlockState(checkPos.up());
+
+            // Check if there's a solid block below and air/replaceable above
+            if (stateBelow.getMaterial().isSolid() &&
+                stateBelow.getMaterial() != Material.AIR &&
+                (stateAbove.getMaterial() == Material.AIR || stateAbove.getBlock().isReplaceable(this.world, checkPos.up()))) {
+                return checkPos.up(); // Return position above the solid block
+            }
+        }
+        return null; // No solid ground found within range
     }
 
     @Override public boolean generateStructures(Chunk chunkIn, int x, int z) {return false;}
