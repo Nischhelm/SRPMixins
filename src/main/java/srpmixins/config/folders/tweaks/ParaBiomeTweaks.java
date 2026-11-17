@@ -7,10 +7,13 @@ import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 
+import java.util.LinkedHashMap;
+
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class ParaBiomeTweaks {
     static {
         FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.nodecolonyreset.json", () -> ConfigHandler.tweaks.parabiome.nodeColonyResetCheckFrequency > -1);
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.nodedistanceperdim.json", () -> !ConfigHandler.tweaks.parabiome.minNodeDistancePerDim.isEmpty());
     }
 
     @Config.Comment("Smooths client fog color and density updates and prevents unrelated world loads from clearing rendered fog.") //by landon and claude i don't understand shit about this but it works well enough now
@@ -34,4 +37,13 @@ public class ParaBiomeTweaks {
     @Config.RangeInt(min = -1)
     @Order(2)
     public int nodeColonyResetCheckFrequency = 200;
+
+    @Config.Comment({
+            "Overrides SRP's \"Minimum Distance Between Nodes\" per dimension.",
+            "Each entry is a dimension id with the minimum distance in blocks. Dimensions not listed use the SRP config value.",
+            "Leaving this empty disables the mixin (needs restart)."
+    })
+    @Config.Name("Minimum Distance Between Nodes per dimension")
+    @Order(3)
+    public LinkedHashMap<Integer, Integer> minNodeDistancePerDim = new LinkedHashMap<>();
 }
