@@ -53,4 +53,14 @@ public class VariousFixes {
     @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.commandfix.json", defaultValue = true)
     @Order(5)
     public boolean fixCommandOverrides = true;
+
+    @Config.Comment({
+            "Host and Herd summon their rupters/manglers only while dug down, also randomly without a target, and can send shockwaves and do swipe attacks in any state.",
+            "This makes them only summon while emerged and having a target, only swipe while emerged and only send shockwaves while dug down."
+    })
+    @Config.Name("Fix Host/Herd Emerged Attacks")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.hostemergedattacks.json", defaultValue = true)
+    @Order(6)
+    public boolean fixHostEmergedAttacks = true;
 }
