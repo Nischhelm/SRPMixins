@@ -7,8 +7,5 @@
   "minVersion": "0.8",
   "mixins": [
     "ParasiteEventWorldMixin_BiomeSpread"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

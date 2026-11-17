@@ -8,8 +8,5 @@
   "mixins": [
     "DevourerSquidTargeting",
     "InfSquidTargeting"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

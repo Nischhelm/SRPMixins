@@ -23,8 +23,5 @@
     "ScentReactionBonus",
     "SentryXPValue",
     "SpawnRates"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

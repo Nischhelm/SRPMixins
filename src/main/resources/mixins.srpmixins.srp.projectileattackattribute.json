@@ -10,8 +10,5 @@
     "statmultis.SpineballFix",
     "statmultis.EntityProjFix",
     "statmultis.EntityLivingBaseProjFix"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

@@ -9,8 +9,5 @@
     "DevourerSpawningCondition",
     "InfSquidSpawningCondition",
     "WaterParaSpawnRates"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

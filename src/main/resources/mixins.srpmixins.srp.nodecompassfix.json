@@ -9,8 +9,5 @@
     "NodeCompassFix",
     "SRPWorldDataAccessor",
     "NodeCompassFix_Property"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

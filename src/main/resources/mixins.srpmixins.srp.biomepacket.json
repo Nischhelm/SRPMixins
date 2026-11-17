@@ -8,8 +8,5 @@
   "mixins": [
     "RegisterBiomePacket",
     "SendBiomePacket"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

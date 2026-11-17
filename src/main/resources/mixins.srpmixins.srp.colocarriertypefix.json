@@ -8,8 +8,5 @@
   "mixins": [
     "ColonyCarrierTypeIdFix",
     "ColonyCarrierTypeIdFix_AI"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

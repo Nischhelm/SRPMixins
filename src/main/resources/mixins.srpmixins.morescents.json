@@ -9,8 +9,5 @@
     "EntityParasiteBaseMixin_DeathValue",
     "EntityParasiticScentMixin_MoreScents",
     "EntityRofMixin_MoreScents"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

@@ -12,8 +12,5 @@
   ],
   "client": [
     "adaptationoverhaul.ArmorTooltip"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

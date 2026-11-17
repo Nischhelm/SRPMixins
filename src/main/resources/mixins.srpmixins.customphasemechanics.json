@@ -26,8 +26,5 @@
     "SRPSpawningDimensionMixin",
     "SRPWorldEntitySpawnerMixin",
     "TileEntityCanisterDodMixin"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

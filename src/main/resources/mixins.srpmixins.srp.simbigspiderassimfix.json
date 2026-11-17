@@ -7,8 +7,5 @@
   "minVersion": "0.8",
   "mixins": [
     "AssimBigSpiderSpawnFix"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

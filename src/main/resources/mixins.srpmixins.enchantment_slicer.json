@@ -8,8 +8,5 @@
   "mixins": [
     "vanilla.EnumCreatureAttributeMixin",
     "enchantments.EntityParasiteBaseMixin_ParasiteSlicer"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

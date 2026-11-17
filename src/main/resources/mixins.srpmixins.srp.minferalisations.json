@@ -8,8 +8,5 @@
   "mixins": [
     "MinFeralisations",
     "MinFeralisations_AddCount"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

@@ -10,8 +10,5 @@
     "SRPCommandEvolutionMixin",
     "SRPCommandNodeMixin",
     "SRPCommandRootMixin"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

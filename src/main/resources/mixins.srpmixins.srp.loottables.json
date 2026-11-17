@@ -9,8 +9,5 @@
     "vanilla.ReadLootNameMixin",
     "features.loot.CancelOriginalLootHandling",
     "features.loot.LootTableOverride"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

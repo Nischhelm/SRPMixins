@@ -9,8 +9,5 @@
     "FeralEndermanTp",
     "SimEndermanHeadTp",
     "SimEndermanTp"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

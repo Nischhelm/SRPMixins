@@ -8,8 +8,5 @@
   "mixins": [
     "AssimPlayerFix_Threshold",
     "AssimPlayerFix"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

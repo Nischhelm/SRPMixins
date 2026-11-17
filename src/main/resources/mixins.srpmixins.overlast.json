@@ -8,9 +8,6 @@
   "mixins": [
     "StatBarMixin"
   ],
-  "injectors": {
-    "maxShiftBy": 10
-  },
   "client": [
     "RenderHUDMixin"
   ]

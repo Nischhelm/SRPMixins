@@ -9,8 +9,5 @@
     "FeralEndermanTpTargetDistance",
     "SimEndermanHeadTpTargetDistance",
     "SimEndermanTpTargetDistance"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

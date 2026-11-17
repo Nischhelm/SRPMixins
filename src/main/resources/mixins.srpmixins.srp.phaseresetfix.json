@@ -11,8 +11,5 @@
     "EntityParasiteBaseMixin",
     "SRPEventHandlerBusMixin",
     "SRPSaveDataMixin"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

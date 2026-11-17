@@ -8,8 +8,5 @@
   "mixins": [
     "SimDragonTendrils",
     "ParaWithLeftRightTendril"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

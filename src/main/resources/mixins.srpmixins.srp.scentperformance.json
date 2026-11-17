@@ -7,8 +7,5 @@
   "minVersion": "0.8",
   "mixins": [
     "ScentPerformance_CheckIfAlone"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

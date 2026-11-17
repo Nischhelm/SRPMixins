@@ -8,8 +8,5 @@
   "mixins": [
     "EntityParasiteBaseMixin",
     "SRPSpartanWeaponryMixin"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

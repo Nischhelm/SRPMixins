@@ -20,8 +20,5 @@
     "spawning.entirefix.scentspawn.EntityHeed_SooMixin",
     "spawning.entirefix.scentspawn.ParasiteEventEntityMixin",
     "spawning.entirefix.scentspawn.SRPEffectBaseMixin"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

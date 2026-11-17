@@ -7,8 +7,5 @@
   "minVersion": "0.8",
   "mixins": [
     "ParasiteEventWorldMixin_Infestation"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

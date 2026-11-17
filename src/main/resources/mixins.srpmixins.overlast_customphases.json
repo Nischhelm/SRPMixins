@@ -10,8 +10,5 @@
     "full.EventFinalBattleMixin",
     "full.ItemEvoDeviceMixin",
     "full.OverUtilMixin"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

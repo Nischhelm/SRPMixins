@@ -18,8 +18,5 @@
     "SRPSaveDataMixin",
     "SRPSpawningDimensionHandlerMixin",
     "SRPSpawningMixin"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

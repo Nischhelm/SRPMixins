@@ -8,8 +8,5 @@
   "mixins": [
     "EntityInjectMixin",
     "EntityVeruMixin"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

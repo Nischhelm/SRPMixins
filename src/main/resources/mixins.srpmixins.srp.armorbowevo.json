@@ -8,8 +8,5 @@
   "mixins": [
     "SentientArmorEvolution",
     "SentientBowEvolution"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

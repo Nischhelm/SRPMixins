@@ -7,8 +7,5 @@
   "minVersion": "0.8",
   "mixins": [
     "SRPEffectBaseMixin"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

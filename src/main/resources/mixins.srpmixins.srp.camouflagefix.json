@@ -9,8 +9,5 @@
     "CamouflageOnInfectNearby",
     "CamouflageOnAttacked",
     "CamouflageOnEntityCollision"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

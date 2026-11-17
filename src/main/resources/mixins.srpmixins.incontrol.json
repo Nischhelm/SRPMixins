@@ -8,8 +8,5 @@
   "mixins": [
     "RulesMixin",
     "GenericRuleEvaluatorMixin"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

@@ -10,8 +10,5 @@
     "WraithMeleeFix",
     "DreadnaughtMeleeFix",
     "OverlordHaunterRangedFix"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

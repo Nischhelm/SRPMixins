@@ -49,8 +49,5 @@
     "summon.EntityOroncoTenMixin",
     "summon.EntityPRoosterMixin",
     "summon.ParasiteEventEntityMixin_BeckonSummon"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

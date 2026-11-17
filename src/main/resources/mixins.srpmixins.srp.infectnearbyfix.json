@@ -8,8 +8,5 @@
   "mixins": [
     "InfectNearbyFix",
     "InfectNearbyFix_Assim"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

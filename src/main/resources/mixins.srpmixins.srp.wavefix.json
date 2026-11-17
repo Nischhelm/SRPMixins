@@ -7,8 +7,5 @@
   "minVersion": "0.8",
   "mixins": [
     "EntityWaveShockAIMixin"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

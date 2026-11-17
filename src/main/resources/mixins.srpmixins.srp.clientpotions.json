@@ -8,8 +8,5 @@
   "mixins": [
     "SeizerMixin",
     "SRPPotionsMixin"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

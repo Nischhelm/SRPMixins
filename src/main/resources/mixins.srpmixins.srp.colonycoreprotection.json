@@ -8,8 +8,5 @@
   "mixins": [
     "ColonyPillarCoreProtection",
     "ColonyBuildingCoreProtection"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

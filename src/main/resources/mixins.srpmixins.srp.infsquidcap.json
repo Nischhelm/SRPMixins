@@ -8,8 +8,5 @@
   "mixins": [
     "WaterParasiteCapOnConversion",
     "WaterParasiteCapOnSRPSpawn"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

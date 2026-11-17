@@ -8,8 +8,5 @@
   "mixins": [
     "allowrightclick.EntityPMalleable_AllowRightClick",
     "allowrightclick.EntityPStationary_AllowRightClick"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

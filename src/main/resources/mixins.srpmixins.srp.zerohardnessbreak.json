@@ -8,8 +8,5 @@
   "mixins": [
     "BlockBreakZeroHardness",
     "CruxZeroHardness"
-  ],
-  "injectors": {
-    "maxShiftBy": 10
-  }
+  ]
 }

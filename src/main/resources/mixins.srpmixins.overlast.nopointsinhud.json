@@ -5,9 +5,6 @@
   "compatibilityLevel": "JAVA_8",
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
-  "injectors": {
-    "maxShiftBy": 10
-  },
   "client": [
     "RenderHUDMixin_NoPoints"
   ]
