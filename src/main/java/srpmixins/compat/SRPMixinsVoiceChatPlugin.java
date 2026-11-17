@@ -6,19 +6,22 @@ import de.maxhenkel.voicechat.api.VoicechatApi;
 import de.maxhenkel.voicechat.api.VoicechatPlugin;
 import de.maxhenkel.voicechat.api.events.EventRegistration;
 import de.maxhenkel.voicechat.api.events.MicrophonePacketEvent;
+import de.maxhenkel.voicechat.api.events.PlayerDisconnectedEvent;
 import de.maxhenkel.voicechat.api.opus.OpusDecoder;
+import de.maxhenkel.voicechat.plugins.impl.opus.JavaOpusDecoderImpl;
 import de.maxhenkel.voicechat.voice.common.AudioUtils;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.registry.ModPotions;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 @ForgeVoicechatPlugin
 @SuppressWarnings("unused")
@@ -36,18 +39,43 @@ public class SRPMixinsVoiceChatPlugin implements VoicechatPlugin {
 
     @Override
     public void registerEvents(EventRegistration registration) {
-        if(ConfigHandler.modcompat.voicechat.enableVoiceChatCompat)
+        if(ConfigHandler.modcompat.voicechat.enableVoiceChatCompat) {
             registration.registerEvent(MicrophonePacketEvent.class, this::onMicrophonePacket);
+            registration.registerEvent(PlayerDisconnectedEvent.class, this::onPlayerDisconnected);
+        }
     }
 
-    private static OpusDecoder decoder = null;
-    private static final Map<UUID, Double> meanVolumes = new HashMap<>();
+    private static final Map<UUID, OpusDecoder> decoders = new ConcurrentHashMap<>();
+    private static final Map<UUID, Double> meanVolumes = new ConcurrentHashMap<>();
+    private static boolean useJavaDecoder = false;
+
+    /**
+     * SVC's native decoder init references JNA outside its own fallback try/catch, so it throws NoClassDefFoundError
+     * on dedicated servers that have natives enabled, since JNA only ships with the client. Fall back to SVC's pure-Java decoder in that case.
+     */
+    private static OpusDecoder createDecoder(MicrophonePacketEvent event) {
+        if(!useJavaDecoder) {
+            try {
+                return event.getVoicechat().createDecoder();
+            } catch(Throwable t) {
+                useJavaDecoder = true;
+                Tags.LOGGER.warn("Failed to create Simple Voice Chat opus decoder, falling back to java decoder", t);
+            }
+        }
+        return new JavaOpusDecoderImpl(48000, 960);
+    }
+
+    public void onPlayerDisconnected(PlayerDisconnectedEvent event) {
+        OpusDecoder decoder = decoders.remove(event.getPlayerUuid());
+        if(decoder != null) decoder.close();
+        meanVolumes.remove(event.getPlayerUuid());
+    }
 
     public void onMicrophonePacket(MicrophonePacketEvent event) {
         if(event.getSenderConnection() == null) return;
         EntityPlayer player = (EntityPlayer) event.getSenderConnection().getPlayer().getPlayer();
 
-        if(decoder == null) decoder = event.getVoicechat().createDecoder();
+        OpusDecoder decoder = decoders.computeIfAbsent(player.getUniqueID(), uuid -> createDecoder(event));
         short[] decoded = decoder.decode(event.getPacket().getOpusEncodedData());
         double maxLvl = AudioUtils.getHighestAudioLevel(decoded);
 
