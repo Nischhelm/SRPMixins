@@ -115,4 +115,11 @@ public class PhasePointsConfig {
     @Config.Name("Min/Max Days per Phase/Dimension")
     @Order(10)
     public List<String> minMaxDaysPerPhase = new ArrayList<>();
+
+    @Config.Comment("Only give the sleep point penalty when the night actually got skipped, not when players leave the bed manually (fixes spamming in and out of bed)")
+    @Config.Name("Fix sleep spam penalty")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.sleepspamfix.json", defaultValue = true)
+    @Order(11)
+    public boolean sleepSpamFix = true;
 }
