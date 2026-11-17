@@ -70,4 +70,10 @@ public class VariousFixes {
     @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.tunneledimmunity.json", defaultValue = true)
     @Order(7)
     public boolean fixTunneledImmunity = true;
+
+    @Config.Comment("Parasite projectiles (spineballs etc) and Ancient Pods freeze and accumulate in lazy chunks (loaded but not ticking), since they only despawn while ticking. This removes them when they end up in a lazy chunk.")
+    @Config.Name("Remove Projectiles in Lazy Chunks")
+    @Config.RequiresMcRestart
+    @Order(8)
+    public boolean removeLazyChunkProjectiles = true;
 }

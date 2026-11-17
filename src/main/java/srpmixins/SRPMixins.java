@@ -99,6 +99,7 @@ public class SRPMixins {
         registerEventSubscriberIf(StatIncreaseRuleHandler.class, !ConfigHandler.tweaks.mobs.statIncreaseRules.isEmpty());
         registerEventSubscriberIf(CamouflageHandler.class, ConfigHandler.fixes.coth.fixCamouflage);
         registerEventSubscriberIf(TendrilSyncHandler.class, ConfigHandler.fixes.various.fixTendrilRegain);
+        registerEventSubscriberIf(LazyChunkProjectileHandler.class, ConfigHandler.fixes.various.removeLazyChunkProjectiles);
         registerEventSubscriberIf(TickSRPDataHandler.class, CustomPhaseModes.playerPhases() && ConfigHandler.tweaks.phases.custom.individualTicks);
         registerEventSubscriberIf(FogDensityHandler.class, ConfigHandler.tweaks.parabiome.fixBiomeFog);
         if(Loader.isModLoaded("overlast") && ConfigHandler.modcompat.overlast.overlastHUDPointChanges) PointChangeHandler.init();
