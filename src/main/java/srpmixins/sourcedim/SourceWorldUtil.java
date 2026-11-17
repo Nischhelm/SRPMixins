@@ -26,16 +26,6 @@ public class SourceWorldUtil {
         return null;
     }
 
-    /**
-     * Reads a (min, max) pair from the config. Min is at least lowest, max at least min.
-     * Missing values fall back to defaultMin and min + defaultSpread.
-     */
-    public static int[] configRange(int[] config, int lowest, int defaultMin, int defaultSpread) {
-        int min = Math.max(lowest, config.length > 0 ? config[0] : defaultMin);
-        int max = config.length > 1 ? Math.max(min, config[1]) : min + defaultSpread;
-        return new int[]{min, max};
-    }
-
     /** Saves a chunk whose biomes changed and resends it to players that already have it, so they see the new biomes. */
     public static void resendChunkBiomes(World world, Chunk chunk) {
         chunk.markDirty();

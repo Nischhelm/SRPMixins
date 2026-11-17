@@ -21,9 +21,9 @@ import net.minecraftforge.event.world.ExplosionEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.IntRange;
 import srpmixins.mixin.sourcedim.SRPWorldDataAccessor;
 import srpmixins.sourcedim.SRPWorldProvider;
-import srpmixins.sourcedim.SourceWorldUtil;
 import srpmixins.sourcedim.portal.SourcePortalData;
 import srpmixins.sourcedim.portal.SourcePortals;
 
@@ -51,7 +51,7 @@ public class SourceRoots {
 
     /** A root grows once the source dimension has the chunks this far around it loaded: as far as its portal ball can be, plus the ball itself. */
     private static int rootLoadedRadius() {
-        return Math.max(16, RootGenerator.portalDistance()[1] + 8);
+        return Math.max(16, RootGenerator.portalDistance().getMax() + 8);
     }
 
     /** The node's ball only grows once the chunks this far around the core are loaded, so it doesn't load new ones. */
@@ -155,8 +155,8 @@ public class SourceRoots {
         BlockPos core = root.corePos;
         if (!world.isAreaLoaded(core, NODE_BALL_LOADED_RADIUS)) return;
         if (!isCore(world.getBlockState(core).getBlock())) return;
-        int[] distance = SourceWorldUtil.configRange(ConfigHandler.tweaks.sourcedim.roots.portalBallDistance, 0, 14, 8);
-        root.nodePortalPos = SourcePortals.growPortalBallNear(world, core.getX(), core.getY(), core.getZ(), distance[0], distance[1]);
+        IntRange distance = ConfigHandler.tweaks.sourcedim.roots.portalBallDistance;
+        root.nodePortalPos = SourcePortals.growPortalBallNear(world, core.getX(), core.getY(), core.getZ(), distance.min, distance.getMax());
         //Marked done even if no ball fit, so it doesn't try (and carve) again every few seconds
         root.converted = true;
         data.markDirty();

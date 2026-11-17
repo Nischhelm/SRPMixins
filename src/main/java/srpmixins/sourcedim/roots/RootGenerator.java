@@ -1,6 +1,7 @@
 package srpmixins.sourcedim.roots;
 
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.IntRange;
 
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteBush;
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteRubble;
@@ -13,7 +14,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import srpmixins.registry.ModBlocks;
 import srpmixins.sourcedim.SourceBlocks;
-import srpmixins.sourcedim.SourceWorldUtil;
 import srpmixins.sourcedim.portal.SourcePortalData;
 import srpmixins.sourcedim.portal.SourcePortals;
 
@@ -62,9 +62,9 @@ public class RootGenerator {
     private static final double BOWL_EXTRA_RADIUS = 7.0D;
     private static final double BOWL_DEPTH = 4.0D;
 
-    /** How far (horizontally) the portal ball is from the spike (min, max). */
-    static int[] portalDistance() {
-        return SourceWorldUtil.configRange(ConfigHandler.tweaks.sourcedim.roots.rootPortalBallDistance, 0, 50, 8);
+    /** How far (horizontally) the portal ball is from the spike */
+    static IntRange portalDistance() {
+        return ConfigHandler.tweaks.sourcedim.roots.rootPortalBallDistance;
     }
 
     public static class Result {
@@ -90,8 +90,8 @@ public class RootGenerator {
         int floorY = findFloorBelow(world, x, airTop, z);
 
         //The spike reaches down almost to the floor. In low caverns, the hollow around it digs the floor deeper.
-        int[] spikeLength = SourceWorldUtil.configRange(ConfigHandler.tweaks.sourcedim.roots.rootSpikeLength, 4, 45, 0);
-        int minLength = spikeLength[0], maxLength = spikeLength[1];
+        IntRange spikeLength = ConfigHandler.tweaks.sourcedim.roots.rootSpikeLength;
+        int minLength = Math.max(4, spikeLength.min), maxLength = Math.max(minLength, spikeLength.max);
         int length = Math.min(maxLength, airTop - floorY - GAP_ABOVE_FLOOR);
         if (length < minLength) {
             int longest = airTop - LOWEST_TIP_Y;
@@ -113,7 +113,7 @@ public class RootGenerator {
         world.setBlockState(core, (colony ? SRPBlocks.ColonyHeart : SRPBlocks.BiomeHeart).getDefaultState(), 2);
 
         //A portal ball on the cavern floor nearby is the way back. Only if none fits, a portal floats over a pad of flesh.
-        BlockPos portal = SourcePortals.growPortalBallNear(world, x, airTop, z, portalDistance()[0], portalDistance()[1]);
+        BlockPos portal = SourcePortals.growPortalBallNear(world, x, airTop, z, portalDistance().min, portalDistance().getMax());
         if (portal == null) portal = buildPortalPad(world, rand, x, z, airTop);
         return new Result(core, portal);
     }
@@ -292,8 +292,8 @@ public class RootGenerator {
         BlockPos floor = null;
         for (int i = 0; i < 8 && floor == null; i++) {
             double angle = startAngle + i * Math.PI / 4;
-            int x = spikeX + (int) Math.round(Math.cos(angle) * portalDistance()[0]);
-            int z = spikeZ + (int) Math.round(Math.sin(angle) * portalDistance()[0]);
+            int x = spikeX + (int) Math.round(Math.cos(angle) * portalDistance().min);
+            int z = spikeZ + (int) Math.round(Math.sin(angle) * portalDistance().min);
             floor = findOpenFloor(world, x, z, airTop);
         }
         if (floor == null) floor = new BlockPos(spikeX + 6, findFloorBelow(world, spikeX + 6, airTop, spikeZ), spikeZ);

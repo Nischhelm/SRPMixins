@@ -4,6 +4,7 @@ import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.Tags;
+import srpmixins.config.IntRange;
 
 @MixinConfig(name = Tags.MODID)
 public class SourceDimConfig {
@@ -97,18 +98,18 @@ public class SourceDimConfig {
         @Config.RangeInt(min = 0)
         public int alertCooldown = 600;
 
-        @Config.Comment("The portal Big Ball next to a node/colony grows between these many blocks away from its core (min, max)")
+        @Config.Comment("The portal Big Ball next to a node/colony grows between these many blocks away from its core")
         @Config.Name("Node Portal Ball Distance")
-        public int[] portalBallDistance = {14, 22};
+        public IntRange portalBallDistance = new IntRange(14, 22);
 
-        @Config.Comment("The portal Big Ball next to a root in the source dimension grows between these many blocks away from the root's spike (min, max)")
+        @Config.Comment("The portal Big Ball next to a root in the source dimension grows between these many blocks away from the root's spike")
         @Config.Name("Root Portal Ball Distance")
-        public int[] rootPortalBallDistance = {50, 58};
+        public IntRange rootPortalBallDistance = new IntRange(30, 45);
 
-        @Config.Comment("Length of a root's spike, from the cavern ceiling to its tip (min, max).\n" +
+        @Config.Comment("Length of a root's spike, from the cavern ceiling to its tip. Min is at least 4.\n" +
                 "It reaches down almost to the cavern floor, but at most the max. Caverns too low for the min get a pit dug into their floor.")
         @Config.Name("Root Spike Length")
-        public int[] rootSpikeLength = {45, 150};
+        public IntRange rootSpikeLength = new IntRange(45, 80);
     }
 
     public static class BiomeConfig {
@@ -154,6 +155,9 @@ public class SourceDimConfig {
         @Config.Name("Growth Multiplier")
         @Config.RangeDouble(min = 0)
         public double growthMultiplier;
+
+        /** BetterConfig needs this to copy the category */
+        public SingleBiome() {}
 
         public SingleBiome(String fogColor, double fogDensity, double extraSpawnChance, double growthMultiplier) {
             this.fogColor = fogColor;
