@@ -2,6 +2,7 @@ package srpmixins.recipe;
 
 import com.dhanantry.scapeandrunparasites.init.SRPItems;
 import net.minecraft.inventory.InventoryCrafting;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
@@ -9,6 +10,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraftforge.common.crafting.IShapedRecipe;
+import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.registries.IForgeRegistryEntry;
 import srpmixins.capability.adaptation.CapabilityAdaptationHandler;
 import srpmixins.capability.adaptation.ICapabilityAdaptation;
@@ -21,9 +23,7 @@ public class RemoveAdaptationRecipe extends IForgeRegistryEntry.Impl<IRecipe> im
 
     @Override
     public boolean matches(InventoryCrafting inv, @Nonnull World unused) {
-        if(!(inv.getStackInSlot(4).getItem() instanceof ItemArmor)) return false;
-        ItemArmor armor = (ItemArmor) inv.getStackInSlot(4).getItem();
-        if(armor.getArmorMaterial() != SRPItems.ARMOR_LIVING && armor.getArmorMaterial() != SRPItems.ARMOR_SENTIENT) return false;
+        if(!isAdaptingArmor(inv.getStackInSlot(4).getItem())) return false;
         for(int i : new int[]{0,2,6,8}) {
             ItemStack stack = inv.getStackInSlot(i);
             if(stack.isEmpty() && ConfigHandler.tweaks.adaptation.adaptationResetItemTwo.isEmpty()) continue;
@@ -53,6 +53,28 @@ public class RemoveAdaptationRecipe extends IForgeRegistryEntry.Impl<IRecipe> im
         }
         if(split.length < 2 || !loc.toString().equals(split[0] + ":" + split[1])) return false;
         return stack.getMetadata() == meta;
+    }
+
+    public static ItemStack getConfigItemStack(String configItem) {
+        String[] split = configItem.split(":");
+        if(split.length < 2) return ItemStack.EMPTY;
+        int meta = 0;
+        if(split.length > 2) {
+            try {
+                meta = Integer.parseInt(split[2]);
+            } catch(NumberFormatException e) {
+                return ItemStack.EMPTY;
+            }
+        }
+        Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(split[0], split[1]));
+        if(item == null) return ItemStack.EMPTY;
+        return new ItemStack(item, 1, meta);
+    }
+
+    public static boolean isAdaptingArmor(Item item) {
+        if(!(item instanceof ItemArmor)) return false;
+        ItemArmor.ArmorMaterial material = ((ItemArmor) item).getArmorMaterial();
+        return material == SRPItems.ARMOR_LIVING || material == SRPItems.ARMOR_SENTIENT;
     }
 
     @Override
