@@ -1,45 +1,20 @@
 package srpmixins.mixin.spawning;
 
 import com.dhanantry.scapeandrunparasites.world.SRPWorldEntitySpawner;
-import net.minecraft.util.ResourceLocation;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.Biome;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import srpmixins.config.ConfigHandler;
-
-import java.util.List;
+import srpmixins.handlers.SpawnPotentialsHandler;
 
 @Mixin(SRPWorldEntitySpawner.class)
 public abstract class SpawningBlacklistByBiome {
 
-    @Inject(
-            method = "getSpawnListEntryForTypeAt",
-            at = @At(value = "HEAD"),
-            remap = false,
-            cancellable = true
-    )
-    private static void srpmixins_blacklistBiomesAndDimensions(WorldServer worldServerIn, BlockPos pos, CallbackInfoReturnable<Biome.SpawnListEntry> cir){
-        int dim = worldServerIn.provider.getDimension();
-        List<String> biomeBlacklist = ConfigHandler.tweaks.spawning.biomeBlacklist.get(dim);
-        if(biomeBlacklist == null) return;
-        if(biomeBlacklist.isEmpty()) {
-            if(!ConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist)
-                cir.setReturnValue(null);
-            return;
-        }
-
-        ResourceLocation biome = worldServerIn.getBiome(pos).getRegistryName();
-        if(biome == null) return;
-        String currBiome = biome.toString();
-        String currBiomeMod = biome.getNamespace();
-        boolean isInList = biomeBlacklist.contains(currBiome) ||
-                biomeBlacklist.contains(currBiomeMod);
-
-        if(isInList != ConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist)
-            cir.setReturnValue(null);
+    @WrapMethod(method = "getSpawnListEntryForTypeAt", remap = false)
+    private static Biome.SpawnListEntry srpmixins_blacklistBiomesAndDimensions(WorldServer worldServerIn, BlockPos pos, Operation<Biome.SpawnListEntry> original){
+        if(SpawnPotentialsHandler.isSpawnBlacklisted(worldServerIn, pos, worldServerIn.getBiome(pos))) return null;
+        return original.call(worldServerIn, pos);
     }
 }

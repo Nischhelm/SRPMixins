@@ -14,6 +14,7 @@ import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.event.world.WorldEvent;
@@ -93,11 +94,8 @@ public class SpawnPotentialsHandler {
             if(isInList != SRPConfig.blackListedDimensionsWhite) return;
         }
 
-        List<String> biomeBlacklist = ConfigHandler.tweaks.spawning.biomeBlacklist.get(currDim);
-        if(biomeBlacklist != null && isDimensionBlacklisted(biomeBlacklist)) return;
-
         Biome biome = world.getBiome(event.getPos());
-        if(biomeBlacklist != null && isBiomeBlacklisted(biomeBlacklist, biome)) return;
+        if(isSpawnBlacklisted(world, event.getPos(), biome)) return;
 
         SRPSaveData data = SRPSaveDataInterface.get(world, null, event.getPos(), EnumSRPSaveDataMethod.EVOLOCK_ISLOCKED);
         SRPSaveData dataPlayer = SRPSaveDataInterface.get(world, null, event.getPos(), EnumSRPSaveDataMethod.GET_PHASE);
@@ -171,14 +169,18 @@ public class SpawnPotentialsHandler {
         return currColoPoints < minColoPointsRequired;
     }
 
-    private static boolean isDimensionBlacklisted(List<String> biomeBlacklist){
-        if(biomeBlacklist.isEmpty()) //early return to not do string manipulation if whole dimension is disabled
-            return !ConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist;
-        else return false;
-    }
+    public static boolean isSpawnBlacklisted(World world, BlockPos pos, Biome biome){
+        int dim = world.provider.getDimension();
+        List<String> biomeBlacklist = ConfigHandler.tweaks.spawning.biomeBlacklist.get(dim);
+        if(biomeBlacklist == null) return false;
 
-    private static boolean isBiomeBlacklisted(List<String> biomeBlacklist, Biome biome){
-        if(biomeBlacklist.isEmpty()) return false; //if its empty it gets handled by isDimensionBlacklisted
+        if(SRPConfigSystems.useEvolution && ConfigHandler.tweaks.spawning.biomeBlacklistMaxPhase < 100) {
+            byte phase = SRPSaveDataInterface.get(world, null, pos, EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(dim);
+            if (phase > ConfigHandler.tweaks.spawning.biomeBlacklistMaxPhase) return false;
+        }
+
+        if(biomeBlacklist.isEmpty()) return !ConfigHandler.tweaks.spawning.biomeBlacklistIsWhitelist;
+
         ResourceLocation biomeLoc = biome.getRegistryName();
         if(biomeLoc == null) return false;
         String biomeId = biomeLoc.toString();

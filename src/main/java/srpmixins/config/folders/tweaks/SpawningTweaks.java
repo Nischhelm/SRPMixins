@@ -40,13 +40,22 @@ public class SpawningTweaks {
     public boolean biomeBlacklistIsWhitelist = false;
 
     @Config.Comment({
+            "Max evolution phase at which the \"Parasite Spawning Biome Blacklist per dimension\" is active.",
+            "Above this phase, the black-/whitelist is ignored, including fully disabled dimensions."
+    })
+    @Config.Name("Parasite Spawning Biome Blacklist - Max Phase")
+    @Config.RangeInt(min = -2)
+    @Order(2)
+    public int biomeBlacklistMaxPhase = 8;
+
+    @Config.Comment({
             "SRP does summoning via a max point system. Both don't really work and especially don't get saved/read to NBT so just unloading/reloading a parasite will clear its summon list. This does it correctly.",
             "Pattern: paraname=maxSummonPoints",
             "Set to -1 to ignore points.",
             "Clear the list to disable this overhaul (requires restart)."
     })
     @Config.Name("Summoning Overhaul - Max Summon Points")
-    @Order(2)
+    @Order(3)
     public LinkedHashMap<String, Integer> summoningOverhaul = new LinkedHashMap<String, Integer>() {{
         put("pri_summoner", 4);
         put("ada_summoner", 6);
@@ -75,7 +84,7 @@ public class SpawningTweaks {
 
     @Config.Comment("Auto fill the conversion rules with existing conversion pathways when they happen. Will be updated on logout.")
     @Config.Name("Conversion Phase Lock Rules - Auto fill")
-    @Order(3)
+    @Order(4)
     public boolean autoFillConversionRules = false;
 
     @Config.Comment({
@@ -84,7 +93,7 @@ public class SpawningTweaks {
             "Special case: for incomplete forms use incompleteform without _small or _medium."
     })
     @Config.Name("Conversion Phase Lock Rules")
-    @Order(4)
+    @Order(5)
     public List<ConversionRule> conversionRules = new ArrayList<>();
 
     public static class ConversionRule {
@@ -123,7 +132,7 @@ public class SpawningTweaks {
     @Config.Name("Min Blocklight Threshold")
     @Config.RequiresMcRestart
     @Config.RangeInt(min = 0, max = 16)
-    @Order(5)
+    @Order(6)
     public int blockLightThresholdTwo = 7;
 
     @Config.Comment("Add rules to disable parasite variants. You can specify:\n" +
@@ -146,7 +155,7 @@ public class SpawningTweaks {
             "\t- sim_enderman has crawling variant"
     )
     @Config.Name("Variant Disable Rules")
-    @Order(6)
+    @Order(7)
     public List<String> variantDisableRules = new ArrayList<>();
 
     @Config.Comment("Despawn timer rules in ticks. Rules can be defined per phase, dimension, parasite and parasite group.\n" +
@@ -161,7 +170,7 @@ public class SpawningTweaks {
             "Rules will usually apply on parasite creation so a given phase rule will mean the phase the entity got created in.\n" +
             "If the total timer is 0 or lower it won't apply.")
     @Config.Name("Despawn Timer Rules")
-    @Order(7)
+    @Order(8)
     public List<String> despawnTimerRules = new ArrayList<>(Arrays.asList(
             "[group = ASSIMILATED] 24000",              //20 minutes for assimilated
             "[mob = sim_bigspider] -12000",             //10 minutes for big spider instead
@@ -172,11 +181,11 @@ public class SpawningTweaks {
     @Config.Name("End Simmermen despawn")
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.simmermandespawn.json", defaultValue = true)
-    @Order(8)
+    @Order(9)
     public boolean despawnEndSimmermen = true;
 
     @Config.Comment("Parasite mob cap tweaks")
     @Config.Name("Mob Caps")
-    @Order(9)
+    @Order(10)
     public MobCapTweaks mobCaps = new MobCapTweaks();
 }
