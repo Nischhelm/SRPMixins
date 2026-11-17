@@ -1,0 +1,28 @@
+package srpmixins.mixin.features;
+
+import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHost;
+import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHostII;
+import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityWymo;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import net.minecraft.entity.Entity;
+import net.minecraft.util.DamageSource;
+import net.minecraft.world.World;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+
+@Mixin(value = {EntityWymo.class, EntityHost.class, EntityHostII.class})
+public abstract class TunneledImmunity extends Entity {
+    public TunneledImmunity(World worldIn) {
+        super(worldIn);
+    }
+
+    @Shadow(remap = false) public abstract boolean getBurrowed();
+
+    //getBurrowed() is true while emerging/emerged, SRP counts it as tunneled once it's back below 1 block height
+    @WrapMethod(method = "attackEntityFrom")
+    private boolean srpmixins_immuneWhileTunneled(DamageSource source, float amount, Operation<Boolean> original) {
+        if (!this.getBurrowed() && this.height < 1F && source != DamageSource.OUT_OF_WORLD) return false;
+        return original.call(source, amount);
+    }
+}

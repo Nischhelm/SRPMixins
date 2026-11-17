@@ -63,4 +63,11 @@ public class VariousFixes {
     @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.hostemergedattacks.json", defaultValue = true)
     @Order(6)
     public boolean fixHostEmergedAttacks = true;
+
+    @Config.Comment("Tozoons, Hosts and Herds still take damage without an attacker (fire, poison, lava, cactus etc) while tunneled. This makes them immune to everything except void damage and /kill while fully tunneled.")
+    @Config.Name("Fix Tunneled Parasite Immunity")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.tunneledimmunity.json", defaultValue = true)
+    @Order(7)
+    public boolean fixTunneledImmunity = true;
 }
