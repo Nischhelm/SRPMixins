@@ -11,6 +11,7 @@ import srpmixins.config.ConfigHandler;
 public class SRPExtraCompatConfig {
     static {
         FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srpextra_customphases.json", () -> FermiumRegistryAPI.isModPresent("srpextra") && ConfigHandler.tweaks.phases.custom.isEnabled());
+        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srpextra_conversionpickupdrops.json", () -> FermiumRegistryAPI.isModPresent("srpextra") && ConfigHandler.fixes.coth.fixConversionPickupDrops);
     }
 
     @Config.Comment({

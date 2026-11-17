@@ -80,4 +80,14 @@ public class CothFixes {
     @Config.Name("Sim Adventurer Min Assimilations")
     @Order(8)
     public int assimPlayerMinAssimilations = 5;
+
+    @Config.Comment({
+            "Mobs that picked up items lose those items when they get assimilated, feralised or hijacked without dying first (for example through COTH or Gnats).",
+            "This fix makes them drop their picked up items when converting."
+    })
+    @Config.Name("Drop Picked Up Items on Conversion")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.conversionpickupdrops.json", defaultValue = true)
+    @Order(9)
+    public boolean fixConversionPickupDrops = true;
 }
