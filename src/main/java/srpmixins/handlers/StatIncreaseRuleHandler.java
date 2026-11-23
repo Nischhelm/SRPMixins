@@ -32,7 +32,9 @@ public class StatIncreaseRuleHandler {
             actualValues.put("variant", para.getSkin());
             actualValues.put("nodes", SRPWorldData.get(event.getWorld()).getNodes("x").size());
 
+            float healthRatio = para.getHealth() / para.getMaxHealth();
             para.getAttributeMap().applyAttributeModifiers(StatIncreaseRuleSet.INSTANCE.getAllModifiers(actualValues));
+            para.setHealth(healthRatio * para.getMaxHealth());
         }
 
         para.getTags().add("srpmixins_statrules_applied");
