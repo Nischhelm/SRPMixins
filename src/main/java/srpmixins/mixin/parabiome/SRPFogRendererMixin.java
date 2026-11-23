@@ -30,8 +30,11 @@ public abstract class SRPFogRendererMixin implements FogRendererAccess {
     @Inject(method = "setupFog", at = @At("RETURN"))
     private void srpmixins$composeAmbientFog(int startCoords, float partialTicks, CallbackInfo ci) {
         if (!srpmixins$ambientFog) return;
-        float density = SRPFog.State.density() * SourceDimFog.densityMultiplier();
         Minecraft mc = Minecraft.getMinecraft();
-        if (density > 0.0F && mc.world != null) SRPFog.applyAmbientFog((EntityRenderer) (Object) this, density, FogDensityHandler.maxDensity(mc.world));
+        if (mc.world == null) return;
+        //Scaling both keeps the fade-in progress and makes the fog itself thicker or thinner
+        float multiplier = SourceDimFog.densityMultiplier();
+        float density = SRPFog.State.density() * multiplier;
+        if (density > 0.0F) SRPFog.applyAmbientFog((EntityRenderer) (Object) this, density, FogDensityHandler.maxDensity(mc.world) * multiplier);
     }
 }
