@@ -16,8 +16,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.MinecraftForge;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import srpmixins.compat.CompatUtil;
@@ -25,6 +26,7 @@ import srpmixins.compat.CotesiaCompat;
 import srpmixins.config.ConfigHandler;
 import srpmixins.event.BlockInfestationEvent;
 import srpmixins.rules.BlockTransformationRule;
+import srpmixins.sourcedim.SRPWorldProvider;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataCombined;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
@@ -40,12 +42,8 @@ public abstract class BiomeSpreadOverhaul {
     @Shadow(remap = false) public static void spawnGenRoofParasite(World worldIn, BlockPos pos, Random rand) {}
     @Shadow(remap = false) public static int blockParasiteCount;
 
-    /**
-     * @author Nischhelm
-     * @reason stupid and laggy
-     */
-    @Overwrite(remap = false)
-    public static void spreadBiomeBlockStain(World worldIn, BlockPos startPos, Random rand) {
+    @WrapMethod(method = "spreadBiomeBlockStain", remap = false)
+    private static void srpmixins_spreadBiomeBlockStain(World worldIn, BlockPos startPos, Random rand, Operation<Void> original) {
         if(CompatUtil.cotesia.isLoaded()) if(CotesiaCompat.spreadBiomeInject(worldIn, startPos, rand)) return;
 
         if(ConfigHandler.fixes.parabiome.fixBiomeSpreadingLimit && blockParasiteCount > SRPConfig.BlockParasiteLimit) return;
@@ -87,7 +85,7 @@ public abstract class BiomeSpreadOverhaul {
         if (convertedCount != 0) {
             blockParasiteCount += convertedCount;
 
-            if (SRPConfigSystems.useEvolution){
+            if (SRPConfigSystems.useEvolution && !srpmixins$isSourceDimension(worldIn)){
                 SRPSaveData data = SRPSaveDataInterface.get(worldIn, null, startPos, EnumSRPSaveDataMethod.ADD_POINTS);
                 int lock = ConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase;
                 int dimId = worldIn.provider.getDimension();
@@ -97,6 +95,11 @@ public abstract class BiomeSpreadOverhaul {
                         && side.setTotalKills(dimId, points, true, worldIn, true));
             }
         }
+    }
+
+    @Unique
+    private static boolean srpmixins$isSourceDimension(World world) {
+        return ConfigHandler.tweaks.sourcedim.isEnabled && SRPWorldProvider.isSourceDimension(world);
     }
 
     @Unique private static final Set<Block> srpmixins$listedBlocks = new HashSet<>();
@@ -127,12 +130,8 @@ public abstract class BiomeSpreadOverhaul {
         }
     }
 
-    /**
-     * @author Nischhelm
-     * @reason still stupid and bad for performance
-     */
-    @Overwrite(remap = false)
-    public static void spreadBiomeBlockTrunk(World worldIn, BlockPos startPos, Random rand) {
+    @WrapMethod(method = "spreadBiomeBlockTrunk", remap = false)
+    private static void srpmixins_spreadBiomeBlockTrunk(World worldIn, BlockPos startPos, Random rand, Operation<Void> original) {
         if(CompatUtil.cotesia.isLoaded()) if(CotesiaCompat.spreadBiomeInject(worldIn, startPos, rand)) return;
 
         int convertedCount = 0;
@@ -155,7 +154,7 @@ public abstract class BiomeSpreadOverhaul {
 
         if(convertedCount != 0) {
             blockParasiteCount += convertedCount;
-            if (SRPConfigSystems.useEvolution) {
+            if (SRPConfigSystems.useEvolution && !srpmixins$isSourceDimension(worldIn)) {
                 SRPSaveData data = SRPSaveDataInterface.get(worldIn, null, startPos, EnumSRPSaveDataMethod.ADD_POINTS);
                 int lock = ConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase;
                 int dimId = worldIn.provider.getDimension();

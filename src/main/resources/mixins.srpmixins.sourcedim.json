@@ -14,6 +14,7 @@
     "sourcedim.NodeCompassRootMixin",
     "sourcedim.NodeCompassSpinMixin",
     "sourcedim.SourceDimSpawningMixin",
-    "sourcedim.ChunkCacheAccessor"
+    "sourcedim.ChunkCacheAccessor",
+    "sourcedim.NoSourceBiomeSpreadPointsMixin"
   ]
 }
