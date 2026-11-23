@@ -110,15 +110,17 @@ public class SourcePortals {
         if (world.isRemote) return;
         BlockPos center = structureCorner.add(BALL_CENTER);
         //Big Balls that couldn't place their structure (missing template) or got cut by something else are skipped
-        if (!world.isAirBlock(center)) return;
+        if (world.isOutsideBuildHeight(center) || !world.isAirBlock(center)) return;
+        Set<BlockPos> inside = findInside(world, structureCorner);
+        if (inside == null) return;
 
         IBlockState shell = SRPBlocks.ParasiteTrunk.getDefaultState().withProperty(BlockParasiteTrunk.VARIANT, BlockParasiteTrunk.EnumType.BALL);
         world.setBlockState(structureCorner.add(BALL_HOLE_OUTER), shell, 2);
         world.setBlockState(structureCorner.add(BALL_HOLE_INNER), shell, 2);
 
         IBlockState deadblood = SRPFluids.DEADBLOOD_FLUID.getBlock().getDefaultState();
-        for (BlockPos inside : findInside(world, structureCorner)) {
-            world.setBlockState(inside, deadblood, 2);
+        for (BlockPos pos : inside) {
+            world.setBlockState(pos, deadblood, 2);
         }
 
         //Invisible light right above the inside, lights up the deadblood from the top.
@@ -129,8 +131,14 @@ public class SourcePortals {
         SourcePortalData.get(world).add(center);
     }
 
-    /** All air blocks connected to the center of the ball, without leaving the structure's area. */
+    /**
+     * All air blocks connected to the center of the ball. The top hole counts as closed and blocks outside the world
+     * count as walls, so balls cut off by the world height still work.
+     * @return null if the inside is open somewhere, so it reaches the edge of the structure's area
+     */
+    @Nullable
     private static Set<BlockPos> findInside(World world, BlockPos corner) {
+        BlockPos holeOuter = corner.add(BALL_HOLE_OUTER), holeInner = corner.add(BALL_HOLE_INNER);
         Set<BlockPos> inside = new HashSet<>();
         Deque<BlockPos> todo = new ArrayDeque<>();
         BlockPos start = corner.add(BALL_CENTER);
@@ -140,12 +148,11 @@ public class SourcePortals {
         while (!todo.isEmpty()) {
             BlockPos pos = todo.poll();
             for (BlockPos next : new BlockPos[]{pos.up(), pos.down(), pos.north(), pos.south(), pos.east(), pos.west()}) {
+                if (inside.contains(next) || world.isOutsideBuildHeight(next) || next.equals(holeOuter) || next.equals(holeInner) || !world.isAirBlock(next)) continue;
                 int rx = next.getX() - corner.getX(), ry = next.getY() - corner.getY(), rz = next.getZ() - corner.getZ();
-                if (rx < 0 || ry < 0 || rz < 0 || rx >= BALL_SIZE.getX() || ry >= BALL_SIZE.getY() || rz >= BALL_SIZE.getZ()) continue;
-                if (!inside.contains(next) && world.isAirBlock(next)) {
-                    inside.add(next);
-                    todo.add(next);
-                }
+                if (rx <= 0 || ry <= 0 || rz <= 0 || rx >= BALL_SIZE.getX() - 1 || ry >= BALL_SIZE.getY() - 1 || rz >= BALL_SIZE.getZ() - 1) return null;
+                inside.add(next);
+                todo.add(next);
             }
         }
         return inside;
