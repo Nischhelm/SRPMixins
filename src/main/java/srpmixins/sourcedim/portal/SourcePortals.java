@@ -15,8 +15,12 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.SoundEvents;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.play.server.SPacketSoundEffect;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
@@ -173,6 +177,12 @@ public class SourcePortals {
         int ticks = last == now - 1 ? data.getInteger(NBT_TICKS) + 1 : 1;
         data.setLong(NBT_LAST, now);
         data.setInteger(NBT_TICKS, ticks);
+
+        //Only the player in the portal hears it, like nether portals. The travel sound gets played by changeDimension.
+        if (ticks == 1 && entity instanceof EntityPlayerMP) {
+            ((EntityPlayerMP) entity).connection.sendPacket(new SPacketSoundEffect(SoundEvents.BLOCK_PORTAL_TRIGGER, SoundCategory.BLOCKS,
+                    entity.posX, entity.posY, entity.posZ, 1.0F, world.rand.nextFloat() * 0.3F + 0.6F));
+        }
 
         //Same as nether portals: 80 ticks for players (1 in creative), mobs go right away
         if (ticks < entity.getMaxInPortalTime()) return;
