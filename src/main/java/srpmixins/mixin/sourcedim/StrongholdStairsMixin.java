@@ -1,0 +1,24 @@
+package srpmixins.mixin.sourcedim;
+
+import net.minecraft.world.gen.structure.StructureStrongholdPieces;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.sourcedim.ruins.ParasiteStrongholdGen;
+import srpmixins.sourcedim.ruins.StrongholdPieceWeight;
+
+import java.util.List;
+
+/** Strongholds in the source dimension get a lot more stairs, so they reach further down. */
+@Mixin(StructureStrongholdPieces.class)
+public abstract class StrongholdStairsMixin {
+    @Shadow private static List<?> structurePieceList; //PieceWeight is package-private..
+
+    @Inject(method = "prepareStructurePieces", at = @At("TAIL"))
+    private static void srpmixins_moreStairs(CallbackInfo ci) {
+        boolean moreStairs = ParasiteStrongholdGen.isBuilding();
+        for (Object weight : structurePieceList) ((StrongholdPieceWeight) weight).srpmixins$setMoreStairs(moreStairs);
+    }
+}

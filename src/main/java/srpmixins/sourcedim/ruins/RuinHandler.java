@@ -20,22 +20,53 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.init.Blocks;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityLockableLoot;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraft.world.storage.loot.LootTableList;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.terraingen.BiomeEvent;
 import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import srpmixins.sourcedim.SRPWorldProvider;
+import srpmixins.Tags;
 import srpmixins.sourcedim.SourceBlocks;
 
 import javax.annotation.Nullable;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Random;
 
 /**
  * Makes villages in the source dimension look eaten: builds them from parasite blocks and turns their villagers feral.
  * Registered on the terrain gen bus (village blocks) and the normal event bus (villagers) when the dimension is enabled.
  */
 public class RuinHandler {
+
+    /**
+     * Vanilla chest loot table -> the source dimension's own table for it. Those only roll the vanilla table by default
+     * (assets/srpmixins/loot_tables/chests/source), so they can be changed without touching the overworld's loot.
+     */
+    private static final Map<ResourceLocation, ResourceLocation> SOURCE_LOOT_TABLES = new HashMap<>();
+
+    public static void registerLootTables() {
+        for (ResourceLocation vanilla : new ResourceLocation[]{LootTableList.CHESTS_VILLAGE_BLACKSMITH,
+                LootTableList.CHESTS_STRONGHOLD_CORRIDOR, LootTableList.CHESTS_STRONGHOLD_CROSSING, LootTableList.CHESTS_STRONGHOLD_LIBRARY}) {
+            String name = vanilla.getPath().substring("chests/".length());
+            SOURCE_LOOT_TABLES.put(vanilla, LootTableList.register(new ResourceLocation(Tags.MODID, "chests/source/" + name)));
+        }
+    }
+
+    /** Points a chest a ruin placed at its source dimension loot table, if there is one. */
+    public static void swapLootTable(World world, BlockPos pos, Random rand) {
+        TileEntity tile = world.getTileEntity(pos);
+        if (!(tile instanceof TileEntityLockableLoot)) return;
+        TileEntityLockableLoot chest = (TileEntityLockableLoot) tile;
+        ResourceLocation table = chest.getLootTable() == null ? null : SOURCE_LOOT_TABLES.get(chest.getLootTable());
+        if (table != null) chest.setLootTable(table, rand.nextLong());
+    }
 
     /**
      * Swaps the blocks of villages in the parasite biome. Vanilla never builds villages in that biome, so this only
@@ -53,7 +84,8 @@ public class RuinHandler {
     /**
      * What a vanilla village block turns into in a ruin, or null to keep it.
      * Used for the blocks villages ask Forge about and, in {@link ParasiteVillageGen#decay}, for everything else they
-     * place directly (farmland, bookshelves, crafting tables, pressure plates, ...).
+     * place directly (farmland, bookshelves, crafting tables, pressure plates, ...). Strongholds don't ask Forge at all,
+     * {@link ParasiteStrongholdGen} swaps all their blocks with this.
      */
     @Nullable
     public static IBlockState getRuinBlock(IBlockState original) {
@@ -62,7 +94,7 @@ public class RuinHandler {
 
         if (block == Blocks.COBBLESTONE || block == Blocks.MOSSY_COBBLESTONE || block == Blocks.STONE || block == Blocks.SANDSTONE)
             return rubble(BlockParasiteRubble.EnumType.STONE);
-        if (block == Blocks.STONEBRICK || block == Blocks.BRICK_BLOCK)
+        if (block == Blocks.STONEBRICK || block == Blocks.BRICK_BLOCK || block == Blocks.MONSTER_EGG)
             return rubble(BlockParasiteRubble.EnumType.BRICKS);
         if (block == Blocks.PLANKS || block == Blocks.BOOKSHELF || block == Blocks.CRAFTING_TABLE)
             return rubble(BlockParasiteRubble.EnumType.WOOD);

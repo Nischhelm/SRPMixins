@@ -183,6 +183,16 @@ public class SourceDimConfig {
         @Config.RangeDouble(min = 0, max = 1)
         public double villageDecayPerHeight = 0.07D;
 
+        @Config.Comment("Strongholds (starting just below the surface, reaching down into the caverns) are this many chunks apart on average. Must be more than 16.")
+        @Config.Name("Stronghold Distance")
+        @Config.RangeInt(min = 17)
+        public int strongholdDistance = 64;
+
+        @Config.Comment("Chance for each stronghold block to be eaten away")
+        @Config.Name("Stronghold Decay")
+        @Config.RangeDouble(min = 0, max = 1)
+        public double strongholdDecay = 0.12D;
+
         @Config.Comment("Chance per chunk for a fossil in the caverns (6x in the bone fields)")
         @Config.Name("Fossil Chance")
         @Config.RangeDouble(min = 0, max = 1)

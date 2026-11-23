@@ -121,6 +121,7 @@ public class SRPMixins {
             SRPWorldProvider.DIMENSION_ID = ConfigHandler.tweaks.sourcedim.dimensionId;
             DimensionType.register("The Source", "_srpsource", SRPWorldProvider.DIMENSION_ID, SRPWorldProvider.class, false);
             DimensionManager.registerDimension(SRPWorldProvider.DIMENSION_ID, DimensionType.getById(SRPWorldProvider.DIMENSION_ID));
+            RuinHandler.registerLootTables();
             RuinHandler ruinHandler = new RuinHandler();
             MinecraftForge.TERRAIN_GEN_BUS.register(ruinHandler);
             MinecraftForge.EVENT_BUS.register(ruinHandler);

@@ -90,7 +90,6 @@ public class ParasiteVillageGen extends MapGenVillage {
         StructureBoundingBox area = new StructureBoundingBox(chunk.getXStart() + 8, 1, chunk.getZStart() + 8, chunk.getXStart() + 23, 255, chunk.getZStart() + 23);
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         IBlockState air = Blocks.AIR.getDefaultState();
-        IBlockState eyeBush = SRPBlocks.ParasiteBush.getDefaultState().withProperty(BlockParasiteBush.VARIANT, BlockParasiteBush.EnumType.EYE);
         IBlockState stoneDebris = SRPBlocks.ParasiteRubble.getDefaultState().withProperty(BlockParasiteRubble.VARIANT, BlockParasiteRubble.EnumType.STONEDEBRIS);
 
         for (StructureStart start : this.structureMap.values()) {
@@ -112,6 +111,7 @@ public class ParasiteVillageGen extends MapGenVillage {
                                 state = ruinState;
                             }
                             Block block = state.getBlock();
+                            if (block == Blocks.CHEST) RuinHandler.swapLootTable(world, pos, rand);
 
                             if (alwaysRemoved(block)) {
                                 world.setBlockState(pos, air, 2);
@@ -145,28 +145,34 @@ public class ParasiteVillageGen extends MapGenVillage {
                             if (ruinState != state) world.setBlockState(pos, ruinState, 2);
                         }
 
-                //Eye bushes on whatever is left
-                for (int x = Math.max(box.minX, area.minX); x <= Math.min(box.maxX, area.maxX); x++)
-                    for (int z = Math.max(box.minZ, area.minZ); z <= Math.min(box.maxZ, area.maxZ); z++)
-                        for (int y = box.minY; y <= box.maxY + 1; y++) {
-                            if (rand.nextDouble() >= EYE_BUSH_CHANCE || !world.isAirBlock(pos.setPos(x, y, z))) continue;
-                            IBlockState below = world.getBlockState(pos.down());
-                            //Eye bushes only stay on full SRP blocks
-                            if (below.getBlock() instanceof BlockBase && below.isFullCube())
-                                world.setBlockState(pos, eyeBush, 2);
-                        }
+                placeEyeBushes(world, rand, box, area);
             }
         }
     }
 
-    private static boolean alwaysRemoved(Block block) {
+    /** Eye bushes on the free spots of a ruin's building, within the populated area. */
+    static void placeEyeBushes(World world, Random rand, StructureBoundingBox box, StructureBoundingBox area) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        IBlockState eyeBush = SRPBlocks.ParasiteBush.getDefaultState().withProperty(BlockParasiteBush.VARIANT, BlockParasiteBush.EnumType.EYE);
+        for (int x = Math.max(box.minX, area.minX); x <= Math.min(box.maxX, area.maxX); x++)
+            for (int z = Math.max(box.minZ, area.minZ); z <= Math.min(box.maxZ, area.maxZ); z++)
+                for (int y = box.minY; y <= box.maxY + 1; y++) {
+                    if (rand.nextDouble() >= EYE_BUSH_CHANCE || !world.isAirBlock(pos.setPos(x, y, z))) continue;
+                    IBlockState below = world.getBlockState(pos.down());
+                    //Eye bushes only stay on full SRP blocks
+                    if (below.getBlock() instanceof BlockBase && below.isFullCube())
+                        world.setBlockState(pos, eyeBush, 2);
+                }
+    }
+
+    static boolean alwaysRemoved(Block block) {
         if (block == SRPBlocks.ParasiteBush || block == SRPBlocks.Gore) return false;
         return block instanceof BlockDoor || block instanceof BlockTorch || block instanceof BlockCarpet
                 || block instanceof BlockPane || block instanceof BlockBush;
     }
 
-    /** The blocks villages get built from here (see RuinHandler), plus some furniture. Chests are kept, they hold the loot. */
-    private static boolean isBuildingBlock(IBlockState state) {
+    /** The blocks ruins get built from here (see RuinHandler), plus some furniture. Chests are kept, they hold the loot. */
+    static boolean isBuildingBlock(IBlockState state) {
         Block block = state.getBlock();
         if (block == SRPBlocks.ParasiteRubble) return state.getValue(BlockParasiteRubble.VARIANT) != BlockParasiteRubble.EnumType.BONE;
         return block == SRPBlocks.ParasiteTrunk || block == SRPBlocks.ParasiteThin

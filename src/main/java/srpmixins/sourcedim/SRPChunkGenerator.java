@@ -35,6 +35,7 @@ import srpmixins.sourcedim.biomes.SourceBiomes;
 import srpmixins.sourcedim.ruins.CavernFossils;
 import srpmixins.sourcedim.ruins.ColonyBuildings;
 import srpmixins.sourcedim.ruins.SourceFeatures;
+import srpmixins.sourcedim.ruins.ParasiteStrongholdGen;
 import srpmixins.sourcedim.ruins.ParasiteVillageGen;
 
 import javax.annotation.Nonnull;
@@ -301,6 +302,8 @@ public class SRPChunkGenerator implements IChunkGenerator {
     private NoiseGeneratorOctaves parablockExculsivityNoiseGen;
     private MapGenBase genCaves = new MapGenSourceCaves();
     private ParasiteVillageGen villageGen = new ParasiteVillageGen();
+    /** Strongholds end just below the surface, mostly in the crust */
+    private ParasiteStrongholdGen strongholdGen = new ParasiteStrongholdGen(CAVE_TOP_Y + CAVE_TRANSITION_HEIGHT, (int) SURFACE_BASE_Y - 14);
 
     public SRPChunkGenerator(World worldIn, long seed) {
         this.world = worldIn;
@@ -331,6 +334,8 @@ public class SRPChunkGenerator implements IChunkGenerator {
         //Other mods can swap the village generator, but the ruin decay needs ours, so only accept compatible ones
         MapGenBase moddedVillageGen = TerrainGen.getModdedMapGen(villageGen, InitMapGenEvent.EventType.VILLAGE);
         if (moddedVillageGen instanceof ParasiteVillageGen) this.villageGen = (ParasiteVillageGen) moddedVillageGen;
+        MapGenBase moddedStrongholdGen = TerrainGen.getModdedMapGen(strongholdGen, InitMapGenEvent.EventType.STRONGHOLD);
+        if (moddedStrongholdGen instanceof ParasiteStrongholdGen) this.strongholdGen = (ParasiteStrongholdGen) moddedStrongholdGen;
     }
 
     @Override @Nonnull
@@ -343,6 +348,7 @@ public class SRPChunkGenerator implements IChunkGenerator {
         this.buildSurfaces(x, z, chunkprimer);
         this.genCaves.generate(this.world, x, z, chunkprimer);
         this.villageGen.generate(this.world, x, z, chunkprimer);
+        this.strongholdGen.generate(this.world, x, z, chunkprimer);
 
         Chunk chunk = new Chunk(this.world, chunkprimer, x, z);
 
@@ -601,6 +607,7 @@ public class SRPChunkGenerator implements IChunkGenerator {
         //Ruins and lakes go first, so nothing that gets decorated afterwards gets dug away by them
         boolean hasVillage = this.villageGen.generateStructure(this.world, this.rand, forgeChunkPos);
         if (hasVillage) this.villageGen.decay(this.world, this.rand, forgeChunkPos);
+        this.strongholdGen.generateRuin(this.world, this.rand, forgeChunkPos);
 
         //Like vanilla, no lakes in chunks with a village
         if (!hasVillage && TerrainGen.populate(this, this.world, this.rand, cx, cz, hasVillage, PopulateChunkEvent.Populate.EventType.LAKE)) {
@@ -731,13 +738,18 @@ public class SRPChunkGenerator implements IChunkGenerator {
     @Override public boolean generateStructures(Chunk chunkIn, int x, int z) {return false;}
 	@Override @Nonnull public List<Biome.SpawnListEntry> getPossibleCreatures(EnumCreatureType creatureType, BlockPos pos) {return this.world.getBiome(pos).getSpawnableList(creatureType);}
 	@Override @Nullable public BlockPos getNearestStructurePos(World worldIn, String structureName, BlockPos position, boolean findUnexplored) {
-        return "Village".equals(structureName) ? this.villageGen.getNearestStructurePos(worldIn, position, findUnexplored) : null;
+        if ("Village".equals(structureName)) return this.villageGen.getNearestStructurePos(worldIn, position, findUnexplored);
+        if ("Stronghold".equals(structureName)) return this.strongholdGen.getNearestStructurePos(worldIn, position, findUnexplored);
+        return null;
     }
 	@Override public boolean isInsideStructure(World worldIn, String structureName, BlockPos pos) {
-        return "Village".equals(structureName) && this.villageGen.isInsideStructure(pos);
+        if ("Village".equals(structureName)) return this.villageGen.isInsideStructure(pos);
+        if ("Stronghold".equals(structureName)) return this.strongholdGen.isInsideStructure(pos);
+        return false;
     }
     @Override public void recreateStructures(Chunk chunkIn, int x, int z) {
         this.villageGen.generate(this.world, x, z, null);
+        this.strongholdGen.generate(this.world, x, z, null);
     }
 
     private static class MapGenSourceCaves extends MapGenCaves {
