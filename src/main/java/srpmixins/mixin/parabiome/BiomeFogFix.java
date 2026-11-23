@@ -41,16 +41,17 @@ public abstract class BiomeFogFix {
     private int srpmixins_handleBiomeFogPerPlayer(int original, @Local boolean isParaBiome, @Local EntityPlayer player){
         UUID playerUUID = player.getUniqueID();
         float playerFog = FogDensityHandler.getDensity(playerUUID);
-        if (original < 1 && !isParaBiome) {
-            //Reduce fog down to 0
-            if (playerFog > 0.0F) {
-                playerFog = Math.max(playerFog - SRPConfigWorld.biomeFogDensity / 75, 0.0F);
-                SRPMain.network.sendTo(new SRPPacketFog(playerFog), (EntityPlayerMP)player);
-                FogDensityHandler.setDensity(playerUUID, playerFog);
-            }
-        } else if (playerFog < SRPConfigWorld.biomeFogDensity) {
-            //increase fog up to biomeFogDensity
-            playerFog = Math.min(playerFog + SRPConfigWorld.biomeFogDensity / 128, SRPConfigWorld.biomeFogDensity);
+        float maxFog = FogDensityHandler.maxDensity(player.world);
+        float target = original < 1 && !isParaBiome ? 0.0F : maxFog;
+        float stepBase = Math.max(maxFog, SRPConfigWorld.biomeFogDensity);
+        if (playerFog > target) {
+            //Reduce fog down to the target
+            playerFog = stepBase > 0.0F ? Math.max(playerFog - stepBase / 75, target) : target;
+            SRPMain.network.sendTo(new SRPPacketFog(playerFog), (EntityPlayerMP) player);
+            FogDensityHandler.setDensity(playerUUID, playerFog);
+        } else if (playerFog < target) {
+            //Increase fog up to the target
+            playerFog = Math.min(playerFog + maxFog / 128, target);
             SRPMain.network.sendTo(new SRPPacketFog(playerFog), (EntityPlayerMP) player);
             FogDensityHandler.setDensity(playerUUID, playerFog);
         }

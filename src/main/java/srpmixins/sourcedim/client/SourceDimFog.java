@@ -1,6 +1,5 @@
 package srpmixins.sourcedim.client;
 
-import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
@@ -67,7 +66,7 @@ public class SourceDimFog {
     public static void onFogColors(EntityViewRenderEvent.FogColors event) {
         if (!inSource || colorWeight < 0.001F) return;
         //Only as strong as SRP's fog itself is, so it fades with it
-        float weight = colorWeight * SRPFog.Transition.colorWeight(SRPFog.State.density(), SRPConfigWorld.biomeFogDensity);
+        float weight = colorWeight * SRPFog.Transition.colorWeight(SRPFog.State.density(), (float) ConfigHandler.tweaks.sourcedim.atmosphere.fogDensity);
         event.setRed(event.getRed() + (red - event.getRed()) * weight);
         event.setGreen(event.getGreen() + (green - event.getGreen()) * weight);
         event.setBlue(event.getBlue() + (blue - event.getBlue()) * weight);

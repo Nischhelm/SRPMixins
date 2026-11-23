@@ -229,6 +229,12 @@ public class SourceDimConfig {
         @Config.RangeDouble(min = 0)
         public double ambientSoundVolume = 1.5D;
 
+        @Config.Comment("How thick SRP's parasite fog gets in the source dimension, used instead of SRP's \"Biome Fog Density\" (srparasitesworld.cfg). 0 disables it.\n" +
+                "Needs the multiplayer fog fix. The biomes' fog density multipliers apply on top of this.")
+        @Config.Name("Fog Density")
+        @Config.RangeDouble(min = 0, max = 1)
+        public double fogDensity = 0.06D;
+
         @Config.Comment("How fast the fog color and density change when entering another biome. Share of the way per tick, 1 is instant.")
         @Config.Name("Fog Transition Speed")
         @Config.RangeDouble(min = 0.001, max = 1)

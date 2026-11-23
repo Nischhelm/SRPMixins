@@ -1,7 +1,6 @@
 package srpmixins.client;
 
 import net.minecraft.block.state.IBlockState;
-import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.EntityRenderer;
 import net.minecraft.client.settings.GameSettings;
@@ -21,8 +20,8 @@ public class SRPFog {
                 && !(entity instanceof EntityLivingBase && ((EntityLivingBase) entity).isPotionActive(MobEffects.BLINDNESS));
     }
 
-    public static void applyAmbientFog(EntityRenderer renderer, float density) {
-        Ambient.apply(renderer, density);
+    public static void applyAmbientFog(EntityRenderer renderer, float density, float maximum) {
+        Ambient.apply(renderer, density, maximum);
     }
 
     /**
@@ -57,7 +56,7 @@ public class SRPFog {
             }
         }
 
-        private static void apply(EntityRenderer renderer, float density) {
+        private static void apply(EntityRenderer renderer, float density, float maximum) {
             try {
                 if (mode.getInt(state) != GL11.GL_LINEAR) return;
                 float ambientStart = start.getFloat(state);
@@ -68,7 +67,7 @@ public class SRPFog {
                     ambientStart = DISABLED_FOG_END * ambientStart / ambientEnd;
                     ambientEnd = DISABLED_FOG_END;
                 }
-                range.compose(ambientStart, ambientEnd, density, SRPConfigWorld.biomeFogDensity);
+                range.compose(ambientStart, ambientEnd, density, maximum);
                 GlStateManager.setFogStart(range.getStart());
                 GlStateManager.setFogEnd(range.getEnd());
                 if (fogDisabled) {
