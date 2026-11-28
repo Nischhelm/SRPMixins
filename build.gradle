@@ -99,6 +99,26 @@ dependencies {
     compileOnly fg.deobf("curse.maven:simple-voice-chat-416089:7613963")
 }
 
+// Writes the mod info from gradle.properties into a Tags class
+def generateTags = tasks.register('generateTags') {
+    def tags = [MODID: mod_id, NAME: mod_name, VERSION: mod_version, CFG_VERSION: cfg_version]
+    def outputDir = layout.buildDirectory.dir('generated/sources/tags')
+    inputs.properties tags
+    outputs.dir outputDir
+    doLast {
+        def file = outputDir.get().file("${mod_id}/Tags.java").asFile
+        file.parentFile.mkdirs()
+        file.text = "package ${mod_id};\n\n" +
+                "import org.apache.logging.log4j.LogManager;\n" +
+                "import org.apache.logging.log4j.Logger;\n\n" +
+                "public class Tags {\n" +
+                tags.collect { "    public static final String ${it.key} = \"${it.value}\";\n" }.join() +
+                "    public static final Logger LOGGER = LogManager.getLogger(NAME);\n" +
+                "}\n"
+    }
+}
+sourceSets.main.java.srcDir generateTags
+
 mixin {
     add sourceSets.main, "mixins.${mod_id}.refmap.json"
 }
