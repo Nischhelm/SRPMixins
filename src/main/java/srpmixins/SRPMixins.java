@@ -158,7 +158,7 @@ public class SRPMixins {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
-        SourceBiomes.copySpawnsFromParasiteBiome();
+        if(ConfigHandler.tweaks.sourcedim.isEnabled) SourceBiomes.copySpawnsFromParasiteBiome();
         SourceBiomes.applyConfig();
         if(CompatUtil.lycanitesmobs.isLoaded())
             LycanitesMobsCompat.reloadLycaniteSpawnerManager();

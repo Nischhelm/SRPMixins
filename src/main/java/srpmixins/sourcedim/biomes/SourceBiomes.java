@@ -140,6 +140,7 @@ public class SourceBiomes {
 
     @SubscribeEvent
     public static void registerBiomes(RegistryEvent.Register<Biome> event) {
+        if (!ConfigHandler.tweaks.sourcedim.isEnabled) return;
         //Created here and not earlier: SRP's biome class uses SRP's blocks, which only exist once blocks are registered
         BONE_FIELDS = new SourceBiome("source_bone_fields", properties("Bone Fields"), BONE_SETTINGS);
         FLESH_SWAMP = new SourceBiome("source_flesh_swamp", properties("Flesh Swamp"), FLESH_SETTINGS);
