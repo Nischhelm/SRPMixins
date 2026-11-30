@@ -156,7 +156,6 @@ public class PointChangeHandler {
             byteBuf.writeInt(this.change);
         }
 
-        @SideOnly(Side.CLIENT)
         public static class Handler implements IMessageHandler<SRPMixinsPacketPointChange, IMessage> {
             @Override
             public IMessage onMessage(SRPMixinsPacketPointChange message, MessageContext ctx) {
