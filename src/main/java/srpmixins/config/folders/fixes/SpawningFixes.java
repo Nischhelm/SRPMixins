@@ -90,4 +90,11 @@ public class SpawningFixes {
     @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.waterspawns.json", defaultValue = true)
     @Order(8)
     public boolean enableWaterSpawns = true;
+
+    @Config.Comment("Parasites spawning with colony bonus health get healed to their base max health, ignoring any other max health bonuses they already have. This makes them spawn with full health.")
+    @Config.Name("Fix Colony Bonus Health Not Full")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.colonybonusfullheal.json", defaultValue = true)
+    @Order(9)
+    public boolean fixColonyBonusFullHeal = true;
 }
