@@ -39,4 +39,11 @@ public class InfestationFixes {
     @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.infinitedispatcherfix.json", defaultValue = true)
     @Order(3)
     public boolean fixInfiniteDispatchers = true;
+
+    @Config.Comment("Stationary parasites like Beckons and Dispatchers try to walk to nearby light sources to break them. With their default movement speed of 0 this does nothing, but if they gain movement speed they start walking. This fix stops them from trying to move.")
+    @Config.Name("Fix Stationary Parasites Walking To Lights")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.stationarylightbreakingnomove.json", defaultValue = true)
+    @Order(4)
+    public boolean fixStationaryWalkingToLights = true;
 }
