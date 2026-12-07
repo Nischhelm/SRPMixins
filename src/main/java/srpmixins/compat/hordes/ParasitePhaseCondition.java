@@ -2,16 +2,13 @@ package srpmixins.compat.hordes;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.world.World;
 import net.smileycorp.atlas.api.data.ComparableOperation;
 import net.smileycorp.atlas.api.data.DataType;
 import net.smileycorp.hordes.common.HordesLogger;
+import net.smileycorp.hordes.common.event.HordePlayerEvent;
+import net.smileycorp.hordes.config.data.hordeevent.HordeContext;
 import net.smileycorp.hordes.config.data.conditions.Condition;
 import net.smileycorp.hordes.config.data.values.ValueGetter;
-
-import java.util.Random;
 
 public class ParasitePhaseCondition implements Condition {
 
@@ -25,8 +22,8 @@ public class ParasitePhaseCondition implements Condition {
 		this.comparisonPhase = value;
 	}
 
-	public boolean apply(World level, EntityLivingBase entity, EntityPlayerMP player, Random rand) {
-		return this.operation.apply(this.actualPhase.get(level, entity, player, rand), this.comparisonPhase.get(level, entity, player, rand));
+	public boolean apply(HordeContext<? extends HordePlayerEvent> ctx) {
+		return this.operation.apply(this.actualPhase.get(ctx), this.comparisonPhase.get(ctx));
 	}
 
 	public static ParasitePhaseCondition deserialize(JsonElement json) {

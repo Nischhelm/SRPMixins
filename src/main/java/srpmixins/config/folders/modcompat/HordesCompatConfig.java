@@ -14,8 +14,9 @@ public class HordesCompatConfig {
     @MixinConfig.CompatHandling(
             modid = "hordes",
             desired = true,
-            reason = "Mod Compat for The Hordes, requires The Hordes",
-            warnIngame = false
+            reason = "Fixes value getters without \"value\", only needed for The Hordes before 1.6.3d",
+            warnIngame = false,
+            targetVersionRange = "[,1.6.3d)"
     )
     @Config.RequiresMcRestart
     @Order(0)
