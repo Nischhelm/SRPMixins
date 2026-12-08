@@ -39,4 +39,12 @@ public class ConfigFixes {
     @Order(2)
     public boolean fixEmptyWhitelist = true;
     public static final String FIX_EMPTY_WHITELISTS_READ_AS_BLACKLISTS = "Fix Empty Whitelists read as Blacklists";
+
+    @Config.Comment("Migrates the SRP config files of older SRP versions (1.9.6 and newer) to the installed SRP version.\n" +
+            "Values that are still at the default of the old version get the default of the new version, renamed values keep their value.")
+    @Config.Name(MIGRATE_SRP_CONFIGS)
+    @Config.RequiresMcRestart
+    @Order(3)
+    public boolean migrateSRPConfigs = true;
+    public static final String MIGRATE_SRP_CONFIGS = "Migrate SRP Configs";
 }

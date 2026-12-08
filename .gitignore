@@ -28,3 +28,9 @@ gradle-app.setting
 **/out/
 !src/**/out/
 oldjars
+
+# default SRP configs of each version, used by SRPConfigMigrationTest and generateSrpConfigHistory
+src/test/resources/srp-default-configs/
+
+# written by log4j when running the tests
+/logs/

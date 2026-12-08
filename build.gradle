@@ -97,6 +97,15 @@ dependencies {
     //compileOnly fg.deobf("curse.maven:nebula-parasites-1246704:6439940")
 
     compileOnly fg.deobf("curse.maven:simple-voice-chat-416089:7613963")
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// Regenerates the SRP config history used by the SRP config migration from the default configs in the test resources
+tasks.register('generateSrpConfigHistory', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'srpmixins.config.srpmigration.SRPConfigHistoryGenerator'
+    args file('src/test/resources/srp-default-configs'), file('src/main/resources/srpmixins/srp_config_history.json')
 }
 
 // Writes the mod info from gradle.properties into a Tags class

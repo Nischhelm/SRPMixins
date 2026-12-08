@@ -1,0 +1,159 @@
+package srpmixins.config.srpmigration;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
+
+import javax.annotation.Nullable;
+
+import net.minecraftforge.common.config.Configuration;
+import net.minecraftforge.fml.common.Loader;
+import net.minecraftforge.fml.common.versioning.ArtifactVersion;
+import net.minecraftforge.fml.common.versioning.DefaultArtifactVersion;
+import srpmixins.Tags;
+
+/**
+ * Migrates the SRP config files of older SRP versions (1.9.6 and newer) to the installed SRP version.
+ * <p>
+ * Properties that still have the default value of the version the file is from get removed, so SRP writes its current
+ * default. Renamed properties get moved. The files get the SRP version as config version, files without one get their
+ * version guessed from their properties.
+ */
+public final class SRPConfigMigration {
+
+    private static final String MAIN = "SRParasites.cfg";
+    private static final String WORLD = "SRParasitesWorld.cfg";
+
+    private static final String PROPERTIES = "parasite_properties";
+    private static final String TOOLS = "tools";
+    private static final String BIOME = "world_biome";
+    private static final String SHROUDED_BIOME = "world_biome_01";
+    private static final String VECTOR = "world_emerging_infestation_vector";
+
+    /**
+     * The migration steps, oldest first. Each one runs on files older than its version, if the installed SRP version
+     * is at least its version.
+     */
+    private enum Step {
+        TO_1_9_12("1.9.12", MAIN, SRPConfigMigration::splitDamageLists),
+        TO_1_10_0_MAIN("1.10.0", MAIN, SRPConfigMigration::renameMobCaps),
+        TO_1_10_0_WORLD("1.10.0", WORLD, SRPConfigMigration::moveShroudedBiome),
+        TO_1_10_8("1.10.8", WORLD, SRPConfigMigration::fixVectorHealthTypo);
+
+        private final ArtifactVersion version;
+        private final String fileName;
+        private final Consumer<Configuration> migration;
+
+        Step(String version, String fileName, Consumer<Configuration> migration) {
+            this.version = new DefaultArtifactVersion(version);
+            this.fileName = fileName;
+            this.migration = migration;
+        }
+    }
+
+    /** Detected version range per config directory, from before the first file in it got migrated */
+    private static final Map<File, int[]> DETECTED_VERSIONS = new HashMap<>();
+    private static final List<Configuration> MIGRATED = new ArrayList<>();
+
+    private SRPConfigMigration() {
+    }
+
+    public static String getInstalledSRPVersion() {
+        return Loader.instance().getIndexedModList().get("srparasites").getVersion();
+    }
+
+    /**
+     * Loads the SRP config file, migrated to the given SRP version. Migrated files get written right away, so SRP
+     * loading the file again reads the migrated version.
+     */
+    public static Configuration loadAndMigrate(File file, String srpVersion) {
+        Configuration config = ConfigMigrator.loadAndMigrate(file, srpVersion, (cfg, fileVersion) -> migrate(cfg, file, fileVersion, new DefaultArtifactVersion(srpVersion)));
+        if (config.hasChanged()) {
+            config.save();
+            MIGRATED.add(config);
+        }
+        return config;
+    }
+
+    /**
+     * Saves the migrated files again after SRP read them, because Forge doesn't read comments from the file, so
+     * they are only complete once SRP set them.
+     */
+    public static void saveMigrated() {
+        MIGRATED.forEach(Configuration::save);
+        MIGRATED.clear();
+    }
+
+    private static void migrate(Configuration config, File file, @Nullable ArtifactVersion fileVersion, ArtifactVersion srpVersion) {
+        SRPConfigHistory history = SRPConfigHistory.get();
+        int[] range;
+        if (fileVersion != null) {
+            int index = Math.max(0, history.floorIndex(fileVersion));
+            range = new int[]{index, index};
+        } else {
+            range = DETECTED_VERSIONS.computeIfAbsent(file.getAbsoluteFile().getParentFile(), dir -> detectVersion(dir, history));
+        }
+        ArtifactVersion oldest = history.versions.get(range[0]);
+        if (oldest.compareTo(srpVersion) >= 0) return;
+
+        Tags.LOGGER.info("Migrating SRP config {} from SRP {} to {}", file.getName(), fileVersion != null ? fileVersion : "version " + oldest + " - " + history.versions.get(range[1]), srpVersion);
+        int newest = Math.min(range[1], history.floorIndex(srpVersion));
+        history.removeDefaultValues(config, file.getName(), range[0], newest);
+        for (Step step : Step.values()) {
+            if (step.fileName.equals(file.getName()) && oldest.compareTo(step.version) < 0 && step.version.compareTo(srpVersion) <= 0) {
+                step.migration.accept(config);
+            }
+        }
+    }
+
+    private static int[] detectVersion(File dir, SRPConfigHistory history) {
+        Map<String, Configuration> configs = new HashMap<>();
+        for (String name : SRPConfigHistory.FILES) {
+            File file = new File(dir, name);
+            if (file.isFile() && file.length() > 0) configs.put(name, new Configuration(file));
+        }
+        return history.detectVersion(configs);
+    }
+
+    // ------------------------------------------------------------------------------------------------
+    // Steps
+    // ------------------------------------------------------------------------------------------------
+
+    /** The damage type lists got split by damage source, the old ones held damage types like the new "Else" ones */
+    private static void splitDamageLists(Configuration config) {
+        move(config, PROPERTIES, "Damage Cap BlackList", PROPERTIES, "Damage Cap BlackList Else");
+        move(config, PROPERTIES, "Damage Types BlackList", PROPERTIES, "Damage Types BlackList Else");
+        move(config, PROPERTIES, "Mobs Additional Weakness", PROPERTIES, "Damage Additional Weakness Else");
+        move(config, TOOLS, "Armor Damage Types BlackList", TOOLS, "Armor Damage Types BlackList Else");
+    }
+
+    private static void renameMobCaps(Configuration config) {
+        move(config, PROPERTIES, "Mob Cap", PROPERTIES, "Mob Cap Total");
+        move(config, PROPERTIES, "Gnat Cap", PROPERTIES, "Mob Gnat Cap");
+    }
+
+    /** The parasite biome settings moved into the category of the Shrouded biome */
+    private static void moveShroudedBiome(Configuration config) {
+        for (String name : new String[]{"Color Foliage", "Color Grass", "Color Sky", "Color Water", "Fog Color Red Value", "Fog Color Green Value", "Fog Color Blue Value", "Heal Penalty", "Spawn Entity List", "Weight"}) {
+            move(config, BIOME, "Biome " + name, SHROUDED_BIOME, "Biome Shrouded " + name);
+        }
+    }
+
+    private static void fixVectorHealthTypo(Configuration config) {
+        move(config, VECTOR, "EIV Default Heatlh", VECTOR, "EIV Default Health");
+        move(config, VECTOR, "EIV Heatlh Cap", VECTOR, "EIV Health Cap");
+    }
+
+    /**
+     * Moves the property unless the destination already exists. The version of files without a config version is only
+     * guessed, so the step might have been done already.
+     */
+    private static void move(Configuration config, String srcCategory, String srcName, String dstCategory, String dstName) {
+        if (!config.hasKey(dstCategory, dstName)) {
+            ConfigMigrator.moveProperty(config, srcCategory, srcName, dstCategory, dstName);
+        }
+    }
+}

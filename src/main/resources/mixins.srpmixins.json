@@ -13,6 +13,7 @@
     "colonycoreprotection.ColonyBuildingCoreProtection",
     "colonycoreprotection.ColonyPillarCoreProtection",
     "colonyfloorloopfix.ColonyFloorLoopFix",
+    "configmigration.SRPConfigMigrationMixin",
     "configparsefix.EntityAIGiveEffectsAreaMixin",
     "configparsefix.EntityAINexusGrowMixin",
     "configparsefix.EntityDodTMixin",
