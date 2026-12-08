@@ -66,7 +66,7 @@ public class SourceRoots {
         return false;
     }
 
-    private static boolean isCore(Block block) {
+    static boolean isCore(Block block) {
         return block == SRPBlocks.BiomeHeart || block == SRPBlocks.ColonyHeart;
     }
 
@@ -78,7 +78,7 @@ public class SourceRoots {
     public void onWorldTick(TickEvent.WorldTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.world.isRemote) return;
         World world = event.world;
-        if (SRPWorldProvider.isSourceDimension(world)) RootAlert.tick();
+        if (SRPWorldProvider.isSourceDimension(world)) RootAlert.tick(world);
         if (world.getTotalWorldTime() % CHECK_INTERVAL != 0) return;
 
         int dimension = world.provider.getDimension();

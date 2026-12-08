@@ -84,20 +84,25 @@ public class SourceDimConfig {
         @Config.Name("Recede Blocks")
         public boolean recedeBlocks = true;
 
-        @Config.Comment("Starting to mine a root's core alerts the parasites within this many blocks")
+        @Config.Comment("Mining a root's core sets off an alarm that keeps calling the parasites within this many blocks to the core")
         @Config.Name("Alert Radius")
         @Config.RangeDouble(min = 0)
         public double alertRadius = 48.0D;
 
-        @Config.Comment("How many parasites get alerted per tick. Lower values spread the pathfinding cost over more ticks.")
+        @Config.Comment("How many parasites the alarm calls per tick. Lower values spread the pathfinding cost over more ticks.")
         @Config.Name("Alerts Per Tick")
         @Config.RangeInt(min = 1)
         public int alertsPerTick = 3;
 
-        @Config.Comment("Ticks before the same player can alert the parasites again")
-        @Config.Name("Alert Cooldown")
+        @Config.Comment("Ticks a root's alarm keeps going after a player last started mining its core")
+        @Config.Name("Alarm Duration")
         @Config.RangeInt(min = 0)
-        public int alertCooldown = 600;
+        public int alarmDuration = 600;
+
+        @Config.Comment("Ticks between the alarm's calls to the parasites")
+        @Config.Name("Alarm Interval")
+        @Config.RangeInt(min = 1)
+        public int alarmInterval = 60;
 
         @Config.Comment("The portal Big Ball next to a node/colony grows between these many blocks away from its core")
         @Config.Name("Node Portal Ball Distance")
