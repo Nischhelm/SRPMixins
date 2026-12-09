@@ -3,11 +3,9 @@ package srpmixins.sourcedim.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
-import net.minecraftforge.fml.relauncher.Side;
 import srpmixins.client.SRPFog;
 import srpmixins.config.ConfigHandler;
 import srpmixins.sourcedim.SRPWorldProvider;
@@ -18,7 +16,6 @@ import srpmixins.sourcedim.biomes.SourceBiomes;
  * ({@link SourceBiomes.Settings#fogColor}) or thin it out ({@link SourceBiomes.Settings#fogDensity}).
  * Color and density ease towards the biome the player is in, so crossing a biome border fades instead of snapping.
  */
-@Mod.EventBusSubscriber(value = Side.CLIENT)
 public class SourceDimFog {
 
     /** Share of the way to the target color/density covered per tick. 0.04 takes about 2-3 seconds. */

@@ -25,6 +25,7 @@ import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.rules.ConversionPathways;
 import srpmixins.rules.ruleset.*;
 import srpmixins.sourcedim.biomes.SourceBiomes;
+import srpmixins.util.SRPVersion;
 
 @BetterConfig(
 		modid = Tags.MODID,
@@ -100,6 +101,7 @@ public class ConfigHandler {
 		public static void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
 			if (event.getModID().equals(Tags.MODID)) {
 				BetterConfigManager.sync(Tags.MODID);
+				if (!SRPVersion.isLegacy()) return;
 				SourceBiomes.applyConfig();
 
 				ConfigProvider.reset();

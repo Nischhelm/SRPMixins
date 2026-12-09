@@ -1,6 +1,7 @@
 {
   "required": true,
   "package": "srpmixins.mixin.features",
+  "plugin": "srpmixins.SRPMixinPlugin",
   "refmap": "mixins.srpmixins.refmap.json",
   "compatibilityLevel": "JAVA_8",
   "target": "@env(DEFAULT)",

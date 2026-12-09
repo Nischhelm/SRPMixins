@@ -6,10 +6,8 @@ import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
-import net.minecraftforge.fml.relauncher.Side;
 import srpmixins.config.ConfigHandler;
 import srpmixins.sourcedim.SRPWorldProvider;
 
@@ -19,7 +17,6 @@ import java.util.Random;
  * Ambient sounds for the source dimension: sometimes a parasite sound plays somewhere around the player,
  * a bit deeper than normal, as if something is moving in the dark nearby.
  */
-@Mod.EventBusSubscriber(value = Side.CLIENT)
 public class SourceDimAmbience {
 
     /** Sounds play this far away from the player (horizontally), in blocks. */

@@ -13,6 +13,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.storage.loot.conditions.LootConditionManager;
 import net.minecraftforge.common.DimensionManager;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
@@ -34,15 +35,23 @@ import srpmixins.config.providers.*;
 import srpmixins.handlers.*;
 import srpmixins.loot.SRPPhaseLootCondition;
 import srpmixins.network.PacketHandler;
+import srpmixins.registry.ModBlocks;
+import srpmixins.registry.ModEnchantments;
+import srpmixins.registry.ModPotions;
+import srpmixins.registry.ModSounds;
 import srpmixins.rules.ConversionPathways;
 import srpmixins.rules.ruleset.*;
 import srpmixins.sourcedim.SRPWorldProvider;
 import srpmixins.sourcedim.biomes.SourceBiomes;
 import srpmixins.sourcedim.biomes.SourceSpawnHandler;
+import srpmixins.sourcedim.client.SourceDimAmbience;
+import srpmixins.sourcedim.client.SourceDimFog;
+import srpmixins.sourcedim.client.SourcePortalColor;
 import srpmixins.sourcedim.ruins.LargeFeatures;
 import srpmixins.sourcedim.ruins.RuinHandler;
 import srpmixins.sourcedim.roots.RootAlert;
 import srpmixins.sourcedim.roots.SourceRoots;
+import srpmixins.util.SRPVersion;
 import srpmixins.util.adaptation.AdaptationHandler;
 import srpmixins.util.customphasemechanics.CustomPhaseModes;
 
@@ -50,10 +59,26 @@ import srpmixins.util.customphasemechanics.CustomPhaseModes;
         modid = Tags.MODID,
         version = Tags.VERSION,
         name = Tags.NAME,
-        dependencies = "required-after:fermiumbooter@[1.6.0,);required-after:betterconfig@[1.3.0,);required-after:srparasites@[1.9.21]",
+        dependencies = "required-after:fermiumbooter@[1.7.0,);required-after:betterconfig@[1.3.0,);required-after:srparasites@[1.9.21,)",
         acceptableRemoteVersions = "*"
 )
 public class SRPMixins {
+    public SRPMixins() {
+        if (!SRPVersion.isLegacy()) return;
+        MinecraftForge.EVENT_BUS.register(ModBlocks.class);
+        MinecraftForge.EVENT_BUS.register(ModSounds.class);
+        MinecraftForge.EVENT_BUS.register(ModPotions.class);
+        MinecraftForge.EVENT_BUS.register(ModEnchantments.class);
+        MinecraftForge.EVENT_BUS.register(ModRegistrationHandler.class);
+        MinecraftForge.EVENT_BUS.register(LootPoolProvider.class);
+        MinecraftForge.EVENT_BUS.register(SourceBiomes.class);
+        if (FMLCommonHandler.instance().getSide() == Side.CLIENT) {
+            MinecraftForge.EVENT_BUS.register(SourcePortalColor.class);
+            MinecraftForge.EVENT_BUS.register(SourceDimFog.class);
+            MinecraftForge.EVENT_BUS.register(SourceDimAmbience.class);
+        }
+    }
+
     public static void logInWorld(World world, String text){
         world.playerEntities.forEach(p -> p.sendMessage(new TextComponentString(text)));
         Tags.LOGGER.info("SRPMIXINS log: {}", text);
@@ -61,6 +86,10 @@ public class SRPMixins {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        if (!SRPVersion.isLegacy()) {
+            Tags.LOGGER.warn("SRPMixins: SRPMixins is made for SRP 1.9.21, with SRP {} most of its features stay off", Loader.instance().getIndexedModList().get("srparasites").getVersion());
+            return;
+        }
 
         PacketHandler.init();
 
@@ -109,6 +138,7 @@ public class SRPMixins {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
+        if (!SRPVersion.isLegacy()) return;
         SRPConfigProvider.init();
 
         if(ConfigHandler.tweaks.sourcedim.isEnabled) {
@@ -152,6 +182,7 @@ public class SRPMixins {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
+        if (!SRPVersion.isLegacy()) return;
         if(ConfigHandler.tweaks.sourcedim.isEnabled) SourceBiomes.copySpawnsFromParasiteBiome();
         SourceBiomes.applyConfig();
         if(CompatUtil.lycanitesmobs.isLoaded())
@@ -168,6 +199,7 @@ public class SRPMixins {
 
     @Mod.EventHandler
     public void serverStopped(FMLServerStoppedEvent event) {
+        if (!SRPVersion.isLegacy()) return;
         FogDensityHandler.clear();
     }
 }

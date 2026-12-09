@@ -16,9 +16,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.ConfigFixes;
 import srpmixins.config.srpmigration.SRPConfigMigration;
+import srpmixins.util.SupportsLatestSRP;
 
 import java.io.File;
 
+@SupportsLatestSRP
 @Mixin({SRPConfig.class, SRPConfigMobs.class, SRPConfigSystems.class, SRPConfigWorld.class})
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
         name = ConfigFixes.MIGRATE_SRP_CONFIGS

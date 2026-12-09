@@ -10,13 +10,11 @@ import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import srpmixins.block.BlockBleachedBone;
 import srpmixins.block.BlockRootLight;
 import srpmixins.block.BlockSourcePortal;
 
-@Mod.EventBusSubscriber
 public class ModBlocks {
     //Always registered, so worlds don't lose the block when the source dimension gets toggled off and on again
     public static final BlockSourcePortal SOURCE_PORTAL = new BlockSourcePortal();

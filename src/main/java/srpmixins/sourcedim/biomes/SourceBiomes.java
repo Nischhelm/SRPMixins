@@ -9,14 +9,12 @@ import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * The biomes of the source dimension. Most of it stays SRP's normal parasite biome, with regions of these in between.
  * Each biome has {@link Settings} for the generator: which blocks the ground is made of and how much grows there.
  */
-@Mod.EventBusSubscriber
 public class SourceBiomes {
 
     /** How the top layer of the ground looks. */
