@@ -36,7 +36,8 @@ public class MobCapTweaks {
     public static final String NEXUS_MOB_CAP = "Nexus Mob Cap";
 
     @Config.Comment("After there is this many Water Parasites (including Deep Sea Danger) loaded, no more will spawn from conversion or spawning. Disable with -1, needs restart.\n" +
-            "Parasites spawned from conversion have a 1.5x higher cap so the assimilation doesnt always fail directly")
+            "Parasites spawned from conversion have a 1.5x higher cap so the assimilation doesnt always fail directly.\n" +
+            "With SRP 1.10+ this only caps conversion, natural spawns use SRPs own \"Mob Water Cap\"")
     @Config.Name(WATER_PARASITE_MOB_CAP)
     @Config.RangeInt(min = -1)
     @Order(2)

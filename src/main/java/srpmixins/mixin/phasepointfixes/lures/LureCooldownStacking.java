@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.LureTweaks;
 
+// fixed in SRP 1.10.x
 @Mixin(BlockEvolutionLure.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = LureTweaks.DIR, defaultEnabled = true,
         name = LureTweaks.LURES_STACK_COOLDOWN

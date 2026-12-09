@@ -14,10 +14,12 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.VariousTweaks;
+import srpmixins.util.SupportsLatestSRP;
 import srpmixins.util.configparse.Pair;
 
 import java.util.*;
 
+@SupportsLatestSRP
 @Mixin(ClientProxy.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousTweaks.DIR, defaultEnabled = false,
         name = VariousTweaks.ALT_PHASE_SOUNDS

@@ -29,9 +29,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.LureTweaks;
+import srpmixins.util.SupportsLatestSRP;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
+@SupportsLatestSRP
 @Mixin(BlockEvolutionLure.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = LureTweaks.DIR, defaultEnabled = false,
         name = LureTweaks.BLOCK_LURES_UNTIL_RESPECTIVE_PHASE
@@ -66,6 +68,7 @@ public abstract class LureBlockUntilPhase extends Block {
     )
     private byte srpmixins_checkIfCorrectPhase(byte currPhase, World worldIn, BlockPos pos, IBlockState state, EntityPlayer playerIn, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ, @Cancellable CallbackInfoReturnable<Boolean> cir){
         if(srpmixins$currentPhaseisBelowLurePhase(currPhase, state)) {
+            //Also replaces SRP 1.10+'s structure fail message, which is sent right before this
             playerIn.sendStatusMessage(new TextComponentTranslation("srpmixins.lure.phaselocked", state.getValue(VARIANT).ordinal() + 1), true);
             cir.setReturnValue(super.onBlockActivated(worldIn, pos, state, playerIn, hand, facing, hitX, hitY, hitZ));
         }

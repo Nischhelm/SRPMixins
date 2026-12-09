@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.WaterParasiteTweaks;
+import srpmixins.util.SupportsLatestSRP;
 
 /*@Mixin(targets = "com.dhanantry.scapeandrunparasites.entity.ai.EntityAINearestAttackableTargetStatus$1")
 public abstract class DevourerSquidTargeting<T extends EntityLivingBase> {
@@ -27,6 +28,7 @@ public abstract class DevourerSquidTargeting<T extends EntityLivingBase> {
     }
 }*/ //This works but i actually want it to work differently
 
+@SupportsLatestSRP
 @Mixin(EntityLum.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = WaterParasiteTweaks.DIR, defaultEnabled = true,
         name = WaterParasiteTweaks.WATER_PARASITES_TARGET_SQUIDS

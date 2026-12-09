@@ -8,7 +8,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.ConfigProvider;
+import srpmixins.util.SupportsLatestSRP;
 
+@SupportsLatestSRP
 //No toggle, the ability for an empty whitelist doesn't allow disabling
 @Mixin(EntityPStationary.class)
 public abstract class DeterrentLowPhaseDamage {

@@ -8,12 +8,14 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.config.ConfigHandler;
+import srpmixins.util.SupportsLatestSRP;
 
+@SupportsLatestSRP
 @Mixin(SRPWorldData.class)
 public abstract class NodeDistancePerDim {
     @Unique private Integer srpmixins$dimension = null;
 
-    @ModifyReturnValue(method = {"get", "create"}, at = @At("RETURN"), remap = false)
+    @ModifyReturnValue(method = "get", at = @At("RETURN"), remap = false)
     private static SRPWorldData srpmixins_storeDimension(SRPWorldData data, World world) {
         if (data != null && !world.isRemote) ((NodeDistancePerDim) (Object) data).srpmixins$dimension = world.provider.getDimension();
         return data;

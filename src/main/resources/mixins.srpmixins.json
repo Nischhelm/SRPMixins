@@ -169,6 +169,7 @@
     "parabiome.SendBiomePacket",
     "paradmgfix.ArachnidaProjectileHitRange",
     "paradmgfix.BogleMeleeFix",
+    "paradmgfix.CollideBuglin",
     "paradmgfix.CollideViral",
     "paradmgfix.DreadnaughtMeleeFix",
     "paradmgfix.OverlordHaunterRangedFix",

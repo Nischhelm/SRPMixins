@@ -16,12 +16,14 @@ import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.SpawningTweaks;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.rules.ruleset.DespawnTimerRuleSet;
+import srpmixins.util.SupportsLatestSRP;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.HashMap;
 import java.util.Map;
 
+@SupportsLatestSRP
 @Mixin(EntityParasiteBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningTweaks.DIR, defaultEnabled = true,
         name = SpawningTweaks.DESPAWN_TIMER_RULES,

@@ -18,6 +18,7 @@ import srpmixins.util.ColonyCoreProtection;
  * soft blocks around it and turns its own spot into flesh, without checking for node/colony cores, so colonies
  * could overwrite their own core. Cores and source portals are skipped now.
  */
+// fixed in SRP 1.10.x
 @Mixin(BlockColonyStructure.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = true,
         name = ParaBiomeFixes.FIX_COLONY_BUILDINGS_REPLACING_CORES

@@ -8,7 +8,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.CothTweaks;
+import srpmixins.util.SupportsLatestSRP;
 
+@SupportsLatestSRP
 @Mixin(EntityDorpa.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = CothTweaks.DIR, defaultEnabled = true,
         name = CothTweaks.SIM_BIG_SPIDER_MIN_ASSIMILATIONS,

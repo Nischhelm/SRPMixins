@@ -16,7 +16,10 @@ import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.MobCapTweaks;
 import srpmixins.handlers.WorldMobCapHandler;
+import srpmixins.util.SRPVersion;
+import srpmixins.util.SupportsLatestSRP;
 
+@SupportsLatestSRP
 @Mixin(ParasiteEventEntity.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = MobCapTweaks.DIR, defaultEnabled = true,
         name = MobCapTweaks.END_SIMMERMEN_CONVERSION_CAP,
@@ -25,11 +28,11 @@ import srpmixins.handlers.WorldMobCapHandler;
 public abstract class EndSimEndermanCap {
     @WrapOperation(
             method = "convertEntity",
-            at = @At(value="INVOKE",target = "Lnet/minecraft/world/World;spawnEntity(Lnet/minecraft/entity/Entity;)Z", ordinal = 0)
+            at = @At(value="INVOKE",target = "Lnet/minecraft/world/World;spawnEntity(Lnet/minecraft/entity/Entity;)Z")
     )
     private static boolean srpmixins_simmermanCap(World world, Entity entity, Operation<Boolean> original){
         if(srpmixins$isSimmerman(entity) && world.provider.getDimension() == 1) {
-            if (ConfigHandler.fixes.spawning.fixSpawningEntirely) {
+            if (ConfigHandler.fixes.spawning.fixSpawningEntirely && SRPVersion.isLegacy()) { //TODO: change if fix spawning entirely is added for 1.10+
                 if (WorldMobCapHandler.end_simmermanCount >= ConfigHandler.tweaks.spawning.mobCaps.endSimmermenCap * world.playerEntities.size())
                     return false;
             } else {

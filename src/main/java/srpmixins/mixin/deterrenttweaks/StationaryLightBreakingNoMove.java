@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.InfestationFixes;
 
+// fixed in SRP 1.10.x
 @Mixin(EntityAIBlockLight.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationFixes.DIR, defaultEnabled = true,
         name = InfestationFixes.FIX_STATIONARY_PARASITES_WALKING_TO_LIGHTS

@@ -64,11 +64,11 @@ import srpmixins.util.customphasemechanics.CustomPhaseModes;
 )
 public class SRPMixins {
     public SRPMixins() {
+        MinecraftForge.EVENT_BUS.register(ModEnchantments.class);
         if (!SRPVersion.isLegacy()) return;
         MinecraftForge.EVENT_BUS.register(ModBlocks.class);
         MinecraftForge.EVENT_BUS.register(ModSounds.class);
         MinecraftForge.EVENT_BUS.register(ModPotions.class);
-        MinecraftForge.EVENT_BUS.register(ModEnchantments.class);
         MinecraftForge.EVENT_BUS.register(ModRegistrationHandler.class);
         MinecraftForge.EVENT_BUS.register(LootPoolProvider.class);
         MinecraftForge.EVENT_BUS.register(SourceBiomes.class);
@@ -86,6 +86,11 @@ public class SRPMixins {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        SRPMobConfigProvider.registerMobs();
+        ConfigProvider.init();
+        DespawnTimerRuleSet.INSTANCE = new DespawnTimerRuleSet();
+        registerEventSubscriberIf(SRPArmorBowEvolutionHandler.class, ConfigHandler.tweaks.weapons.addArmorBowEvolution && !ConfigHandler.tweaks.weapons.disableSentientEvolution);
+
         if (!SRPVersion.isLegacy()) {
             Tags.LOGGER.warn("SRPMixins: SRPMixins is made for SRP 1.9.21, with SRP {} most of its features stay off", Loader.instance().getIndexedModList().get("srparasites").getVersion());
             return;
@@ -93,14 +98,10 @@ public class SRPMixins {
 
         PacketHandler.init();
 
-        SRPMobConfigProvider.registerMobs();
-
-        ConfigProvider.init();
         ConversionPathways.init();
         MobCapRuleSet.INSTANCE = new MobCapRuleSet();
         MinMaxDayPerPhaseRuleSet.INSTANCE = new MinMaxDayPerPhaseRuleSet();
         VariantDisableRuleSet.INSTANCE = new VariantDisableRuleSet();
-        DespawnTimerRuleSet.INSTANCE = new DespawnTimerRuleSet();
         StatIncreaseRuleSet.INSTANCE = new StatIncreaseRuleSet();
 
         if(CustomPhaseModes.chunkPhasesConfig() && CompatUtil.cotesia.isLoaded())
@@ -114,7 +115,6 @@ public class SRPMixins {
         registerEventSubscriberIf(NexusSpawnSounds.class, ConfigHandler.tweaks.infestation.playsounds);
         registerEventSubscriberIf(ParasiteDropChance.class, !ConfigHandler.tweaks.mobs.dropChanceMultipliers.isEmpty());
         registerEventSubscriberIf(CothNoDropsOnConversion.class, ConfigHandler.fixes.coth.fixCothOnDeath);
-        registerEventSubscriberIf(SRPArmorBowEvolutionHandler.class, ConfigHandler.tweaks.weapons.addArmorBowEvolution && !ConfigHandler.tweaks.weapons.disableSentientEvolution);
         registerEventSubscriberIf(ConversionPathways.class, ConfigHandler.tweaks.spawning.autoFillConversionRules);
         registerEventSubscriberIf(SpawnPotentialsHandler.class, ConfigHandler.fixes.spawning.fixSpawningEntirely);
         registerEventSubscriberIf(WorldMobCapHandler.class, ConfigHandler.fixes.spawning.fixSpawningEntirely);
@@ -138,6 +138,12 @@ public class SRPMixins {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
+        if(ConfigHandler.tweaks.weapons.repairableGear) {
+            SRPItems.MATERIAL_LIVING.setRepairItem(new ItemStack(SRPItems.infblade));
+            SRPItems.ARMOR_LIVING.setRepairItem(new ItemStack(SRPItems.vileshell));
+            SRPItems.ARMOR_SENTIENT.setRepairItem(new ItemStack(SRPItems.vileshell));
+        }
+
         if (!SRPVersion.isLegacy()) return;
         SRPConfigProvider.init();
 
@@ -172,12 +178,6 @@ public class SRPMixins {
             AntiqueAtlasCompat.initTiles();
 
         if(Loader.isModLoaded("hordes") && ConfigHandler.modcompat.hordes.enableHordesCompat) HordesCompat.init();
-
-        if(ConfigHandler.tweaks.weapons.repairableGear) {
-            SRPItems.MATERIAL_LIVING.setRepairItem(new ItemStack(SRPItems.infblade));
-            SRPItems.ARMOR_LIVING.setRepairItem(new ItemStack(SRPItems.vileshell));
-            SRPItems.ARMOR_SENTIENT.setRepairItem(new ItemStack(SRPItems.vileshell));
-        }
     }
 
     @Mod.EventHandler

@@ -12,7 +12,9 @@ import org.spongepowered.asm.mixin.Unique;
 import javax.annotation.Nullable;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.ClientFixes;
+import srpmixins.util.SupportsLatestSRP;
 
+@SupportsLatestSRP
 @Mixin(EntityDodSIV.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ClientFixes.DIR, defaultEnabled = true,
         name = ClientFixes.FIX_DISPATCHER_STAGE_IV_HEAD

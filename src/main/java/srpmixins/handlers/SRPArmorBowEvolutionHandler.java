@@ -16,6 +16,7 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.WeaponTweaks;
+import srpmixins.util.SRPVersion;
 
 public class SRPArmorBowEvolutionHandler {
     @SubscribeEvent
@@ -39,6 +40,7 @@ public class SRPArmorBowEvolutionHandler {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLivingHurt(LivingHurtEvent event){
+        if(!SRPVersion.isLegacy()) return;
         if(ConfigHandler.tweaks.weapons.armorEvoType != WeaponTweaks.EnumArmorEvolution.TAKE_DAMAGE) return;
         if(!(event.getEntityLiving() instanceof EntityPlayer)) return;
         if(event.getSource().isUnblockable()) return;
@@ -48,6 +50,8 @@ public class SRPArmorBowEvolutionHandler {
     }
 
     private static void addPointsToEquipment(EntityPlayer player, int points, boolean allowArmor, boolean allowBow){
+        //SRP 1.10+ evolves living armor itself, from the damage it blocks
+        allowArmor &= SRPVersion.isLegacy();
         for(EntityEquipmentSlot slot : EntityEquipmentSlot.values()){
             ItemStack stack = player.getItemStackFromSlot(slot);
             if(stack.isEmpty()) continue;

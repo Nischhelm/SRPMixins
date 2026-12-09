@@ -1,6 +1,7 @@
 package srpmixins.mixin.spawning;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import fermiumbooter.annotations.MixinConfig;
@@ -9,15 +10,15 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
-import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.tweaks.SpawningTweaks;
+import srpmixins.util.SupportsLatestSRP;
 
 import java.util.Random;
-import srpmixins.config.folders.tweaks.SpawningTweaks;
 
+@SupportsLatestSRP
 @Mixin(EntityParasiteBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningTweaks.DIR, defaultEnabled = false,
         name = SpawningTweaks.MIN_BLOCKLIGHT_THRESHOLD,
@@ -28,15 +29,14 @@ public abstract class LightLevelTwoFix extends EntityLivingBase {
         super(worldIn);
     }
 
-    @Inject(
+    @WrapMethod(
             method = "isValidLightLevelTwo",
-            at = @At("HEAD"),
-            remap = false,
-            cancellable = true
+            remap = false
     )
-    private void srpmixins_earlyReturn(CallbackInfoReturnable<Boolean> cir){
+    private boolean srpmixins_earlyReturn(Operation<Boolean> original){
         //This and the next @WrapOperation is just to shuffle up this independent failure state for minimal performance gains
-        cir.setReturnValue(this.getRNG().nextInt(8) == 0);
+        if (this.getRNG().nextInt(8) != 0) return false;
+        return original.call();
     }
 
     @WrapOperation(

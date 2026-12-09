@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.InfestationTweaks;
 
+// fixed in SRP 1.10.x
 @Mixin(EntityAINexusGrow.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationTweaks.DIR, defaultEnabled = true,
         name = InfestationTweaks.LIMIT_STAGE_4_BECKONS

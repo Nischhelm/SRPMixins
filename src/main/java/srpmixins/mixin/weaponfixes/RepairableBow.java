@@ -6,11 +6,13 @@ import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
-
-import javax.annotation.Nonnull;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.WeaponTweaks;
+import srpmixins.util.SupportsLatestSRP;
 
+import javax.annotation.Nonnull;
+
+@SupportsLatestSRP
 @Mixin(WeaponToolRangeBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = WeaponTweaks.DIR, defaultEnabled = true,
         name = WeaponTweaks.REPAIRABLE_GEAR

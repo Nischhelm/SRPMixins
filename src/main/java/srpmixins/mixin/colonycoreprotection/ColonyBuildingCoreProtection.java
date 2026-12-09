@@ -14,6 +14,7 @@ import srpmixins.config.folders.fixes.ParaBiomeFixes;
 import srpmixins.util.ColonyCoreProtection;
 
 /** The colony buildings themselves don't overwrite node/colony cores or source portals either. */
+// fixed in SRP 1.10.x
 @Mixin(WorldGenParasiteColonyBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = true,
         name = ParaBiomeFixes.FIX_COLONY_BUILDINGS_REPLACING_CORES

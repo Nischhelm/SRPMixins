@@ -15,7 +15,10 @@ import srpmixins.compat.SRPExtraCompat;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.MobCapTweaks;
 import srpmixins.handlers.WorldMobCapHandler;
+import srpmixins.util.SRPVersion;
+import srpmixins.util.SupportsLatestSRP;
 
+@SupportsLatestSRP
 @Mixin(ParasiteEventEntity.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = MobCapTweaks.DIR, defaultEnabled = true,
         name = MobCapTweaks.WATER_PARASITE_MOB_CAP,
@@ -24,11 +27,11 @@ import srpmixins.handlers.WorldMobCapHandler;
 public abstract class WaterParasiteCapOnConversion {
     @WrapWithCondition(
             method = "convertEntity",
-            at = @At(value="INVOKE",target = "Lnet/minecraft/world/World;spawnEntity(Lnet/minecraft/entity/Entity;)Z", ordinal = 0)
+            at = @At(value="INVOKE",target = "Lnet/minecraft/world/World;spawnEntity(Lnet/minecraft/entity/Entity;)Z")
     )
     private static boolean srpmixins_infSquidCap(World world, Entity entity){
         if(srpmixins$isWaterPara(entity)) {
-            if(ConfigHandler.fixes.spawning.fixSpawningEntirely)
+            if(ConfigHandler.fixes.spawning.fixSpawningEntirely && SRPVersion.isLegacy()) //TODO: change if fix spawning entirely is added for 1.10+
                 return WorldMobCapHandler.waterCount.get(world.provider.getDimension()) < ConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap * 1.5;
             else {
                 int infSquidCount = (int) world.loadedEntityList.stream().filter(e -> e instanceof EntityInfSquid).count();

@@ -10,8 +10,10 @@ import srpmixins.config.ConfigHandler;
 
 import java.util.Arrays;
 import java.util.List;
+import srpmixins.util.SupportsLatestSRP;
 
 
+@SupportsLatestSRP
 @Mixin(WeaponToolMeleeBase.class)
 public abstract class WeaponAtkSpeed {
     @Unique private static final List<String> SRPMIXINS$WEAPONNAMES = Arrays.asList( //this is by their byte id given in <init>

@@ -101,16 +101,16 @@ public class ConfigHandler {
 		public static void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
 			if (event.getModID().equals(Tags.MODID)) {
 				BetterConfigManager.sync(Tags.MODID);
+				ConfigProvider.reset();
+				DespawnTimerRuleSet.INSTANCE.reset();
 				if (!SRPVersion.isLegacy()) return;
 				SourceBiomes.applyConfig();
 
-				ConfigProvider.reset();
 				MoreScentsConfigProvider.reset();
 
 				MobCapRuleSet.INSTANCE.reset();
 				MinMaxDayPerPhaseRuleSet.INSTANCE.reset();
 				VariantDisableRuleSet.INSTANCE.reset();
-				DespawnTimerRuleSet.INSTANCE.reset();
 				StatIncreaseRuleSet.INSTANCE.reset();
 				ConversionPathways.reset();
 

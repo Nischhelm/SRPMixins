@@ -1,7 +1,6 @@
 package srpmixins.mixin.paradmgfix;
 
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.*;
-import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityLodo;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityMudo;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityNuuh;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.*;
@@ -15,7 +14,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.MobTweaks;
+import srpmixins.util.SupportsLatestSRP;
 
+@SupportsLatestSRP
 @Mixin(value = {
         EntityBanoAdapted.class,
         EntityCanraAdapted.class,
@@ -28,7 +29,6 @@ import srpmixins.config.folders.tweaks.MobTweaks;
         EntityRanrac.class,
         EntityShyco.class,
         EntityFlog.class,
-        EntityLodo.class,
         EntityMudo.class,
         EntityNuuh.class
 })

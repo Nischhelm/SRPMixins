@@ -9,7 +9,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.config.folders.modcompat.SWParasitesCompatConfig;
+import srpmixins.util.SupportsLatestSRP;
 
+@SupportsLatestSRP
 @Mixin(SRPSpartanWeaponry.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SWParasitesCompatConfig.DIR, defaultEnabled = true,
         name = SWParasitesCompatConfig.IGNORE_DMG_CAP

@@ -24,7 +24,8 @@ public class WeaponTweaks {
     public boolean removeSentientSRPKillsTooltip = true;
     public static final String REMOVE_PARASITE_KILLS_TOOLTIP_FROM_SENTIENT_WEAPONS = "Remove Parasite Kills tooltip from sentient weapons";
 
-    @Config.Comment("Copy the same sentient evolution handling of living weapons to living armor and living bow")
+    @Config.Comment("Copy the same sentient evolution handling of living weapons to living armor and living bow.\n" +
+            "With SRP 1.10+ this only applies to the bow, as SRP evolves living armor itself.")
     @Config.Name(SENTIENT_ARMOR_BOW_EVOLUTION)
     @Config.RequiresMcRestart
     @Order(2)
@@ -51,7 +52,8 @@ public class WeaponTweaks {
 
     @Config.Comment("Change how living armor evolves to sentient. \n" +
             "DEAL_DAMAGE: gets points when players kill mobs, depending how much health they have, same as living weapons. \n" +
-            "TAKE_DAMAGE: gets points when players take damage.")
+            "TAKE_DAMAGE: gets points when players take damage.\n" +
+            "Not used with SRP 1.10+, which evolves living armor itself.")
     @Config.Name("Armor Evolution System")
     @Order(5)
     public EnumArmorEvolution armorEvoType = EnumArmorEvolution.DEAL_DAMAGE;
