@@ -128,6 +128,7 @@
     "features.SpawnNextPhaseLock",
     "features.StrangeBoneStacking",
     "features.TunneledImmunity",
+    "features.TunneledImmunityTozoon",
     "features.allowrightclick.EntityPMalleable_AllowRightClick",
     "features.allowrightclick.EntityPStationary_AllowRightClick",
     "features.commandfix.IndividualSRPEvoCommand",

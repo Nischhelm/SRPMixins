@@ -60,7 +60,7 @@ public class VariousFixes {
     public boolean fixHostEmergedAttacks = true;
     public static final String FIX_HOST_HERD_EMERGED_ATTACKS = "Fix Host/Herd Emerged Attacks";
 
-    @Config.Comment("Tozoons, Hosts and Herds still take damage without an attacker (fire, poison, lava, cactus etc) while tunneled. This makes them immune to everything except void damage and /kill while fully tunneled.")
+    @Config.Comment("Tozoons, Hosts and Herds still take damage without an attacker (fire, poison, lava, cactus etc) while tunneled. This makes them immune to everything except void damage and /kill while fully tunneled. Tozoons don't tunnel with SRP 1.10+.")
     @Config.Name(FIX_TUNNELED_PARASITE_IMMUNITY)
     @Config.RequiresMcRestart
     @Order(7)

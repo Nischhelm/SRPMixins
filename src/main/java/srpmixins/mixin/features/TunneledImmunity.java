@@ -2,7 +2,6 @@ package srpmixins.mixin.features;
 
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHost;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHostII;
-import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityWymo;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import fermiumbooter.annotations.MixinConfig;
@@ -13,8 +12,11 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.VariousFixes;
+import srpmixins.util.SupportsLatestSRP;
 
-@Mixin(value = {EntityWymo.class, EntityHost.class, EntityHostII.class})
+//Tozoons only tunnel in SRP 1.9.21, see TunneledImmunityTozoon
+@SupportsLatestSRP
+@Mixin(value = {EntityHost.class, EntityHostII.class})
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousFixes.DIR, defaultEnabled = true,
         name = VariousFixes.FIX_TUNNELED_PARASITE_IMMUNITY
 )
