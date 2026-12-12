@@ -88,6 +88,7 @@
     "cothtweaks.camouflage.CamouflageOnEntityCollision",
     "cothtweaks.camouflage.CamouflageOnInfectNearby",
     "customphases.SRPEventHandlerBusMixin_NodeColonyLock",
+    "customphases.latest.SRPEventHandlerBusMixin_NodeColonyLock",
     "customphases.SRPSaveDataMixin_TickData",
     "deterrenttweaks.AIBlockInfestFix",
     "deterrenttweaks.BeckonInfestationFix",
