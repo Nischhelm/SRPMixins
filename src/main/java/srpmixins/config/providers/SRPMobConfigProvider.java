@@ -284,7 +284,7 @@ public class SRPMobConfigProvider {
         registerParasite("haunter", 87, "PREEMINENT", (byte) 63, Collections.singletonList(SPECIAL));
         registerParasite("carrier_colony", 88, "PREEMINENT", ConfigHandler.fixes.spawning.fixColonyCarrierTypeId ? (byte) 63 : (byte) 31, Collections.singletonList(SPECIAL));
         registerParasite("succor", 89, "PREEMINENT", (byte) 61);
-        registerParasite("architect", 90, "PREEMINENT", (byte) 51);
+        registerParasite("architect", 90, "PREEMINENT", (byte) 61);
         registerParasite("gnat", 91, "INBORN", (byte) 5);
         registerParasite("pri_vermin", 92, "PRIMITIVE", (byte) 31);
         registerParasite("fer_cow", 93, "FERAL", (byte) 11);
