@@ -46,7 +46,7 @@ public class PhaseWarningOverhaul {
         String customMsg = ConfigHandler.tweaks.phases.points.customUnlockMessages.getOrDefault(paraName, message);
 
         ITextComponent msg;
-        if(customMsg.contains("%")) {
+        if(customMsg.contains("%") && paraName != null) {
             ResourceLocation loc = new ResourceLocation(SRPReference.MOD_ID, paraName);
             msg = new TextComponentTranslation(customMsg, new TextComponentTranslation("entity." + EntityList.getTranslationName(loc) + ".name"));
         } else

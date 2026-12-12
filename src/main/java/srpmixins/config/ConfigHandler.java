@@ -41,6 +41,8 @@ public class ConfigHandler {
 		FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.json");
 
 		FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.customphases.json", () -> ConfigHandler.tweaks.phases.custom.isEnabled());
+		FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.noinfestationoverhaul.json", () -> !ConfigHandler.tweaks.infestation.infestationOverhaul || !SRPVersion.isLegacy());
+		FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.nobiomespreadoverhaul.json", () -> !ConfigHandler.fixes.parabiome.biomeSpreadOverhaul || !SRPVersion.isLegacy());
 		//VariantMixin also stops SRP from applying its own variant stats, so it's needed whenever Stat Increase Rules are used too (otherwise those stats get applied twice)
 		FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.variantrules.json", () -> !ConfigHandler.tweaks.spawning.variantDisableRules.isEmpty() || !ConfigHandler.tweaks.mobs.statIncreaseRules.isEmpty());
 		FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.summoningoverhaul.json", () -> !ConfigHandler.tweaks.spawning.summoningOverhaul.isEmpty());

@@ -5,6 +5,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import srpmixins.capability.chunkphases.ChunkPhasesUtil;
+import srpmixins.util.SRPSaveDataLatest;
+import srpmixins.util.SRPVersion;
 
 import javax.annotation.Nullable;
 import java.util.UUID;
@@ -25,6 +27,8 @@ public interface SRPSaveDataInterface {
     }
 
     static SRPSaveData get(World world, @Nullable EntityPlayer player, @Nullable BlockPos blockPos, EnumSRPSaveDataMethod methodToBeCalled){
+        //Custom phases only exist with SRP 1.9.21
+        if(!SRPVersion.isLegacy()) return SRPSaveDataLatest.get(world);
         SRPSaveData data = SRPSaveData.get(world);
         boolean usePlayer = CustomPhaseModes.playerPhases();
         boolean useChunk = CustomPhaseModes.chunkPhases();

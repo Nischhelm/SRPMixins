@@ -2,11 +2,11 @@ package srpmixins.config.folders.tweaks;
 
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
+import srpmixins.config.folders.TweaksConfig;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import srpmixins.config.folders.TweaksConfig;
 
 public class InfestationTweaks {
     public static final String NAME = "Infestation and Deterrents";
