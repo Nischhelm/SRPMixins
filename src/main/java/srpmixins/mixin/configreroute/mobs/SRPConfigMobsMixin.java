@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.MobTweaks;
 import srpmixins.config.providers.SRPMobConfigProvider;
+import srpmixins.util.SRPVersion;
 
 @Mixin(SRPAttributes.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = MobTweaks.DIR, defaultEnabled = false,
@@ -438,6 +439,8 @@ public class SRPConfigMobsMixin {
             SRPConfigMobs.vestaEnabled = SRPMobConfigProvider.getMobConfigEnabled("carrier_colony");
             SRPConfigMobs.wymoEnabled = SRPMobConfigProvider.getMobConfigEnabled("pri_tozoon");
             SRPConfigMobs.zetmoEnabled = SRPMobConfigProvider.getMobConfigEnabled("pri_bolster");
+
+            if(!SRPVersion.isLegacy()) SRPMobConfigProvider.applyLatestMobConfigs();
 
             /*SRPConfigMobs.alafhaLoot = SRPMobConfigProvider.getMobConfigLoot("overseer");
             SRPConfigMobs.angedLoot = SRPMobConfigProvider.getMobConfigLoot("vigilante");

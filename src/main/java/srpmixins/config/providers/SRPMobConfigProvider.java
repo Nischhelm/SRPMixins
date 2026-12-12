@@ -6,6 +6,7 @@ import net.minecraftforge.fml.common.Loader;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.rules.rule.VariantDisableRule;
+import srpmixins.util.SRPVersion;
 
 import javax.annotation.Nullable;
 import java.util.*;
@@ -122,6 +123,7 @@ public class SRPMobConfigProvider {
         srpMobConfig.put("warden", new SRPMobConfig(SRPConfigMobs.ganroEnabled, SRPConfigMobs.ganroDamageMultiplier, SRPConfigMobs.ganroArmorMultiplier, SRPConfigMobs.ganroHealthMultiplier, SRPConfigMobs.ganroKDResistanceMultiplier, SRPConfigMobs.ganroSpawnRate));
         srpMobConfig.put("worker", new SRPMobConfig(SRPConfigMobs.kolEnabled, SRPConfigMobs.kolDamageMultiplier, SRPConfigMobs.kolArmorMultiplier, SRPConfigMobs.kolHealthMultiplier, SRPConfigMobs.kolKDResistanceMultiplier, SRPConfigMobs.kolSpawnRate));
         srpMobConfig.put("wraith", new SRPMobConfig(SRPConfigMobs.elviaEnabled, SRPConfigMobs.elviaDamageMultiplier, SRPConfigMobs.elviaArmorMultiplier, SRPConfigMobs.elviaHealthMultiplier, SRPConfigMobs.elviaKDResistanceMultiplier, SRPConfigMobs.elviaSpawnRate));
+        if(!SRPVersion.isLegacy()) initLatestMobConfigs();
 
         String unused = "---";
         List<String> configList = new ArrayList<>();
@@ -138,6 +140,60 @@ public class SRPMobConfigProvider {
 
         ConfigHandler.tweaks.mobs.mobConfig = configList;
         BetterConfigManager.sync(Tags.MODID);
+    }
+
+    //Mob name -> SRP 1.10+ SRPConfigMobs field prefix, accessed via reflection as these fields don't exist in SRP 1.9.21
+    private static final Map<String, String> latestMobConfigPrefixes = new LinkedHashMap<String, String>() {{
+        put("pri_viscera", "gim");
+        put("pri_burrower", "zaa");
+        put("lice", "viin");
+        put("mar_bear", "marbear");
+        put("mar_cow", "marcow");
+        put("mar_enderman", "marenderman");
+        put("mar_human", "marhuman");
+        put("mar_sheep", "marsheep");
+        put("mar_villager", "marvillager");
+        put("dredge", "done");
+        put("airscrew", "leer");
+        put("carrier_worm", "quac");
+        put("kirin", "kirin");
+    }};
+
+    private static void initLatestMobConfigs() {
+        for (Map.Entry<String, String> entry : latestMobConfigPrefixes.entrySet()) {
+            String prefix = entry.getValue();
+            try {
+                srpMobConfig.put(entry.getKey(), new SRPMobConfig(
+                        SRPConfigMobs.class.getField(prefix + "Enabled").getBoolean(null),
+                        SRPConfigMobs.class.getField(prefix + "DamageMultiplier").getFloat(null),
+                        SRPConfigMobs.class.getField(prefix + "ArmorMultiplier").getFloat(null),
+                        SRPConfigMobs.class.getField(prefix + "HealthMultiplier").getFloat(null),
+                        SRPConfigMobs.class.getField(prefix + "KDResistanceMultiplier").getFloat(null),
+                        SRPConfigMobs.class.getField(prefix + "SpawnRate").getInt(null)
+                ));
+            } catch (ReflectiveOperationException e) {
+                Tags.LOGGER.warn("SRPMixins unable to read SRP mob config for {}", entry.getKey(), e);
+            }
+        }
+    }
+
+    //Mobs missing from the config list (e.g. a list from before SRP 1.10) keep SRP's values
+    public static void applyLatestMobConfigs() {
+        for (Map.Entry<String, String> entry : latestMobConfigPrefixes.entrySet()) {
+            SRPMobConfig config = srpMobConfig.get(entry.getKey());
+            if (config == null) continue;
+            String prefix = entry.getValue();
+            try {
+                if (config.enabled != null) SRPConfigMobs.class.getField(prefix + "Enabled").setBoolean(null, config.enabled);
+                if (config.dmgMulti != null) SRPConfigMobs.class.getField(prefix + "DamageMultiplier").setFloat(null, config.dmgMulti);
+                if (config.armorMulti != null) SRPConfigMobs.class.getField(prefix + "ArmorMultiplier").setFloat(null, config.armorMulti);
+                if (config.healthMulti != null) SRPConfigMobs.class.getField(prefix + "HealthMultiplier").setFloat(null, config.healthMulti);
+                if (config.kbresMulti != null) SRPConfigMobs.class.getField(prefix + "KDResistanceMultiplier").setFloat(null, config.kbresMulti);
+                if (config.spawnWeight != null) SRPConfigMobs.class.getField(prefix + "SpawnRate").setInt(null, config.spawnWeight);
+            } catch (ReflectiveOperationException e) {
+                Tags.LOGGER.warn("SRPMixins unable to apply SRP mob config for {}", entry.getKey(), e);
+            }
+        }
     }
 
     private static class SRPMobConfig {
@@ -310,6 +366,37 @@ public class SRPMobConfigProvider {
         if(Loader.isModLoaded("srpdeepseadanger")) registerSRPDeepSeaDangerMobs();
         if(Loader.isModLoaded("srpquark")) registerSRPQuarkMobs();
         if(Loader.isModLoaded("srpmutantbeasts")) registerSRPMutantBeastsMobs();
+        //After the addons, as SRP 1.10+ reuses some of their mob names
+        if(!SRPVersion.isLegacy()) registerLatestMobs();
+    }
+
+    public static void registerLatestMobs(){
+        registerParasite("ada_tozoon", 57, "ADAPTED", (byte) 41);
+        registerParasite("kirin", 67, "COSMICAL", (byte) 71);
+        registerParasite("ada_devourer", 81, "ADAPTED", (byte) 41, Arrays.asList(VIRULENT, BERSERKER, BREACHER));
+        registerParasite("rooter_si", 310, "NEXUS", (byte) 0);
+        registerParasite("rooter_sii", 311, "NEXUS", (byte) 0);
+        registerParasite("rooter_siii", 312, "NEXUS", (byte) 0);
+        registerParasite("rooter_siv", 313, "NEXUS", (byte) 0);
+        registerParasite("rooterball", 314, "NEXUS", (byte) 40);
+        registerParasite("ada_viscera", 315, "ADAPTED", (byte) 41, Arrays.asList(VIRULENT, BERSERKER, BREACHER));
+        registerParasite("ada_burrower", 316, "ADAPTED", (byte) 41);
+        registerParasite("pri_viscera", 317, "PRIMITIVE", (byte) 31, Arrays.asList(VIRULENT, BERSERKER, BREACHER));
+        registerParasite("pri_burrower", 318, "PRIMITIVE", (byte) 31);
+        registerParasite("dredge", 319, "CRUDE", (byte) 31, Arrays.asList(SPECIAL, VIRULENT, BERSERKER));
+        registerParasite("crux_incomplete", 320, "CRUDE", (byte) 5);
+        registerParasite("mar_enderman", 321, "ASSIMARA", (byte) 14);
+        registerParasite("mar_cow", 322, "ASSIMARA", (byte) 11);
+        registerParasite("mar_villager", 323, "ASSIMARA", (byte) 11, Collections.singletonList(SPECIAL));
+        registerParasite("mar_human", 324, "ASSIMARA", (byte) 11);
+        registerParasite("abo_bodies", 325, "ABOMINATION", (byte) 51);
+        registerParasite("abo_head", 326, "ABOMINATION", (byte) 51);
+        registerParasite("carrier_worm", 327, "INBORN", (byte) 31);
+        registerParasite("airscrew", 328, "CRUDE", (byte) 0);
+        registerParasite("mar_sheep", 329, "ASSIMARA", (byte) 11, Collections.singletonList(SPECIAL));
+        registerParasite("mar_bear", 330, "ASSIMARA", (byte) 14);
+        registerParasite("ada_vermin", 333, "ADAPTED", (byte) 41);
+        registerParasite("lice", 334, "INBORN", (byte) 5);
     }
     
     public static void registerSRPExtraMobs(){
