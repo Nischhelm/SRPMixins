@@ -373,17 +373,17 @@ public class SRPMobConfigProvider {
     public static void registerLatestMobs(){
         registerParasite("ada_tozoon", 57, "ADAPTED", (byte) 41);
         registerParasite("kirin", 67, "COSMICAL", (byte) 71);
-        registerParasite("ada_devourer", 81, "ADAPTED", (byte) 41, Arrays.asList(VIRULENT, BERSERKER, BREACHER));
+        registerParasite("ada_devourer", 81, "ADAPTED", (byte) 41, Collections.singletonList(BREACHER));
         registerParasite("rooter_si", 310, "NEXUS", (byte) 0);
         registerParasite("rooter_sii", 311, "NEXUS", (byte) 0);
         registerParasite("rooter_siii", 312, "NEXUS", (byte) 0);
         registerParasite("rooter_siv", 313, "NEXUS", (byte) 0);
         registerParasite("rooterball", 314, "NEXUS", (byte) 40);
-        registerParasite("ada_viscera", 315, "ADAPTED", (byte) 41, Arrays.asList(VIRULENT, BERSERKER, BREACHER));
+        registerParasite("ada_viscera", 315, "ADAPTED", (byte) 41);
         registerParasite("ada_burrower", 316, "ADAPTED", (byte) 41);
-        registerParasite("pri_viscera", 317, "PRIMITIVE", (byte) 31, Arrays.asList(VIRULENT, BERSERKER, BREACHER));
+        registerParasite("pri_viscera", 317, "PRIMITIVE", (byte) 31);
         registerParasite("pri_burrower", 318, "PRIMITIVE", (byte) 31);
-        registerParasite("dredge", 319, "CRUDE", (byte) 31, Arrays.asList(SPECIAL, VIRULENT, BERSERKER));
+        registerParasite("dredge", 319, "CRUDE", (byte) 31);
         registerParasite("crux_incomplete", 320, "CRUDE", (byte) 5);
         registerParasite("mar_enderman", 321, "ASSIMARA", (byte) 14);
         registerParasite("mar_cow", 322, "ASSIMARA", (byte) 11);

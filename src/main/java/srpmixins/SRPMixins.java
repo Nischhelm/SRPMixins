@@ -90,6 +90,9 @@ public class SRPMixins {
         ConfigProvider.init();
         DespawnTimerRuleSet.INSTANCE = new DespawnTimerRuleSet();
         MinMaxDayPerPhaseRuleSet.INSTANCE = new MinMaxDayPerPhaseRuleSet();
+        VariantDisableRuleSet.INSTANCE = new VariantDisableRuleSet();
+        StatIncreaseRuleSet.INSTANCE = new StatIncreaseRuleSet();
+        registerEventSubscriberIf(StatIncreaseRuleHandler.class, !ConfigHandler.tweaks.mobs.statIncreaseRules.isEmpty());
         registerEventSubscriberIf(SRPArmorBowEvolutionHandler.class, ConfigHandler.tweaks.weapons.addArmorBowEvolution && !ConfigHandler.tweaks.weapons.disableSentientEvolution);
 
         if (!SRPVersion.isLegacy()) {
@@ -101,8 +104,6 @@ public class SRPMixins {
 
         ConversionPathways.init();
         MobCapRuleSet.INSTANCE = new MobCapRuleSet();
-        VariantDisableRuleSet.INSTANCE = new VariantDisableRuleSet();
-        StatIncreaseRuleSet.INSTANCE = new StatIncreaseRuleSet();
 
         if(CustomPhaseModes.chunkPhasesConfig() && CompatUtil.cotesia.isLoaded())
             Tags.LOGGER.warn("SRPMixins: Chunk Phases are incompatible with SRP Cotesia and got disabled");
@@ -119,7 +120,6 @@ public class SRPMixins {
         registerEventSubscriberIf(SpawnPotentialsHandler.class, ConfigHandler.fixes.spawning.fixSpawningEntirely);
         registerEventSubscriberIf(WorldMobCapHandler.class, ConfigHandler.fixes.spawning.fixSpawningEntirely);
         registerEventSubscriberIf(XpPerPhaseHandler.class, ConfigHandler.tweaks.phases.points.xpMultis.length > 0); //TODO: maybe a toggle idk
-        registerEventSubscriberIf(StatIncreaseRuleHandler.class, !ConfigHandler.tweaks.mobs.statIncreaseRules.isEmpty());
         registerEventSubscriberIf(CamouflageHandler.class, ConfigHandler.fixes.coth.fixCamouflage);
         registerEventSubscriberIf(TendrilSyncHandler.class, ConfigHandler.fixes.various.fixTendrilRegain);
         registerEventSubscriberIf(LazyChunkProjectileHandler.class, ConfigHandler.fixes.various.removeLazyChunkProjectiles);

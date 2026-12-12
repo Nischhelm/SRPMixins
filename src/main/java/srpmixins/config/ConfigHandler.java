@@ -106,6 +106,8 @@ public class ConfigHandler {
 				ConfigProvider.reset();
 				DespawnTimerRuleSet.INSTANCE.reset();
 				MinMaxDayPerPhaseRuleSet.INSTANCE.reset();
+				VariantDisableRuleSet.INSTANCE.reset();
+				StatIncreaseRuleSet.INSTANCE.reset();
 				if (ConfigHandler.tweaks.mobs.enableMobConfig && !ConfigHandler.tweaks.mobs.mobConfig.isEmpty()) {
 					SRPMobConfigProvider.reset();
 					SRPAttributes.reset();
@@ -117,8 +119,6 @@ public class ConfigHandler {
 				MoreScentsConfigProvider.reset();
 
 				MobCapRuleSet.INSTANCE.reset();
-				VariantDisableRuleSet.INSTANCE.reset();
-				StatIncreaseRuleSet.INSTANCE.reset();
 				ConversionPathways.reset();
 
 			}
