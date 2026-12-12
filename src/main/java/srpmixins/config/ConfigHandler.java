@@ -106,6 +106,11 @@ public class ConfigHandler {
 				ConfigProvider.reset();
 				DespawnTimerRuleSet.INSTANCE.reset();
 				MinMaxDayPerPhaseRuleSet.INSTANCE.reset();
+				if (ConfigHandler.tweaks.mobs.enableMobConfig && !ConfigHandler.tweaks.mobs.mobConfig.isEmpty()) {
+					SRPMobConfigProvider.reset();
+					SRPAttributes.reset();
+					SRPAttributes.init(); // runs SRPMobConfigProvider.init() via mixin
+				}
 				if (!SRPVersion.isLegacy()) return;
 				SourceBiomes.applyConfig();
 
@@ -116,11 +121,6 @@ public class ConfigHandler {
 				StatIncreaseRuleSet.INSTANCE.reset();
 				ConversionPathways.reset();
 
-				if (ConfigHandler.tweaks.mobs.enableMobConfig && !ConfigHandler.tweaks.mobs.mobConfig.isEmpty()) {
-					SRPMobConfigProvider.reset();
-					SRPAttributes.reset();
-					SRPAttributes.init(); // runs SRPMobConfigProvider.init() via mixin
-				}
 			}
 		}
 	}

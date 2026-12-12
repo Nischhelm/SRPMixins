@@ -144,6 +144,10 @@ public class SRPMixins {
             SRPItems.ARMOR_SENTIENT.setRepairItem(new ItemStack(SRPItems.vileshell));
         }
 
+        //This only runs once on the first startup when ppl enabled mob config
+        if (ConfigHandler.tweaks.mobs.enableMobConfig && ConfigHandler.tweaks.mobs.mobConfig.isEmpty())
+            SRPMobConfigProvider.initMobConfigs();
+
         if (!SRPVersion.isLegacy()) return;
         SRPConfigProvider.init();
 
@@ -161,11 +165,9 @@ public class SRPMixins {
             MinecraftForge.EVENT_BUS.register(new LargeFeatures());
         }
 
-        //These only run once on the first startup when ppl enabled more phases or mob config
+        //This only runs once on the first startup when ppl enabled more phases
         if(ConfigHandler.tweaks.phases.morePhases.enableMorePhases && ConfigHandler.tweaks.phases.morePhases.phases.isEmpty())
             MorePhasesConfigProvider.initMorePhasesConfig();
-        if (ConfigHandler.tweaks.mobs.enableMobConfig && ConfigHandler.tweaks.mobs.mobConfig.isEmpty())
-            SRPMobConfigProvider.initMobConfigs();
 
         if(ConfigHandler.tweaks.scents.enableMoreScents) {
             if(ConfigHandler.tweaks.scents.levels.isEmpty())
