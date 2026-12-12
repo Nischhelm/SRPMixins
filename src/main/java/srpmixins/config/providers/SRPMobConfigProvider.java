@@ -206,8 +206,8 @@ public class SRPMobConfigProvider {
         registerParasite("pri_yelloweye", 4, "PRIMITIVE", (byte) 31, Collections.singletonList(BREACHER));
         registerParasite("buglin", 5, "INBORN", (byte) 1);
         registerParasite("sim_human", 6, "ASSIMILATED", (byte) 11);
-        registerParasite("hi_blaze", 9960, "HIJACKED", (byte) 11); //TODO: temp para id
-        registerParasite("hi_skeleton", 9961, "HIJACKED", (byte) 11); //TODO: temp para id
+        registerParasite("hi_blaze", 302, "HIJACKED", (byte) 11);
+        registerParasite("hi_skeleton", 303, "HIJACKED", (byte) 11);
         registerParasite("pri_manducater", 7, "PRIMITIVE", (byte) 31, Collections.singletonList(BREACHER));
         registerParasite("pri_summoner", 8, "PRIMITIVE", (byte) 31, Arrays.asList(VIRULENT, BERSERKER, BREACHER));
         registerParasite("overseer", 9, "PURE", (byte) 51, Collections.singletonList(BREACHER));
