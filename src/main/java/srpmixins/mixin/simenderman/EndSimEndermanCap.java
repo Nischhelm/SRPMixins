@@ -21,16 +21,15 @@ public abstract class EndSimEndermanCap {
             at = @At(value="INVOKE",target = "Lnet/minecraft/world/World;spawnEntity(Lnet/minecraft/entity/Entity;)Z", ordinal = 0)
     )
     private static boolean srpmixins_simmermanCap(World world, Entity entity, Operation<Boolean> original){
-        if(srpmixins$isSimmerman(entity))
-            if(world.provider.getDimension() == 1) {
-                if (ConfigHandler.fixes.spawning.fixSpawningEntirely)
-                    if (WorldMobCapHandler.end_simmermanCount >= ConfigHandler.tweaks.spawning.mobCaps.endSimmermenCap * world.playerEntities.size())
-                        return false;
-                    else {
-                        int simmermancount = (int) world.loadedEntityList.stream().filter(EndSimEndermanCap::srpmixins$isSimmerman).count();
-                        if (simmermancount >= ConfigHandler.tweaks.spawning.mobCaps.endSimmermenCap) return false;
-                    }
+        if(srpmixins$isSimmerman(entity) && world.provider.getDimension() == 1) {
+            if (ConfigHandler.fixes.spawning.fixSpawningEntirely) {
+                if (WorldMobCapHandler.end_simmermanCount >= ConfigHandler.tweaks.spawning.mobCaps.endSimmermenCap * world.playerEntities.size())
+                    return false;
+            } else {
+                int simmermancount = (int) world.loadedEntityList.stream().filter(EndSimEndermanCap::srpmixins$isSimmerman).count();
+                if (simmermancount >= ConfigHandler.tweaks.spawning.mobCaps.endSimmermenCap) return false;
             }
+        }
         return original.call(world, entity); //world.spawnEntity(entity)
     }
 
