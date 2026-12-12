@@ -164,6 +164,7 @@
     "parabiome.BiomeSpreadLimitFix",
     "parabiome.BiomeSpreadOverhaul",
     "parabiome.NodeColonyResetFix",
+    "parabiome.NodeColonyResetFixLatest",
     "parabiome.ParasiteBushGenerationFix",
     "parabiome.RegisterBiomePacket",
     "parabiome.SendBiomePacket",
