@@ -172,6 +172,7 @@
     "morescents.EntityParasiticScentMixin_MoreScents",
     "morescents.EntityRofMixin_MoreScents",
     "parabiome.BiomeFogFix",
+    "parabiome.BiomePurifierGlowAll",
     "parabiome.BiomePurifierTweak",
     "parabiome.BiomeSpreadOverhaul",
     "parabiome.NodeColonyResetFix",

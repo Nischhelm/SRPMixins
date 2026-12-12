@@ -12,7 +12,8 @@ public class BiomePurifierTweaks {
             "Included fixes without a toggle:\n" +
             "\t- Applies potion effects (glowing/rage) in the whole chunk column (down to bedrock) instead of just in 32 blocks cube distance\n" +
             "\t- Reverts infestation on block place instead of on random tick\n" +
-            "\t- Applies potion effects on block interact instead of on random tick")
+            "\t- Applies potion effects on block interact instead of on random tick\n" +
+            "With SRP 1.10+ only \"Apply Glowing To All\" and \"Glowing Duration\" are used.")
     @Config.Name(TWEAK_BIOME_PURIFIER)
     @Config.RequiresMcRestart
     @Order(0)
