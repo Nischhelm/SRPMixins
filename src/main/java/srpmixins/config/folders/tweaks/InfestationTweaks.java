@@ -14,6 +14,7 @@ public class InfestationTweaks {
 
     @Config.Comment({
             "Fully overhauls the beckon infestation spread logic to make it more performant. If there are other mods that use mixins with the infestation system, there will be incompatibilities.",
+            "Not used with SRP 1.10+, which has its own rewrite of the infestation logic.",
             "Incompatible with Cotesia Glomerata"
     })
     @Config.Name(INFESTATION_PERFORMANCE_OVERHAUL)

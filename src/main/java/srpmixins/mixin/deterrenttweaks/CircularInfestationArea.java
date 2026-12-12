@@ -20,10 +20,6 @@ import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.InfestationTweaks;
 
 @Mixin(ParasiteEventWorld.class)
-@MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationTweaks.DIR, defaultEnabled = false,
-        name = InfestationTweaks.INFESTATION_PERFORMANCE_OVERHAUL,
-        condition = MixinConfig.Condition.FALSE
-)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationTweaks.DIR, defaultEnabled = true,
         name = InfestationTweaks.CIRCULAR_INFESTATION_AREA
 )

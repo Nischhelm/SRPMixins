@@ -7,6 +7,8 @@
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
+    "deterrenttweaks.CircularInfestationArea",
+    "deterrenttweaks.CircularInfestationAreaLatest",
     "deterrenttweaks.StopInfestedBeckonDespawn",
     "phasepointfixes.InfestationPointsPhaseLock"
   ]
