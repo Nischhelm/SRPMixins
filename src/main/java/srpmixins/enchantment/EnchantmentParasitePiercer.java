@@ -1,9 +1,11 @@
 package srpmixins.enchantment;
 
+import com.dhanantry.scapeandrunparasites.item.tool.WeaponToolMeleeBase;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnumEnchantmentType;
 import net.minecraft.init.Enchantments;
 import net.minecraft.inventory.EntityEquipmentSlot;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.TextFormatting;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
@@ -31,6 +33,12 @@ public class EnchantmentParasitePiercer extends Enchantment {
     @Override
     public int getMaxEnchantability(int enchantmentLevel) {
         return this.getMinEnchantability(enchantmentLevel) + 50;
+    }
+
+    //SRP weapons already ignore the damage cap
+    @Override
+    public boolean canApplyAtEnchantingTable(@Nonnull ItemStack stack) {
+        return !(stack.getItem() instanceof WeaponToolMeleeBase) && super.canApplyAtEnchantingTable(stack);
     }
 
     @Override
