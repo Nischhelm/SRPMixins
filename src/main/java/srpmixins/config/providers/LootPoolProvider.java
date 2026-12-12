@@ -17,6 +17,7 @@ import net.minecraft.world.storage.loot.functions.SetCount;
 import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import srpmixins.Tags;
+import srpmixins.util.SRPVersion;
 
 import javax.annotation.Nullable;
 import java.io.File;
@@ -24,6 +25,7 @@ import java.io.PrintWriter;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -80,6 +82,31 @@ public class LootPoolProvider {
     public static void getLootPoolsFromConfigOrFile() {
         List<String> readParaNames = readLootPoolsFromFile();
         getLootPoolsFromConfigAndWriteToFile(readParaNames);
+    }
+
+    //Mobs that only have SRP loot configs with SRP 1.10+, accessed via reflection as these fields don't exist (or aren't used) in SRP 1.9.21
+    private static void addLatestLootConfigs(Map<String, String[]> lootTableConfigs) {
+        Map<String, String> fieldNames = new LinkedHashMap<>();
+        fieldNames.put("ada_tozoon", "shycoLoot");
+        fieldNames.put("ada_devourer", "lumadaptedloot");
+        fieldNames.put("hi_blaze", "hiblazeLoot");
+        fieldNames.put("hi_skeleton", "hiskeletonLoot");
+        fieldNames.put("lice", "viinLoot");
+        fieldNames.put("kirin", "kirinLoot");
+        fieldNames.put("mar_bear", "marbearLoot");
+        fieldNames.put("mar_cow", "marcowLoot");
+        fieldNames.put("mar_enderman", "marendermanLoot");
+        fieldNames.put("mar_human", "marhumanLoot");
+        fieldNames.put("mar_sheep", "marsheepLoot");
+        fieldNames.put("mar_villager", "marvillagerLoot");
+
+        for (Map.Entry<String, String> entry : fieldNames.entrySet()) {
+            try {
+                lootTableConfigs.put(entry.getKey(), (String[]) SRPConfigMobs.class.getField(entry.getValue()).get(null));
+            } catch (ReflectiveOperationException e) {
+                Tags.LOGGER.warn("SRPMixins unable to read SRP loot config for {}", entry.getKey(), e);
+            }
+        }
     }
 
     public static final ThreadLocal<Boolean> readingFromSRPMixinsConfig = ThreadLocal.withInitial(() -> false);
@@ -243,6 +270,7 @@ public class LootPoolProvider {
             put("sim_squid", SRPConfigMobs.infsquidLoot);
             put("draconite", SRPConfigMobs.hebluLoot);
         }};
+        if(!SRPVersion.isLegacy()) addLatestLootConfigs(lootTableConfigs);
 
         for (Map.Entry<String, String[]> entry : lootTableConfigs.entrySet()) {
             if(readParaNames.contains(entry.getKey())) continue; //Skipping loot table that already exist in config/srpmixins/loot_tables/

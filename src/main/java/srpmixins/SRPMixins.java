@@ -65,12 +65,12 @@ import srpmixins.util.customphasemechanics.CustomPhaseModes;
 public class SRPMixins {
     public SRPMixins() {
         MinecraftForge.EVENT_BUS.register(ModEnchantments.class);
+        MinecraftForge.EVENT_BUS.register(LootPoolProvider.class);
         if (!SRPVersion.isLegacy()) return;
         MinecraftForge.EVENT_BUS.register(ModBlocks.class);
         MinecraftForge.EVENT_BUS.register(ModSounds.class);
         MinecraftForge.EVENT_BUS.register(ModPotions.class);
         MinecraftForge.EVENT_BUS.register(ModRegistrationHandler.class);
-        MinecraftForge.EVENT_BUS.register(LootPoolProvider.class);
         MinecraftForge.EVENT_BUS.register(SourceBiomes.class);
         if (FMLCommonHandler.instance().getSide() == Side.CLIENT) {
             MinecraftForge.EVENT_BUS.register(SourcePortalColor.class);
@@ -94,6 +94,8 @@ public class SRPMixins {
         StatIncreaseRuleSet.INSTANCE = new StatIncreaseRuleSet();
         registerEventSubscriberIf(StatIncreaseRuleHandler.class, !ConfigHandler.tweaks.mobs.statIncreaseRules.isEmpty());
         registerEventSubscriberIf(SRPArmorBowEvolutionHandler.class, ConfigHandler.tweaks.weapons.addArmorBowEvolution && !ConfigHandler.tweaks.weapons.disableSentientEvolution);
+        LootConditionManager.registerCondition(new SRPPhaseLootCondition.Serializer());
+        if(ConfigHandler.tweaks.items.useLootTables) LootPoolProvider.setupLootPoolFolders(event.getModConfigurationDirectory());
 
         if (!SRPVersion.isLegacy()) {
             Tags.LOGGER.warn("SRPMixins: SRPMixins is made for SRP 1.9.21, with SRP {} most of its features stay off", Loader.instance().getIndexedModList().get("srparasites").getVersion());
@@ -127,9 +129,6 @@ public class SRPMixins {
         registerEventSubscriberIf(FogDensityHandler.class, ConfigHandler.tweaks.parabiome.fixBiomeFog);
         if(Loader.isModLoaded("overlast") && ConfigHandler.modcompat.overlast.overlastHUDPointChanges) PointChangeHandler.init();
         registerEventSubscriberIf(CT_BlockInfestationEvent.CT_EventForwarder.class, Loader.isModLoaded("crafttweaker"));
-
-        LootConditionManager.registerCondition(new SRPPhaseLootCondition.Serializer());
-        if(ConfigHandler.tweaks.items.useLootTables) LootPoolProvider.setupLootPoolFolders(event.getModConfigurationDirectory());
     }
 
     private static void registerEventSubscriberIf(Object subscriber, boolean condition){
@@ -184,6 +183,7 @@ public class SRPMixins {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
+        if(ConfigHandler.tweaks.items.useLootTables) LootPoolProvider.getLootPoolsFromConfigOrFile();
         if (!SRPVersion.isLegacy()) return;
         if(ConfigHandler.tweaks.sourcedim.isEnabled) SourceBiomes.copySpawnsFromParasiteBiome();
         SourceBiomes.applyConfig();
@@ -191,7 +191,6 @@ public class SRPMixins {
             LycanitesMobsCompat.reloadLycaniteSpawnerManager();
 
         SRPConfigProvider.postInit();
-        if(ConfigHandler.tweaks.items.useLootTables) LootPoolProvider.getLootPoolsFromConfigOrFile();
 
         if(ConfigHandler.fixes.spawning.enableWaterSpawns) {
             EntitySpawnPlacementRegistry.setPlacementType(EntityInfSquid.class, EntityLiving.SpawnPlacementType.IN_WATER);
