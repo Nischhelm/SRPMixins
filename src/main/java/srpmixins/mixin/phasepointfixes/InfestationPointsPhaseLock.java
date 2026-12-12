@@ -19,7 +19,7 @@ public abstract class InfestationPointsPhaseLock {
             remap = false
     )
     private static boolean srpmixins_phaseLockBlock(SRPSaveData data, int id, int in, boolean plus, World world, boolean canChangePhase, Operation<Boolean> original) {
-        int startPhase = ConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase;
+        int startPhase = ConfigHandler.tweaks.phases.points.infestationPenaltyPhase;
         return SRPSaveDataCombined.forEachSide(data, id, side ->
                 side.getEvolutionPhase(world.provider.getDimension()) >= startPhase
                 && original.call(side, id, in, plus, world, canChangePhase));
