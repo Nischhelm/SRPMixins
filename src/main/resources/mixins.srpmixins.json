@@ -105,6 +105,7 @@
     "enchantments.EntityParasiteBaseMixin_ParasitePiercer",
     "enchantments.EntityParasiteBaseMixin_ParasiteSlicer",
     "extraphases.DaysPerPhase",
+    "extraphases.DaysPerPhaseLatest",
     "extraphases.DespawnTimer",
     "features.AdaptationBonusFix",
     "features.BlacklistWildcards",

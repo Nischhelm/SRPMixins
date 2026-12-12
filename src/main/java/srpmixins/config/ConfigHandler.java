@@ -105,13 +105,13 @@ public class ConfigHandler {
 				BetterConfigManager.sync(Tags.MODID);
 				ConfigProvider.reset();
 				DespawnTimerRuleSet.INSTANCE.reset();
+				MinMaxDayPerPhaseRuleSet.INSTANCE.reset();
 				if (!SRPVersion.isLegacy()) return;
 				SourceBiomes.applyConfig();
 
 				MoreScentsConfigProvider.reset();
 
 				MobCapRuleSet.INSTANCE.reset();
-				MinMaxDayPerPhaseRuleSet.INSTANCE.reset();
 				VariantDisableRuleSet.INSTANCE.reset();
 				StatIncreaseRuleSet.INSTANCE.reset();
 				ConversionPathways.reset();

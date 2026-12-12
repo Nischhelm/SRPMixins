@@ -89,6 +89,7 @@ public class SRPMixins {
         SRPMobConfigProvider.registerMobs();
         ConfigProvider.init();
         DespawnTimerRuleSet.INSTANCE = new DespawnTimerRuleSet();
+        MinMaxDayPerPhaseRuleSet.INSTANCE = new MinMaxDayPerPhaseRuleSet();
         registerEventSubscriberIf(SRPArmorBowEvolutionHandler.class, ConfigHandler.tweaks.weapons.addArmorBowEvolution && !ConfigHandler.tweaks.weapons.disableSentientEvolution);
 
         if (!SRPVersion.isLegacy()) {
@@ -100,7 +101,6 @@ public class SRPMixins {
 
         ConversionPathways.init();
         MobCapRuleSet.INSTANCE = new MobCapRuleSet();
-        MinMaxDayPerPhaseRuleSet.INSTANCE = new MinMaxDayPerPhaseRuleSet();
         VariantDisableRuleSet.INSTANCE = new VariantDisableRuleSet();
         StatIncreaseRuleSet.INSTANCE = new StatIncreaseRuleSet();
 
