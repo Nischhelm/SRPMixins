@@ -4,6 +4,7 @@ import com.dhanantry.scapeandrunparasites.util.handlers.SRPEventHandlerBus;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.config.ConfigHandler;
 
 @Mixin(SRPEventHandlerBus.class)
 public class NodeColonyResetFix {
@@ -13,6 +14,6 @@ public class NodeColonyResetFix {
             remap = false
     )
     private int srpmixins_checkMoreOften(int original){
-        return 100;
+        return ConfigHandler.tweaks.parabiome.nodeColonyResetCheckFrequency;
     }
 }
