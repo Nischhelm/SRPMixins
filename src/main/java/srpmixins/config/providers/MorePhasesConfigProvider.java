@@ -2,15 +2,46 @@ package srpmixins.config.providers;
 
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import meldexun.betterconfig.api.BetterConfigManager;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.biome.Biome;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.MorePhasesConfig;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class MorePhasesConfigProvider {
+    private static final Map<Byte, List<Biome.SpawnListEntry>> spawnLists = new HashMap<>();
+
+    public static List<Biome.SpawnListEntry> getSpawnList(int phase) {
+        if(phase < Byte.MIN_VALUE || phase > Byte.MAX_VALUE) return null;
+        return spawnLists.get((byte) phase);
+    }
+
+    @SuppressWarnings("unchecked")
+    public static void initSpawnLists() {
+        spawnLists.clear();
+        for(MorePhasesConfig.PhaseSpawnEntry spawnEntry : ConfigHandler.tweaks.phases.morePhases.phaseSpawnList) {
+            ResourceLocation mobId = new ResourceLocation(spawnEntry.mob.trim());
+            Class<? extends Entity> mobClass = EntityList.getClass(mobId);
+            if(mobClass == null || !EntityLiving.class.isAssignableFrom(mobClass)){
+                Tags.LOGGER.warn("SRPMixins unable to parse \"More Phases\" Spawn List entry, mob doesn't exist or is not EntityLiving: {}", mobId.toString());
+                continue;
+            }
+
+            Biome.SpawnListEntry entry = new Biome.SpawnListEntry((Class<? extends EntityLiving>) mobClass, spawnEntry.weight, spawnEntry.minGroup, spawnEntry.maxGroup);
+            for (byte i : parsePhaseList(spawnEntry.phases))
+                spawnLists.computeIfAbsent(i, k -> new ArrayList<>()).add(entry);
+        }
+    }
+
 
     //This is only called once if "More Phases" is enabled but the config isn't filled with current SRP values yet
     public static void initMorePhasesConfig() {

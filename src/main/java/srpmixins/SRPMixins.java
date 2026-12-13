@@ -168,12 +168,12 @@ public class SRPMixins {
             MinecraftForge.EVENT_BUS.register(new LargeFeatures());
         }
 
-        if (!SRPVersion.isLegacy()) return;
-        SRPConfigProvider.init();
-
         //This only runs once on the first startup when ppl enabled more phases
         if(ConfigHandler.tweaks.phases.morePhases.enableMorePhases && ConfigHandler.tweaks.phases.morePhases.phases.isEmpty())
             MorePhasesConfigProvider.initMorePhasesConfig();
+
+        if (!SRPVersion.isLegacy()) return;
+        SRPConfigProvider.init();
 
         if(Loader.isModLoaded("antiqueatlas") && ConfigHandler.modcompat.antiqueatlas.enableAntiqueAtlasCompat && event.getSide() == Side.CLIENT)
             AntiqueAtlasCompat.initTiles();
