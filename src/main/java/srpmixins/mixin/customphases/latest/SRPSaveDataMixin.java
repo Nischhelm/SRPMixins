@@ -145,7 +145,7 @@ public abstract class SRPSaveDataMixin implements SRPSaveDataInterface {
         return this.srpmixins$getGlobal();
     }
 
-    //Dimension wide: vectors, dislodgements are forwarded in SRPSaveDataMixin_DislodgementCodes
+    //Dimension wide: vectors, dislodgements are forwarded in SRPSaveDataMixin_Dislodgements and _DislodgementCodes
     @WrapMethod(method = "getEIVHealth", remap = false)
     private int srpmixins_forward_getEIVHealth(int id, Operation<Integer> original) {
         SRPSaveData target = this.srpmixins$getForwardTarget();

@@ -36,6 +36,17 @@ public abstract class ParasiteEventWorldMixin {
         return SRPSaveDataInterface.get(world, null, pos, EnumSRPSaveDataMethod.GET_PHASE);
     }
 
+    //Breaking a node or colony core lets the player closest to it decide which dislodgements can start and pay for them
+    @ModifyArg(
+            method = {"removeHeartInWorld", "removeColonyInWorld"},
+            at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/util/ParasiteEventWorld;setDisloWorldPhase(Lnet/minecraft/world/World;Lcom/dhanantry/scapeandrunparasites/world/dislodgement/DislodgementTrigger;Lnet/minecraft/util/math/BlockPos;)V"),
+            index = 2,
+            remap = false
+    )
+    private static BlockPos srpmixins_dislodgementAtCore(BlockPos dislodgementPos, @Local(argsOnly = true) BlockPos corePos) {
+        return dislodgementPos == null ? corePos : dislodgementPos;
+    }
+
     @ModifyArg(
             method = {"removeHeartInWorld", "removeColonyInWorld"},
             at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/util/ParasiteEventWorld;setDisloWorldPhase(Lnet/minecraft/world/World;Ljava/util/ArrayList;DILnet/minecraft/util/math/BlockPos;)V"),

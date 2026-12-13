@@ -19,6 +19,16 @@ public abstract class EntityVenkrolSIIMixin extends Entity {
 
     @ModifyArg(
             method = "onDeathDislo",
+            at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/util/ParasiteEventWorld;setDisloWorldPhase(Lnet/minecraft/world/World;Lcom/dhanantry/scapeandrunparasites/world/dislodgement/DislodgementTrigger;Lnet/minecraft/util/math/BlockPos;)V"),
+            index = 2,
+            remap = false
+    )
+    private BlockPos srpmixins_dislodgementAtNexus(BlockPos pos) {
+        return pos == null ? this.getPosition() : pos;
+    }
+
+    @ModifyArg(
+            method = "onDeathDislo",
             at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/util/ParasiteEventWorld;setDisloWorldPhase(Lnet/minecraft/world/World;Ljava/util/ArrayList;DILnet/minecraft/util/math/BlockPos;)V"),
             index = 4,
             remap = false

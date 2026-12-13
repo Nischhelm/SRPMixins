@@ -21,6 +21,16 @@ import srpmixins.util.SRPVersions;
 public abstract class BlockBreakDislodgementMixin {
     @ModifyArg(
             method = "removedByPlayer",
+            at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/util/ParasiteEventWorld;setDisloWorldPhase(Lnet/minecraft/world/World;Lcom/dhanantry/scapeandrunparasites/world/dislodgement/DislodgementTrigger;Lnet/minecraft/util/math/BlockPos;)V"),
+            index = 2,
+            remap = false
+    )
+    private BlockPos srpmixins_dislodgementAtPlayer(BlockPos pos, @Local(argsOnly = true) EntityPlayer player) {
+        return pos == null ? player.getPosition() : pos;
+    }
+
+    @ModifyArg(
+            method = "removedByPlayer",
             at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/util/ParasiteEventWorld;setDisloWorldPhase(Lnet/minecraft/world/World;Ljava/util/ArrayList;DILnet/minecraft/util/math/BlockPos;)V"),
             index = 4,
             remap = false
