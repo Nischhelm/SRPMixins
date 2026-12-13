@@ -36,7 +36,8 @@ public class CustomPhasesConfig {
     @Order(2)
     public boolean playerPhaseLegacyPatch = true;
 
-    @Config.Comment("Allows to define dimension and targeted player name in all /srpevolution subcommands. Usage: /srpevolution xyz [optional:dimid] [optional:playername]")
+    @Config.Comment("Allows to define dimension and targeted player name in all /srpevolution subcommands. Usage: /srpevolution xyz [optional:dimid] [optional:playername]\n" +
+            "With SRP 1.10+ the dimension of setphase comes after the generation: /srpevolution setphase phase [optional:generation] [optional:dimid] [optional:playername]")
     @Config.Name(MODIFY_SRPEVOLUTION_COMMAND)
     @Config.RequiresMcRestart
     @Order(3)

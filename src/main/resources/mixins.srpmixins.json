@@ -135,6 +135,7 @@
     "features.allowrightclick.EntityPMalleable_AllowRightClick",
     "features.allowrightclick.EntityPStationary_AllowRightClick",
     "features.commandfix.IndividualSRPEvoCommand",
+    "features.commandfix.IndividualSRPEvoCommandLatest",
     "features.commandfix.SRPCommandColonyMixin",
     "features.commandfix.SRPCommandEvolutionMixin",
     "features.commandfix.SRPCommandNodeMixin",
