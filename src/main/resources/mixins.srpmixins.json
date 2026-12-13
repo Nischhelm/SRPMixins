@@ -163,7 +163,6 @@
     "morescents.EntityRofMixin_MoreScents",
     "parabiome.BiomeFogFix",
     "parabiome.BiomePurifierTweak",
-    "parabiome.BiomeSpreadLimitFix",
     "parabiome.BiomeSpreadOverhaul",
     "parabiome.NodeColonyResetFix",
     "parabiome.NodeColonyResetFixLatest",

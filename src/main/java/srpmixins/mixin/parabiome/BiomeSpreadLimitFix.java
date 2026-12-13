@@ -17,10 +17,6 @@ import srpmixins.config.folders.fixes.ParaBiomeFixes;
 
 @Mixin(ParasiteEventWorld.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = false,
-        name = ParaBiomeFixes.BIOME_SPREAD_PERFORMANCE_OVERHAUL,
-        condition = MixinConfig.Condition.FALSE
-)
-@MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = false,
         name = ParaBiomeFixes.FIX_PARASITIC_BIOME_SPREADING_LIMIT
 )
 public class BiomeSpreadLimitFix {
