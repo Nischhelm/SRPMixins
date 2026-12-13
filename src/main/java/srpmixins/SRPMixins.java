@@ -20,7 +20,6 @@ import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerStoppedEvent;
 import net.minecraftforge.fml.relauncher.Side;
-import srpmixins.capability.adaptation.CapabilityAdaptationHandler;
 import srpmixins.capability.chunkphases.CapabilityEvoPointsHandler;
 import srpmixins.compat.AntiqueAtlasCompat;
 import srpmixins.compat.CompatUtil;
@@ -44,6 +43,7 @@ import srpmixins.sourcedim.ruins.LargeFeatures;
 import srpmixins.sourcedim.ruins.RuinHandler;
 import srpmixins.sourcedim.roots.RootAlert;
 import srpmixins.sourcedim.roots.SourceRoots;
+import srpmixins.util.adaptation.AdaptationHandler;
 import srpmixins.util.customphasemechanics.CustomPhaseModes;
 
 @Mod(
@@ -54,8 +54,6 @@ import srpmixins.util.customphasemechanics.CustomPhaseModes;
         acceptableRemoteVersions = "*"
 )
 public class SRPMixins {
-    public static boolean completedLoading = false;
-
     public static void logInWorld(World world, String text){
         world.playerEntities.forEach(p -> p.sendMessage(new TextComponentString(text)));
         Tags.LOGGER.info("SRPMIXINS log: {}", text);
@@ -83,11 +81,7 @@ public class SRPMixins {
             MinecraftForge.EVENT_BUS.register(CapabilityEvoPointsHandler.AttachCapabilityHandler.class);
         }
 
-        if(ConfigHandler.tweaks.adaptation.overhaulAdaptation) {
-            CapabilityAdaptationHandler.registerCapability();
-            MinecraftForge.EVENT_BUS.register(CapabilityAdaptationHandler.EventHandler.class);
-        }
-
+        registerEventSubscriberIf(AdaptationHandler.class, ConfigHandler.tweaks.adaptation.overhaulAdaptation);
         registerEventSubscriberIf(NexusSpawnSounds.class, ConfigHandler.tweaks.infestation.playsounds);
         registerEventSubscriberIf(ParasiteDropChance.class, !ConfigHandler.tweaks.mobs.dropChanceMultipliers.isEmpty());
         registerEventSubscriberIf(CothNoDropsOnConversion.class, ConfigHandler.fixes.coth.fixCothOnDeath);
@@ -165,8 +159,6 @@ public class SRPMixins {
 
         SRPConfigProvider.postInit();
         if(ConfigHandler.tweaks.items.useLootTables) LootPoolProvider.getLootPoolsFromConfigOrFile();
-
-        completedLoading = true;
 
         if(ConfigHandler.fixes.spawning.enableWaterSpawns) {
             EntitySpawnPlacementRegistry.setPlacementType(EntityInfSquid.class, EntityLiving.SpawnPlacementType.IN_WATER);

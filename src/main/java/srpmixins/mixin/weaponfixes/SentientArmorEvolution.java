@@ -22,8 +22,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import srpmixins.capability.adaptation.CapabilityAdaptationHandler;
-import srpmixins.capability.adaptation.ICapabilityAdaptation;
 import srpmixins.config.ConfigHandler;
 
 import java.util.List;
@@ -48,14 +46,8 @@ public class SentientArmorEvolution extends ItemArmor {
                 if (srpkills > SRPConfig.weapon_livingSentient_HP_needed) {
                     compound.setInteger("srpkills", 0);
                     ItemStack newStack = new ItemStack(this.srpmixins$getNext(), 1);
-                    if (ConfigHandler.fixes.weapons.fixSentientEvolutionNBT) {
+                    if (ConfigHandler.fixes.weapons.fixSentientEvolutionNBT)
                         newStack.setTagCompound(oldStack.getTagCompound().copy());
-                        if(ConfigHandler.tweaks.adaptation.overhaulAdaptation){
-                            ICapabilityAdaptation adaCap = oldStack.getCapability(CapabilityAdaptationHandler.CAP_ADAPTATION, null);
-                            ICapabilityAdaptation adaCapNew = newStack.getCapability(CapabilityAdaptationHandler.CAP_ADAPTATION, null);
-                            if(adaCap != null && adaCapNew != null) adaCapNew.copyAdaptationsFrom(adaCap);
-                        }
-                    }
                     if(!ConfigHandler.tweaks.weapons.keepEvolvedGear || oldStack.getCount() > 1 || !(entityIn instanceof EntityPlayer)) { //default behavior
                         oldStack.shrink(1);
                         EntityItem entityitem = new EntityItem(worldIn, entityIn.posX, entityIn.posY, entityIn.posZ, newStack);

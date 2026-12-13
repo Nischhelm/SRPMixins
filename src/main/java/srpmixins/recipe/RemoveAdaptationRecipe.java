@@ -6,15 +6,13 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraftforge.common.crafting.IShapedRecipe;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.registries.IForgeRegistryEntry;
-import srpmixins.capability.adaptation.CapabilityAdaptationHandler;
-import srpmixins.capability.adaptation.ICapabilityAdaptation;
 import srpmixins.config.ConfigHandler;
+import srpmixins.util.adaptation.Adaptation;
 
 import javax.annotation.Nonnull;
 
@@ -80,15 +78,7 @@ public class RemoveAdaptationRecipe extends IForgeRegistryEntry.Impl<IRecipe> im
     @Override
     @Nonnull
     public ItemStack getRecipeOutput() {
-        ICapabilityAdaptation capAdaptation = outputStack.getCapability(CapabilityAdaptationHandler.CAP_ADAPTATION, null);
-        if(capAdaptation != null)
-            capAdaptation.resetAdaptations();
-        else if(outputStack.hasTagCompound()) {
-            NBTTagCompound nbt = outputStack.getTagCompound();
-            nbt.removeTag("sprresistances");
-            nbt.removeTag("sprresistancei");
-            nbt.removeTag("sprresistanceb");
-        }
+        Adaptation.removeAdaptations(outputStack);
         return outputStack;
     }
 
