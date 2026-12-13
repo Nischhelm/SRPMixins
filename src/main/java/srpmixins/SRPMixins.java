@@ -100,6 +100,8 @@ public class SRPMixins {
 
         if (!SRPVersion.isLegacy()) {
             Tags.LOGGER.warn("SRPMixins: SRPMixins is made for SRP 1.9.21, with SRP {} most of its features stay off", Loader.instance().getIndexedModList().get("srparasites").getVersion());
+            if(CustomPhaseModes.chunkPhasesConfig())
+                Tags.LOGGER.warn("SRPMixins: Chunk Phases don't work with SRP 1.10+ yet and got disabled");
             return;
         }
 

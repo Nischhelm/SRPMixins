@@ -1,6 +1,5 @@
 package srpmixins.mixin.configreroute.morephases.latest;
 
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -8,10 +7,15 @@ import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.MorePhasesConfig;
+import srpmixins.network.PhaseWarningOverhaul;
 import srpmixins.util.OnlyLatestSRP;
+import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+
+import java.util.UUID;
 
 @OnlyLatestSRP
 @Mixin(SRPSaveData.class)
@@ -31,14 +35,20 @@ public abstract class SRPSaveDataMixin {
             byte newPhase = currPhase;
             while(newPhase < morePhases.maxEvolutionPhase && currPoints >= morePhases.get(newPhase+1).points) newPhase++;
             if(setEvolutionPhase(dimId, newPhase, false, worldIn))
-                ParasiteEventEntity.alertAllPlayerDim(worldIn, morePhases.get(newPhase).warning, newPhase);
+                PhaseWarningOverhaul.alertOnePlayer(worldIn, srpmixins$getPlayerUUID(), morePhases.get(newPhase).warning, newPhase);
         }
         //Phase down
         else if(currPhase > 0 && currPhase <= morePhases.maxEvolutionPhase && currPoints < morePhases.get(currPhase).points) {
             if(setEvolutionPhase(dimId, (byte) (currPhase - 1), false, worldIn))
-                ParasiteEventEntity.alertAllPlayerDim(worldIn, "Phase decreased", -7);
+                PhaseWarningOverhaul.alertOnePlayer(worldIn, srpmixins$getPlayerUUID(), "Phase decreased", -7);
         }
         return true;
+    }
+
+    //Player phases only send the warnings to the player whose phase changed
+    @Unique
+    private UUID srpmixins$getPlayerUUID() {
+        return ConfigHandler.tweaks.phases.custom.isEnabled() ? ((SRPSaveDataInterface) this).srpmixins$getUUID() : null;
     }
 
     @WrapMethod(method = "checkPhase", remap = false)

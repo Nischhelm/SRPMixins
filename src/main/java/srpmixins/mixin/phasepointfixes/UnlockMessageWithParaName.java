@@ -44,7 +44,7 @@ public abstract class UnlockMessageWithParaName {
 
     @Unique
     private void srpmixins$sendUnlockMessage(World world, String message, int paraId){
-        //SRPSaveDataInterface comes from the custom phase mixins, which don't apply with SRP 1.10+ yet
+        //SRPSaveDataInterface comes from the custom phase mixins
         UUID playerUUID = ConfigHandler.tweaks.phases.custom.isEnabled() && (Object) this instanceof SRPSaveDataInterface ? ((SRPSaveDataInterface) this).srpmixins$getUUID() : null;
         PhaseWarningOverhaul.sendUnlockMessage(world, playerUUID, message, paraId);
     }

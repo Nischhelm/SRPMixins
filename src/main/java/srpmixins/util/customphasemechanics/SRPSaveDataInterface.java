@@ -27,9 +27,7 @@ public interface SRPSaveDataInterface {
     }
 
     static SRPSaveData get(World world, @Nullable EntityPlayer player, @Nullable BlockPos blockPos, EnumSRPSaveDataMethod methodToBeCalled){
-        //Custom phases only exist with SRP 1.9.21
-        if(!SRPVersion.isLegacy()) return SRPSaveDataLatest.get(world);
-        SRPSaveData data = SRPSaveData.get(world);
+        SRPSaveData data = SRPVersion.isLegacy() ? SRPSaveData.get(world) : SRPSaveDataLatest.get(world);
         boolean usePlayer = CustomPhaseModes.playerPhases();
         boolean useChunk = CustomPhaseModes.chunkPhases();
 
