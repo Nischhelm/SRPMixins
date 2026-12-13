@@ -56,6 +56,7 @@
     "customphases.SRPEffectBaseMixin",
     "customphases.SRPEventHandlerBusMixin",
     "customphases.latest.SRPEventHandlerBusMixin",
+    "customphases.latest.SRPEventHandlerBusMixin_PlayerDeath",
     "customphases.latest.SRPProgressSnapshotMixin",
     "customphases.SRPSaveDataAccessor",
     "customphases.SRPSaveDataMixin",
