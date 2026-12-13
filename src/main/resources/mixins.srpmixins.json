@@ -169,6 +169,7 @@
     "parabiome.RegisterBiomePacket",
     "parabiome.SendBiomePacket",
     "paradmgfix.ArachnidaProjectileHitRange",
+    "paradmgfix.ArachnidaProjectileHitRangeLatest",
     "paradmgfix.BogleMeleeFix",
     "paradmgfix.CollideBuglin",
     "paradmgfix.CollideViral",
