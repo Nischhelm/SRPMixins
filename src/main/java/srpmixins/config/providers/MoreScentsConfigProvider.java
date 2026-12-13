@@ -37,7 +37,7 @@ public final class MoreScentsConfigProvider {
         Map<String, Integer> deathValues = new LinkedHashMap<String, Integer>(){{
             put("ASSIMILATED", SRPConfig.infectedOneMindDeathV);
             put("FERAL", SRPConfig.feralOneMindDeathV);
-            put("HIJACKED", SRPConfig.feralOneMindDeathV);
+            put("HIJACKED", getDeathValue("hijackedOneMindDeathV", SRPConfig.feralOneMindDeathV));
             put("PRIMITIVE", SRPConfig.primitiveOneMindDeathV);
             put("ADAPTED", SRPConfig.adaptedOneMindDeathV);
             put("PURE", SRPConfig.pureOneMindDeathV);
@@ -48,6 +48,9 @@ public final class MoreScentsConfigProvider {
             put("thrall", SRPConfig.primitiveOneMindDeathV);
             put("mangler", SRPConfig.pureOneMindDeathV);
         }};
+
+        int assimaraDeathValue = getDeathValue("assimaraOneMindDeathV", -1);
+        if(assimaraDeathValue >= 0) deathValues.put("ASSIMARA", assimaraDeathValue);
 
         LinkedHashMap<String, Integer> sortedDeathValues = new LinkedHashMap<>();
         deathValues.entrySet().stream().sorted(Comparator.comparingInt(Map.Entry::getValue)).forEach(e -> sortedDeathValues.put(e.getKey(), e.getValue()));
@@ -60,6 +63,15 @@ public final class MoreScentsConfigProvider {
         ConfigHandler.tweaks.scents.waveSpawnList = waveSpawnList;
         ConfigHandler.tweaks.scents.deathValues = sortedDeathValues;
         BetterConfigManager.sync(Tags.MODID);
+    }
+
+    //Death values that only exist in SRP 1.10+
+    private static int getDeathValue(String fieldName, int fallback) {
+        try {
+            return SRPConfig.class.getField(fieldName).getInt(null);
+        } catch (ReflectiveOperationException e) {
+            return fallback;
+        }
     }
 
     public static void init(){
@@ -93,6 +105,7 @@ public final class MoreScentsConfigProvider {
 
     public static void reset(){
         spawnLists.clear();
+        spawnArrays.clear();
         deathValues.clear();
         init();
     }
@@ -101,11 +114,39 @@ public final class MoreScentsConfigProvider {
         return WeightedRandom.getRandomItem(rand, spawnLists.getOrDefault(scentPhase, Collections.emptyList())).entry;
     }
 
+    private static final Map<Integer, String[]> spawnArrays = new HashMap<>();
+
+    /**
+     * For SRP 1.10+, which picks uniformly from a mob array: each mob is in there as often as its weight (divided by the gcd of all weights).
+     * Null for an empty list, so the worm spawns nothing.
+     */
+    public static String[] getWaveSpawnArray(int scentPhase) {
+        return spawnArrays.computeIfAbsent(scentPhase, phase -> {
+            List<SpawnEntryItem> entries = spawnLists.getOrDefault(phase, Collections.emptyList());
+            int gcd = 0;
+            for (SpawnEntryItem entry : entries)
+                if (entry.weight > 0) gcd = gcd(gcd, entry.weight);
+            if (gcd == 0) return null;
+
+            List<String> mobs = new ArrayList<>();
+            for (SpawnEntryItem entry : entries)
+                for (int i = 0; i < entry.weight / gcd; i++)
+                    mobs.add(entry.entry);
+            return mobs.toArray(new String[0]);
+        });
+    }
+
+    private static int gcd(int a, int b) {
+        return b == 0 ? a : gcd(b, a % b);
+    }
+
     public static class SpawnEntryItem extends WeightedRandom.Item {
         public final String entry;
+        public final int weight;
         public SpawnEntryItem(String entry, int weight) {
             super(weight);
             this.entry = entry;
+            this.weight = weight;
         }
     }
 }

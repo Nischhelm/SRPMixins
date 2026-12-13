@@ -9,7 +9,9 @@ import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.MoreScentsConfig;
 import srpmixins.config.providers.MoreScentsConfigProvider;
 import srpmixins.config.providers.SRPMobConfigProvider;
+import srpmixins.util.SupportsLatestSRP;
 
+@SupportsLatestSRP
 @Mixin(EntityParasiteBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = MoreScentsConfig.DIR, defaultEnabled = false,
         name = MoreScentsConfig.ENABLE_MORE_SCENTS

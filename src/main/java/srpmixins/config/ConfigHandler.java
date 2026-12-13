@@ -113,10 +113,9 @@ public class ConfigHandler {
 					SRPAttributes.reset();
 					SRPAttributes.init(); // runs SRPMobConfigProvider.init() via mixin
 				}
+				MoreScentsConfigProvider.reset();
 				if (!SRPVersion.isLegacy()) return;
 				SourceBiomes.applyConfig();
-
-				MoreScentsConfigProvider.reset();
 
 				MobCapRuleSet.INSTANCE.reset();
 				ConversionPathways.reset();

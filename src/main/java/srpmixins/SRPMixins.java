@@ -147,6 +147,13 @@ public class SRPMixins {
         if (ConfigHandler.tweaks.mobs.enableMobConfig && ConfigHandler.tweaks.mobs.mobConfig.isEmpty())
             SRPMobConfigProvider.initMobConfigs();
 
+        if(ConfigHandler.tweaks.scents.enableMoreScents) {
+            if(ConfigHandler.tweaks.scents.levels.isEmpty())
+                //This only runs once on the first startup when ppl enabled more scents
+                MoreScentsConfigProvider.initMoreScentsConfig();
+            MoreScentsConfigProvider.init();
+        }
+
         if (!SRPVersion.isLegacy()) return;
         SRPConfigProvider.init();
 
@@ -167,13 +174,6 @@ public class SRPMixins {
         //This only runs once on the first startup when ppl enabled more phases
         if(ConfigHandler.tweaks.phases.morePhases.enableMorePhases && ConfigHandler.tweaks.phases.morePhases.phases.isEmpty())
             MorePhasesConfigProvider.initMorePhasesConfig();
-
-        if(ConfigHandler.tweaks.scents.enableMoreScents) {
-            if(ConfigHandler.tweaks.scents.levels.isEmpty())
-                //This only runs once on the first startup when ppl enabled more scents
-                MoreScentsConfigProvider.initMoreScentsConfig();
-            MoreScentsConfigProvider.init();
-        }
 
         if(Loader.isModLoaded("antiqueatlas") && ConfigHandler.modcompat.antiqueatlas.enableAntiqueAtlasCompat && event.getSide() == Side.CLIENT)
             AntiqueAtlasCompat.initTiles();
