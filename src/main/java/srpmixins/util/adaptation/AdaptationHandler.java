@@ -17,6 +17,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.util.SRPVersion;
 
 import javax.annotation.Nullable;
 import java.util.LinkedHashMap;
@@ -74,6 +75,18 @@ public abstract class AdaptationHandler {
         Adaptation.writeLists(tag, adaptations);
     }
 
+    private static void countHits(EntityPlayer player, float amount) {
+        for (ItemStack stack : player.inventory.armorInventory) {
+            if (!(stack.getItem() instanceof WeaponToolArmorBase)) continue;
+            NBTTagCompound tag = stack.getTagCompound();
+            if (tag == null) {
+                tag = new NBTTagCompound();
+                stack.setTagCompound(tag);
+            }
+            tag.setInteger("srphits", (int) (tag.getInteger("srphits") + amount));
+        }
+    }
+
     @SubscribeEvent
     public static void onPlayerHurt(LivingHurtEvent event) {
         if (event.getSource() == null) return;
@@ -89,6 +102,9 @@ public abstract class AdaptationHandler {
 
         boolean isFireDamage = ConfigHandler.tweaks.adaptation.fireMultiDmgTypes.contains(source.damageType) ||
                 ConfigHandler.tweaks.adaptation.fireMultiDmgTypes.contains("isBurning") && player.isBurning();
+
+        //SRP 1.10+ evolves Living armor after it took enough damage, counted in its armor handling that gets cancelled
+        if (!isFireDamage && !SRPVersion.isLegacy()) countHits(player, amount);
 
         if (isFireDamage) {
             amount *= (float) ConfigHandler.tweaks.adaptation.fireDamageMultiplier;

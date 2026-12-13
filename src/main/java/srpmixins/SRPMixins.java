@@ -66,11 +66,11 @@ public class SRPMixins {
     public SRPMixins() {
         MinecraftForge.EVENT_BUS.register(ModEnchantments.class);
         MinecraftForge.EVENT_BUS.register(LootPoolProvider.class);
+        MinecraftForge.EVENT_BUS.register(ModRegistrationHandler.class);
         if (!SRPVersion.isLegacy()) return;
         MinecraftForge.EVENT_BUS.register(ModBlocks.class);
         MinecraftForge.EVENT_BUS.register(ModSounds.class);
         MinecraftForge.EVENT_BUS.register(ModPotions.class);
-        MinecraftForge.EVENT_BUS.register(ModRegistrationHandler.class);
         MinecraftForge.EVENT_BUS.register(SourceBiomes.class);
         if (FMLCommonHandler.instance().getSide() == Side.CLIENT) {
             MinecraftForge.EVENT_BUS.register(SourcePortalColor.class);
@@ -96,6 +96,7 @@ public class SRPMixins {
         registerEventSubscriberIf(SRPArmorBowEvolutionHandler.class, ConfigHandler.tweaks.weapons.addArmorBowEvolution && !ConfigHandler.tweaks.weapons.disableSentientEvolution);
         LootConditionManager.registerCondition(new SRPPhaseLootCondition.Serializer());
         if(ConfigHandler.tweaks.items.useLootTables) LootPoolProvider.setupLootPoolFolders(event.getModConfigurationDirectory());
+        registerEventSubscriberIf(AdaptationHandler.class, ConfigHandler.tweaks.adaptation.overhaulAdaptation);
 
         if (!SRPVersion.isLegacy()) {
             Tags.LOGGER.warn("SRPMixins: SRPMixins is made for SRP 1.9.21, with SRP {} most of its features stay off", Loader.instance().getIndexedModList().get("srparasites").getVersion());
@@ -114,7 +115,6 @@ public class SRPMixins {
             MinecraftForge.EVENT_BUS.register(CapabilityEvoPointsHandler.AttachCapabilityHandler.class);
         }
 
-        registerEventSubscriberIf(AdaptationHandler.class, ConfigHandler.tweaks.adaptation.overhaulAdaptation);
         registerEventSubscriberIf(NexusSpawnSounds.class, ConfigHandler.tweaks.infestation.playsounds);
         registerEventSubscriberIf(ParasiteDropChance.class, !ConfigHandler.tweaks.mobs.dropChanceMultipliers.isEmpty());
         registerEventSubscriberIf(CothNoDropsOnConversion.class, ConfigHandler.fixes.coth.fixCothOnDeath);
