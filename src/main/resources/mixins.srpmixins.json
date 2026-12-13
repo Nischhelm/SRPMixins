@@ -118,6 +118,7 @@
     "features.HostEmergedAttacks",
     "features.MovingSoundFix",
     "features.NodeCompassFix",
+    "features.NodeCompassFixLatest",
     "features.NodeCompassFix_Property",
     "features.OneMindChainFix",
     "features.RenderDispatcherStage4Head",
