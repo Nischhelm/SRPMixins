@@ -27,3 +27,4 @@ tootip.srparasites.weaponm.1200=You can't hide anymore...
 tile.srpmixins.source_portal.name=Source Portal
 tile.srpmixins.bleached_bone.name=Bleached Bone
 tile.srpmixins.root_light.name=Root Light
+srpmixins.lure.phaselocked=This lure stays dormant until phase %s

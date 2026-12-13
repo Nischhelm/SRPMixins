@@ -18,6 +18,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -58,8 +59,10 @@ public abstract class LureBlockUntilPhase extends Block {
             at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;getEvolutionPhase(I)B", remap = false)
     )
     private byte srpmixins_checkIfCorrectPhase(byte currPhase, World worldIn, BlockPos pos, IBlockState state, EntityPlayer playerIn, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ, @Cancellable CallbackInfoReturnable<Boolean> cir){
-        if(srpmixins$currentPhaseisBelowLurePhase(currPhase, state))
+        if(srpmixins$currentPhaseisBelowLurePhase(currPhase, state)) {
+            playerIn.sendStatusMessage(new TextComponentTranslation("srpmixins.lure.phaselocked", state.getValue(VARIANT).ordinal() + 1), true);
             cir.setReturnValue(super.onBlockActivated(worldIn, pos, state, playerIn, hand, facing, hitX, hitY, hitZ));
+        }
         return currPhase;
     }
 
