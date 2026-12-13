@@ -11,7 +11,7 @@ public class PhasePointsConfig {
     public static final String NAME = "Phase Points";
     public static final String DIR = PhaseTweaks.DIR + "." + NAME;
 
-    @Config.Comment("Bloody Clock also displays progress to next phase in percent")
+    @Config.Comment("Bloody Clock also displays progress to next phase in percent. Only used with SRP 1.9.21, SRP 1.10+ shows the phase progress in its bestiary.")
     @Config.Name(BLOODY_CLOCK_PERCENTAGE)
     @Config.RequiresMcRestart
     @Order(0)
