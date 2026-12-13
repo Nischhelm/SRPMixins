@@ -208,6 +208,7 @@
     "phaseresetfix.srpsavedata.SRPSaveDataMixin",
     "phaseresetfix.srpworlddata.SRPWorldDataMixin",
     "potions.FearDmgCondition",
+    "potions.FearDmgConditionLatest",
     "potions.FosterNerf",
     "potions.NeedlerFix",
     "potions.PotionAttributeFix",
