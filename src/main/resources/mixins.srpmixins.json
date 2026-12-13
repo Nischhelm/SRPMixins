@@ -170,6 +170,7 @@
     "logging.EntityPDispatcherMixin_LogStore",
     "morescents.EntityParasiteBaseMixin_DeathValue",
     "morescents.EntityParasiticScentMixin_MoreScents",
+    "morescents.EntityParasiticScentMixin_MoreScentsLatest",
     "morescents.EntityRofMixin_MoreScents",
     "parabiome.BiomeFogFix",
     "parabiome.BiomePurifierGlowAll",
