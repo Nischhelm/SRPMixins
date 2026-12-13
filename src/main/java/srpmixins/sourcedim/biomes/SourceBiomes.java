@@ -1,10 +1,10 @@
 package srpmixins.sourcedim.biomes;
 
-import com.dhanantry.scapeandrunparasites.init.SRPBiomes;
 import net.minecraft.block.state.IBlockState;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.SourceDimConfig;
 import srpmixins.sourcedim.SourceBlocks;
+import srpmixins.util.SRPVersion;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.BiomeDictionary;
@@ -54,7 +54,7 @@ public class SourceBiomes {
     /** SRP's own parasite biome, which most of the dimension is. */
     public static final Settings DEFAULT_SETTINGS = new Settings();
 
-    public static SourceBiome BONE_FIELDS, FLESH_SWAMP, BROOD_HOLLOWS, COLONY_WASTES;
+    public static Biome BONE_FIELDS, FLESH_SWAMP, BROOD_HOLLOWS, COLONY_WASTES;
     private static final Settings BONE_SETTINGS, FLESH_SETTINGS, BROOD_SETTINGS, COLONY_SETTINGS;
 
     //Fog, extra spawns and growth come from the config, see applyConfig
@@ -94,8 +94,9 @@ public class SourceBiomes {
         COLONY_SETTINGS = colony;
     }
 
-    private static Biome.BiomeProperties properties(String name) {
-        return new Biome.BiomeProperties(name).setRainDisabled().setWaterColor(0x6B0A0A);
+    private static Biome create(String name, String displayName, Settings settings) {
+        Biome.BiomeProperties properties = new Biome.BiomeProperties(displayName).setRainDisabled().setWaterColor(0x6B0A0A);
+        return SRPVersion.isLegacy() ? SourceBiomeLegacy.create(name, properties, settings) : SourceBiomeLatest.create(name, properties, settings);
     }
 
     /**
@@ -133,19 +134,19 @@ public class SourceBiomes {
     }
 
     public static Settings settings(Biome biome) {
-        return biome instanceof SourceBiome ? ((SourceBiome) biome).settings : DEFAULT_SETTINGS;
+        return biome instanceof SourceBiome ? ((SourceBiome) biome).settings() : DEFAULT_SETTINGS;
     }
 
     @SubscribeEvent
     public static void registerBiomes(RegistryEvent.Register<Biome> event) {
         if (!ConfigHandler.tweaks.sourcedim.isEnabled) return;
         //Created here and not earlier: SRP's biome class uses SRP's blocks, which only exist once blocks are registered
-        BONE_FIELDS = new SourceBiome("source_bone_fields", properties("Bone Fields"), BONE_SETTINGS);
-        FLESH_SWAMP = new SourceBiome("source_flesh_swamp", properties("Flesh Swamp"), FLESH_SETTINGS);
-        BROOD_HOLLOWS = new SourceBiome("source_brood_hollows", properties("Brood Hollows"), BROOD_SETTINGS);
-        COLONY_WASTES = new SourceBiome("source_colony_wastes", properties("Colony Wastes"), COLONY_SETTINGS);
+        BONE_FIELDS = create("source_bone_fields", "Bone Fields", BONE_SETTINGS);
+        FLESH_SWAMP = create("source_flesh_swamp", "Flesh Swamp", FLESH_SETTINGS);
+        BROOD_HOLLOWS = create("source_brood_hollows", "Brood Hollows", BROOD_SETTINGS);
+        COLONY_WASTES = create("source_colony_wastes", "Colony Wastes", COLONY_SETTINGS);
 
-        for (SourceBiome biome : new SourceBiome[]{BONE_FIELDS, FLESH_SWAMP, BROOD_HOLLOWS, COLONY_WASTES}) {
+        for (Biome biome : new Biome[]{BONE_FIELDS, FLESH_SWAMP, BROOD_HOLLOWS, COLONY_WASTES}) {
             //Only registered, not added to any biome list, so they never generate outside the source dimension
             event.getRegistry().register(biome);
             BiomeDictionary.addTypes(biome, BiomeDictionary.Type.SPOOKY, BiomeDictionary.Type.DEAD);
@@ -158,10 +159,10 @@ public class SourceBiomes {
      * Called in post init, after SRP filled its biome's lists.
      */
     public static void copySpawnsFromParasiteBiome() {
-        for (SourceBiome biome : new SourceBiome[]{BONE_FIELDS, FLESH_SWAMP, BROOD_HOLLOWS, COLONY_WASTES}) {
+        for (Biome biome : new Biome[]{BONE_FIELDS, FLESH_SWAMP, BROOD_HOLLOWS, COLONY_WASTES}) {
             for (EnumCreatureType type : EnumCreatureType.values()) {
                 biome.getSpawnableList(type).clear();
-                biome.getSpawnableList(type).addAll(SRPBiomes.biomeInfested.getSpawnableList(type));
+                biome.getSpawnableList(type).addAll(ParasiteBiomeCompat.defaultBiome().getSpawnableList(type));
             }
         }
     }
@@ -189,7 +190,7 @@ public class SourceBiomes {
         if (first < -firstThreshold) return FLESH_SWAMP;
         if (second > secondThreshold) return BROOD_HOLLOWS;
         if (second < -secondThreshold) return COLONY_WASTES;
-        return SRPBiomes.biomeInfested;
+        return ParasiteBiomeCompat.defaultBiome();
     }
 
     // ---------------------------------------------------------------------------------------------------------------

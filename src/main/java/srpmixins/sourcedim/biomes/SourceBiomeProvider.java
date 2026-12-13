@@ -1,6 +1,5 @@
 package srpmixins.sourcedim.biomes;
 
-import com.dhanantry.scapeandrunparasites.init.SRPBiomes;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.BiomeProvider;
@@ -85,7 +84,7 @@ public class SourceBiomeProvider extends BiomeProvider {
 
     @Override
     public List<Biome> getBiomesToSpawnIn() {
-        return Arrays.asList(SRPBiomes.biomeInfested, SourceBiomes.BONE_FIELDS, SourceBiomes.FLESH_SWAMP, SourceBiomes.BROOD_HOLLOWS, SourceBiomes.COLONY_WASTES);
+        return Arrays.asList(ParasiteBiomeCompat.defaultBiome(), SourceBiomes.BONE_FIELDS, SourceBiomes.FLESH_SWAMP, SourceBiomes.BROOD_HOLLOWS, SourceBiomes.COLONY_WASTES);
     }
 
     @Override

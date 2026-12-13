@@ -3,7 +3,6 @@ package srpmixins.sourcedim.ruins;
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteRubble;
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteTrunk;
 import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerVillager;
-import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.init.SRPFluids;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
@@ -33,6 +32,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import srpmixins.sourcedim.SRPWorldProvider;
 import srpmixins.Tags;
 import srpmixins.sourcedim.SourceBlocks;
+import srpmixins.sourcedim.biomes.ParasiteBiomeCompat;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -74,7 +74,7 @@ public class RuinHandler {
      */
     @SubscribeEvent
     public void onVillageBlock(BiomeEvent.GetVillageBlockID event) {
-        if (!(event.getBiome() instanceof BiomeParasite)) return;
+        if (!ParasiteBiomeCompat.isParasiteBiome(event.getBiome())) return;
         IBlockState replacement = getRuinBlock(event.getOriginal());
         if (replacement == null) return;
         event.setReplacement(replacement);
@@ -106,10 +106,10 @@ public class RuinHandler {
             return SourceBlocks.FLESH;
         if (material == Material.LAVA)
             return rubble(BlockParasiteRubble.EnumType.OBSIDIAN);
-        if (block instanceof BlockSlab && block != SRPBlocks.ParasiteRubbleSlabHalf && block != SRPBlocks.ParasiteRubbleSlabDouble) {
+        if (block instanceof BlockSlab && block != SourceBlocks.RUBBLE_SLAB_HALF && block != SourceBlocks.RUBBLE_SLAB_DOUBLE) {
             if (((BlockSlab) block).isDouble())
                 return rubble(material == Material.WOOD ? BlockParasiteRubble.EnumType.WOOD : BlockParasiteRubble.EnumType.STONE);
-            return SRPBlocks.ParasiteRubbleSlabHalf.getDefaultState().withProperty(BlockSlab.HALF, original.getValue(BlockSlab.HALF));
+            return SourceBlocks.RUBBLE_SLAB_HALF.getDefaultState().withProperty(BlockSlab.HALF, original.getValue(BlockSlab.HALF));
         }
         if (block == Blocks.LOG || block == Blocks.LOG2)
             return SRPBlocks.ParasiteTrunk.getDefaultState().withProperty(BlockParasiteTrunk.VARIANT, BlockParasiteTrunk.EnumType.TREE);

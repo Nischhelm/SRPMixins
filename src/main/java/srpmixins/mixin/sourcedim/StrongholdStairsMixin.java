@@ -13,8 +13,10 @@ import srpmixins.sourcedim.ruins.ParasiteStrongholdGen;
 import srpmixins.sourcedim.ruins.StrongholdPieceWeight;
 
 import java.util.List;
+import srpmixins.util.SupportsLatestSRP;
 
 /** Strongholds in the source dimension get a lot more stairs, so they reach further down. */
+@SupportsLatestSRP
 @Mixin(StructureStrongholdPieces.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
         name = SourceDimConfig.ENABLE_SOURCE_DIMENSION

@@ -1,8 +1,10 @@
 package srpmixins.sourcedim.ruins;
 
+import srpmixins.sourcedim.SourceBlocks;
 import srpmixins.config.ConfigHandler;
 
 import com.dhanantry.scapeandrunparasites.block.BlockBase;
+import com.dhanantry.scapeandrunparasites.block.BlockGore;
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteBush;
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteRubble;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
@@ -166,7 +168,7 @@ public class ParasiteVillageGen extends MapGenVillage {
     }
 
     static boolean alwaysRemoved(Block block) {
-        if (block == SRPBlocks.ParasiteBush || block == SRPBlocks.Gore) return false;
+        if (block == SRPBlocks.ParasiteBush || block instanceof BlockGore) return false;
         return block instanceof BlockDoor || block instanceof BlockTorch || block instanceof BlockCarpet
                 || block instanceof BlockPane || block instanceof BlockBush;
     }
@@ -177,6 +179,6 @@ public class ParasiteVillageGen extends MapGenVillage {
         if (block == SRPBlocks.ParasiteRubble) return state.getValue(BlockParasiteRubble.VARIANT) != BlockParasiteRubble.EnumType.BONE;
         return block == SRPBlocks.ParasiteTrunk || block == SRPBlocks.ParasiteThin
                 || block == SRPBlocks.ParasiteRubbleBoneStair || block == SRPBlocks.ParasiteStainFleshStair
-                || block == SRPBlocks.ParasiteRubbleSlabHalf || block == Blocks.LADDER;
+                || block == SourceBlocks.RUBBLE_SLAB_HALF || block == Blocks.LADDER;
     }
 }

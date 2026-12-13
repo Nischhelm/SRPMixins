@@ -67,16 +67,16 @@ public class SRPMixins {
         MinecraftForge.EVENT_BUS.register(ModEnchantments.class);
         MinecraftForge.EVENT_BUS.register(LootPoolProvider.class);
         MinecraftForge.EVENT_BUS.register(ModRegistrationHandler.class);
-        if (!SRPVersion.isLegacy()) return;
         MinecraftForge.EVENT_BUS.register(ModBlocks.class);
         MinecraftForge.EVENT_BUS.register(ModSounds.class);
-        MinecraftForge.EVENT_BUS.register(ModPotions.class);
         MinecraftForge.EVENT_BUS.register(SourceBiomes.class);
         if (FMLCommonHandler.instance().getSide() == Side.CLIENT) {
             MinecraftForge.EVENT_BUS.register(SourcePortalColor.class);
             MinecraftForge.EVENT_BUS.register(SourceDimFog.class);
             MinecraftForge.EVENT_BUS.register(SourceDimAmbience.class);
         }
+        if (!SRPVersion.isLegacy()) return;
+        MinecraftForge.EVENT_BUS.register(ModPotions.class);
     }
 
     public static void logInWorld(World world, String text){
@@ -154,9 +154,6 @@ public class SRPMixins {
             MoreScentsConfigProvider.init();
         }
 
-        if (!SRPVersion.isLegacy()) return;
-        SRPConfigProvider.init();
-
         if(ConfigHandler.tweaks.sourcedim.isEnabled) {
             SRPWorldProvider.DIMENSION_ID = ConfigHandler.tweaks.sourcedim.dimensionId;
             DimensionType.register("The Source", "_srpsource", SRPWorldProvider.DIMENSION_ID, SRPWorldProvider.class, false);
@@ -171,6 +168,9 @@ public class SRPMixins {
             MinecraftForge.EVENT_BUS.register(new LargeFeatures());
         }
 
+        if (!SRPVersion.isLegacy()) return;
+        SRPConfigProvider.init();
+
         //This only runs once on the first startup when ppl enabled more phases
         if(ConfigHandler.tweaks.phases.morePhases.enableMorePhases && ConfigHandler.tweaks.phases.morePhases.phases.isEmpty())
             MorePhasesConfigProvider.initMorePhasesConfig();
@@ -184,9 +184,9 @@ public class SRPMixins {
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
         if(ConfigHandler.tweaks.items.useLootTables) LootPoolProvider.getLootPoolsFromConfigOrFile();
-        if (!SRPVersion.isLegacy()) return;
         if(ConfigHandler.tweaks.sourcedim.isEnabled) SourceBiomes.copySpawnsFromParasiteBiome();
         SourceBiomes.applyConfig();
+        if (!SRPVersion.isLegacy()) return;
         if(CompatUtil.lycanitesmobs.isLoaded())
             LycanitesMobsCompat.reloadLycaniteSpawnerManager();
 

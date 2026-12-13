@@ -11,12 +11,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.SourceDimConfig;
+import srpmixins.util.SupportsLatestSRP;
 import srpmixins.sourcedim.SRPWorldProvider;
 
 /**
  * Strongholds in the source dimension get built whole, even where they hang in the caverns.
  * Vanilla only places their walls where there is no air and skips pieces that touch a liquid.
  */
+@SupportsLatestSRP
 @Mixin(StructureComponent.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
         name = SourceDimConfig.ENABLE_SOURCE_DIMENSION

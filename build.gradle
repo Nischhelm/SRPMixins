@@ -132,6 +132,11 @@ def generateTags = tasks.register('generateTags') {
 }
 sourceSets.main.java.srcDir generateTags
 
+// Compile-only stand-ins for SRP 1.10+ classes that the SRP 1.9.21 jar doesn't have. Never on the runtime classpath or in the jar
+sourceSets { stubs }
+configurations { stubsCompileOnly.extendsFrom minecraft }
+dependencies { compileOnly sourceSets.stubs.output }
+
 mixin {
     add sourceSets.main, "mixins.${mod_id}.refmap.json"
 }

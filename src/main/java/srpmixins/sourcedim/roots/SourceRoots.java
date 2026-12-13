@@ -66,6 +66,23 @@ public class SourceRoots {
         return false;
     }
 
+    /** Where the node compass points in the source dimension: the closest node root, there are no nodes there */
+    public static BlockPos nearestNodeRootForCompass(World world, BlockPos currentPos) {
+        BlockPos nearest = null;
+        double nearestDistSq = Double.MAX_VALUE;
+        for (SourceRootData.Root root : SourceRootData.get(world).roots) {
+            if (root.colony || root.pendingKill) continue;
+            //Roots that haven't grown yet will grow right there
+            BlockPos target = root.rootCorePos != null ? root.rootCorePos : new BlockPos(root.corePos.getX(), currentPos.getY(), root.corePos.getZ());
+            double distSq = target.distanceSq(currentPos);
+            if (distSq < nearestDistSq) {
+                nearestDistSq = distSq;
+                nearest = target;
+            }
+        }
+        return nearest;
+    }
+
     static boolean isCore(Block block) {
         return block == SRPBlocks.BiomeHeart || block == SRPBlocks.ColonyHeart;
     }

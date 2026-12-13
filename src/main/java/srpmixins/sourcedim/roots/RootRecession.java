@@ -1,12 +1,13 @@
 package srpmixins.sourcedim.roots;
 
+import srpmixins.sourcedim.SourceBlocks;
 import srpmixins.config.ConfigHandler;
 
+import com.dhanantry.scapeandrunparasites.block.BlockGore;
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteRubble;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.init.SRPFluids;
 import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
-import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Biomes;
@@ -20,6 +21,7 @@ import net.minecraftforge.fluids.BlockFluidBase;
 import srpmixins.mixin.sourcedim.SRPWorldDataAccessor;
 import srpmixins.registry.ModBlocks;
 import srpmixins.sourcedim.SourceWorldUtil;
+import srpmixins.sourcedim.biomes.ParasiteBiomeCompat;
 import srpmixins.sourcedim.portal.SourcePortalData;
 
 import javax.annotation.Nullable;
@@ -113,9 +115,9 @@ public class RootRecession {
 
             int index = lz << 4 | lx;
             Biome biome = Biome.getBiome(biomes[index] & 255);
-            if (biome instanceof BiomeParasite) {
+            if (ParasiteBiomeCompat.isParasiteBiome(biome)) {
                 Biome original = world.getBiomeProvider().getBiome(new BlockPos(x, 0, z), Biomes.PLAINS);
-                if (original instanceof BiomeParasite) original = Biomes.PLAINS;
+                if (ParasiteBiomeCompat.isParasiteBiome(original)) original = Biomes.PLAINS;
                 biomes[index] = (byte) Biome.getIdForBiome(original);
                 biomeChanged = true;
             }
@@ -168,13 +170,13 @@ public class RootRecession {
         }
         //Parasite stone crumbles
         if (block == SRPBlocks.InfestedRubble || block == SRPBlocks.ParasiteRubbleDense || block == SRPBlocks.InfestedOre
-                || block == SRPBlocks.ParasiteRubbleBoneStair || block == SRPBlocks.ParasiteRubbleSlabHalf || block == SRPBlocks.ParasiteRubbleSlabDouble)
+                || block == SRPBlocks.ParasiteRubbleBoneStair || block == SourceBlocks.RUBBLE_SLAB_HALF || block == SourceBlocks.RUBBLE_SLAB_DOUBLE)
             return cobble;
 
         //Parasite wood and plants rot away
         if (block == SRPBlocks.ParasiteTrunk || block == SRPBlocks.InfestedTrunk || block == SRPBlocks.ParasiteThin
                 || block == SRPBlocks.ParasiteBush || block == SRPBlocks.InfestedBush || block == SRPBlocks.ParasiteVine
-                || block == SRPBlocks.Gore || block == SRPBlocks.ParasiteCanister || block == SRPBlocks.ParasiteMouth
+                || block instanceof BlockGore || block == SRPBlocks.ParasiteCanister || block == SRPBlocks.ParasiteMouth
                 || block == SRPBlocks.ParasiteSapling || block == SRPBlocks.SRPWeb || block == SRPBlocks.ParasiteFog
                 || block == SRPBlocks.ParasiteStainFleshStair || block == SRPBlocks.InfestRemain)
             return air;

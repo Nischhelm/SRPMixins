@@ -3,10 +3,8 @@ package srpmixins.sourcedim.portal;
 import srpmixins.config.ConfigHandler;
 
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteTrunk;
-import com.dhanantry.scapeandrunparasites.init.SRPBiomes;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
-import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.init.SRPFluids;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteBigBall;
@@ -29,6 +27,7 @@ import net.minecraft.world.chunk.Chunk;
 import srpmixins.registry.ModBlocks;
 import srpmixins.sourcedim.SRPWorldProvider;
 import srpmixins.sourcedim.SourceWorldUtil;
+import srpmixins.sourcedim.biomes.ParasiteBiomeCompat;
 import srpmixins.sourcedim.roots.SourceRoots;
 
 import javax.annotation.Nullable;
@@ -386,7 +385,7 @@ public class SourcePortals {
      * that already have them loaded, so they see the new biome.
      */
     private static void infestBiomeAround(WorldServer world, BlockPos pos) {
-        byte parasiteBiome = (byte) Biome.getIdForBiome(SRPBiomes.biomeInfested);
+        byte parasiteBiome = (byte) Biome.getIdForBiome(ParasiteBiomeCompat.defaultBiome());
         Random rand = new Random(pos.toLong());
         //A few waves around the circle: lower ones give big bulges and dents, higher ones smaller wobbles
         int waves = 3;
@@ -419,7 +418,7 @@ public class SourcePortals {
 
                     int i = z << 4 | x;
                     Biome biome = Biome.getBiome(biomes[i] & 255);
-                    if (biome == null || biome instanceof BiomeParasite) continue;
+                    if (biome == null || ParasiteBiomeCompat.isParasiteBiome(biome)) continue;
                     if (biome.getRegistryName() != null && ParasiteEventEntity.checkName(biome.getRegistryName().toString(),
                             SRPConfigWorld.biomeBlackList, SRPConfigWorld.biomeBlackListInverted)) continue;
                     biomes[i] = parasiteBiome;

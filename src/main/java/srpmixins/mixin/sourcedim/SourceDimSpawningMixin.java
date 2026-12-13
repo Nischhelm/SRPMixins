@@ -14,12 +14,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.SourceDimConfig;
 import srpmixins.sourcedim.SRPSpawnPositions;
+import srpmixins.util.SupportsLatestSRP;
 import srpmixins.sourcedim.SRPWorldProvider;
 
 /**
  * Makes natural spawning in the source dimension pick floors near the player's height instead of random heights.
  * See {@link SRPSpawnPositions}.
  */
+@SupportsLatestSRP
 @Mixin(WorldEntitySpawner.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
         name = SourceDimConfig.ENABLE_SOURCE_DIMENSION

@@ -4,11 +4,8 @@ import srpmixins.config.ConfigHandler;
 
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteBush;
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteStain;
-import com.dhanantry.scapeandrunparasites.init.SRPBiomes;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.init.SRPFluids;
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
-import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteBigBall;
 import net.minecraft.block.BlockFalling;
 import net.minecraft.block.material.Material;
@@ -31,6 +28,7 @@ import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.terraingen.*;
 import net.minecraftforge.fml.common.eventhandler.Event;
 
+import srpmixins.sourcedim.biomes.ParasiteBiomeCompat;
 import srpmixins.sourcedim.biomes.SourceBiomes;
 import srpmixins.sourcedim.ruins.CavernFossils;
 import srpmixins.sourcedim.ruins.ColonyBuildings;
@@ -657,16 +655,16 @@ public class SRPChunkGenerator implements IChunkGenerator {
                         double chance = (y >= CAVE_TOP_Y ? SURFACE_FLOOR_FEATURE_CHANCE : CAVERN_FLOOR_FEATURE_CHANCE) * biome.featureChance;
                         if (this.rand.nextDouble() < chance) {
                             BlockPos floor = new BlockPos(worldX, y + 1, worldZ);
-                            ParasiteEventWorld.spawnGenFeatureParasite(this.world, floor, this.rand);
+                            ParasiteBiomeCompat.spawnGenFeatureParasite(this.world, floor, this.rand);
                             //SRP already rolled its own Big Ball chance once, this adds the rest of the multiplier
-                            if (this.rand.nextDouble() < (ConfigHandler.tweaks.sourcedim.portals.bigBallMultiplier - 1.0D) * SRPConfigWorld.biomeBigBall)
+                            if (this.rand.nextDouble() < (ConfigHandler.tweaks.sourcedim.portals.bigBallMultiplier - 1.0D) * ParasiteBiomeCompat.bigBallChance())
                                 new WorldGenParasiteBigBall(false).generate(this.world, this.rand, floor);
                         }
                         decorateFloorForBiome(biome, new BlockPos(worldX, y + 1, worldZ));
                     }
                     if (this.world.isAirBlock(pos.setPos(worldX, y - 1, worldZ))) {
                         if (this.rand.nextDouble() < biome.bineChance)
-                            ParasiteEventWorld.spawnGenRoofParasite(this.world, new BlockPos(worldX, y - 1, worldZ), this.rand);
+                            ParasiteBiomeCompat.spawnGenRoofParasite(this.world, new BlockPos(worldX, y - 1, worldZ), this.rand);
                         else decorateCeilingForBiome(biome, new BlockPos(worldX, y - 1, worldZ));
                     }
                 }
@@ -758,7 +756,7 @@ public class SRPChunkGenerator implements IChunkGenerator {
         @Override
         //This only overrides lava with deadblood in caves below sea level
         protected void digBlock(ChunkPrimer data, int x, int y, int z, int chunkX, int chunkZ, boolean foundTop, IBlockState state, IBlockState up) {
-            Biome biome = SRPBiomes.biomeInfested;
+            Biome biome = ParasiteBiomeCompat.defaultBiome();
             IBlockState top = biome.topBlock;
             IBlockState filler = biome.fillerBlock;
 

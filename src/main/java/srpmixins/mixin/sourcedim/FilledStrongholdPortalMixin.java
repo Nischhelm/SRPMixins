@@ -9,9 +9,11 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.SourceDimConfig;
+import srpmixins.util.SupportsLatestSRP;
 import srpmixins.sourcedim.SRPWorldProvider;
 
 /** End portal frames of strongholds in the source dimension always have all their eyes, so the portal is open. */
+@SupportsLatestSRP
 @Mixin(StructureStrongholdPieces.PortalRoom.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
         name = SourceDimConfig.ENABLE_SOURCE_DIMENSION
