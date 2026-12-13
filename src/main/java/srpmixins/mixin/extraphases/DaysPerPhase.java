@@ -121,7 +121,7 @@ public abstract class DaysPerPhase extends WorldSavedData {
         int maxDays = MinMaxDayPerPhaseRuleSet.INSTANCE.getTotalMax(actualValues);
         if(maxDays != 0 || minDays != Integer.MAX_VALUE) { // a rule exists for the current situation
             int days;
-            if(ConfigHandler.tweaks.phases.custom.individualTicks) {
+            if(CustomPhaseModes.playerPhases() && ConfigHandler.tweaks.phases.custom.individualTicks) {
                 long ticksElapsed = ((IIsTicking) this).srpmixins$getTick() - srpmixins$lastPhaseChangePlayerTick.getOrDefault(dimId, 0L);
                 days = (int) (ticksElapsed / SRPConfig.dayTickValue);
             } else {
