@@ -25,6 +25,7 @@
     "customphases.latest.EffectTwentySevenMixin",
     "customphases.EntityAINexusGrowMixin",
     "customphases.latest.EntityAINexusGrowMixin",
+    "customphases.latest.EntityAIVenkrolSummonMixin",
     "customphases.latest.EntityLeerMixin",
     "customphases.latest.EntityLeshMixin",
     "customphases.EntityMudoMixin",
