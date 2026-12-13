@@ -22,6 +22,8 @@ import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.network.PhaseWarningOverhaul;
 import srpmixins.util.OnlyLatestSRP;
+import srpmixins.util.VectorPointsLatest;
+import srpmixins.util.customphasemechanics.CustomPhaseModes;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.UUID;
@@ -130,6 +132,26 @@ public abstract class SRPSaveDataMixin implements SRPSaveDataInterface {
     private int srpmixins_globalVectorDays(int id, Operation<Integer> original) {
         if(this.srpmixins$globalData == null) return original.call(id);
         return ((SRPSaveDataMixin) (Object) this.srpmixins$globalData).getUpdateNumber(id);
+    }
+
+    //Daily vector points also go to every player in the dimension, calculated with their own phase
+    @WrapOperation(
+            method = "addUpdateNumber",
+            at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;setTotalKills(IIZLnet/minecraft/world/World;ZZI)Z"),
+            remap = false
+    )
+    private boolean srpmixins_vectorPointsToPlayers(SRPSaveData data, int dimId, int points, boolean plus, World world, boolean canChangePhase, boolean isFromSleep, int srcId, Operation<Boolean> original) {
+        boolean result = original.call(data, dimId, points, plus, world, canChangePhase, isFromSleep, srcId);
+        if(!CustomPhaseModes.playerPhases() || world == null) return result;
+
+        int vectorHealth = this.getEIVHealth(dimId);
+        for(EntityPlayer player : world.playerEntities) {
+            if(player.isSpectator()) continue;
+            SRPSaveData playerData = this.srpmixins$getByPlayer(world, player.getUniqueID());
+            int playerPoints = VectorPointsLatest.getDailyPoints(vectorHealth, playerData.getEvolutionPhase(dimId));
+            original.call(playerData, dimId, playerPoints, plus, world, canChangePhase, isFromSleep, srcId);
+        }
+        return result;
     }
 
     @WrapWithCondition(

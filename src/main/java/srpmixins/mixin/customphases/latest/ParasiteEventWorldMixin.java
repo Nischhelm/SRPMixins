@@ -25,6 +25,16 @@ public abstract class ParasiteEventWorldMixin {
         return SRPSaveDataInterface.get(world, null, pos, EnumSRPSaveDataMethod.GET_PHASE);
     }
 
+    //Health bonus of new vectors
+    @WrapOperation(
+            method = "placeOriginInWorld",
+            at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;get(Lnet/minecraft/world/World;I)Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;", remap = false),
+            remap = false
+    )
+    private static SRPSaveData srpmixins_getPlayerData_vectors(World world, int id, Operation<SRPSaveData> original, @Local(argsOnly = true) BlockPos pos) {
+        return SRPSaveDataInterface.get(world, null, pos, EnumSRPSaveDataMethod.GET_PHASE);
+    }
+
     //Dislodgements stay dimension wide, but only start if the closest player's phase is high enough, and cost that player's points
     @WrapOperation(
             method = "setDisloWorldPhase",

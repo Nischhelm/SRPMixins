@@ -52,6 +52,7 @@
     "customphases.latest.SRPSaveDataMixin",
     "customphases.SRPSpawningDimensionMixin",
     "customphases.latest.SRPSpawningDimensionMixin",
+    "customphases.latest.SRPWorldDataMixin",
     "customphases.SRPWorldEntitySpawnerMixin",
     "customphases.latest.SRPWorldSpawnerMixin",
     "customphases.TileEntityCanisterDodMixin",
