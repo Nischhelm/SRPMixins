@@ -9,7 +9,9 @@ import com.llamalad7.mixinextras.sugar.Local;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.util.ISummonsByUUID;
+import srpmixins.util.SupportsLatestSRP;
 
+@SupportsLatestSRP
 @Mixin(EntityAIDodAttack.class)
 public abstract class EntityAIDodAttackMixin {
     @WrapOperation(
