@@ -17,7 +17,9 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import javax.annotation.Nullable;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.DamageFixes;
+import srpmixins.util.SupportsLatestSRP;
 
+@SupportsLatestSRP
 @Mixin(EntityBomb.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = DamageFixes.DIR, defaultEnabled = true,
         name = DamageFixes.PROJECTILES_USE_ATTACK_ATTRIBUTE

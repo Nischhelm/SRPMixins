@@ -181,6 +181,7 @@
     "paradmgfix.statmultis.EntityLivingBaseProjFix",
     "paradmgfix.statmultis.EntityProjFix",
     "paradmgfix.statmultis.SpineballFix",
+    "paradmgfix.statmultis.WebballProjFix",
     "phasepointfixes.AdaptedPenaltyInstantDespawn",
     "phasepointfixes.AdaptedPenaltyPhaseLock",
     "phasepointfixes.FixParaUnlocking",

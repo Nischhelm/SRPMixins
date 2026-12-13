@@ -2,7 +2,6 @@ package srpmixins.mixin.paradmgfix.statmultis;
 
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileAlafhaBall;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileDragonE;
-import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileWebball;
 import com.llamalad7.mixinextras.sugar.Local;
 import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLivingBase;
@@ -14,10 +13,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.DamageFixes;
+import srpmixins.util.SupportsLatestSRP;
 
+@SupportsLatestSRP
 @Mixin(value = {
         EntityProjectileAlafhaBall.class,
-        EntityProjectileWebball.class,
         EntityProjectileDragonE.class
 })
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = DamageFixes.DIR, defaultEnabled = true,

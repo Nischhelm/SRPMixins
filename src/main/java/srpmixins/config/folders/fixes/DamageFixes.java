@@ -47,7 +47,8 @@ public class DamageFixes {
 
     @Config.Comment({
             "Most parasite projectiles (bombs, spineballs, the balls of Elvia, Lencia, Anged, Alafha, Webball and DragonE) deal fixed damage values that ignore the shooters attack damage.",
-            "This makes them use the attack damage attribute of the shooter, so the SRP damage multipliers and Stat Increase Rules apply to them."
+            "This makes them use the attack damage attribute of the shooter, so the SRP damage multipliers and Stat Increase Rules apply to them.",
+            "Webballs don't deal damage with SRP 1.10+."
     })
     @Config.Name(PROJECTILES_USE_ATTACK_ATTRIBUTE)
     @Config.RequiresMcRestart
