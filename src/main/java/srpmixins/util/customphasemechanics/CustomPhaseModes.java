@@ -2,14 +2,13 @@ package srpmixins.util.customphasemechanics;
 
 import srpmixins.compat.CompatUtil;
 import srpmixins.config.ConfigHandler;
-import srpmixins.util.SRPVersion;
 
 //Values from game start, the custom phase mixins only get applied based on those
 public class CustomPhaseModes {
     private static final boolean PLAYER_PHASES = ConfigHandler.tweaks.phases.custom.usePlayerPhases;
     private static final boolean CHUNK_PHASES_CONFIG = ConfigHandler.tweaks.phases.custom.useChunkPhases;
-    //Chunk phases are incompatible with SRP Cotesia and don't work with SRP 1.10+ yet
-    private static final boolean CHUNK_PHASES = CHUNK_PHASES_CONFIG && !CompatUtil.cotesia.isLoaded() && SRPVersion.isLegacy();
+    //Chunk phases are incompatible with SRP Cotesia
+    private static final boolean CHUNK_PHASES = CHUNK_PHASES_CONFIG && !CompatUtil.cotesia.isLoaded();
 
     public static boolean playerPhases() {
         return PLAYER_PHASES;

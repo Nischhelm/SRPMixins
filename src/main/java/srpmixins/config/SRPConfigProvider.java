@@ -139,6 +139,11 @@ public class SRPConfigProvider {
             }
         }
 
+        initEvolutionStartPerDimension();
+    }
+
+    public static void initEvolutionStartPerDimension(){
+        evolutionStartPerDimension.clear();
         for (String s : SRPConfigSystems.evolutionDimStart) {
             String[] split = s.split(";");
             if(split.length >= 3) {

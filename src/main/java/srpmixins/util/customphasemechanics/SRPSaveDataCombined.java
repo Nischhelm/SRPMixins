@@ -1,12 +1,15 @@
 package srpmixins.util.customphasemechanics;
 
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
+import javax.annotation.Nullable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import srpmixins.capability.chunkphases.CapabilityEvoPoints;
 import srpmixins.capability.chunkphases.ChunkPhasesUtil;
+import srpmixins.util.SRPSaveDataLatest;
+import srpmixins.util.SRPVersion;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.function.Predicate;
 
@@ -23,6 +26,7 @@ public class SRPSaveDataCombined extends SRPSaveData {
     @Nullable private static SRPSaveData currentPlayer = null;
 
     private SRPSaveDataCombined(@Nullable SRPSaveData player, SRPSaveData global, SRPSaveData chunk) {
+        super("srpmixins_combinedphases");
         this.player = player;
         this.global = global;
         this.chunk = chunk;
@@ -79,6 +83,13 @@ public class SRPSaveDataCombined extends SRPSaveData {
         return chunkPhase > playerPhase ? this.chunk : this.player;
     }
 
+    //SRP 1.10+ player data only has the newer setTotalKills, chunk data has both
+    private static boolean addPoints(SRPSaveData side, int id, int in, boolean plus, World worldIn, boolean canChangePhase) {
+        if (side instanceof CapabilityEvoPoints) return ((CapabilityEvoPoints) side).setTotalKills(id, in, plus, worldIn, canChangePhase);
+        if (!SRPVersion.isLegacy()) return SRPSaveDataLatest.setTotalKills(side, id, in, plus, worldIn, canChangePhase, false, 0);
+        return side.setTotalKills(id, in, plus, worldIn, canChangePhase);
+    }
+
     //---------- Player + chunk ----------
 
     @Override
@@ -94,20 +105,22 @@ public class SRPSaveDataCombined extends SRPSaveData {
     @Override
     public boolean setTotalKills(int id, int in, boolean plus, World worldIn, boolean canChangePhase) {
         //Setting points directly is player only
-        if (!plus) return this.player != null && this.player.setTotalKills(id, in, false, worldIn, canChangePhase);
-        return forEachSide(this, id, side -> side.setTotalKills(id, in, true, worldIn, canChangePhase));
+        if (!plus) return this.player != null && addPoints(this.player, id, in, false, worldIn, canChangePhase);
+        return forEachSide(this, id, side -> addPoints(side, id, in, true, worldIn, canChangePhase));
     }
 
     //---------- Player only ----------
 
     @Override
     public boolean setEvolutionPhase(int id, byte in, boolean override, World worldIn, boolean canChangePhase) {
+        if (!SRPVersion.isLegacy()) return SRPSaveDataLatest.setEvolutionPhase(playerOrGlobal(), id, in, override, worldIn);
         return playerOrGlobal().setEvolutionPhase(id, in, override, worldIn, canChangePhase);
     }
 
     @Override
     public void setCooldown(int in, World worldIn, int id) {
-        playerOrGlobal().setCooldown(in, worldIn, id);
+        if (!SRPVersion.isLegacy()) SRPSaveDataLatest.setCooldown(playerOrGlobal(), in, worldIn, id, false);
+        else playerOrGlobal().setCooldown(in, worldIn, id);
     }
 
     @Override
@@ -163,5 +176,32 @@ public class SRPSaveDataCombined extends SRPSaveData {
     @Override
     public void addNumberIDDataSpawn(int id) {
         playerOrGlobal().addNumberIDDataSpawn(id);
+    }
+
+    //---------- SRP 1.10+ signatures of the methods above ----------
+
+    public boolean setTotalKills(int id, int in, boolean plus, World worldIn, boolean canChangePhase, int srcId) {
+        return setTotalKills(id, in, plus, worldIn, canChangePhase);
+    }
+
+    public boolean setTotalKills(int id, int in, boolean plus, World worldIn, boolean canChangePhase, boolean isFromSleep, int srcId) {
+        return setTotalKills(id, in, plus, worldIn, canChangePhase);
+    }
+
+    public boolean setEvolutionPhase(int id, byte in, boolean override, World worldIn) {
+        return setEvolutionPhase(id, in, override, worldIn, true);
+    }
+
+    public void setCooldown(int in, World worldIn, int id, boolean adding) {
+        SRPSaveDataLatest.setCooldown(playerOrGlobal(), in, worldIn, id, adding);
+    }
+
+    //Everything else (dislodgements, vectors, generations, ubiq development) comes from the player
+    public SRPSaveData srpmixins$getForwardTarget() {
+        return playerOrGlobal();
+    }
+
+    public boolean srpmixins$forwardsPlayerState() {
+        return true;
     }
 }

@@ -98,10 +98,15 @@ public class SRPMixins {
         if(ConfigHandler.tweaks.items.useLootTables) LootPoolProvider.setupLootPoolFolders(event.getModConfigurationDirectory());
         registerEventSubscriberIf(AdaptationHandler.class, ConfigHandler.tweaks.adaptation.overhaulAdaptation);
 
+        if(CustomPhaseModes.chunkPhasesConfig() && CompatUtil.cotesia.isLoaded())
+            Tags.LOGGER.warn("SRPMixins: Chunk Phases are incompatible with SRP Cotesia and got disabled");
+        if(CustomPhaseModes.chunkPhases() && SRPConfigSystems.useEvolution) {
+            CapabilityEvoPointsHandler.registerCapability();
+            MinecraftForge.EVENT_BUS.register(CapabilityEvoPointsHandler.AttachCapabilityHandler.class);
+        }
+
         if (!SRPVersion.isLegacy()) {
             Tags.LOGGER.warn("SRPMixins: SRPMixins is made for SRP 1.9.21, with SRP {} most of its features stay off", Loader.instance().getIndexedModList().get("srparasites").getVersion());
-            if(CustomPhaseModes.chunkPhasesConfig())
-                Tags.LOGGER.warn("SRPMixins: Chunk Phases don't work with SRP 1.10+ yet and got disabled");
             return;
         }
 
@@ -109,13 +114,6 @@ public class SRPMixins {
 
         ConversionPathways.init();
         MobCapRuleSet.INSTANCE = new MobCapRuleSet();
-
-        if(CustomPhaseModes.chunkPhasesConfig() && CompatUtil.cotesia.isLoaded())
-            Tags.LOGGER.warn("SRPMixins: Chunk Phases are incompatible with SRP Cotesia and got disabled");
-        if(CustomPhaseModes.chunkPhases() && SRPConfigSystems.useEvolution) {
-            CapabilityEvoPointsHandler.registerCapability();
-            MinecraftForge.EVENT_BUS.register(CapabilityEvoPointsHandler.AttachCapabilityHandler.class);
-        }
 
         registerEventSubscriberIf(NexusSpawnSounds.class, ConfigHandler.tweaks.infestation.playsounds);
         registerEventSubscriberIf(ParasiteDropChance.class, !ConfigHandler.tweaks.mobs.dropChanceMultipliers.isEmpty());
@@ -174,7 +172,11 @@ public class SRPMixins {
         if(ConfigHandler.tweaks.phases.morePhases.enableMorePhases && ConfigHandler.tweaks.phases.morePhases.phases.isEmpty())
             MorePhasesConfigProvider.initMorePhasesConfig();
 
-        if (!SRPVersion.isLegacy()) return;
+        if (!SRPVersion.isLegacy()) {
+            //Starting phases of new chunk regions, SRPConfigProvider.init does this with SRP 1.9.21
+            if(CustomPhaseModes.chunkPhases()) SRPConfigProvider.initEvolutionStartPerDimension();
+            return;
+        }
         SRPConfigProvider.init();
 
         if(Loader.isModLoaded("antiqueatlas") && ConfigHandler.modcompat.antiqueatlas.enableAntiqueAtlasCompat && event.getSide() == Side.CLIENT)

@@ -22,12 +22,25 @@ public interface SRPSaveDataInterface {
     SRPSaveData srpmixins$getByPlayer(World world, UUID playerUUID);
     SRPSaveData srpmixins$getByBlock(World world, BlockPos blockPos);
 
+    void srpmixins$checkForUnlock(byte phase, int dimId, World world);
+
+    //SRP 1.10+ only: data that player, chunk and combined data hand dimension wide things like dislodgements and vectors to. Null for the dimension's own data
+    @Nullable
+    SRPSaveData srpmixins$getForwardTarget();
+    //SRP 1.10+ only: true if unlocks, can gain/lose, assimilations, generations and the ubiq development level also come from the forward target
+    boolean srpmixins$forwardsPlayerState();
+
+    //The dimension's own data, without player or chunk phases
+    static SRPSaveData getGlobal(World world){
+        return SRPVersion.isLegacy() ? SRPSaveData.get(world) : SRPSaveDataLatest.get(world);
+    }
+
     static SRPSaveData get(World world, @Nullable EntityPlayer player, @Nullable BlockPos blockPos){
         return get(world, player, blockPos, EnumSRPSaveDataMethod.MULTIPLE_BOTH);
     }
 
     static SRPSaveData get(World world, @Nullable EntityPlayer player, @Nullable BlockPos blockPos, EnumSRPSaveDataMethod methodToBeCalled){
-        SRPSaveData data = SRPVersion.isLegacy() ? SRPSaveData.get(world) : SRPSaveDataLatest.get(world);
+        SRPSaveData data = getGlobal(world);
         boolean usePlayer = CustomPhaseModes.playerPhases();
         boolean useChunk = CustomPhaseModes.chunkPhases();
 

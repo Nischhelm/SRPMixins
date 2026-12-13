@@ -129,6 +129,21 @@ public abstract class SRPSaveDataMixin implements SRPSaveDataInterface {
         return SRPSaveData.get(world);
     }
 
+    @Override
+    public void srpmixins$checkForUnlock(byte phase, int dimId, World world) {
+        ((SRPSaveDataAccessor) this).invokeCheckForUnlock(phase, dimId, world);
+    }
+
+    @Override
+    public SRPSaveData srpmixins$getForwardTarget() {
+        return null;
+    }
+
+    @Override
+    public boolean srpmixins$forwardsPlayerState() {
+        return false;
+    }
+
     @WrapWithCondition(
             method = "checkKills",
             at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/util/ParasiteEventEntity;alertAllPlayerDim(Lnet/minecraft/world/World;Ljava/lang/String;I)V"),

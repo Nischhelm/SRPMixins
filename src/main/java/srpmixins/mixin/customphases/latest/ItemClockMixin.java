@@ -42,7 +42,7 @@ public abstract class ItemClockMixin {
             remap = false
     )
     private void srpmixins_sendToHolder(SimpleNetworkWrapper network, IMessage message, Operation<Void> original, @Local(argsOnly = true) Entity entity) {
-        if(CustomPhaseModes.playerPhases() && entity instanceof EntityPlayerMP) network.sendTo(message, (EntityPlayerMP) entity);
+        if((CustomPhaseModes.playerPhases() || CustomPhaseModes.chunkPhases()) && entity instanceof EntityPlayerMP) network.sendTo(message, (EntityPlayerMP) entity);
         else original.call(network, message);
     }
 }

@@ -4,11 +4,13 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
-import srpmixins.config.SRPConfigProvider;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.ConfigProvider;
+import srpmixins.config.SRPConfigProvider;
 import srpmixins.mixin.customphases.SRPSaveDataAccessor;
+import srpmixins.util.SRPVersion;
 import srpmixins.util.customphasemechanics.CustomPhaseModes;
+import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,6 +39,7 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
     }
 
     public CapabilityEvoPoints(Chunk chunk, byte startPhase){
+        super("srpmixins_chunkphases");
         this.chunk = chunk;
         if(chunk != null)
             createData(chunk.getWorld(), startPhase);
@@ -147,10 +150,8 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
         setCooldown(20 * phaseCooldownSeconds, chunk.getWorld().getWorldTime(), false);
 
         // Unlock parasites, global, not chunk dependent
-        SRPSaveDataAccessor data = instanceAccessor();
-        //First call of SRPSaveData.instance needs to create it from worldStorage NBT
-        if(data == null) data = ((SRPSaveDataAccessor) SRPSaveData.get(chunk.getWorld()));
-        data.invokeCheckForUnlock(this.evoPhase, chunk.getWorld().provider.getDimension(), chunk.getWorld());
+        World world = chunk.getWorld();
+        ((SRPSaveDataInterface) SRPSaveDataInterface.getGlobal(world)).srpmixins$checkForUnlock(this.evoPhase, world.provider.getDimension(), world);
     }
 
     @Override
@@ -257,6 +258,8 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
 
     @Override
     public boolean setTotalKills(int dimId, int points, boolean isAddingNotSetting, World worldIn, boolean canChangePhase) {
+        //SRP 1.10+ sometimes passes no world
+        if (worldIn == null) worldIn = chunk.getWorld();
         //Config is described incorrectly, if true parasites CAN'T get points with no players online
         if (SRPConfigSystems.evolutionNoPlayerMultipler && worldIn.playerEntities.isEmpty()) return false;
 
@@ -318,9 +321,46 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
         return Math.max(0,getCooldownTicks(worldIn.getWorldTime())) / 20;
     }
 
+    //---------------------------------------------------------
+    //------- SRP 1.10+ signatures of the methods above -------
+    //---------------------------------------------------------
+
+    public boolean setTotalKills(int dimId, int points, boolean isAddingNotSetting, World worldIn, boolean canChangePhase, int srcId) {
+        return setTotalKills(dimId, points, isAddingNotSetting, worldIn, canChangePhase);
+    }
+
+    public boolean setTotalKills(int dimId, int points, boolean isAddingNotSetting, World worldIn, boolean canChangePhase, boolean isFromSleep, int srcId) {
+        return setTotalKills(dimId, points, isAddingNotSetting, worldIn, canChangePhase);
+    }
+
+    public boolean setEvolutionPhase(int dimId, byte phase, boolean doRefreshPoints, World worldIn) {
+        return setEvolutionPhase(dimId, phase, doRefreshPoints, worldIn, true);
+    }
+
+    public void setCooldown(int cooldown, World worldIn, int dimId, boolean adding) {
+        int ticks = cooldown * 20;
+        if (adding) ticks += Math.max(0, getCooldownTicks(worldIn.getWorldTime()));
+        setCooldown(ticks, worldIn.getWorldTime(), true);
+    }
+
+    //Ubiq development comes from the phases of all dimensions, which doesn't fit chunk regions
+    public int getDeveLevel() {
+        return 0;
+    }
+
+    //Dislodgements, vectors, unlocks, can gain/lose, assimilations and generations come from the dimension's data
+    public SRPSaveData srpmixins$getForwardTarget() {
+        return chunk == null ? null : SRPSaveDataInterface.getGlobal(chunk.getWorld());
+    }
+
+    public boolean srpmixins$forwardsPlayerState() {
+        return true;
+    }
+
     //--------------------------------------------------
     //------- Redirects to SRPSaveData.instance  -------
     //--------------------------------------------------
+    //With SRP 1.10+ the super methods get forwarded to the dimension's data by SRPSaveDataMixinLatest
 
     private SRPSaveData instance(){
         return ((SRPSaveDataAccessor) this).getInstance();
@@ -336,6 +376,9 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
 
     @Override
     public boolean checkParasiteID(int parasiteId) {
+        if (!SRPVersion.isLegacy()) {
+            return super.checkParasiteID(parasiteId);
+        }
         return getLockedList().contains(parasiteId);
     }
 
@@ -346,6 +389,10 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
 
     @Override
     public void resetLock() {
+        if (!SRPVersion.isLegacy()) {
+            super.resetLock();
+            return;
+        }
         getLockedList().clear();
         getLockedList().addAll(SRPConfigProvider.lockedParasites);
         markInstanceDirty();
@@ -353,6 +400,10 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
 
     @Override
     public void setGaining(boolean canGain, int dimId) {
+        if (!SRPVersion.isLegacy()) {
+            super.setGaining(canGain, dimId);
+            return;
+        }
         int index = instanceAccessor().getDimEPid().indexOf(dimId);
         if(index != -1) {
             instanceAccessor().getDimEPcanGainPoints().set(index, canGain);
@@ -362,6 +413,9 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
 
     @Override
     public boolean getCanGain(int id) {
+        if (!SRPVersion.isLegacy()) {
+            return super.getCanGain(id);
+        }
         int index = instanceAccessor().getDimEPid().indexOf(id);
         if(index != -1)
             return instanceAccessor().getDimEPcanGainPoints().get(index);
@@ -370,6 +424,10 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
 
     @Override
     public void setLoss(boolean cantLose, int dimId) {
+        if (!SRPVersion.isLegacy()) {
+            super.setLoss(cantLose, dimId);
+            return;
+        }
         int index = instanceAccessor().getDimEPid().indexOf(dimId);
         if(index != -1) {
             instanceAccessor().getDimEPcanLossPoints().set(index, cantLose);
@@ -379,6 +437,9 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
 
     @Override
     public boolean getCanLoss(int id) {
+        if (!SRPVersion.isLegacy()) {
+            return super.getCanLoss(id);
+        }
         int index = instanceAccessor().getDimEPid().indexOf(id);
         if(index != -1)
             return instanceAccessor().getDimEPcanLossPoints().get(index);
@@ -388,6 +449,9 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
 
     @Override
     public int getNumberIDDataSpawn(int id) {
+        if (!SRPVersion.isLegacy()) {
+            return super.getNumberIDDataSpawn(id);
+        }
         int index = instanceAccessor().getSimRegId().indexOf((byte) id);
         if(index != -1)
             return instanceAccessor().getSimRegIdTimes().get(index);
@@ -396,6 +460,10 @@ public class CapabilityEvoPoints extends SRPSaveData implements ICapabilityEvoPo
 
     @Override
     public void addNumberIDDataSpawn(int id) {
+        if (!SRPVersion.isLegacy()) {
+            super.addNumberIDDataSpawn(id);
+            return;
+        }
         int index = instanceAccessor().getSimRegId().indexOf((byte) id);
         if(index != -1){
             int currentValue = instanceAccessor().getSimRegIdTimes().get(index);

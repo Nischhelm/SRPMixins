@@ -12,19 +12,35 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.util.OnlyLatestSRP;
-import srpmixins.util.customphasemechanics.CustomPhaseModes;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+import srpmixins.util.customphasemechanics.SRPWorldDataVectors;
 
 import java.util.ArrayList;
 
-//Vectors (EIVs) stay dimension wide, their phase dependent values use the phase of the closest player
+//Vectors (EIVs) stay dimension wide, their phase dependent values use the phase of the closest player or the chunk region they are in
 @OnlyLatestSRP
 @Mixin(SRPWorldData.class)
-public abstract class SRPWorldDataMixin {
+public abstract class SRPWorldDataMixin implements SRPWorldDataVectors {
     @Shadow(remap = false) private ArrayList<Integer> originX;
     @Shadow(remap = false) private ArrayList<Integer> originY;
     @Shadow(remap = false) private ArrayList<Integer> originZ;
+    @Shadow(remap = false) private ArrayList<Integer> originH;
+
+    @Override
+    public int srpmixins$getVectorCount() {
+        return this.originX.size();
+    }
+
+    @Override
+    public BlockPos srpmixins$getVectorPos(int idx) {
+        return new BlockPos(this.originX.get(idx), this.originY.get(idx), this.originZ.get(idx));
+    }
+
+    @Override
+    public int srpmixins$getVectorHealth(int idx) {
+        return this.originH.get(idx);
+    }
 
     //Vector cap and outbreak check when a vector gets created
     @WrapOperation(
@@ -52,7 +68,7 @@ public abstract class SRPWorldDataMixin {
             remap = false
     )
     private double srpmixins_dailySizeByPlayerPhase(int phase, Operation<Double> original, @Local(argsOnly = true) World world, @Local(name = "i") int vectorIdx) {
-        return original.call(this.srpmixins$getVectorPhase(world, vectorIdx, phase));
+        return original.call(this.srpmixins$getVectorPhase(world, vectorIdx));
     }
 
     @WrapOperation(
@@ -61,13 +77,11 @@ public abstract class SRPWorldDataMixin {
             remap = false
     )
     private double srpmixins_dailyHealthByPlayerPhase(int phase, Operation<Double> original, @Local(argsOnly = true) World world, @Local(name = "i") int vectorIdx) {
-        return original.call(this.srpmixins$getVectorPhase(world, vectorIdx, phase));
+        return original.call(this.srpmixins$getVectorPhase(world, vectorIdx));
     }
 
     @Unique
-    private int srpmixins$getVectorPhase(World world, int vectorIdx, int dimensionPhase) {
-        if(!CustomPhaseModes.playerPhases()) return dimensionPhase;
-        BlockPos pos = new BlockPos(this.originX.get(vectorIdx), this.originY.get(vectorIdx), this.originZ.get(vectorIdx));
-        return SRPSaveDataInterface.get(world, null, pos, EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(world.provider.getDimension());
+    private int srpmixins$getVectorPhase(World world, int vectorIdx) {
+        return SRPSaveDataInterface.get(world, null, this.srpmixins$getVectorPos(vectorIdx), EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(world.provider.getDimension());
     }
 }
