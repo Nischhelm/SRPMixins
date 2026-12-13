@@ -109,7 +109,7 @@ public abstract class IndividualSRPEvoCommand {
         return dimId.get() == null ? dim : dimId.get();
     }
 
-    @ModifyArg(method = "execute", at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;setCooldown(ILnet/minecraft/world/World;I)V", remap = false), index = 0)
+    @ModifyArg(method = "execute", at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;setCooldown(ILnet/minecraft/world/World;I)V", remap = false), index = 2)
     private int srpmixins_modifyDimension_setCooldown(int dim, @Share("dimension") LocalRef<Integer> dimId){
         return dimId.get() == null ? dim : dimId.get();
     }
