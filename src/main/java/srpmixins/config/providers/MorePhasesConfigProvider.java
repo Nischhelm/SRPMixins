@@ -9,6 +9,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.SRPConfigProvider;
 import srpmixins.config.folders.tweaks.MorePhasesConfig;
 
 import java.util.ArrayList;
@@ -16,6 +17,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.IntToDoubleFunction;
+import java.util.function.ToDoubleFunction;
 
 public class MorePhasesConfigProvider {
     private static final Map<Byte, List<Biome.SpawnListEntry>> spawnLists = new HashMap<>();
@@ -42,6 +45,13 @@ public class MorePhasesConfigProvider {
         }
     }
 
+
+    //SRP 1.10+ per phase values. SRP has none above phase 10, so negative settings fall back to SRP's phase 10 value there
+    public static double getLatestValue(int phase, ToDoubleFunction<MorePhasesConfig.PhaseSettings> setting, IntToDoubleFunction srpValue) {
+        if(phase < 0) return srpValue.applyAsDouble(phase);
+        double value = setting.applyAsDouble(ConfigHandler.tweaks.phases.morePhases.get(Math.min(phase, SRPConfigProvider.getMaxPhase())));
+        return value >= 0 ? value : srpValue.applyAsDouble(Math.min(phase, 10));
+    }
 
     //This is only called once if "More Phases" is enabled but the config isn't filled with current SRP values yet
     public static void initMorePhasesConfig() {

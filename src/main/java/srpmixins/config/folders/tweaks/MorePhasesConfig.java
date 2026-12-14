@@ -10,6 +10,8 @@ public class MorePhasesConfig {
     public static final String NAME = "More Phases";
     public static final String DIR = PhaseTweaks.DIR + "." + NAME;
 
+    public static final String SRP_VALUE_COMMENT = "Negative: use SRP's value of this phase (of phase 10 for phases above 10)";
+
     @Config.Comment({
             "SRP uses a fixed max phase of 10. Increase or decrease it with \"Max Phase\".",
             "Using this will disable the base SRP configs for the values that are listed here.",
@@ -127,6 +129,31 @@ public class MorePhasesConfig {
         @Config.Name("Crop Grow Stunned")
         @Order(15)
         public double cropGrowStunned = 0;
+
+        @Config.Comment({"SRP 1.10+ only. Max number of origins in the dimension.", MorePhasesConfig.SRP_VALUE_COMMENT})
+        @Config.Name("Origin Cap")
+        @Order(16)
+        public int originCap = -1;
+
+        @Config.Comment({"SRP 1.10+ only. Daily bonus to origin health.", MorePhasesConfig.SRP_VALUE_COMMENT})
+        @Config.Name("Origin Bonus Health")
+        @Order(17)
+        public double originBonusHealth = -1;
+
+        @Config.Comment({"SRP 1.10+ only. Daily bonus to origin size.", MorePhasesConfig.SRP_VALUE_COMMENT})
+        @Config.Name("Origin Bonus Size")
+        @Order(18)
+        public double originBonusSize = -1;
+
+        @Config.Comment({"SRP 1.10+ only. Health multiplier of vectors.", MorePhasesConfig.SRP_VALUE_COMMENT})
+        @Config.Name("Vector Health Bonus")
+        @Order(19)
+        public int vectorHealthBonus = -1;
+
+        @Config.Comment({"SRP 1.10+ only. Max points vectors give per day.", MorePhasesConfig.SRP_VALUE_COMMENT})
+        @Config.Name("Vector Point Cap")
+        @Order(20)
+        public int vectorPointCap = -1;
 
         public float getNexusGrowStunChance(int stage) {
             switch (stage) {
