@@ -17,6 +17,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.function.IntToDoubleFunction;
 import java.util.function.ToDoubleFunction;
 
@@ -51,6 +52,13 @@ public class MorePhasesConfigProvider {
         if(phase < 0) return srpValue.applyAsDouble(phase);
         double value = setting.applyAsDouble(ConfigHandler.tweaks.phases.morePhases.get(Math.min(phase, SRPConfigProvider.getMaxPhase())));
         return value >= 0 ? value : srpValue.applyAsDouble(Math.min(phase, 10));
+    }
+
+    public static String[] getLatestDislodgements(byte phase, Function<Byte, String[]> srpList) {
+        if(phase < 0) return srpList.apply(phase);
+        String[] list = ConfigHandler.tweaks.phases.morePhases.get(Math.min(phase, SRPConfigProvider.getMaxPhase())).dislodgements;
+        if(list.length == 1 && MorePhasesConfig.SRP_DEFAULT.equalsIgnoreCase(list[0].trim())) return srpList.apply((byte) Math.min(phase, 10));
+        return list;
     }
 
     //This is only called once if "More Phases" is enabled but the config isn't filled with current SRP values yet

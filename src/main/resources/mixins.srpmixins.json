@@ -59,6 +59,7 @@
     "configparsefix.summon.ParasiteEventEntityMixin_BeckonSummon",
     "configreroute.mobs.SRPConfigMobsMixin",
     "configreroute.morephases.BlockInfestedRemainMixin",
+    "configreroute.morephases.latest.DislodgementConfigMixin",
     "configreroute.morephases.EntityAINexusGrowMixin",
     "configreroute.morephases.EntityPStationaryMixin",
     "configreroute.morephases.EntityParasiteBaseMixin",

@@ -11,6 +11,7 @@ public class MorePhasesConfig {
     public static final String NAME = "More Phases";
     public static final String DIR = PhaseTweaks.DIR + "." + NAME;
 
+    public static final String SRP_DEFAULT = "default";
     public static final String SRP_VALUE_COMMENT = "Negative: use SRP's value of this phase (of phase 10 for phases above 10)";
 
     @Config.Comment({
@@ -160,6 +161,39 @@ public class MorePhasesConfig {
         @SRPVersions(since = "1.10.2")
         @Order(20)
         public int vectorPointCap = -1;
+
+        @Config.Comment({
+                "Dislodgements that can trigger in this phase, \"all\" for all of them. Phase 0 never has dislodgements.",
+                "\"default\": use SRP's list of this phase (of phase 10 for phases above 10)"
+        })
+        @Config.Name("Dislodgements")
+        @SRPVersions(since = "1.10.11")
+        @Order(21)
+        public String[] dislodgements = {MorePhasesConfig.SRP_DEFAULT};
+
+        @Config.Comment({"Multiplier for the duration of dislodgements.", MorePhasesConfig.SRP_VALUE_COMMENT})
+        @Config.Name("Dislodgement Duration Multiplier")
+        @SRPVersions(since = "1.10.11")
+        @Order(22)
+        public double disloDurationMultiplier = -1;
+
+        @Config.Comment({"Multiplier for the cooldown of dislodgements.", MorePhasesConfig.SRP_VALUE_COMMENT})
+        @Config.Name("Dislodgement Cooldown Multiplier")
+        @SRPVersions(since = "1.10.11")
+        @Order(23)
+        public double disloCooldownMultiplier = -1;
+
+        @Config.Comment({"Multiplier for the point cost of dislodgements.", MorePhasesConfig.SRP_VALUE_COMMENT})
+        @Config.Name("Dislodgement Point Cost Multiplier")
+        @SRPVersions(since = "1.10.11")
+        @Order(24)
+        public double disloCostMultiplier = -1;
+
+        @Config.Comment({"Multiplier for the effect value of dislodgements.", MorePhasesConfig.SRP_VALUE_COMMENT})
+        @Config.Name("Dislodgement Value Multiplier")
+        @SRPVersions(since = "1.10.11")
+        @Order(25)
+        public double disloValueMultiplier = -1;
 
         public float getNexusGrowStunChance(int stage) {
             switch (stage) {
