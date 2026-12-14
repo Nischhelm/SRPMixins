@@ -76,4 +76,11 @@ public class VariousFixes {
     @Config.RequiresMcRestart
     @Order(8)
     public boolean removeLazyChunkProjectiles = true;
+
+    @Config.Comment("When a parasite spots a target, One Mind alerts nearby parasites, which alert their neighbours and so on. If another mod stops a parasite from targeting (e.g. through potion effects or trinkets), that parasite gets alerted again and again, causing large lag spikes in big groups. This stops the chain at such parasites.")
+    @Config.Name("Fix One Mind Lag Spikes")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.onemindchainfix.json", defaultValue = true)
+    @Order(9)
+    public boolean fixOneMindChain = true;
 }
