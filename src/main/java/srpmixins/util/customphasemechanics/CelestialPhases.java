@@ -49,6 +49,13 @@ public class CelestialPhases {
         return filter(world, ids, getPhase(world, player, pos));
     }
 
+    //The given active event ids that are active for at least one player in the world
+    public static Set<String> filterForAnyPlayer(World world, Set<String> ids) {
+        Set<String> out = new HashSet<>();
+        for (EntityPlayer player : world.playerEntities) out.addAll(filter(world, ids, player, null));
+        return out;
+    }
+
     public static void sync(EntityPlayerMP player) {
         World world = player.world;
         int dim = world.provider.getDimension();

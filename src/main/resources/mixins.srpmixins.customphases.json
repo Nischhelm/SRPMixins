@@ -42,6 +42,7 @@
     "customphases.latest.EntityVenkrolSIIMixin",
     "customphases.latest.ItemClockMixin",
     "customphases.ItemEPClockMixin",
+    "customphases.latest.MsgTwentySevenRofSpawnMixin",
     "customphases.ParasiteEventEntityMixin",
     "customphases.latest.ParasiteEventEntityMixin",
     "customphases.ParasiteEventWorldMixin",
@@ -71,6 +72,7 @@
     "customphases.latest.TileEntityCanisterDodMixin",
     "customphases.latest.TileEntityDodMixin",
     "customphases.latest.TileEntityRelayControllerMixin",
+    "customphases.latest.TwentySevenTentacleManagerMixin",
     "customphases.latest.WeaponToolMixin"
   ]
 }
