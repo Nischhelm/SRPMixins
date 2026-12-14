@@ -13,6 +13,9 @@ base.archivesName = mod_name
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(8)
 
+// -Psrp110: runs with the SRP 1.10+ jar from libs/srp110 in separate run folders, compiling stays on SRP 1.9.21
+def srp110 = project.hasProperty('srp110')
+
 minecraft {
     mappings channel: mappings_channel, version: mappings_version
 
@@ -25,7 +28,7 @@ minecraft {
             jvmArg "-Dmixin.checks.interfaces=true"
             jvmArg "-Dmixin.debug.export=true"
 
-            workingDirectory project.file('run')
+            workingDirectory project.file(srp110 ? 'run110' : 'run')
 
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
             property 'forge.logging.console.level', 'debug'
@@ -38,7 +41,7 @@ minecraft {
             jvmArg "-Dmixin.checks.interfaces=true"
             jvmArg "-Dmixin.debug.export=true"
 
-            workingDirectory project.file('runServer')
+            workingDirectory project.file(srp110 ? 'runServer110' : 'runServer')
 
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
             property 'forge.logging.console.level', 'debug'
@@ -62,7 +65,8 @@ dependencies {
     compileOnly "io.github.llamalad7:mixinextras-common:${mixin_extras_version}"
     annotationProcessor "io.github.llamalad7:mixinextras-common:${mixin_extras_version}"
 
-    implementation fg.deobf("curse.maven:scape-and-run-parasites-348025:5370258")
+    if (srp110) compileOnly fg.deobf("curse.maven:scape-and-run-parasites-348025:5370258")
+    else implementation fg.deobf("curse.maven:scape-and-run-parasites-348025:5370258")
     implementation fg.deobf("curse.maven:fermiumbooter-${fermiumbooter_version}")
     implementation fg.deobf("curse.maven:betterconfig-${betterconfig_version}")
 
@@ -243,5 +247,12 @@ publishMods {
 //            optional("scape-and-spartan-parasites")
 //            optional("parasites-addon-overlast")
         }
+    }
+}
+
+tasks.matching { it.name == 'runClient' || it.name == 'runServer' }.configureEach {
+    def runDir = it.name == 'runClient' ? 'run110' : 'runServer110'
+    if (srp110) doFirst {
+        copy { from 'libs/srp110'; into "${runDir}/mods" }
     }
 }

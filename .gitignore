@@ -20,6 +20,8 @@ gradle-app.setting
 .idea
 **/run/
 **/runServer/
+**/run110/
+**/runServer110/
 **/external/
 !src/**/run/
 **/libs/
