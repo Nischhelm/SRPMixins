@@ -106,6 +106,7 @@ public class SRPMixins {
         }
 
         registerEventSubscriberIf(TickSRPDataHandler.class, CustomPhaseModes.playerPhases() && ConfigHandler.tweaks.phases.custom.individualTicks);
+        registerEventSubscriberIf(CelestialPhaseHandler.class, !SRPVersion.isLegacy() && (CustomPhaseModes.playerPhases() || CustomPhaseModes.chunkPhasesConfig()));
 
         if (!SRPVersion.isLegacy()) {
             Tags.LOGGER.warn("SRPMixins: SRPMixins is made for SRP 1.9.21, with SRP {} most of its features stay off", Loader.instance().getIndexedModList().get("srparasites").getVersion());
