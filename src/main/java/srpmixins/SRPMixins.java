@@ -105,6 +105,8 @@ public class SRPMixins {
             MinecraftForge.EVENT_BUS.register(CapabilityEvoPointsHandler.AttachCapabilityHandler.class);
         }
 
+        registerEventSubscriberIf(TickSRPDataHandler.class, CustomPhaseModes.playerPhases() && ConfigHandler.tweaks.phases.custom.individualTicks);
+
         if (!SRPVersion.isLegacy()) {
             Tags.LOGGER.warn("SRPMixins: SRPMixins is made for SRP 1.9.21, with SRP {} most of its features stay off", Loader.instance().getIndexedModList().get("srparasites").getVersion());
             return;
@@ -125,7 +127,6 @@ public class SRPMixins {
         registerEventSubscriberIf(CamouflageHandler.class, ConfigHandler.fixes.coth.fixCamouflage);
         registerEventSubscriberIf(TendrilSyncHandler.class, ConfigHandler.fixes.various.fixTendrilRegain);
         registerEventSubscriberIf(LazyChunkProjectileHandler.class, ConfigHandler.fixes.various.removeLazyChunkProjectiles);
-        registerEventSubscriberIf(TickSRPDataHandler.class, CustomPhaseModes.playerPhases() && ConfigHandler.tweaks.phases.custom.individualTicks);
         registerEventSubscriberIf(FogDensityHandler.class, ConfigHandler.tweaks.parabiome.fixBiomeFog);
         if(Loader.isModLoaded("overlast") && ConfigHandler.modcompat.overlast.overlastHUDPointChanges) PointChangeHandler.init();
         registerEventSubscriberIf(CT_BlockInfestationEvent.CT_EventForwarder.class, Loader.isModLoaded("crafttweaker"));

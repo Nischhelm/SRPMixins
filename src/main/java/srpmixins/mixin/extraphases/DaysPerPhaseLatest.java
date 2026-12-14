@@ -146,7 +146,6 @@ public abstract class DaysPerPhaseLatest extends WorldSavedData {
         if(srpmixins$usePlayerTicks()) srpmixins$lastPhaseChangePlayerTick.put(id, ((IIsTicking) this).srpmixins$getTick());
     }
 
-    //IIsTicking comes from the custom phase mixins, which don't apply with SRP 1.10+ yet
     @Unique
     private boolean srpmixins$usePlayerTicks() {
         return CustomPhaseModes.playerPhases() && ConfigHandler.tweaks.phases.custom.individualTicks && (Object) this instanceof IIsTicking;

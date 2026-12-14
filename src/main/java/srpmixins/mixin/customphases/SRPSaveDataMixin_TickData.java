@@ -9,18 +9,21 @@ import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import srpmixins.config.SRPConfigProvider;
 import srpmixins.util.IIsTicking;
+import srpmixins.util.SupportsLatestSRP;
 
 import java.util.HashMap;
 import java.util.Map;
 
+@SupportsLatestSRP
 @Mixin(SRPSaveData.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = CustomPhasesConfig.DIR, defaultEnabled = true,
         name = CustomPhasesConfig.TICK_COOLDOWNS_INDIVIDUALLY
@@ -58,25 +61,10 @@ public abstract class SRPSaveDataMixin_TickData implements IIsTicking {
         }
     }
 
-    @Inject(method = "setCooldown", at = @At("HEAD"), remap = false)
-    private void srpmixins_setCooldownTick(int newCooldownSeconds, World world, int dim, CallbackInfo ci){
-        if(newCooldownSeconds < 0) newCooldownSeconds = 0;
-        this.srpmixins$cooldowns.put(dim, newCooldownSeconds * 20);
-    }
-
-    @Inject(method = "getCooldown", at = @At("HEAD"), remap = false, cancellable = true)
-    private void srpmixins_getCooldownTick(World worldIn, int dim, CallbackInfoReturnable<Integer> cir){
-        if(!CustomPhaseModes.playerPhases()) return;
-        cir.setReturnValue(srpmixins$cooldowns.getOrDefault(dim, 0) / 20);
-    }
-
-    @Inject(
-            method = "setEvolutionPhase",
-            at = @At(value = "INVOKE", target = "Ljava/util/ArrayList;set(ILjava/lang/Object;)Ljava/lang/Object;", ordinal = 3),
-            remap = false
-    )
-    private void srpmixins_addPhaseCooldown(int dim, byte phase, boolean doOverride, World world, boolean canChangePhase, CallbackInfoReturnable<Boolean> cir){
-        srpmixins$cooldowns.put(dim, srpmixins$cooldowns.getOrDefault(dim, 0) + SRPConfigProvider.getPhaseCooldown(phase) * 20);
+    @WrapMethod(method = "getCooldown", remap = false)
+    private int srpmixins_getCooldownTick(World worldIn, int dim, Operation<Integer> original){
+        if(!CustomPhaseModes.playerPhases()) return original.call(worldIn, dim);
+        return srpmixins$cooldowns.getOrDefault(dim, 0) / 20;
     }
 
     @Unique private long srpmixins$tickCount = 0;
@@ -90,6 +78,16 @@ public abstract class SRPSaveDataMixin_TickData implements IIsTicking {
     @Override
     public void srpmixins$setTick(long tick) {
         this.srpmixins$tickCount = tick;
+    }
+
+    @Override
+    public int srpmixins$getCooldownTicks(int dim) {
+        return this.srpmixins$cooldowns.getOrDefault(dim, 0);
+    }
+
+    @Override
+    public void srpmixins$setCooldownTicks(int dim, int ticks) {
+        this.srpmixins$cooldowns.put(dim, ticks);
     }
 
     @Override

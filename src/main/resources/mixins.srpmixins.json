@@ -93,6 +93,8 @@
     "customphases.SRPEventHandlerBusMixin_NodeColonyLock",
     "customphases.latest.SRPEventHandlerBusMixin_NodeColonyLock",
     "customphases.SRPSaveDataMixin_TickData",
+    "customphases.latest.SRPSaveDataMixin_TickData",
+    "customphases.SRPSaveDataMixin_TickDataLegacy",
     "deterrenttweaks.AIBlockInfestFix",
     "deterrenttweaks.BeckonInfestationFix",
     "deterrenttweaks.BeckonInfestationLimit",
