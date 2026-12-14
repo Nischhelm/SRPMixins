@@ -8,12 +8,20 @@
   "minVersion": "0.8",
   "mixins": [
     "EntityInjectMixin",
+    "latest.EntityInjectMixin",
     "EntityInjectMixin_Enderman",
+    "latest.EntityInjectMixin_Enderman",
+    "latest.SRPEAI_InfEndermanWaterWeakMixin",
     "SRPEAI_SpawnNextMixin",
+    "latest.SRPEAI_SpawnNextMixin",
+    "latest.SRPESpreadBlockMixin",
+    "SRPETransformMixin",
+    "latest.SRPETransformMixin",
     "SRPEWorldSpawnMobMixin",
     "SRPExtraCommandMixin",
-    "SRPETransformMixin",
+    "latest.SRPExtraCommandMixin",
     "SRPStructuresCommandMixin",
+    "latest.SRPStructuresCommandMixin",
     "WorldGenCenterMixin"
   ]
 }

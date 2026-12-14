@@ -1,0 +1,28 @@
+package srpmixins.mixin.modcompat.overlast.customphases.lite;
+
+import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.world.World;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.util.OnlyLatestSRP;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
+import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+
+@OnlyLatestSRP
+@Pseudo
+@Mixin(targets = "com.overlast.cap.CapEvents")
+public abstract class CapEventsMixinLatest {
+    @WrapOperation(
+            method = {"onPlayerLogsIn", "onPlayerUpdate"},
+            at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;get(Lnet/minecraft/world/World;I)Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;"),
+            remap = false
+    )
+    private SRPSaveData srpmixins_useCustomPhases(World world, int id, Operation<SRPSaveData> original, @Local EntityPlayer player){
+        return SRPSaveDataInterface.get(world, player, null, EnumSRPSaveDataMethod.MULTIPLE_BOTH);
+    }
+}

@@ -7,9 +7,16 @@
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
+    "full.latest.CapEventsMixin",
     "full.CapEvents_WorldSeason_DailyRadioMixin",
     "full.EventFinalBattleMixin",
+    "full.latest.EventFinalBattleMixin",
     "full.ItemEvoDeviceMixin",
-    "full.OverUtilMixin"
+    "full.latest.ItemEvoDeviceMixin",
+    "full.latest.ModifierMixin",
+    "full.OverUtilMixin",
+    "full.latest.OverUtilMixin",
+    "full.latest.TweakManagerMixin",
+    "full.latest.WorldSeason_DailyRadioMixin"
   ]
 }
