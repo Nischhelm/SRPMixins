@@ -1,5 +1,8 @@
 package srpmixins.mixin.parabiome;
 
+import fermiumbooter.annotations.MixinConfig;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.ParaBiomeTweaks;
 import srpmixins.sourcedim.client.SourceDimFog;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.EntityRenderer;
@@ -13,6 +16,9 @@ import srpmixins.client.SRPFog;
 import srpmixins.handlers.FogDensityHandler;
 
 @Mixin(EntityRenderer.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeTweaks.DIR, defaultEnabled = true,
+        name = ParaBiomeTweaks.SMOOTH_PARASITIC_BIOME_FOG
+)
 public abstract class SRPFogRendererMixin implements FogRendererAccess {
     @Unique
     private boolean srpmixins$ambientFog;

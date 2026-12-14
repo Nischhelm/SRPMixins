@@ -8,6 +8,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Cancellable;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
@@ -26,10 +27,15 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.LureTweaks;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(BlockEvolutionLure.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = LureTweaks.DIR, defaultEnabled = false,
+        name = LureTweaks.BLOCK_LURES_UNTIL_RESPECTIVE_PHASE
+)
 public abstract class LureBlockUntilPhase extends Block {
     public LureBlockUntilPhase(Material blockMaterialIn, MapColor blockMapColorIn) {
         super(blockMaterialIn, blockMapColorIn);

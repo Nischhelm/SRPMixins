@@ -7,6 +7,7 @@ import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPStationaryArchit
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
@@ -30,14 +31,19 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 
 import javax.annotation.Nonnull;
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
+import srpmixins.config.folders.tweaks.BiomePurifierTweaks;
 
 @Mixin(BlockBiomePurifier.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = BiomePurifierTweaks.DIR, defaultEnabled = true,
+        name = BiomePurifierTweaks.TWEAK_BIOME_PURIFIER
+)
 public abstract class BiomePurifierTweak extends Block {
     public BiomePurifierTweak(Material blockMaterialIn, MapColor blockMapColorIn) {
         super(blockMaterialIn, blockMapColorIn);

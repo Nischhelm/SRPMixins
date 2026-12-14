@@ -5,14 +5,20 @@ import com.dhanantry.scapeandrunparasites.entity.projectile.EntitySRPProjectile;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.DamageFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(EntityProjectileSpineball.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = DamageFixes.DIR, defaultEnabled = true,
+        name = DamageFixes.FIX_SPINEBALL_ARMOR_DAMAGE
+)
 public abstract class SpineballArmorDamageFix extends EntitySRPProjectile {
     public SpineballArmorDamageFix(World worldIn) {
         super(worldIn);

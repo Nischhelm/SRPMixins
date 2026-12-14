@@ -2,13 +2,19 @@ package srpmixins.mixin.configreroute.mobs;
 
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.MobTweaks;
 import srpmixins.config.providers.SRPMobConfigProvider;
 
 @Mixin(SRPAttributes.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = MobTweaks.DIR, defaultEnabled = false,
+        name = MobTweaks.ENABLE_MOB_CONFIGS
+)
 public class SRPConfigMobsMixin {
     @Inject(
             method = "init",

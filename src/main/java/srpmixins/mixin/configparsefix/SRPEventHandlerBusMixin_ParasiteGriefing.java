@@ -5,18 +5,23 @@ import com.dhanantry.scapeandrunparasites.util.handlers.SRPEventHandlerBus;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import scala.tools.asm.Opcodes;
 import srpmixins.Tags;
+import srpmixins.config.folders.fixes.ConfigFixes;
 import srpmixins.util.configparse.Triple;
 
 import java.util.HashMap;
 import java.util.Map;
 
 @Mixin(SRPEventHandlerBus.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
+        name = ConfigFixes.FIX_CONFIG_LIST_PARSING
+)
 public abstract class SRPEventHandlerBusMixin_ParasiteGriefing {
     @Unique private static Map<String, Triple<Float, Integer, Integer>> srpmixins$mobGriefTasks = null;
     @Unique private static final String[] srpmixins$emptyList_Grief = {"","","",""};

@@ -1,11 +1,15 @@
 {
   "required": true,
   "package": "srpmixins.mixin",
+  "plugin": "fermiumbooter.FermiumMixinPlugin",
   "refmap": "mixins.srpmixins.refmap.json",
   "compatibilityLevel": "JAVA_8",
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
-    "features.DisableScentDebug"
+    "modcompat.srpextra.fixes.SRPETransformDropsPickedUpItems"
+  ],
+  "server": [
+    "modcompat.srpextra.fixes.EntityRemainAquaMixin"
   ]
 }

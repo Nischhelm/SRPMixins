@@ -1,5 +1,8 @@
 package srpmixins.mixin.extraphases;
 
+import fermiumbooter.annotations.MixinConfig;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.PhasePointsConfig;
 import srpmixins.util.customphasemechanics.CustomPhaseModes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
@@ -29,6 +32,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Mixin(SRPSaveData.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = PhasePointsConfig.DIR, defaultEnabled = false,
+        name = PhasePointsConfig.MIN_MAX_DAYS_PER_PHASE_DIMENSION,
+        condition = MixinConfig.Condition.NOT_EMPTY
+)
 public abstract class DaysPerPhase extends WorldSavedData {
     @Shadow(remap = false) private ArrayList<Integer> dimEPid;
     @Shadow(remap = false) private ArrayList<Byte> dimEPevolution;

@@ -4,11 +4,14 @@ import com.dhanantry.scapeandrunparasites.block.BlockParasiteStain;
 import com.dhanantry.scapeandrunparasites.block.BlockParasiteTrunk;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.SourceDimConfig;
 import srpmixins.sourcedim.SourceDimAtmosphere;
 
 import java.util.Random;
@@ -18,6 +21,9 @@ import java.util.Random;
  * so their random ticks mostly just cost server time. See {@link SlowSourceSpreadMixin#BLOCK_SPREAD_CHANCE}.
  */
 @Mixin({BlockParasiteStain.class, BlockParasiteTrunk.class})
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
+        name = SourceDimConfig.ENABLE_SOURCE_DIMENSION
+)
 public abstract class SlowSourceSpreadMixin {
     @Unique
     private static final double BLOCK_SPREAD_CHANCE = 0.1D;

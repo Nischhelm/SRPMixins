@@ -4,6 +4,7 @@ import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileAlaf
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileDragonE;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileWebball;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.projectile.EntityFireball;
@@ -11,12 +12,17 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.DamageFixes;
 
 @Mixin(value = {
         EntityProjectileAlafhaBall.class,
         EntityProjectileWebball.class,
         EntityProjectileDragonE.class
 })
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = DamageFixes.DIR, defaultEnabled = true,
+        name = DamageFixes.PROJECTILES_USE_ATTACK_ATTRIBUTE
+)
 public abstract class EntityLivingBaseProjFix extends EntityFireball {
     public EntityLivingBaseProjFix(World worldIn) {
         super(worldIn);

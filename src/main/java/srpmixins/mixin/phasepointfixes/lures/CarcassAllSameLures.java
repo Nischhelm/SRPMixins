@@ -5,6 +5,7 @@ import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.block.properties.PropertyEnum;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
@@ -14,9 +15,14 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.LureFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(BlockEvolutionLure.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = LureFixes.DIR, defaultEnabled = true,
+        name = LureFixes.FORCE_CARCASS_ALL_SAME_LURE_TYPE
+)
 public class CarcassAllSameLures {
     @Shadow(remap = false) @Final public static PropertyEnum<BlockEvolutionLure.EnumType> VARIANT;
 

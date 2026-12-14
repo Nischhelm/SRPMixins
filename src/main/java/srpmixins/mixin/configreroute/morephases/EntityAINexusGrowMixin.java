@@ -4,14 +4,20 @@ import com.dhanantry.scapeandrunparasites.entity.ai.EntityAINexusGrow;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPStationaryArchitect;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Cancellable;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.tweaks.MorePhasesConfig;
 
 @Mixin(EntityAINexusGrow.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = MorePhasesConfig.DIR, defaultEnabled = false,
+        name = MorePhasesConfig.ENABLE_MORE_PHASES
+)
 public abstract class EntityAINexusGrowMixin {
     @Shadow(remap = false) private boolean canGrow;
     @Shadow(remap = false) private byte venkrolCurrentStage;

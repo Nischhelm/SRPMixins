@@ -14,6 +14,7 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.block.*;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -31,9 +32,11 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
+import srpmixins.Tags;
 import srpmixins.compat.CompatUtil;
 import srpmixins.compat.CotesiaCompat;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.tweaks.InfestationTweaks;
 import srpmixins.event.BlockInfestationEvent;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataCombined;
@@ -42,6 +45,10 @@ import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import java.util.*;
 
 @Mixin(ParasiteEventWorld.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationTweaks.DIR, defaultEnabled = true,
+        name = InfestationTweaks.INFESTATION_PERFORMANCE_OVERHAUL
+)
+@MixinConfig.CompatHandling(modid = "srpcotesia", desired = false, reason = "Disable \"Infestation Performance Overhaul\"!", warnIngame = false)
 public abstract class InfestationOverhaul {
     @Shadow(remap = false) public static void spawnGenFeatureInfested(World worldIn, BlockPos pos, Random rand) {}
     @Shadow(remap = false) public static void spawnGenRoofInfested(World worldIn, BlockPos pos, Random rand) {}

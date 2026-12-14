@@ -5,13 +5,19 @@ import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityLum;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.SpawningFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(EntityLum.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
+        name = SpawningFixes.ENABLE_WATER_SPAWNS
+)
 public abstract class DevourerSpawningCondition extends EntityParasiteBase {
     public DevourerSpawningCondition(World worldIn) {
         super(worldIn);

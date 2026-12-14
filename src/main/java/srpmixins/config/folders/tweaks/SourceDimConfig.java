@@ -1,19 +1,20 @@
 package srpmixins.config.folders.tweaks;
 
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
 import srpmixins.config.IntRange;
+import srpmixins.config.folders.TweaksConfig;
 
-@MixinConfig(name = Tags.MODID)
 public class SourceDimConfig {
+    public static final String NAME = "Source Dimension";
+    public static final String DIR = TweaksConfig.DIR + "." + NAME;
+
     @Config.Comment("Global toggle for the source dimension WIP")
-    @Config.Name("Enable Source Dimension")
+    @Config.Name(ENABLE_SOURCE_DIMENSION)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.sourcedim.json", defaultValue = false)
     @Order(0)
     public boolean isEnabled = false;
+    public static final String ENABLE_SOURCE_DIMENSION = "Enable Source Dimension";
 
     @Config.Comment("Dimension id of the source dimension. Change it if another mod already uses this id.")
     @Config.Name("Dimension ID")

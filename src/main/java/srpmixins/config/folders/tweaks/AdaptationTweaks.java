@@ -1,27 +1,28 @@
 package srpmixins.config.folders.tweaks;
 
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
+import srpmixins.config.folders.TweaksConfig;
 
-@MixinConfig(name = Tags.MODID)
 public class AdaptationTweaks {
+    public static final String NAME = "Adaptation";
+    public static final String DIR = TweaksConfig.DIR + "." + NAME;
+
     @Config.Comment({
             "Overhaul Living/Sentient Armor adaptation, making it more performant and fixing some issues.",
             "Fixes that are included without a toggle:",
             "- When combining living+sentient gear, will use the point multiplier of each armor piece instead of using the last checked one."
     })
-    @Config.Name("Overhaul Adaptation")
+    @Config.Name(OVERHAUL_ADAPTATION)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.adaptationoverhaul.json", defaultValue = true)
     @Order(0)
     public boolean overhaulAdaptation = true;
+    public static final String OVERHAUL_ADAPTATION = "Overhaul Adaptation";
 
     @Config.Comment({
             "Wearing Living or Sentient Armor is supposed to apply the SRP config \"Mob Fire Damage Multiplier\" to any fire (inFire/onFire) dmg the player takes, as well as any dmg when the player is burning (isBurning). In those cases, adapting to the dmg is also supposed to fail. Fire dmg doing that didn't work in base SRP due to a bug.",

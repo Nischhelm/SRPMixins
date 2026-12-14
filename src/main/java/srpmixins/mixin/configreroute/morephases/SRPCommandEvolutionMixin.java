@@ -3,12 +3,18 @@ package srpmixins.mixin.configreroute.morephases;
 import com.dhanantry.scapeandrunparasites.network.SRPCommandEvolution;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.tweaks.MorePhasesConfig;
 
 @Mixin(SRPCommandEvolution.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = MorePhasesConfig.DIR, defaultEnabled = false,
+        name = MorePhasesConfig.ENABLE_MORE_PHASES
+)
 public abstract class SRPCommandEvolutionMixin {
     @ModifyConstant(
             method = "execute",

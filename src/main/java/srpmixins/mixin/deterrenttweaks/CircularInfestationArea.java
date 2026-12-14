@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -15,8 +16,17 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Random;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.InfestationTweaks;
 
 @Mixin(ParasiteEventWorld.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationTweaks.DIR, defaultEnabled = false,
+        name = InfestationTweaks.INFESTATION_PERFORMANCE_OVERHAUL,
+        condition = MixinConfig.Condition.FALSE
+)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationTweaks.DIR, defaultEnabled = true,
+        name = InfestationTweaks.CIRCULAR_INFESTATION_AREA
+)
 public class CircularInfestationArea {
     @WrapOperation(
             method = "canInfestBlock",

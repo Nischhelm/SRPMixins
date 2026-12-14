@@ -5,13 +5,19 @@ import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHostII;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityWymo;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.VariousFixes;
 
 @Mixin(value = {EntityWymo.class, EntityHost.class, EntityHostII.class})
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousFixes.DIR, defaultEnabled = true,
+        name = VariousFixes.FIX_TUNNELED_PARASITE_IMMUNITY
+)
 public abstract class TunneledImmunity extends Entity {
     public TunneledImmunity(World worldIn) {
         super(worldIn);

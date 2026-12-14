@@ -3,6 +3,7 @@ package srpmixins.mixin.spawning;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
@@ -11,11 +12,17 @@ import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 
 import java.util.Random;
+import srpmixins.config.folders.tweaks.SpawningTweaks;
 
 @Mixin(EntityParasiteBase.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningTweaks.DIR, defaultEnabled = false,
+        name = SpawningTweaks.MIN_BLOCKLIGHT_THRESHOLD,
+        condition = MixinConfig.Condition.NOT_EQUALS, toCompare = "7"
+)
 public abstract class LightLevelTwoFix extends EntityLivingBase {
     public LightLevelTwoFix(World worldIn) {
         super(worldIn);

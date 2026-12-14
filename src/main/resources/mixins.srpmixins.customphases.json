@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "package": "srpmixins.mixin",
+  "plugin": "fermiumbooter.FermiumMixinPlugin",
+  "refmap": "mixins.srpmixins.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "mixins": [
+    "customphases.BlockEvolutionLureMixin",
+    "customphases.BlockInfestedRemainMixin",
+    "customphases.BlockInfestedRemovalMixin",
+    "customphases.EntityAINexusGrowMixin",
+    "customphases.EntityMudoMixin",
+    "customphases.EntityPAdaptedMixin",
+    "customphases.EntityPStationaryMixin",
+    "customphases.EntityParasiteBaseMixin",
+    "customphases.EntityParasiticScentMixin",
+    "customphases.ItemEPClockMixin",
+    "customphases.ParasiteEventEntityMixin",
+    "customphases.ParasiteEventWorldMixin",
+    "customphases.ParasiteEventWorldMixin_BiomeSpread",
+    "customphases.ParasiteEventWorldMixin_Infestation",
+    "customphases.SRPCommandEvolutionMixin",
+    "customphases.SRPEffectBaseMixin",
+    "customphases.SRPEventHandlerBusMixin",
+    "customphases.SRPSaveDataAccessor",
+    "customphases.SRPSaveDataMixin",
+    "customphases.SRPSpawningDimensionMixin",
+    "customphases.SRPWorldEntitySpawnerMixin",
+    "customphases.TileEntityCanisterDodMixin"
+  ]
+}

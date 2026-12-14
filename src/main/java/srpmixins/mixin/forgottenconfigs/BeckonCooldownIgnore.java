@@ -4,17 +4,23 @@ import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIVenkrolSummon;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPStationaryArchitect;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.ConfigFixes;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 // fixed in SRP 1.10.x
 @Mixin(EntityAIVenkrolSummon.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
+        name = ConfigFixes.USE_FORGOTTEN_CONFIGS
+)
 public abstract class BeckonCooldownIgnore {
     @Shadow(remap = false) private int attackTimer;
     @Shadow(remap = false) @Final private EntityPStationaryArchitect parentEntity;

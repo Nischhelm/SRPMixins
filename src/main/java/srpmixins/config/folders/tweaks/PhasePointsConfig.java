@@ -1,31 +1,22 @@
 package srpmixins.config.folders.tweaks;
 
-import fermiumbooter.FermiumRegistryAPI;
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
-import srpmixins.config.ConfigHandler;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class PhasePointsConfig {
-    static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.minmaxphasedays.json", () -> !ConfigHandler.tweaks.phases.points.minMaxDaysPerPhase.isEmpty());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.adapteddespawnlock.json", () -> ConfigHandler.tweaks.phases.points.adaptedDespawnPenaltyPhase > -1);
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.infestationpenalty.json", () -> !ConfigHandler.tweaks.infestation.infestationOverhaul && ConfigHandler.tweaks.phases.points.infestationPenaltyPhase > -1);
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.biomespreadpenalty.json", () -> !ConfigHandler.fixes.parabiome.biomeSpreadOverhaul && ConfigHandler.tweaks.phases.points.biomeSpreadingPenaltyPhase > -1);
-    }
+    public static final String NAME = "Phase Points";
+    public static final String DIR = PhaseTweaks.DIR + "." + NAME;
 
     @Config.Comment("Bloody Clock also displays progress to next phase in percent")
-    @Config.Name("Bloody Clock percentage")
+    @Config.Name(BLOODY_CLOCK_PERCENTAGE)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.modifiedclock.json", defaultValue = true)
     @Order(0)
     public boolean modifyBloodyClock = true;
+    public static final String BLOODY_CLOCK_PERCENTAGE = "Bloody Clock percentage";
 
     @Config.Comment("If Bloody Clock percentage is true, also show point cooldown when using the clock")
     @Config.Name("Bloody Clock shows cooldown")
@@ -33,35 +24,38 @@ public class PhasePointsConfig {
     public boolean bloodyClockShowsCooldown = true;
 
     @Config.Comment("Only give one penalty of evolution phase points when players sleep instead of a penalty per sleeping player (if player phases off)")
-    @Config.Name("Flat sleep point penalty")
+    @Config.Name(FLAT_SLEEP_POINT_PENALTY)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.flatsleeppenalty.json", defaultValue = true)
     @Order(2)
     public boolean flatSleepPenalty = true;
+    public static final String FLAT_SLEEP_POINT_PENALTY = "Flat sleep point penalty";
 
     @Config.Comment("Players can only get point penalty from adapted mobs despawning from this phase onwards (disable with -1, needs MC restart for full disable)")
-    @Config.Name("Adapted Despawn Penalty First Phase")
+    @Config.Name(ADAPTED_DESPAWN_PENALTY_FIRST_PHASE)
     @Order(3)
     public int adaptedDespawnPenaltyPhase = 4;
+    public static final String ADAPTED_DESPAWN_PENALTY_FIRST_PHASE = "Adapted Despawn Penalty First Phase";
 
     @Config.Comment("Players can only get point penalty from parasitic biome spreading from this phase on (disable with -1, needs MC restart for full disable)")
-    @Config.Name("Biome Spreading Penalty First Phase")
+    @Config.Name(BIOME_SPREADING_PENALTY_FIRST_PHASE)
     @Order(4)
     public byte biomeSpreadingPenaltyPhase = 5;
+    public static final String BIOME_SPREADING_PENALTY_FIRST_PHASE = "Biome Spreading Penalty First Phase";
 
     @Config.Comment("Players can only get point penalty from beckon infestation spreading from this phase on (disable with -1, needs MC restart for full disable)")
-    @Config.Name("Infestation Penalty First Phase")
+    @Config.Name(INFESTATION_PENALTY_FIRST_PHASE)
     @Order(5)
     public byte infestationPenaltyPhase = 4;
+    public static final String INFESTATION_PENALTY_FIRST_PHASE = "Infestation Penalty First Phase";
 
     @Config.Comment("Allows using the parasite name inside the unlocking message (default: \"...\"), so it can for example be \"Unlocked Assimilated Enderdragon\".\n" +
             "Use the usual printf flags for it, so %s or %1$s.\n" +
             "This also automatically allows using a lang key instead. Add the %s flag inside the lang key translation then.")
-    @Config.Name("Allow Parasite Name in Unlock Message")
+    @Config.Name(ALLOW_PARASITE_NAME_IN_UNLOCK_MESSAGE)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.unlockmessagewithname.json", defaultValue = true)
     @Order(6)
     public boolean unlockWithParaName = true;
+    public static final String ALLOW_PARASITE_NAME_IN_UNLOCK_MESSAGE = "Allow Parasite Name in Unlock Message";
 
     @Config.Comment("Define custom parasite unlock messages here. These will only be used if the specified parasite is unlocked\n" +
             "Requires \"Allow Parasite Name in Unlock Message\"")
@@ -95,11 +89,11 @@ public class PhasePointsConfig {
     @Config.Comment("SRP gives parasites potion effects depending on how many nodes and/or colonies exist in the world. \n" +
             "This tweak only applies those bonuses if the current phase is equal or higher than the phase from which on nodes or colonies are allowed.\n" +
             "Intended for custom phases where otherwise players/chunks with low phase would still experience stronger parasites from nodes/colonies at other spots in the world.")
-    @Config.Name("Phaselocked Node/Colony Bonuses")
+    @Config.Name(PHASELOCKED_NODE_COLONY_BONUSES)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.customphasemechanics_nodecolonyphaselock.json", defaultValue = false)
     @Order(9)
     public boolean nodeColonyPhaseLock = false;
+    public static final String PHASELOCKED_NODE_COLONY_BONUSES = "Phaselocked Node/Colony Bonuses";
 
     @Config.Comment("Define how many ingame days each phase is allowed to take. Can be varied per dimension.\n" +
             "Setting a minimum means a phase will take at least that amount of ingame days.\n" +
@@ -112,14 +106,15 @@ public class PhasePointsConfig {
             "If more than one rule should apply, the one with the smallest min / biggest max value will take effect.\n" +
             "NOTE: similar to phase cooldowns this also counts the time that is slept away, not just actually played time.\n" +
             "Another NOTE: If playing with player phases or chunk phases, the mob cap is averaged over all players or chunks. Can't do player/chunk specific mob caps since mc 1.12.2 doesn't have local mob caps.")
-    @Config.Name("Min/Max Days per Phase/Dimension")
+    @Config.Name(MIN_MAX_DAYS_PER_PHASE_DIMENSION)
     @Order(10)
     public List<String> minMaxDaysPerPhase = new ArrayList<>();
+    public static final String MIN_MAX_DAYS_PER_PHASE_DIMENSION = "Min/Max Days per Phase/Dimension";
 
     @Config.Comment("Only give the sleep point penalty when the night actually got skipped, not when players leave the bed manually (fixes spamming in and out of bed)")
-    @Config.Name("Fix sleep spam penalty")
+    @Config.Name(FIX_SLEEP_SPAM_PENALTY)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.sleepspamfix.json", defaultValue = true)
     @Order(11)
     public boolean sleepSpamFix = true;
+    public static final String FIX_SLEEP_SPAM_PENALTY = "Fix sleep spam penalty";
 }

@@ -8,9 +8,12 @@ import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityShycoAdap
 import com.dhanantry.scapeandrunparasites.entity.monster.focused.EntityShycoFocused;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityAnged;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityEsor;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.VariousFixes;
 import srpmixins.handlers.TendrilSyncHandler;
 
 // fixed in SRP 1.10.x
@@ -23,6 +26,9 @@ import srpmixins.handlers.TendrilSyncHandler;
         EntityAnged.class,
         EntityEsor.class
 })
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousFixes.DIR, defaultEnabled = true,
+        name = VariousFixes.FIX_PARAS_REGAINING_TENDRILS
+)
 public abstract class ParaWithLeftRightTendril extends EntityParasiteBase implements TendrilSyncHandler.ISyncsTendrils {
     public ParaWithLeftRightTendril(World worldIn) {
         super(worldIn);

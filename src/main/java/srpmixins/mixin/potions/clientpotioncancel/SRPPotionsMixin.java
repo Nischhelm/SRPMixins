@@ -2,6 +2,7 @@ package srpmixins.mixin.potions.clientpotioncancel;
 
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
@@ -12,9 +13,14 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.io.PrintStream;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.PotionFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(SRPPotions.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = PotionFixes.DIR, defaultEnabled = true,
+        name = PotionFixes.FIX_CLIENTSIDE_POTIONS
+)
 public class SRPPotionsMixin {
     @Inject(
             method = "applyStackPotion",

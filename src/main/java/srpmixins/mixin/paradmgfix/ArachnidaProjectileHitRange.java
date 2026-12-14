@@ -4,15 +4,21 @@ import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectilePull
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntitySRPProjectile;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 
 import java.util.List;
+import srpmixins.config.folders.tweaks.MobTweaks;
 
 @Mixin(EntityProjectilePullball.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = MobTweaks.DIR, defaultEnabled = true,
+        name = MobTweaks.ARACHNIDA_PULL_HIT_RANGE
+)
 public abstract class ArachnidaProjectileHitRange extends EntitySRPProjectile {
     public ArachnidaProjectileHitRange(World worldIn) {
         super(worldIn);

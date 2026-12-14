@@ -1,12 +1,15 @@
 package srpmixins.mixin.modcompat.incontrol;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import fermiumbooter.annotations.MixinConfig;
 import mcjty.incontrol.rules.*;
 import mcjty.tools.typed.Attribute;
 import mcjty.tools.typed.GenericAttributeMapFactory;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
 import srpmixins.compat.InControlCompat;
+import srpmixins.config.folders.modcompat.InControlCompatConfig;
 
 @Mixin(value = {
         ExperienceRule.class,
@@ -15,6 +18,16 @@ import srpmixins.compat.InControlCompat;
         SummonAidRule.class,
         LootRule.class
 })
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = InControlCompatConfig.DIR, defaultEnabled = true,
+        name = InControlCompatConfig.ADD_SRP_RULES
+)
+@MixinConfig.CompatHandling(
+        modid = "incontrol",
+        modName = "InControl",
+        desired = true,
+        reason = "Mod Compat for In Control, requires In Control",
+        warnIngame = false
+)
 public abstract class RulesMixin {
     @ModifyExpressionValue(
             method = "<clinit>",

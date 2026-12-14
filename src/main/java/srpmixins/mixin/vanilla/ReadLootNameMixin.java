@@ -1,15 +1,21 @@
 package srpmixins.mixin.vanilla;
 
 import com.google.gson.JsonObject;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.util.JsonUtils;
 import net.minecraftforge.common.ForgeHooks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.ItemTweaks;
 import srpmixins.config.providers.LootPoolProvider;
 
 @Mixin(ForgeHooks.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ItemTweaks.DIR, defaultEnabled = false,
+        name = ItemTweaks.USE_VANILLA_LOOT_TABLES
+)
 public abstract class ReadLootNameMixin {
     @Inject(
             method = "readPoolName",

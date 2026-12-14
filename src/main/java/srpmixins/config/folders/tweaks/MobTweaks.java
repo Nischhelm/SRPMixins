@@ -1,22 +1,17 @@
 package srpmixins.config.folders.tweaks;
 
-import fermiumbooter.FermiumRegistryAPI;
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
-import srpmixins.config.ConfigHandler;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
+import srpmixins.config.folders.TweaksConfig;
 
-@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class MobTweaks {
-    static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.stackcollidingviralslower.json", () -> ConfigHandler.tweaks.mobs.viralStackSpeedOnTouch > -1);
-    }
+    public static final String NAME = "Mobs";
+    public static final String DIR = TweaksConfig.DIR + "." + NAME;
 
     @Config.Comment("Same thing as the other rules, just using basically all of the possible conditions and more\n" +
             "Available Conditions: mob (list), group, phase, dim, bloodmoon, variant, nodes\n" +
@@ -35,11 +30,11 @@ public class MobTweaks {
 
     @Config.Comment("SRP uses a very long config for its mobs. Enabling this will store the most common entries in a list here instead and read from there for easier access.\n" +
             "NOTE: You need to restart the game after first enable to have the ingame list be filled.")
-    @Config.Name("Enable Mob Configs")
+    @Config.Name(ENABLE_MOB_CONFIGS)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.mobconfigs.json", defaultValue = false)
     @Order(1)
     public boolean enableMobConfig = false;
+    public static final String ENABLE_MOB_CONFIGS = "Enable Mob Configs";
 
     @Config.Comment("List for SRP Mob configs, gathered from SRParasitesMobs.cfg for easier and ingame access. \n" +
             "use true/false for enabled\n" +
@@ -60,11 +55,11 @@ public class MobTweaks {
     public LinkedHashMap<Integer, Float> dropChanceMultipliers = new LinkedHashMap<>();
 
     @Config.Comment("Makes Succors deal fixed damage instead of 2 times their creator's damage")
-    @Config.Name("Succor Fixed Damage")
+    @Config.Name(SUCCOR_FIXED_DAMAGE)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.succordamage.json", defaultValue = true)
     @Order(4)
     public boolean succorFixedDamage = true;
+    public static final String SUCCOR_FIXED_DAMAGE = "Succor Fixed Damage";
 
     @Config.Comment("How much damage Succors should deal (x6 in Hard mode with x4 multiplier)")
     @Config.Name("Succor Fixed Damage - Dealt Damage")
@@ -73,11 +68,11 @@ public class MobTweaks {
     public float fixedSuccorDamage = 30;
 
     @Config.Comment("Makes Arachnida Pullballs have modifiable hit range sizes")
-    @Config.Name("Arachnida Pull Hit Range")
+    @Config.Name(ARACHNIDA_PULL_HIT_RANGE)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.arachnidapullballhit.json", defaultValue = true)
     @Order(6)
     public boolean changeArachnidaPull = true;
+    public static final String ARACHNIDA_PULL_HIT_RANGE = "Arachnida Pull Hit Range";
 
     @Config.Comment("How big of an area to scan for impacts with entities for the primitive arachnidas pullball. The value is what is added on top of the actual sidelength of the projectiles bounding box, so 0 would be using only its own bounding box.")
     @Config.Name("Arachnida Pull Hit Range - Primitive")
@@ -94,26 +89,27 @@ public class MobTweaks {
     @Config.Comment("Green (virulent) parasites stack viral on entities when they are touching them. This config value limits this to once per x ticks. By default, SRP allows it every tick (config = 1). Set to -1 to disable.\n" +
             "Note: this also applies to buglins stacking up COTH when touching them.\n" +
             "Note: primitive mobs only apply viral for 2 seconds (40 ticks) so increasing this value too much will remove the stacking effect. All other mobs apply for 5 seconds (100 ticks).")
-    @Config.Name("Viral stack speed on touch")
+    @Config.Name(VIRAL_STACK_SPEED_ON_TOUCH)
     @Config.RangeInt(min = -1, max = 100)
     @Config.RequiresMcRestart
     @Order(9)
     public int viralStackSpeedOnTouch = 10;
+    public static final String VIRAL_STACK_SPEED_ON_TOUCH = "Viral stack speed on touch";
 
     @Config.Comment("Restores the behavior where rupters in low phases will not just ignore players but actively avoid them just like they avoid other mobs.")
-    @Config.Name("Rupters Avoid Players")
+    @Config.Name(RUPTERS_AVOID_PLAYERS)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.ruptersavoidplayers.json", defaultValue = true)
     @Order(10)
     public boolean ruptersAvoidPlayers = true;
+    public static final String RUPTERS_AVOID_PLAYERS = "Rupters Avoid Players";
 
     @Config.Comment("Assimilated and Feral Endermen teleport tweaks")
-    @Config.Name("Endermen")
+    @Config.Name(EndermenTweaks.NAME)
     @Order(11)
     public EndermenTweaks endermen = new EndermenTweaks();
 
     @Config.Comment("Assimilated Squid and Primitive Devourer tweaks")
-    @Config.Name("Water Parasites")
+    @Config.Name(WaterParasiteTweaks.NAME)
     @Order(12)
     public WaterParasiteTweaks waterParasites = new WaterParasiteTweaks();
 }

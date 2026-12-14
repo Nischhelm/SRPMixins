@@ -9,6 +9,7 @@ import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
@@ -19,10 +20,15 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.ParaBiomeFixes;
 import srpmixins.network.SRPMixinsPacketBiomeChange;
 
 // fixed in SRP 1.10.x
 @Mixin(ParasiteEventWorld.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = true,
+        name = ParaBiomeFixes.FIX_SRP_BIOME_PACKET
+)
 public abstract class SendBiomePacket {
     @Unique private static SRPMixinsPacketBiomeChange srpmixins$biomePacket = null;
     @Unique private static Biome srpmixins$biome = null;

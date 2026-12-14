@@ -1,11 +1,12 @@
 {
   "required": true,
-  "package": "srpmixins.mixin.modcompat.hordes",
+  "package": "srpmixins.mixin",
+  "plugin": "fermiumbooter.FermiumMixinPlugin",
   "refmap": "mixins.srpmixins.refmap.json",
   "compatibilityLevel": "JAVA_8",
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
-    "DataRegistryMixin"
+    "modcompat.hordes.DataRegistryMixin"
   ]
 }

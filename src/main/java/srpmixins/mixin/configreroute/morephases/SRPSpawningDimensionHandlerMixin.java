@@ -4,10 +4,16 @@ import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.init.SRPSpawning;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.tweaks.MorePhasesConfig;
 
 @Mixin(SRPSpawning.DimensionHandler.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = MorePhasesConfig.DIR, defaultEnabled = false,
+        name = MorePhasesConfig.ENABLE_MORE_PHASES
+)
 public abstract class SRPSpawningDimensionHandlerMixin {
     @WrapMethod(method = "canSpawninPhase", remap = false)
     private static boolean srpmixins_canSpawninPhase(byte phase, EntityParasiteBase parasite, Operation<Boolean> original) {

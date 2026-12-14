@@ -1,46 +1,41 @@
 package srpmixins.config.folders;
 
-import fermiumbooter.FermiumRegistryAPI;
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.modcompat.*;
 
-@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class ModCompatConfig {
-    static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.deepseadanger_customphases.json", () -> FermiumRegistryAPI.isModPresent("srpdeepseadanger") && ConfigHandler.tweaks.phases.custom.isEnabled());
-    }
+    public static final String NAME = "Mod Compat";
+    public static final String DIR = ConfigHandler.ROOT + "." + NAME;
 
     @Config.Comment("OverLast and OverLast Lite compat")
-    @Config.Name("OverLast")
+    @Config.Name(OverLastCompatConfig.NAME)
     @Order(0)
     public OverLastCompatConfig overlast = new OverLastCompatConfig();
 
     @Config.Comment("Scape and Spartan: Parasites compat")
-    @Config.Name("Scape and Spartan Parasites")
+    @Config.Name(SWParasitesCompatConfig.NAME)
     @Order(1)
     public SWParasitesCompatConfig swparasites = new SWParasitesCompatConfig();
 
     @Config.Comment("In Control compat")
-    @Config.Name("In Control")
+    @Config.Name(InControlCompatConfig.NAME)
     @Order(2)
     public InControlCompatConfig incontrol = new InControlCompatConfig();
 
     @Config.Comment("Antique Atlas compat")
-    @Config.Name("Antique Atlas")
+    @Config.Name(AntiqueAtlasCompatConfig.NAME)
     @Order(3)
     public AntiqueAtlasCompatConfig antiqueatlas = new AntiqueAtlasCompatConfig();
 
     @Config.Comment("The Hordes compat")
-    @Config.Name("The Hordes")
+    @Config.Name(HordesCompatConfig.NAME)
     @Order(4)
     public HordesCompatConfig hordes = new HordesCompatConfig();
 
     @Config.Comment("SRPExtra compat")
-    @Config.Name("SRPExtra")
+    @Config.Name(SRPExtraCompatConfig.NAME)
     @Order(5)
     public SRPExtraCompatConfig srpextra = new SRPExtraCompatConfig();
 

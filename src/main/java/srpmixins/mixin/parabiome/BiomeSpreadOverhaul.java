@@ -7,6 +7,7 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.block.*;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -21,9 +22,11 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
+import srpmixins.Tags;
 import srpmixins.compat.CompatUtil;
 import srpmixins.compat.CotesiaCompat;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.fixes.ParaBiomeFixes;
 import srpmixins.event.BlockInfestationEvent;
 import srpmixins.rules.BlockTransformationRule;
 import srpmixins.sourcedim.SRPWorldProvider;
@@ -37,6 +40,10 @@ import java.util.Random;
 import java.util.Set;
 
 @Mixin(ParasiteEventWorld.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = true,
+        name = ParaBiomeFixes.BIOME_SPREAD_PERFORMANCE_OVERHAUL
+)
+@MixinConfig.CompatHandling(modid = "srpcotesia", desired = false, reason = "Disable \"Biome Spread Performance Overhaul\"!", warnIngame = false)
 public abstract class BiomeSpreadOverhaul {
     @Shadow(remap = false) public static void spawnGenFeatureParasite(World worldIn, BlockPos pos, Random rand) {}
     @Shadow(remap = false) public static void spawnGenRoofParasite(World worldIn, BlockPos pos, Random rand) {}

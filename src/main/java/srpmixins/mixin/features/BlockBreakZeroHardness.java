@@ -6,9 +6,12 @@ import com.dhanantry.scapeandrunparasites.entity.monster.EntityWaveShock;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityOrch;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityFlam;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityPheon;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.VariousFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(value = {
@@ -19,6 +22,9 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
         EntityWaveShock.class,
         EntityParasiteBase.class
 })
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousFixes.DIR, defaultEnabled = true,
+        name = VariousFixes.FIX_ZERO_HARDNESS_BREAK
+)
 public abstract class BlockBreakZeroHardness {
     @ModifyVariable(
             method = "skillBreakBlocks",

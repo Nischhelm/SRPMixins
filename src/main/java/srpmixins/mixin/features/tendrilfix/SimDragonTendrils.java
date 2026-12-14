@@ -2,6 +2,7 @@ package srpmixins.mixin.features.tendrilfix;
 
 import com.dhanantry.scapeandrunparasites.entity.monster.derived.EntityHeblu;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfDragonE;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.Entity;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
@@ -10,10 +11,15 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.VariousFixes;
 import srpmixins.handlers.TendrilSyncHandler;
 
 // fixed in SRP 1.10.x
 @Mixin(value = {EntityInfDragonE.class, EntityHeblu.class})
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousFixes.DIR, defaultEnabled = true,
+        name = VariousFixes.FIX_PARAS_REGAINING_TENDRILS
+)
 public abstract class SimDragonTendrils extends Entity implements TendrilSyncHandler.ISyncsTendrils {
     public SimDragonTendrils(World worldIn) {
         super(worldIn);

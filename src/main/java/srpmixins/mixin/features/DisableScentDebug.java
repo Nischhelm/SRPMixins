@@ -2,13 +2,19 @@ package srpmixins.mixin.features;
 
 import com.dhanantry.scapeandrunparasites.entity.EntityParasiticScent;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 import java.io.PrintStream;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.VariousFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(EntityParasiticScent.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousFixes.DIR, defaultEnabled = true,
+        name = VariousFixes.DISABLE_SCENT_DEBUG
+)
 public abstract class DisableScentDebug {
     @WrapWithCondition(
             method = "onCollideWithPlayer",

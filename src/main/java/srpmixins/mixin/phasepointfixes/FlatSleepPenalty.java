@@ -1,5 +1,8 @@
 package srpmixins.mixin.phasepointfixes;
 
+import fermiumbooter.annotations.MixinConfig;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.PhasePointsConfig;
 import srpmixins.util.customphasemechanics.CustomPhaseModes;
 import com.dhanantry.scapeandrunparasites.util.handlers.SRPEventHandlerBus;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
@@ -13,6 +16,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Mixin(SRPEventHandlerBus.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = PhasePointsConfig.DIR, defaultEnabled = true,
+        name = PhasePointsConfig.FLAT_SLEEP_POINT_PENALTY
+)
 public abstract class FlatSleepPenalty {
     @Unique private static final Map<Integer,Long> srpmixins$lastWakeInDimension = new HashMap<>();
 

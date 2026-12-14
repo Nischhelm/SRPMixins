@@ -7,16 +7,22 @@ import com.llamalad7.mixinextras.injector.ModifyReceiver;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.fixes.PotionFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(SRPEffectBase.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = PotionFixes.DIR, defaultEnabled = true,
+        name = PotionFixes.NEEDLER_FIX
+)
 public abstract class NeedlerFix {
     @Redirect(
             method = "effectNeedler",

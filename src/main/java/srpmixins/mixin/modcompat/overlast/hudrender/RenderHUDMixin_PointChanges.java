@@ -3,6 +3,7 @@ package srpmixins.mixin.modcompat.overlast.hudrender;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.overlast.gui.RenderHUD;
 import com.overlast.gui.StatBar;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import org.spongepowered.asm.mixin.Final;
@@ -11,9 +12,20 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
 import srpmixins.compat.overlast.PointChangeHandler;
+import srpmixins.config.folders.modcompat.OverLastCompatConfig;
 
 @Mixin(RenderHUD.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = OverLastCompatConfig.DIR, defaultEnabled = false,
+        name = OverLastCompatConfig.HUD_POINT_CHANGES
+)
+@MixinConfig.CompatHandling(
+        modid = "overlast",
+        desired = true,
+        reason = "Mod Compat for OverLast, requires OverLast",
+        warnIngame = false
+)
 public abstract class RenderHUDMixin_PointChanges {
     @Shadow(remap = false) @Final private static StatBar EVOLUTION_BAR;
 

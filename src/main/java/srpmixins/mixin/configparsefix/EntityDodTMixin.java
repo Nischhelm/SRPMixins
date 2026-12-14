@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,8 +20,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import srpmixins.config.folders.fixes.ConfigFixes;
 
 @Mixin(EntityDodT.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
+        name = ConfigFixes.FIX_CONFIG_LIST_PARSING
+)
 public abstract class EntityDodTMixin {
     @Shadow(remap = false) private int stage;
     //Maps Dispatcher Stage to Effect List

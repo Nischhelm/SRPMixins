@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Cancellable;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.PotionEffect;
 import net.minecraftforge.event.world.BlockEvent;
@@ -14,9 +15,14 @@ import net.minecraftforge.fml.common.eventhandler.Event;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.tweaks.MorePhasesConfig;
 
 @Mixin(SRPEventHandlerBus.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = MorePhasesConfig.DIR, defaultEnabled = false,
+        name = MorePhasesConfig.ENABLE_MORE_PHASES
+)
 public abstract class SRPEventHandlerBusMixin {
     @WrapMethod(method = "getSleepPointP", remap = false)
     private int srpmixins_getSleepPointP(byte phase, Operation<Integer> original){

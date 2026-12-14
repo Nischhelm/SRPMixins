@@ -1,10 +1,13 @@
 package srpmixins.mixin.vanilla;
 
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.passive.IAnimals;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.gen.Invoker;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.SpawningFixes;
 import srpmixins.util.IParasite;
 import srpmixins.util.ParasiteCreatureType;
 
@@ -13,6 +16,9 @@ import java.util.Arrays;
 import java.util.List;
 
 @Mixin(EnumCreatureType.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
+        name = SpawningFixes.FIX_SPAWNING_ENTIRELY
+)
 public abstract class EnumCreatureTypeMixin {
     @SuppressWarnings("target")
     @Shadow @Final @Mutable private static EnumCreatureType[] $VALUES;

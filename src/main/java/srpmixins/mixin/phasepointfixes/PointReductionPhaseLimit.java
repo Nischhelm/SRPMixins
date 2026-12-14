@@ -2,6 +2,7 @@ package srpmixins.mixin.phasepointfixes;
 
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -9,10 +10,15 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
+import srpmixins.Tags;
 import srpmixins.config.SRPConfigProvider;
+import srpmixins.config.folders.fixes.PhaseFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(SRPSaveData.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = PhaseFixes.DIR, defaultEnabled = true,
+        name = PhaseFixes.FIX_PHASE_POINT_REDUCTION
+)
 public abstract class PointReductionPhaseLimit {
     @Shadow(remap = false) public abstract byte getEvolutionPhase(int id);
 

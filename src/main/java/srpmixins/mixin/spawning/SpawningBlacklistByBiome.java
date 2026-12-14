@@ -9,6 +9,7 @@ import net.minecraft.world.biome.Biome;
 import org.spongepowered.asm.mixin.Mixin;
 import srpmixins.handlers.SpawnPotentialsHandler;
 
+//No toggle, an empty whitelist doesn't really make sense here
 @Mixin(SRPWorldEntitySpawner.class)
 public abstract class SpawningBlacklistByBiome {
 

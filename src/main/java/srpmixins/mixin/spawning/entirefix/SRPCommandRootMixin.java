@@ -4,16 +4,22 @@ import com.dhanantry.scapeandrunparasites.network.SRPCommandRoot;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.command.ICommandSender;
 import net.minecraftforge.common.MinecraftForge;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.SpawningFixes;
 import srpmixins.event.WorldMobCapEvent;
 import srpmixins.util.ParasiteCreatureType;
 
 import java.util.Collections;
 
 @Mixin(SRPCommandRoot.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
+        name = SpawningFixes.FIX_SPAWNING_ENTIRELY
+)
 public abstract class SRPCommandRootMixin {
 
     @WrapOperation(

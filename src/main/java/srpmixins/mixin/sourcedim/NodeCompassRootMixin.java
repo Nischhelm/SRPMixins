@@ -5,15 +5,21 @@ import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.SourceDimConfig;
 import srpmixins.sourcedim.SRPWorldProvider;
 import srpmixins.sourcedim.roots.SourceRootData;
 
 /** In the source dimension, the node compass points to the closest node root instead (there are no nodes there). */
 @Mixin(ItemNodeColonyCompass.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
+        name = SourceDimConfig.ENABLE_SOURCE_DIMENSION
+)
 public abstract class NodeCompassRootMixin {
     @WrapOperation(
             method = "onUpdate",

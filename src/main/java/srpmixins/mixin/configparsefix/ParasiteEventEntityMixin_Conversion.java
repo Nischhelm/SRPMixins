@@ -5,6 +5,7 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,8 +14,12 @@ import srpmixins.Tags;
 
 import java.util.HashMap;
 import java.util.Map;
+import srpmixins.config.folders.fixes.ConfigFixes;
 
 @Mixin(ParasiteEventEntity.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
+        name = ConfigFixes.FIX_CONFIG_LIST_PARSING
+)
 public abstract class ParasiteEventEntityMixin_Conversion {
     @Unique private static Map<String, String> srpmixins$cothConversions = null;
     @Unique private static Map<String, String> srpmixins$hijackConversions = null;

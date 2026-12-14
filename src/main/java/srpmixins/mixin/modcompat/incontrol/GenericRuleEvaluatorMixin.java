@@ -1,6 +1,7 @@
 package srpmixins.mixin.modcompat.incontrol;
 
 import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
+import fermiumbooter.annotations.MixinConfig;
 import mcjty.incontrol.rules.support.GenericRuleEvaluator;
 import mcjty.tools.rules.CommonRuleEvaluator;
 import mcjty.tools.rules.IModRuleCompatibilityLayer;
@@ -13,11 +14,23 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
 import srpmixins.compat.InControlCompat;
+import srpmixins.config.folders.modcompat.InControlCompatConfig;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 @Mixin(GenericRuleEvaluator.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = InControlCompatConfig.DIR, defaultEnabled = true,
+        name = InControlCompatConfig.ADD_SRP_RULES
+)
+@MixinConfig.CompatHandling(
+        modid = "incontrol",
+        modName = "InControl",
+        desired = true,
+        reason = "Mod Compat for In Control, requires In Control",
+        warnIngame = false
+)
 public abstract class GenericRuleEvaluatorMixin extends CommonRuleEvaluator {
     public GenericRuleEvaluatorMixin(AttributeMap map, Logger logger, IModRuleCompatibilityLayer compatibility) {
         super(map, logger, compatibility);

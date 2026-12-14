@@ -6,15 +6,22 @@ import com.dhanantry.scapeandrunparasites.entity.monster.infected.head.EntityInf
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.tweaks.MobCapTweaks;
 import srpmixins.handlers.WorldMobCapHandler;
 
 @Mixin(ParasiteEventEntity.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = MobCapTweaks.DIR, defaultEnabled = true,
+        name = MobCapTweaks.END_SIMMERMEN_CONVERSION_CAP,
+        condition = MixinConfig.Condition.GREATER_OR_EQUAL, toCompare = "0"
+)
 public abstract class EndSimEndermanCap {
     @WrapOperation(
             method = "convertEntity",

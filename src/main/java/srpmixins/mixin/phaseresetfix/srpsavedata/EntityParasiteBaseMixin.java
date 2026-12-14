@@ -2,13 +2,19 @@ package srpmixins.mixin.phaseresetfix.srpsavedata;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.PhaseFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(EntityParasiteBase.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = PhaseFixes.DIR, defaultEnabled = true,
+        name = PhaseFixes.FIX_PHASE_RESETS
+)
 public abstract class EntityParasiteBaseMixin extends EntityLiving {
     public EntityParasiteBaseMixin(World worldIn) {
         super(worldIn);

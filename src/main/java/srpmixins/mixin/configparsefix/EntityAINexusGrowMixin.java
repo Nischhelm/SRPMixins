@@ -5,6 +5,7 @@ import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPStationaryArchit
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -16,8 +17,12 @@ import srpmixins.Tags;
 
 import java.util.HashMap;
 import java.util.Map;
+import srpmixins.config.folders.fixes.ConfigFixes;
 
 @Mixin(EntityAINexusGrow.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
+        name = ConfigFixes.FIX_CONFIG_LIST_PARSING
+)
 public abstract class EntityAINexusGrowMixin {
     @Shadow(remap = false) @Final private EntityPStationaryArchitect parent;
     @Unique private static Map<Integer, Integer> srpmixins$configValues = null;

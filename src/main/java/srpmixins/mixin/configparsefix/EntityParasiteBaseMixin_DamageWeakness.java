@@ -4,6 +4,7 @@ import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -12,8 +13,12 @@ import srpmixins.Tags;
 
 import java.util.HashMap;
 import java.util.Map;
+import srpmixins.config.folders.fixes.ConfigFixes;
 
 @Mixin(EntityParasiteBase.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
+        name = ConfigFixes.FIX_CONFIG_LIST_PARSING
+)
 public abstract class EntityParasiteBaseMixin_DamageWeakness {
     @Unique private static Map<String, Float> srpmixins$parasiteWeakToItems = null;
     @Unique private static Map<String, Float> srpmixins$parasiteWeakToMobs = null;

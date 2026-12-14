@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.world.World;
 import net.minecraft.world.storage.MapStorage;
 import net.minecraft.world.storage.WorldSavedData;
@@ -14,13 +15,18 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import srpmixins.Tags;
 import srpmixins.config.SRPConfigProvider;
+import srpmixins.config.folders.fixes.PhaseFixes;
 import srpmixins.config.providers.SRPMobConfigProvider;
 
 import java.util.ArrayList;
 
 // fixed in SRP 1.10.x
 @Mixin(SRPSaveData.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = PhaseFixes.DIR, defaultEnabled = true,
+        name = PhaseFixes.FIX_PARASITES_UNLOCKING
+)
 public abstract class FixParaUnlocking extends WorldSavedData {
     public FixParaUnlocking(String name) {
         super(name);

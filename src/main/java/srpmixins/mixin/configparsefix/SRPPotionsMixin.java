@@ -5,6 +5,7 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,8 +15,12 @@ import srpmixins.Tags;
 
 import java.util.HashMap;
 import java.util.Map;
+import srpmixins.config.folders.fixes.ConfigFixes;
 
 @Mixin(SRPPotions.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
+        name = ConfigFixes.FIX_CONFIG_LIST_PARSING
+)
 public abstract class SRPPotionsMixin {
     @Unique private static Map<String, Integer> srpmixins$maxAmpMap = null;
     @Unique private static final String[] srpmixins$emptyList = {"",""};

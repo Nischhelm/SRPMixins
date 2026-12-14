@@ -2,6 +2,7 @@ package srpmixins.mixin.extraphases;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
@@ -11,6 +12,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.SpawningTweaks;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.rules.ruleset.DespawnTimerRuleSet;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
@@ -20,6 +23,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Mixin(EntityParasiteBase.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningTweaks.DIR, defaultEnabled = true,
+        name = SpawningTweaks.DESPAWN_TIMER_RULES,
+        condition = MixinConfig.Condition.NOT_EMPTY
+)
 public abstract class DespawnTimer extends EntityLivingBase {
     public DespawnTimer(World worldIn) {
         super(worldIn);

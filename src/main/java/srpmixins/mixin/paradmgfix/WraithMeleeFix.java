@@ -2,6 +2,7 @@ package srpmixins.mixin.paradmgfix;
 
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityElvia;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.world.World;
@@ -9,10 +10,15 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.fixes.DamageFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(EntityElvia.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = DamageFixes.DIR, defaultEnabled = true,
+        name = DamageFixes.FIX_MELEE_AURA_AND_HOMING_MISSILE_DAMAGE
+)
 public abstract class WraithMeleeFix extends EntityMob {
     public WraithMeleeFix(World worldIn) {
         super(worldIn);

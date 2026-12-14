@@ -1,18 +1,19 @@
 package srpmixins.config.folders.fixes;
 
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
+import srpmixins.config.folders.FixesConfig;
 
-@MixinConfig(name = Tags.MODID)
 public class DamageFixes {
+    public static final String NAME = "Damage";
+    public static final String DIR = FixesConfig.DIR + "." + NAME;
+
     @Config.Comment("The melee auras of Ancient Dreadnaughts, Bogles and Wraiths and the homing missiles of Ancient Overlords and Haunters use fixed damage values that ignore damage multipliers. This fixes it, using the base damages below.")
-    @Config.Name("Fix Melee Aura and Homing Missile Damage")
+    @Config.Name(FIX_MELEE_AURA_AND_HOMING_MISSILE_DAMAGE)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.damagefix.json", defaultValue = true)
     @Order(0)
     public boolean fixMeleeAuraAndMissileDamage = true;
+    public static final String FIX_MELEE_AURA_AND_HOMING_MISSILE_DAMAGE = "Fix Melee Aura and Homing Missile Damage";
 
     @Config.Comment("Ancient Overlord homing missile base damage. Will be increased by various multipliers (SRP global damage multiplier and Stat Increase Rules)")
     @Config.Name("Overlord projectile base damage")
@@ -48,16 +49,16 @@ public class DamageFixes {
             "Most parasite projectiles (bombs, spineballs, the balls of Elvia, Lencia, Anged, Alafha, Webball and DragonE) deal fixed damage values that ignore the shooters attack damage.",
             "This makes them use the attack damage attribute of the shooter, so the SRP damage multipliers and Stat Increase Rules apply to them."
     })
-    @Config.Name("Projectiles Use Attack Attribute")
+    @Config.Name(PROJECTILES_USE_ATTACK_ATTRIBUTE)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.projectileattackattribute.json", defaultValue = true)
     @Order(6)
     public boolean projectilesUseAttackAttribute = true;
+    public static final String PROJECTILES_USE_ATTACK_ATTRIBUTE = "Projectiles Use Attack Attribute";
 
     @Config.Comment("Prevent spineballs (green projectiles shot by various parasites) from damaging armor if the hit failed, for example due to iframes.")
-    @Config.Name("Fix Spineball Armor Damage")
+    @Config.Name(FIX_SPINEBALL_ARMOR_DAMAGE)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.spineballarmorfix.json", defaultValue = true)
     @Order(7)
     public boolean fixSpineballArmorDamage = true;
+    public static final String FIX_SPINEBALL_ARMOR_DAMAGE = "Fix Spineball Armor Damage";
 }

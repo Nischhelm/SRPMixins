@@ -1,18 +1,19 @@
 package srpmixins.config.folders.fixes;
 
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
+import srpmixins.config.folders.FixesConfig;
 
-@MixinConfig(name = Tags.MODID)
 public class PotionFixes {
+    public static final String NAME = "Potions";
+    public static final String DIR = FixesConfig.DIR + "." + NAME;
+
     @Config.Comment("SRP always incorrectly applies max dmg ( on mobs getting Needler, no matter the potion effect lvl. It also never applies it on players. This fixes both.")
-    @Config.Name("Needler Fix")
+    @Config.Name(NEEDLER_FIX)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.needlerfix.json", defaultValue = true)
     @Order(0)
     public boolean fixNeedler = true;
+    public static final String NEEDLER_FIX = "Needler Fix";
 
     @Config.Comment("SRP soft crashes whenever Needler tries to apply dmg to players. This is fixed if \"Needler Fix\" is enabled. Enable this config to finally make players suffer the fixed Needler effect.")
     @Config.Name("Needler Fix - Allow on Players")
@@ -26,16 +27,16 @@ public class PotionFixes {
     public float playerNeedlerMulti = 0.4F;
 
     @Config.Comment("Potions should always be applied serverside, otherwise there can be desyncs. This fixes a few spots where SRP applies potions on clientside")
-    @Config.Name("Fix clientside potions")
+    @Config.Name(FIX_CLIENTSIDE_POTIONS)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.clientpotions.json", defaultValue = true)
     @Order(3)
     public boolean fixClientPotions = true;
+    public static final String FIX_CLIENTSIDE_POTIONS = "Fix clientside potions";
 
     @Config.Comment("SRP Potions Rage and Heightened Senses use random UUIDs, making them stack on every restart. This fixes it.")
-    @Config.Name("Fix attribute potions")
+    @Config.Name(FIX_ATTRIBUTE_POTIONS)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.potionuuidfix.json", defaultValue = true)
     @Order(4)
     public boolean fixPotionUUIDs = true;
+    public static final String FIX_ATTRIBUTE_POTIONS = "Fix attribute potions";
 }

@@ -7,6 +7,7 @@ import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,8 +15,13 @@ import org.spongepowered.asm.mixin.injection.Slice;
 
 import java.util.Collections;
 import java.util.List;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.SpawningFixes;
 
 @Mixin(SRPSpawning.DimensionHandler.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
+        name = SpawningFixes.FIX_SPAWNING_ENTIRELY
+)
 public abstract class CheckSpawnHandlerDisable {
     @ModifyExpressionValue(
             method = "onSpawn",

@@ -3,11 +3,17 @@ package srpmixins.mixin.features;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.ConfigFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(ParasiteEventEntity.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
+        name = ConfigFixes.FIX_EMPTY_WHITELISTS_READ_AS_BLACKLISTS
+)
 public abstract class EmptyWhitelistFix {
 
     // Fix the specific case where an empty config list (ex Damage Cap Blacklists) with the whitelist flag is always treated as a blacklist

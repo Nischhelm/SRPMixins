@@ -7,13 +7,19 @@ import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityMes;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityNuuh;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLivingBase;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.CothFixes;
 import srpmixins.handlers.CamouflageHandler;
 
 // fixed in SRP 1.10.x
 @Mixin({EntityPAdapted.class, EntityPAncient.class, EntityPFeral.class, EntityPHijacked.class, EntityPInfected.class, EntityPPreeminent.class, EntityPPrimitive.class, EntityPPure.class, EntityHost.class, EntityHostII.class, EntityMes.class, EntityNuuh.class})
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = CothFixes.DIR, defaultEnabled = true,
+        name = CothFixes.FIX_CAMOUFLAGE
+)
 public abstract class CamouflageOnAttacked {
     @ModifyExpressionValue(
             method = "attackEntityAsMob",

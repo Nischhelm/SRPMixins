@@ -4,13 +4,19 @@ import com.dhanantry.scapeandrunparasites.block.BlockEvolutionLure;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
 import srpmixins.config.SRPConfigProvider;
+import srpmixins.config.folders.tweaks.LureTweaks;
 import srpmixins.util.customphasemechanics.SRPSaveDataCombined;
 
 @Mixin(value = BlockEvolutionLure.class, priority = 100)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = LureTweaks.DIR, defaultEnabled = false,
+        name = LureTweaks.CARCASSES_DECREASE_MAX_ONE_PHASE
+)
 public class DecreaseMaxOnePhase {
     @WrapOperation(
             method = "onBlockActivated",

@@ -2,6 +2,7 @@ package srpmixins.mixin.logging;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPDispatcher;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.world.World;
@@ -13,8 +14,13 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import srpmixins.SRPMixins;
+import srpmixins.Tags;
+import srpmixins.config.folders.DebugConfig;
 
 @Mixin(value = EntityPDispatcher.class, remap = false)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = DebugConfig.DIR, defaultEnabled = false,
+        name = DebugConfig.ENABLE_DISPATCHER_STORE_LOGGING
+)
 public abstract class EntityPDispatcherMixin_LogStore extends Entity {
 
     @Shadow protected int crude;

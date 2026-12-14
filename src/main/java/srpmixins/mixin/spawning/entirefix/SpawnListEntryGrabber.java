@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityList;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
@@ -15,8 +16,10 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
 import srpmixins.config.SRPConfigProvider;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.fixes.SpawningFixes;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.handlers.SpawnPotentialsHandler;
 
@@ -25,6 +28,9 @@ import java.util.Iterator;
 import java.util.List;
 
 @Mixin(SRPSpawning.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
+        name = SpawningFixes.FIX_SPAWNING_ENTIRELY
+)
 public abstract class SpawnListEntryGrabber {
     @Unique private static int[] srpmixins$phaseMinParasiteID = null;
     @Unique private static int[] srpmixins$phaseMaxParasiteID = null;

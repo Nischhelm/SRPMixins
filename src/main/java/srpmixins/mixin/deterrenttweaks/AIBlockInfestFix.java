@@ -3,13 +3,19 @@ package srpmixins.mixin.deterrenttweaks;
 import com.dhanantry.scapeandrunparasites.block.IMetaName;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIBlockInfest;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.InfestationFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(EntityAIBlockInfest.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationFixes.DIR, defaultEnabled = true,
+        name = InfestationFixes.FIX_BLOCK_INFESTATION_BECKON_UPGRADE
+)
 public class AIBlockInfestFix {
     @ModifyExpressionValue(
             method = "updateTask",

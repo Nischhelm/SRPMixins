@@ -1,16 +1,17 @@
 package srpmixins.config.folders.tweaks;
 
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import srpmixins.config.folders.TweaksConfig;
 
-@MixinConfig(name = Tags.MODID)
 public class MoreScentsConfig {
+    public static final String NAME = "Scents";
+    public static final String DIR = TweaksConfig.DIR + "." + NAME;
+
     public static final String CATEGORY_COMMENT = "SRP Scent configs for quick access and increase/decrease of scent lvl count\n" +
             "\n" +
             "--- A note about Scent behavior ---\n" +
@@ -34,11 +35,11 @@ public class MoreScentsConfig {
             "When enabled and \"Scent Levels\" is empty on startup, SRPMixins will copy current SRP(System) configs into the lists.",
             "If you want to modify the \"Max Scent Level\" your best workflow is to enable this first, start the game, close it, then change max scent lvl and adapt the then filled lists."
     })
-    @Config.Name("Enable More Scents")
+    @Config.Name(ENABLE_MORE_SCENTS)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.morescents.json", defaultValue = false)
     @Order(0)
     public boolean enableMoreScents = false;
+    public static final String ENABLE_MORE_SCENTS = "Enable More Scents";
 
     @Config.Comment({
             "Number of scent levels to be used.",

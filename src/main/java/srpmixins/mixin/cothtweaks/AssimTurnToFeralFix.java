@@ -3,6 +3,7 @@ package srpmixins.mixin.cothtweaks;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPInfected;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAITasks;
 import net.minecraft.world.World;
@@ -11,10 +12,15 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.CothFixes;
 
 // Fix idea by Monarch = Calamity Catastrophe dev
 // fixed in SRP 1.10.x
 @Mixin(EntityPInfected.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = CothFixes.DIR, defaultEnabled = true,
+        name = CothFixes.FIX_ASSIM_TURN_TO_FERAL
+)
 public abstract class AssimTurnToFeralFix extends EntityParasiteBase {
     public AssimTurnToFeralFix(World worldIn) {
         super(worldIn);

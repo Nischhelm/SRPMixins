@@ -2,12 +2,18 @@ package srpmixins.mixin.morescents;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.MoreScentsConfig;
 import srpmixins.config.providers.MoreScentsConfigProvider;
 import srpmixins.config.providers.SRPMobConfigProvider;
 
 @Mixin(EntityParasiteBase.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = MoreScentsConfig.DIR, defaultEnabled = false,
+        name = MoreScentsConfig.ENABLE_MORE_SCENTS
+)
 public abstract class EntityParasiteBaseMixin_DeathValue {
     @ModifyReturnValue(method = "getCCDeathValue", at = @At("RETURN"), remap = false)
     private int srpmixins_modifyCCDeathValue(int original) {

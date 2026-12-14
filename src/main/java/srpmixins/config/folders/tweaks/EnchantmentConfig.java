@@ -1,25 +1,29 @@
 package srpmixins.config.folders.tweaks;
 
-import fermiumbooter.annotations.MixinConfig;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
+import srpmixins.config.folders.TweaksConfig;
 
 public class EnchantmentConfig {
+    public static final String NAME = "Enchantments";
+    public static final String DIR = TweaksConfig.DIR + "." + NAME;
+
     @Config.Comment("Parasite Piercer Enchantment")
-    @Config.Name("Parasite Piercer")
+    @Config.Name(PiercerConfig.NAME)
     public PiercerConfig piercer = new PiercerConfig();
 
     @Config.Comment("Parasite Slicer Enchantment")
-    @Config.Name("Parasite Slicer")
+    @Config.Name(SlicerConfig.NAME)
     public SlicerConfig slicer = new SlicerConfig();
 
-    @MixinConfig(name = Tags.MODID)
     public static class PiercerConfig{
+        public static final String NAME = "Parasite Piercer";
+        public static final String DIR = EnchantmentConfig.DIR + "." + NAME;
+
         @Config.Comment("Register Parasite Piercer Enchantment")
-        @Config.Name("Parasite Piercer - Enabled")
+        @Config.Name(PARASITE_PIERCER_ENABLED)
         @Config.RequiresMcRestart
-        @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.enchantment_piercer.json", defaultValue = true)
         public boolean enabled = true;
+        public static final String PARASITE_PIERCER_ENABLED = "Parasite Piercer - Enabled";
 
         @Config.Comment("Max Lvl of Parasite Piercer Enchantment")
         @Config.Name("Parasite Piercer - Max Lvl")
@@ -38,13 +42,15 @@ public class EnchantmentConfig {
         public boolean incompatible = true;
     }
 
-    @MixinConfig(name = Tags.MODID)
     public static class SlicerConfig {
+        public static final String NAME = "Parasite Slicer";
+        public static final String DIR = EnchantmentConfig.DIR + "." + NAME;
+
         @Config.Comment("Register Parasite Slicer Enchantment")
-        @Config.Name("Parasite Slicer - Enabled")
+        @Config.Name(PARASITE_SLICER_ENABLED)
         @Config.RequiresMcRestart
-        @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.enchantment_slicer.json", defaultValue = true)
         public boolean enabled = true;
+        public static final String PARASITE_SLICER_ENABLED = "Parasite Slicer - Enabled";
 
         @Config.Comment("Max Lvl of Parasite Slicer Enchantment")
         @Config.Name("Parasite Slicer - Max Lvl")

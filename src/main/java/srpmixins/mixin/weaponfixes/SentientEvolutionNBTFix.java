@@ -2,6 +2,7 @@ package srpmixins.mixin.weaponfixes;
 
 import com.dhanantry.scapeandrunparasites.item.tool.WeaponToolMeleeBase;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.Entity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -10,9 +11,14 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.WeaponFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(WeaponToolMeleeBase.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = WeaponFixes.DIR, defaultEnabled = true,
+        name = WeaponFixes.FIX_PARASITE_WEAPON_EVOLUTION_NBT_LOSS
+)
 public abstract class SentientEvolutionNBTFix {
 
     @Inject(

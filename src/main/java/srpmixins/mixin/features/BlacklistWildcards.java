@@ -2,12 +2,18 @@
 package srpmixins.mixin.features;
 
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.VariousTweaks;
 
 @Mixin(ParasiteEventEntity.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousTweaks.DIR, defaultEnabled = false,
+        name = VariousTweaks.SRP_BLACKLISTS_ARE_WILDCARD_ABLE
+)
 public abstract class BlacklistWildcards {
     @Inject(
             method = "checkName",

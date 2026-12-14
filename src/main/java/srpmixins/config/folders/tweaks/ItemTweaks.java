@@ -1,31 +1,25 @@
 package srpmixins.config.folders.tweaks;
 
-import fermiumbooter.FermiumRegistryAPI;
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
-import srpmixins.config.ConfigHandler;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import srpmixins.config.folders.TweaksConfig;
 
-@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class ItemTweaks {
-    static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.blockbreakblacklist.json", () -> !ConfigHandler.tweaks.items.blockBreakBlacklist.isEmpty());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.foodstealblacklist.json", () -> !ConfigHandler.tweaks.items.foodBlacklist.isEmpty());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.nodecompassfix.json", () -> ConfigHandler.tweaks.items.nodeCompassMaxDist.length != 0);
-    }
+    public static final String NAME = "Items and Blocks";
+    public static final String DIR = TweaksConfig.DIR + "." + NAME;
 
     @Config.Comment("Max distance to a node of stage 1,2,3 to be found by the node compass. Will be disabled if its not exactly three entries. Clear the list if you want to disable it.")
-    @Config.Name("Node Compass max distance")
+    @Config.Name(NODE_COMPASS_MAX_DISTANCE)
     @Order(0)
     public int[] nodeCompassMaxDist = {
             Integer.MAX_VALUE,
             Integer.MAX_VALUE,
             Integer.MAX_VALUE
     };
+    public static final String NODE_COMPASS_MAX_DISTANCE = "Node Compass max distance";
 
     @Config.Comment({
             "Parasites regularly break blocks. Use this list to blacklist some blocks for certain parasites or parasite groups.",
@@ -54,9 +48,9 @@ public class ItemTweaks {
             "Delete files there to make them regenerate from SRPs config system.\n" +
             "For people wanting to add looting modifiers to SRP drops, the relevant LootingEnchantBonus/RandomChanceWithLooting modifiers are already setup with default values of \"no looting effect\"" +
             "You can optionally use the loot condition srp_phase (member: \"phase_range\" (value: min & max or just an integer)) to vary the loot tables over evolution phase")
-    @Config.Name("Use Vanilla Loot Tables")
+    @Config.Name(USE_VANILLA_LOOT_TABLES)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.loottables.json", defaultValue = false)
     @Order(4)
     public boolean useLootTables = false;
+    public static final String USE_VANILLA_LOOT_TABLES = "Use Vanilla Loot Tables";
 }

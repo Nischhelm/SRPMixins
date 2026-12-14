@@ -2,14 +2,20 @@ package srpmixins.mixin.paradmgfix;
 
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityFlam;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.tweaks.MobTweaks;
 
 @Mixin(EntityFlam.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = MobTweaks.DIR, defaultEnabled = true,
+        name = MobTweaks.SUCCOR_FIXED_DAMAGE
+)
 public abstract class SuccorFix extends EntityMob {
     public SuccorFix(World worldIn) {
         super(worldIn);

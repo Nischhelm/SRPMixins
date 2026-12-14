@@ -4,15 +4,21 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import srpmixins.Tags;
 import srpmixins.config.SRPConfigProvider;
+import srpmixins.config.folders.fixes.ConfigFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(SRPSaveData.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
+        name = ConfigFixes.USE_FORGOTTEN_CONFIGS
+)
 public abstract class DefaultPhases {
     @WrapOperation(
             method = "createData",

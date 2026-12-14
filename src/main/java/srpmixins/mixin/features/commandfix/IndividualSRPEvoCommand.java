@@ -1,5 +1,8 @@
 package srpmixins.mixin.features.commandfix;
 
+import fermiumbooter.annotations.MixinConfig;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.CustomPhasesConfig;
 import srpmixins.util.customphasemechanics.CustomPhaseModes;
 import com.dhanantry.scapeandrunparasites.network.SRPCommandEvolution;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
@@ -24,6 +27,9 @@ import java.util.Arrays;
 import java.util.HashSet;
 
 @Mixin(value = SRPCommandEvolution.class, priority = 1001)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = CustomPhasesConfig.DIR, defaultEnabled = true,
+        name = CustomPhasesConfig.MODIFY_SRPEVOLUTION_COMMAND
+)
 public abstract class IndividualSRPEvoCommand {
     @Unique private static final HashSet<String> srpmixins$incCmds = new HashSet<>(Arrays.asList("addpoints", "setcooldown", "setphase"));
 

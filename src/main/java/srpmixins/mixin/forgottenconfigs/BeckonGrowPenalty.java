@@ -5,6 +5,7 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Cancellable;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -15,9 +16,14 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.ConfigFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(value = EntityAINexusGrow.class, priority = 900)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
+        name = ConfigFixes.USE_FORGOTTEN_CONFIGS
+)
 public abstract class BeckonGrowPenalty {
     @Shadow(remap = false) private boolean canGrow;
     @Shadow(remap = false) private byte venkrolCurrentStage;

@@ -3,6 +3,7 @@ package srpmixins.mixin.configreroute.morephases;
 import com.dhanantry.scapeandrunparasites.init.SRPSpawning;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
@@ -24,6 +25,9 @@ import java.util.List;
 import java.util.Map;
 
 @Mixin(SRPSpawning.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = MorePhasesConfig.DIR, defaultEnabled = false,
+        name = MorePhasesConfig.ENABLE_MORE_PHASES
+)
 public abstract class SRPSpawningMixin {
     @Unique private static final Map<Byte, List<Biome.SpawnListEntry>> srpmixins$spawnLists = new HashMap<>();
 

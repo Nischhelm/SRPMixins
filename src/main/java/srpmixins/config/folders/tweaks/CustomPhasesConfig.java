@@ -1,20 +1,13 @@
 package srpmixins.config.folders.tweaks;
 
-import fermiumbooter.FermiumRegistryAPI;
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
-import srpmixins.config.ConfigHandler;
 
 import java.util.LinkedHashMap;
 
-@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class CustomPhasesConfig {
-    static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.customphasesnoinfestationoverhaul.json", () -> !ConfigHandler.tweaks.infestation.infestationOverhaul && ConfigHandler.tweaks.phases.custom.isEnabled());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.customphasesnobiomespreadoverhaul.json", () -> !ConfigHandler.fixes.parabiome.biomeSpreadOverhaul && ConfigHandler.tweaks.phases.custom.isEnabled());
-    }
+    public static final String NAME = "Custom Phases";
+    public static final String DIR = PhaseTweaks.DIR + "." + NAME;
 
     @Config.Comment({
             "Do the evolution mechanic per player instead of per dimension, allowing better multiplayer.",
@@ -22,7 +15,6 @@ public class CustomPhasesConfig {
     })
     @Config.Name("Use Player Phases")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.customphasemechanics.json", defaultValue = false)
     @Order(0)
     public boolean usePlayerPhases = false;
 
@@ -33,7 +25,6 @@ public class CustomPhasesConfig {
     })
     @Config.Name("Use Chunk Phases")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.customphasemechanics.json", defaultValue = false)
     @Order(1)
     public boolean useChunkPhases = false;
 
@@ -46,21 +37,21 @@ public class CustomPhasesConfig {
     public boolean playerPhaseLegacyPatch = true;
 
     @Config.Comment("Allows to define dimension and targeted player name in all /srpevolution subcommands. Usage: /srpevolution xyz [optional:dimid] [optional:playername]")
-    @Config.Name("Modify srpevolution Command")
+    @Config.Name(MODIFY_SRPEVOLUTION_COMMAND)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.extendedevocommand.json", defaultValue = true)
     @Order(3)
     public boolean extendedEvoCommand = true;
+    public static final String MODIFY_SRPEVOLUTION_COMMAND = "Modify srpevolution Command";
 
     @Config.Comment({
             "Makes timers like evolution cooldown and min/max phase use the player specific playtime instead of the global worldtime.",
             "Enabling this will make players on servers stop losing cooldown etc while they are not online."
     })
-    @Config.Name("Tick cooldowns individually")
+    @Config.Name(TICK_COOLDOWNS_INDIVIDUALLY)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.individualtick.json", defaultValue = true)
     @Order(4)
     public boolean individualTicks = true;
+    public static final String TICK_COOLDOWNS_INDIVIDUALLY = "Tick cooldowns individually";
 
     @Config.Comment("If using chunk phases, a chunk region that gets points will be a square of this many chunks squared.\n" +
             "WARNING: never change this in an existing world, or you will lose your evolution progress")

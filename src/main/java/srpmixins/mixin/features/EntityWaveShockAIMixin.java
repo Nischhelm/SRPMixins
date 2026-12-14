@@ -3,14 +3,20 @@ package srpmixins.mixin.features;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.entity.monster.EntityWave;
 import com.dhanantry.scapeandrunparasites.entity.monster.EntityWaveShock;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.SpawningFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(value = {
         EntityWaveShock.class,
         EntityWave.class
 })
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
+        name = SpawningFixes.FIX_WAVE_ENTITIES_EARLY_DEATH
+)
 public abstract class EntityWaveShockAIMixin extends EntityParasiteBase {
     public EntityWaveShockAIMixin(World worldIn) {
         super(worldIn);

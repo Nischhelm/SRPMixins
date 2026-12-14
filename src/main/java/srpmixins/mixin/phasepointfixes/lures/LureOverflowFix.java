@@ -3,6 +3,7 @@ package srpmixins.mixin.phasepointfixes.lures;
 import com.dhanantry.scapeandrunparasites.block.BlockEvolutionLure;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.EnumFacing;
@@ -16,9 +17,14 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.LureFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(BlockEvolutionLure.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = LureFixes.DIR, defaultEnabled = true,
+        name = LureFixes.FIX_COOLDOWN_OVERFLOW
+)
 public abstract class LureOverflowFix {
     @Unique private boolean srpmixins$didCooldownOperation = false;
     @Unique private boolean srpmixins$didSendMsgOperation = false;

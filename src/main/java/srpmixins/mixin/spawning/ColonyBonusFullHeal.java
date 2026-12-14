@@ -1,13 +1,19 @@
 package srpmixins.mixin.spawning;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLivingBase;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.SpawningFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(EntityParasiteBase.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
+        name = SpawningFixes.FIX_COLONY_BONUS_HEALTH_NOT_FULL
+)
 public abstract class ColonyBonusFullHeal {
     @ModifyArg(
             method = "setColonyBonus",

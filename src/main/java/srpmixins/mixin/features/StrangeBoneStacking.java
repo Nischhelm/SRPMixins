@@ -4,12 +4,18 @@ import com.dhanantry.scapeandrunparasites.init.SRPItems;
 import com.dhanantry.scapeandrunparasites.item.ItemBase;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.VariousFixes;
 
 //By nischhelm / RLMixins, modified
 // fixed in SRP 1.10.x
 @Mixin(SRPItems.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousFixes.DIR, defaultEnabled = true,
+        name = VariousFixes.MAKE_STRANGE_BONES_STACK_TO_16
+)
 public abstract class StrangeBoneStacking {
 
     @WrapOperation(

@@ -1,12 +1,13 @@
 package srpmixins.config.folders;
 
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
+import srpmixins.config.ConfigHandler;
 
-@MixinConfig(name = Tags.MODID)
 public class DebugConfig {
+    public static final String NAME = "Debug";
+    public static final String DIR = ConfigHandler.ROOT + "." + NAME;
+
     @Config.Comment("Send logs when methods try to find a player to do player phase stuff with and not finding one")
     @Config.Name("Player Phases debug mode")
     @Order(0)
@@ -18,9 +19,9 @@ public class DebugConfig {
     public boolean phaseResetDebugMode = true;
 
     @Config.Comment("Enable detailed logging for dispatcher storage.")
-    @Config.Name("Enable Dispatcher Store Logging")
+    @Config.Name(ENABLE_DISPATCHER_STORE_LOGGING)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.logdispatcher.json", defaultValue = false)
     @Order(2)
     public boolean dispatcherEnabled = false;
+    public static final String ENABLE_DISPATCHER_STORE_LOGGING = "Enable Dispatcher Store Logging";
 }

@@ -1,13 +1,19 @@
 package srpmixins.mixin.spawning.entirefix;
 
 import com.dhanantry.scapeandrunparasites.util.handlers.SRPEventHandlerBus;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.SpawningFixes;
 
 @Mixin(SRPEventHandlerBus.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
+        name = SpawningFixes.FIX_SPAWNING_ENTIRELY
+)
 public abstract class NoMoreCustomSpawnLogic {
     @Inject(
             method = "worldTick",

@@ -3,6 +3,7 @@ package srpmixins.mixin.features.commandfix;
 import com.dhanantry.scapeandrunparasites.network.SRPCommandNode;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommand;
 import org.spongepowered.asm.mixin.Mixin;
@@ -10,9 +11,14 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.List;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.VariousFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(SRPCommandNode.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousFixes.DIR, defaultEnabled = true,
+        name = VariousFixes.FIX_SRP_COMMAND_AUTOCOMPLETION
+)
 public abstract class SRPCommandNodeMixin implements ICommand {
     /**
      * @author Nischhelm

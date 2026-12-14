@@ -2,11 +2,17 @@ package srpmixins.mixin.cothtweaks;
 
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.CothFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(SRPSaveData.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = CothFixes.DIR, defaultEnabled = true,
+        name = CothFixes.FIX_MIN_ASSIMILATIONS_ZERO
+)
 public abstract class MinAssimilationsFix {
     @ModifyReturnValue(
             method = "getNumberIDDataSpawn",

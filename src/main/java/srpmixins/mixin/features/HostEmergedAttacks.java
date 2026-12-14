@@ -5,13 +5,19 @@ import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHostII;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.VariousFixes;
 
 @Mixin(value = {EntityHost.class, EntityHostII.class})
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousFixes.DIR, defaultEnabled = true,
+        name = VariousFixes.FIX_HOST_HERD_EMERGED_ATTACKS
+)
 public abstract class HostEmergedAttacks extends Entity {
     public HostEmergedAttacks(World worldIn) {
         super(worldIn);

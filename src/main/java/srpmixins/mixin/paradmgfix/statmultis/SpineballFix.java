@@ -1,6 +1,7 @@
 package srpmixins.mixin.paradmgfix.statmultis;
 
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileSpineball;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
@@ -10,8 +11,13 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.DamageFixes;
 
 @Mixin(EntityProjectileSpineball.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = DamageFixes.DIR, defaultEnabled = true,
+        name = DamageFixes.PROJECTILES_USE_ATTACK_ATTRIBUTE
+)
 public abstract class SpineballFix {
     @Shadow(remap = false) private float damage;
 

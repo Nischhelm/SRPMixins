@@ -2,6 +2,7 @@ package srpmixins.mixin.modcompat.bloodmoon;
 
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import lumien.bloodmoon.server.BloodmoonSpawner;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.util.math.ChunkPos;
@@ -12,12 +13,17 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.SpawningFixes;
 import srpmixins.event.WorldMobCapEvent;
 import srpmixins.util.ParasiteCreatureType;
 
 import java.util.Set;
 
 @Mixin(BloodmoonSpawner.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
+        name = SpawningFixes.FIX_SPAWNING_ENTIRELY
+)
 public abstract class BloodmoonSpawnerMixin {
     @Shadow(remap = false) @Final private Set<ChunkPos> eligibleChunksForSpawning;
 

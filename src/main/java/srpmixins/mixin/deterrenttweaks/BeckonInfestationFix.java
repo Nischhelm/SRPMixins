@@ -4,11 +4,17 @@ import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPStationaryArchit
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.InfestationFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(EntityPStationaryArchitect.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationFixes.DIR, defaultEnabled = true,
+        name = InfestationFixes.FIX_INFESTED_BLOCK_REVERSION
+)
 public abstract class BeckonInfestationFix {
     @WrapOperation(
             method = "freeDead",

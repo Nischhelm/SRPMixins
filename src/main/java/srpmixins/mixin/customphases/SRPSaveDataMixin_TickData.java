@@ -1,5 +1,8 @@
 package srpmixins.mixin.customphases;
 
+import fermiumbooter.annotations.MixinConfig;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.CustomPhasesConfig;
 import srpmixins.util.customphasemechanics.CustomPhaseModes;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import net.minecraft.nbt.NBTBase;
@@ -19,6 +22,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Mixin(SRPSaveData.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = CustomPhasesConfig.DIR, defaultEnabled = true,
+        name = CustomPhasesConfig.TICK_COOLDOWNS_INDIVIDUALLY
+)
 public abstract class SRPSaveDataMixin_TickData implements IIsTicking {
     //This class overwrites the original cooldown handling (which was sketchy AF) to use a ticking down cooldown system instead
     //Also adds an inherent timer ticking up

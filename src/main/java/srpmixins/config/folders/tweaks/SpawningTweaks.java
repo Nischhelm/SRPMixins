@@ -1,28 +1,17 @@
 package srpmixins.config.folders.tweaks;
 
-import fermiumbooter.FermiumRegistryAPI;
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
-import srpmixins.config.ConfigHandler;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
+import srpmixins.config.folders.TweaksConfig;
 
-@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class SpawningTweaks {
-    static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.biomespawnblacklist.json"); //Empty whitelist doesn't really make sense here, so no toggle
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.conversionpathways.json", () -> !ConfigHandler.tweaks.spawning.conversionRules.isEmpty());
-        //VariantMixin also stops SRP from applying its own variant stats, so it's needed whenever Stat Increase Rules are used too (otherwise those stats get applied twice)
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.variantrules.json", () -> !ConfigHandler.tweaks.spawning.variantDisableRules.isEmpty() || !ConfigHandler.tweaks.mobs.statIncreaseRules.isEmpty());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.despawntimer.json", () -> !ConfigHandler.tweaks.spawning.despawnTimerRules.isEmpty());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.summoningoverhaul.json", () -> !ConfigHandler.tweaks.spawning.summoningOverhaul.isEmpty());
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.spawninglight.json", () -> ConfigHandler.tweaks.spawning.blockLightThresholdTwo != 7);
-    }
+    public static final String NAME = "Spawning";
+    public static final String DIR = TweaksConfig.DIR + "." + NAME;
 
     @Config.Comment({
             "Blacklist of biomes and dimensions in which no parasites will spawn.",
@@ -92,9 +81,10 @@ public class SpawningTweaks {
             "Note: this also works for COTH conversions (assim/feral/hijack/incomplete forms), use modid:mobname in that case. For SRP mobs you don't need to note the modid.",
             "Special case: for incomplete forms use incompleteform without _small or _medium."
     })
-    @Config.Name("Conversion Phase Lock Rules")
+    @Config.Name(CONVERSION_PHASE_LOCK_RULES)
     @Order(5)
     public List<ConversionRule> conversionRules = new ArrayList<>();
+    public static final String CONVERSION_PHASE_LOCK_RULES = "Conversion Phase Lock Rules";
 
     public static class ConversionRule {
         @Config.Name("Parasite In")
@@ -129,11 +119,12 @@ public class SpawningTweaks {
             "Or set to 0 to prevent any spawning if there is any blocklight on a block.\n" +
             "Default value of 7 is how SRP handles it.\n" +
             "NOTE: this config replaces the old RLMixins \"Parasite Light Level (SRParasites)\" mixin toggle (enabled = set to 16)")
-    @Config.Name("Min Blocklight Threshold")
+    @Config.Name(MIN_BLOCKLIGHT_THRESHOLD)
     @Config.RequiresMcRestart
     @Config.RangeInt(min = 0, max = 16)
     @Order(6)
     public int blockLightThresholdTwo = 7;
+    public static final String MIN_BLOCKLIGHT_THRESHOLD = "Min Blocklight Threshold";
 
     @Config.Comment("Add rules to disable parasite variants. You can specify:\n" +
             "\t- group: mob group (INBORN, PRIMITIVE, ADAPTED, PURE, PREEMINENT)\n" +
@@ -169,23 +160,24 @@ public class SpawningTweaks {
             "These rules will only apply to parasites that would otherwise not despawn (depending on SRP config/default behavior). Parasites that would despawn anyway will not be affected.\n" +
             "Rules will usually apply on parasite creation so a given phase rule will mean the phase the entity got created in.\n" +
             "If the total timer is 0 or lower it won't apply.")
-    @Config.Name("Despawn Timer Rules")
+    @Config.Name(DESPAWN_TIMER_RULES)
     @Order(8)
     public List<String> despawnTimerRules = new ArrayList<>(Arrays.asList(
             "[group = ASSIMILATED] 24000",              //20 minutes for assimilated
             "[mob = sim_bigspider] -12000",             //10 minutes for big spider instead
             "[group = CRUDE] 48000"                    //40 minutes for incomplete forms and moving flesh
     ));
+    public static final String DESPAWN_TIMER_RULES = "Despawn Timer Rules";
 
     @Config.Comment("Make Assimilated+Feral Endermen be able to despawn if they got converted in the end (performance)")
-    @Config.Name("End Simmermen despawn")
+    @Config.Name(END_SIMMERMEN_DESPAWN)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.simmermandespawn.json", defaultValue = true)
     @Order(9)
     public boolean despawnEndSimmermen = true;
+    public static final String END_SIMMERMEN_DESPAWN = "End Simmermen despawn";
 
     @Config.Comment("Parasite mob cap tweaks")
-    @Config.Name("Mob Caps")
+    @Config.Name(MobCapTweaks.NAME)
     @Order(10)
     public MobCapTweaks mobCaps = new MobCapTweaks();
 }

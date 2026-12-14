@@ -3,14 +3,20 @@ package srpmixins.mixin.forgottenconfigs;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.ConfigFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(SRPAttributes.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
+        name = ConfigFixes.USE_FORGOTTEN_CONFIGS
+)
 public class MobAttributes {
     @Shadow(remap = false) public static double ATA_HEALTH;
     @Shadow(remap = false) public static double ATA_ARMOR;

@@ -1,19 +1,12 @@
 package srpmixins.config.folders.modcompat;
 
-import fermiumbooter.FermiumRegistryAPI;
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
-import srpmixins.compat.overlast.OverLastCompat;
+import srpmixins.config.folders.ModCompatConfig;
 
-@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class OverLastCompatConfig {
-    static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.overlast.json", () -> FermiumRegistryAPI.isModPresent("overlast"));
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.overlast_customphases.json", () -> OverLastCompat.shouldEnqueueOverLastMixins(OverLastCompat.OverLastVersion.FULL));
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.overlastlite_customphases.json", () -> OverLastCompat.shouldEnqueueOverLastMixins(OverLastCompat.OverLastVersion.LITE));
-    }
+    public static final String NAME = "OverLast";
+    public static final String DIR = ModCompatConfig.DIR + "." + NAME;
 
     @Config.Comment("SRPMixins has compat with OverLast when using custom phases (player phases or chunk phases). \n" +
             "Use this to toggle off the compatibility.\n" +
@@ -25,41 +18,24 @@ public class OverLastCompatConfig {
     public boolean enableOverLastCustomPhases = true;
 
     @Config.Comment("Remove point display from overlast phase HUD for more immersion and uncertainty.")
-    @Config.Name("HUD Without Points")
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.overlast.nopointsinhud.json", defaultValue = false)
-    @MixinConfig.CompatHandling(
-            modid = "overlast",
-            desired = true,
-            reason = "Mod Compat for OverLast, requires OverLast"
-    )
+    @Config.Name(HUD_WITHOUT_POINTS)
     @Config.RequiresMcRestart
     @Order(1)
     public boolean overlastHUDnoPoints = false;
+    public static final String HUD_WITHOUT_POINTS = "HUD Without Points";
 
     @Config.Comment("Fixes the OpenGL State before rendering the OverLast evolution bar so it doesn't take on the color of the gui that was rendered before it.")
-    @Config.Name("HUD GL State Fix")
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.overlast.glstatefix.json", defaultValue = false)
-    @MixinConfig.CompatHandling(
-            modid = "overlast",
-            desired = true,
-            reason = "Mod Compat for OverLast, requires OverLast",
-            warnIngame = false
-    )
+    @Config.Name(HUD_GL_STATE_FIX)
     @Config.RequiresMcRestart
     @Order(2)
     public boolean overlastGLFix = true;
+    public static final String HUD_GL_STATE_FIX = "HUD GL State Fix";
 
     @Config.Comment("Shows changes of the evolution points as rising and fading numbers (+1, +5, -100) above the phase number of the OverLast evolution bar.\n" +
             "Needs to be enabled on the server as well.")
-    @Config.Name("HUD Point Changes")
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.overlast.pointchanges.json", defaultValue = true)
-    @MixinConfig.CompatHandling(
-            modid = "overlast",
-            desired = true,
-            reason = "Mod Compat for OverLast, requires OverLast",
-            warnIngame = false
-    )
+    @Config.Name(HUD_POINT_CHANGES)
     @Config.RequiresMcRestart
     @Order(3)
     public boolean overlastHUDPointChanges = false;
+    public static final String HUD_POINT_CHANGES = "HUD Point Changes";
 }

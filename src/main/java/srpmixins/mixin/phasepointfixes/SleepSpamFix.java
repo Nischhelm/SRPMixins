@@ -4,12 +4,18 @@ import com.dhanantry.scapeandrunparasites.util.handlers.SRPEventHandlerBus;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.PlayerWakeUpEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.PhasePointsConfig;
 
 @Mixin(SRPEventHandlerBus.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = PhasePointsConfig.DIR, defaultEnabled = true,
+        name = PhasePointsConfig.FIX_SLEEP_SPAM_PENALTY
+)
 public abstract class SleepSpamFix {
     //Skipping the night wakes players via WorldServer.wakeAllPlayers without updateWorld, manually leaving the bed sets it
     @WrapWithCondition(

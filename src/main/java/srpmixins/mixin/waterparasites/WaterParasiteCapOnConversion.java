@@ -3,17 +3,24 @@ package srpmixins.mixin.waterparasites;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfSquid;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
 import srpmixins.compat.CompatUtil;
 import srpmixins.compat.SRPExtraCompat;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.tweaks.MobCapTweaks;
 import srpmixins.handlers.WorldMobCapHandler;
 
 @Mixin(ParasiteEventEntity.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = MobCapTweaks.DIR, defaultEnabled = true,
+        name = MobCapTweaks.WATER_PARASITE_MOB_CAP,
+        condition = MixinConfig.Condition.GREATER_OR_EQUAL, toCompare = "0"
+)
 public abstract class WaterParasiteCapOnConversion {
     @WrapWithCondition(
             method = "convertEntity",

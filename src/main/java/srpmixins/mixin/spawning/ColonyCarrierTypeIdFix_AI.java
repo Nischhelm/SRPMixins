@@ -5,11 +5,17 @@ import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityVesta;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.SpawningFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(EntityAIGetFollowers.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
+        name = SpawningFixes.FIX_COLONY_CARRIER_TYPE_ID
+)
 public abstract class ColonyCarrierTypeIdFix_AI {
     @WrapOperation(
             method = "updateTask",

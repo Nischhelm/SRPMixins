@@ -3,10 +3,16 @@ package srpmixins.mixin.configreroute.morephases;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPStationary;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.tweaks.MorePhasesConfig;
 
 @Mixin(EntityPStationary.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = MorePhasesConfig.DIR, defaultEnabled = false,
+        name = MorePhasesConfig.ENABLE_MORE_PHASES
+)
 public abstract class EntityPStationaryMixin {
     @WrapMethod(method = "getRSChance", remap = false)
     public double srpmixins_getRSChance(byte phase, Operation<Double> original) {

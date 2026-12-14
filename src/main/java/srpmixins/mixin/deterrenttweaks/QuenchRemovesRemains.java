@@ -6,6 +6,7 @@ import com.dhanantry.scapeandrunparasites.entity.projectile.EntityThrowableAntiI
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Cancellable;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.projectile.EntityThrowable;
@@ -17,8 +18,13 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.InfestationTweaks;
 
 @Mixin(EntityThrowableAntiInfestedBlock.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationTweaks.DIR, defaultEnabled = true,
+        name = InfestationTweaks.QUENCHS_REMOVE_REMAINS
+)
 public abstract class QuenchRemovesRemains extends EntityThrowable {
     public QuenchRemovesRemains(World worldIn) {
         super(worldIn);

@@ -2,18 +2,24 @@ package srpmixins.mixin.spawning.entirefix;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.Entity;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.SpawningFixes;
 import srpmixins.handlers.WorldMobCapHandler;
 
 import java.util.Collections;
 import java.util.List;
 
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityIki$AIBomb")
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
+        name = SpawningFixes.FIX_SPAWNING_ENTIRELY
+)
 public abstract class PrimVerminSummonFix {
     @Shadow(remap = false) @Final private EntityParasiteBase parent;
 

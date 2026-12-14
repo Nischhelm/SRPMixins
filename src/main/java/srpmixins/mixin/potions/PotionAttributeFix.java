@@ -1,13 +1,19 @@
 package srpmixins.mixin.potions;
 
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
+import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.PotionFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(SRPPotions.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = PotionFixes.DIR, defaultEnabled = true,
+        name = PotionFixes.FIX_ATTRIBUTE_POTIONS
+)
 public class PotionAttributeFix {
     @Unique private static final String srpmixins$atkDmgUUID = "2f887c3e-f25c-4f37-bf9e-e4cca1a0d237";
     @Unique private static final String srpmixins$movSpeedUUID = "f9b296d4-d0b9-4329-b5da-4ff586379b3a";

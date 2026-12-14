@@ -1,14 +1,18 @@
 {
   "required": true,
-  "package": "srpmixins.mixin.modcompat.overlast.hudrender",
+  "package": "srpmixins.mixin",
+  "plugin": "fermiumbooter.FermiumMixinPlugin",
   "refmap": "mixins.srpmixins.refmap.json",
   "compatibilityLevel": "JAVA_8",
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
-    "StatBarMixin"
+    "modcompat.overlast.hudrender.StatBarMixin"
   ],
   "client": [
-    "RenderHUDMixin"
+    "modcompat.overlast.hudrender.GLStateFix",
+    "modcompat.overlast.hudrender.RenderHUDMixin",
+    "modcompat.overlast.hudrender.RenderHUDMixin_NoPoints",
+    "modcompat.overlast.hudrender.RenderHUDMixin_PointChanges"
   ]
 }

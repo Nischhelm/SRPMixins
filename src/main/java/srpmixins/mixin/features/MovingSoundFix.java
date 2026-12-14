@@ -2,6 +2,7 @@ package srpmixins.mixin.features;
 
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
@@ -10,9 +11,14 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.ClientFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(ParasiteEventEntity.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ClientFixes.DIR, defaultEnabled = true,
+        name = ClientFixes.FIX_MULTIPLE_PHASE_WARNINGS
+)
 public abstract class MovingSoundFix {
     @Unique private static boolean srpmixins$alreadySentMovingSound = false;
 

@@ -2,6 +2,7 @@ package srpmixins.mixin.enchantments;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.EntityEquipmentSlot;
@@ -10,10 +11,15 @@ import net.minecraft.util.DamageSource;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.tweaks.EnchantmentConfig;
 import srpmixins.registry.ModEnchantments;
 
 @Mixin(EntityParasiteBase.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = EnchantmentConfig.PiercerConfig.DIR, defaultEnabled = true,
+        name = EnchantmentConfig.PiercerConfig.PARASITE_PIERCER_ENABLED
+)
 public abstract class EntityParasiteBaseMixin_ParasitePiercer {
     @ModifyVariable(
             method = "attackEntityFrom",

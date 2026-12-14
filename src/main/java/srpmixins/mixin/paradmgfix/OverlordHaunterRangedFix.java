@@ -4,6 +4,7 @@ import com.dhanantry.scapeandrunparasites.entity.monster.ancient.EntityTerla;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityPheon;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileHomming;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -14,10 +15,15 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.fixes.DamageFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(EntityProjectileHomming.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = DamageFixes.DIR, defaultEnabled = true,
+        name = DamageFixes.FIX_MELEE_AURA_AND_HOMING_MISSILE_DAMAGE
+)
 public abstract class OverlordHaunterRangedFix {
     @Shadow(remap = false) private EntityLivingBase owner;
     @Shadow(remap = false) private float damage;

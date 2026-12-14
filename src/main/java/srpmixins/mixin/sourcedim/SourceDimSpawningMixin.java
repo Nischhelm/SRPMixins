@@ -4,12 +4,15 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldEntitySpawner;
 import net.minecraft.world.WorldServer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.SourceDimConfig;
 import srpmixins.sourcedim.SRPSpawnPositions;
 import srpmixins.sourcedim.SRPWorldProvider;
 
@@ -18,6 +21,9 @@ import srpmixins.sourcedim.SRPWorldProvider;
  * See {@link SRPSpawnPositions}.
  */
 @Mixin(WorldEntitySpawner.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
+        name = SourceDimConfig.ENABLE_SOURCE_DIMENSION
+)
 public abstract class SourceDimSpawningMixin {
 
     @WrapMethod(method = "getRandomChunkPosition")

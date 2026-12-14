@@ -3,16 +3,22 @@ package srpmixins.mixin.configreroute.morephases;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.tweaks.MorePhasesConfig;
 import srpmixins.network.PhaseWarningOverhaul;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.UUID;
 
 @Mixin(SRPSaveData.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = MorePhasesConfig.DIR, defaultEnabled = false,
+        name = MorePhasesConfig.ENABLE_MORE_PHASES
+)
 public abstract class SRPSaveDataMixin {
     @Shadow(remap = false) public abstract byte getEvolutionPhase(int id);
     @Shadow(remap = false) public abstract boolean setEvolutionPhase(int id, byte in, boolean override, World worldIn, boolean canChangePhase);

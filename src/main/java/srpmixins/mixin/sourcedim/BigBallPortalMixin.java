@@ -2,12 +2,15 @@ package srpmixins.mixin.sourcedim;
 
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteBigBall;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.SourceDimConfig;
 import srpmixins.sourcedim.portal.SourcePortals;
 
 import java.util.Random;
@@ -17,6 +20,9 @@ import java.util.Random;
  * See {@link SourcePortals#makePortalBall}.
  */
 @Mixin(WorldGenParasiteBigBall.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
+        name = SourceDimConfig.ENABLE_SOURCE_DIMENSION
+)
 public abstract class BigBallPortalMixin {
     /** Where the ball structure got placed during the current generate call (before the -6 x/z offset). */
     @Unique private BlockPos srpmixins$ballPos = null;

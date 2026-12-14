@@ -3,6 +3,7 @@ package srpmixins.mixin.features;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.proxy.ClientProxy;
 import com.google.common.collect.HashMultimap;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.util.SoundEvent;
@@ -11,11 +12,16 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.VariousTweaks;
 import srpmixins.util.configparse.Pair;
 
 import java.util.*;
 
 @Mixin(ClientProxy.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousTweaks.DIR, defaultEnabled = false,
+        name = VariousTweaks.ALT_PHASE_SOUNDS
+)
 public class ClientProxyMixin {
 
     @Unique private static final Random SRPMIXINS$RANDOM = new Random();

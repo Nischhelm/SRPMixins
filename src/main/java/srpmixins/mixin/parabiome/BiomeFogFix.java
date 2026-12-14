@@ -9,10 +9,13 @@ import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
+import srpmixins.Tags;
+import srpmixins.config.folders.tweaks.ParaBiomeTweaks;
 import srpmixins.handlers.FogDensityHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -21,6 +24,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import java.util.UUID;
 
 @Mixin(SRPEventHandlerBus.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeTweaks.DIR, defaultEnabled = true,
+        name = ParaBiomeTweaks.PER_PLAYER_PARASITIC_BIOME_FOG
+)
 public abstract class BiomeFogFix {
     @Shadow(remap = false) public static float fog;
 

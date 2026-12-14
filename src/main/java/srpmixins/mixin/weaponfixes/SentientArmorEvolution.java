@@ -3,6 +3,7 @@ package srpmixins.mixin.weaponfixes;
 import com.dhanantry.scapeandrunparasites.init.SRPItems;
 import com.dhanantry.scapeandrunparasites.item.tool.WeaponToolArmorBase;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.effect.EntityLightningBolt;
@@ -22,11 +23,16 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 
 import java.util.List;
+import srpmixins.config.folders.tweaks.WeaponTweaks;
 
 @Mixin(WeaponToolArmorBase.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = WeaponTweaks.DIR, defaultEnabled = true,
+        name = WeaponTweaks.SENTIENT_ARMOR_BOW_EVOLUTION
+)
 public class SentientArmorEvolution extends ItemArmor {
     public SentientArmorEvolution(ArmorMaterial materialIn, int renderIndexIn, EntityEquipmentSlot equipmentSlotIn) {
         super(materialIn, renderIndexIn, equipmentSlotIn);

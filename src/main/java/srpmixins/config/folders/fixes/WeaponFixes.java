@@ -1,33 +1,34 @@
 package srpmixins.config.folders.fixes;
 
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
+import srpmixins.config.folders.FixesConfig;
 
-@MixinConfig(name = Tags.MODID)
 public class WeaponFixes {
+    public static final String NAME = "Weapons";
+    public static final String DIR = FixesConfig.DIR + "." + NAME;
+
     @Config.Comment("Fix parasites getting hit by sentient weapons not doing the correct things")
-    @Config.Name("Fix parasite weapon damage")
+    @Config.Name(FIX_PARASITE_WEAPON_DAMAGE)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.weapondamage.json", defaultValue = true)
     @Order(0)
     public boolean fixParasiteDmg = true;
+    public static final String FIX_PARASITE_WEAPON_DAMAGE = "Fix parasite weapon damage";
 
     @Config.Comment("Make living weapons evolving to sentient keep their NBT")
-    @Config.Name("Fix parasite weapon evolution NBT loss")
+    @Config.Name(FIX_PARASITE_WEAPON_EVOLUTION_NBT_LOSS)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.sentnbtlossfix.json", defaultValue = true)
     @Order(1)
     public boolean fixSentientEvolutionNBT = true;
+    public static final String FIX_PARASITE_WEAPON_EVOLUTION_NBT_LOSS = "Fix parasite weapon evolution NBT loss";
 
     @Config.Comment({
             "Sentient Maul uses as its first lore line the second lore line of the living scythe because of an id overlap.",
             "This makes Sentient Maul use a different lang key (ending in 69 instead of 10) for its first line to fix it."
     })
-    @Config.Name("Fix Sentient Maul Lang Key")
+    @Config.Name(FIX_SENTIENT_MAUL_LANG_KEY)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.sentientmaullangkeyfix.json", defaultValue = true)
     @Order(2)
     public boolean fixSentMaulLangKey = true;
+    public static final String FIX_SENTIENT_MAUL_LANG_KEY = "Fix Sentient Maul Lang Key";
 }

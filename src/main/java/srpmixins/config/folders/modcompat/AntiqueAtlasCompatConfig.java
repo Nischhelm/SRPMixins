@@ -1,22 +1,17 @@
 package srpmixins.config.folders.modcompat;
 
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
+import srpmixins.config.folders.ModCompatConfig;
 
-@MixinConfig(name = Tags.MODID)
 public class AntiqueAtlasCompatConfig {
+    public static final String NAME = "Antique Atlas";
+    public static final String DIR = ModCompatConfig.DIR + "." + NAME;
+
     @Config.Comment("Renders custom tiles in the Antique Atlas for parasite biomes.")
-    @Config.Name("Render Biome Tile")
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.antiqueatlas.renderbiometile.json", defaultValue = true)
-    @MixinConfig.CompatHandling(
-            modid = "antiqueatlas",
-            desired = true,
-            reason = "Mod Compat for Antique Atlas, requires Antique Atlas",
-            warnIngame = false
-    )
+    @Config.Name(RENDER_BIOME_TILE)
     @Config.RequiresMcRestart
     @Order(0)
     public boolean enableAntiqueAtlasCompat = true;
+    public static final String RENDER_BIOME_TILE = "Render Biome Tile";
 }

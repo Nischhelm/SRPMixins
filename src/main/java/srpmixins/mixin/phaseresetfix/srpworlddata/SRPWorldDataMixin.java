@@ -1,6 +1,7 @@
 package srpmixins.mixin.phaseresetfix.srpworlddata;
 
 import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentString;
@@ -14,10 +15,15 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.fixes.PhaseFixes;
 
 // fixed in SRP 1.10.x
 @Mixin(SRPWorldData.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = PhaseFixes.DIR, defaultEnabled = true,
+        name = PhaseFixes.FIX_NODE_RESETS
+)
 public abstract class SRPWorldDataMixin extends WorldSavedData {
     public SRPWorldDataMixin(String name) {
         super(name);

@@ -6,6 +6,7 @@ import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHostII;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityOmboo;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityJinjo;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityBomb;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,8 +15,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 import javax.annotation.Nullable;
+import srpmixins.Tags;
+import srpmixins.config.folders.fixes.DamageFixes;
 
 @Mixin(EntityBomb.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = DamageFixes.DIR, defaultEnabled = true,
+        name = DamageFixes.PROJECTILES_USE_ATTACK_ATTRIBUTE
+)
 public abstract class BombFix {
     @Shadow(remap = false) @Nullable private EntityParasiteBase tntPlacedBy;
 

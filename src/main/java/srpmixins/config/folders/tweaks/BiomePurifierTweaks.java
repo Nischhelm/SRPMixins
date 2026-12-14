@@ -1,22 +1,23 @@
 package srpmixins.config.folders.tweaks;
 
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
+import srpmixins.config.folders.TweaksConfig;
 
-@MixinConfig(name = Tags.MODID)
 public class BiomePurifierTweaks {
+    public static final String NAME = "Biome Purifier";
+    public static final String DIR = TweaksConfig.DIR + "." + NAME;
+
     @Config.Comment("Makes some values of the Biome Purifier tweakable (see configs here) and makes it more performant.\n" +
             "Included fixes without a toggle:\n" +
             "\t- Applies potion effects (glowing/rage) in the whole chunk column (down to bedrock) instead of just in 32 blocks cube distance\n" +
             "\t- Reverts infestation on block place instead of on random tick\n" +
             "\t- Applies potion effects on block interact instead of on random tick")
-    @Config.Name("Tweak Biome Purifier")
+    @Config.Name(TWEAK_BIOME_PURIFIER)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.biomepurifier.json", defaultValue = true)
     @Order(0)
     public boolean fixBiomePurifier = true;
+    public static final String TWEAK_BIOME_PURIFIER = "Tweak Biome Purifier";
 
     @Config.Comment("How many blocks away the biome purifier will clean up infested (not parasite biome!) blocks when placed.")
     @Config.Name("Infestation Reversion Range")

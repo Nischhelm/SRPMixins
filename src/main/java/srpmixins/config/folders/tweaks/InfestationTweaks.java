@@ -1,69 +1,62 @@
 package srpmixins.config.folders.tweaks;
 
-import fermiumbooter.FermiumRegistryAPI;
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
-import srpmixins.config.ConfigHandler;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import srpmixins.config.folders.TweaksConfig;
 
-@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class InfestationTweaks {
-    static {
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.deterrentlowphasedmg.json"); //ability for empty whitelist doesn't allow disabling
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.infestedgrassrarity.json");
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.circularinfestationarea.json", () -> !ConfigHandler.tweaks.infestation.infestationOverhaul && ConfigHandler.tweaks.infestation.infestationAreaIsCircular);
-        FermiumRegistryAPI.enqueueMixin(false, "mixins.srpmixins.srp.stopinfestedbeckondespawn.json", () -> !ConfigHandler.tweaks.infestation.infestationOverhaul && ConfigHandler.tweaks.infestation.stopRemainBeckonDespawn);
-    }
+    public static final String NAME = "Infestation and Deterrents";
+    public static final String DIR = TweaksConfig.DIR + "." + NAME;
 
     @Config.Comment({
             "Fully overhauls the beckon infestation spread logic to make it more performant. If there are other mods that use mixins with the infestation system, there will be incompatibilities.",
             "Incompatible with Cotesia Glomerata"
     })
-    @Config.Name("Infestation Performance Overhaul")
+    @Config.Name(INFESTATION_PERFORMANCE_OVERHAUL)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.infestationoverhaul.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "srpcotesia", desired = false, reason = "Disable \"Infestation Performance Overhaul\"!", warnIngame = false)
     @Order(0)
     public boolean infestationOverhaul = true;
+    public static final String INFESTATION_PERFORMANCE_OVERHAUL = "Infestation Performance Overhaul";
 
     @Config.Comment("Beckons infest blocks in a square shaped area. This makes the area circular instead, looks better.")
-    @Config.Name("Circular Infestation Area")
+    @Config.Name(CIRCULAR_INFESTATION_AREA)
     @Order(1)
     public boolean infestationAreaIsCircular = true;
+    public static final String CIRCULAR_INFESTATION_AREA = "Circular Infestation Area";
 
     @Config.Comment("If set to true, fully disables the infestation reversion mechanic where killing a Beckon above certain infested blocks with low enough internal \"stage\" they will turn back to various non-infested blocks.")
-    @Config.Name("Disable Infestation Reversion")
+    @Config.Name(DISABLE_INFESTATION_REVERSION)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.infestationreversiontoggle.json", defaultValue = false)
     @Order(2)
     public boolean infestationReversionToggle = false;
+    public static final String DISABLE_INFESTATION_REVERSION = "Disable Infestation Reversion";
 
     @Config.Comment("Will allow quenches to turn remain blocks to air on impact.")
-    @Config.Name("Quenchs Remove Remains")
+    @Config.Name(QUENCHS_REMOVE_REMAINS)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.quenchremovesremains.json", defaultValue = true)
     @Order(3)
     public boolean quenchRemovesRemains = true;
+    public static final String QUENCHS_REMOVE_REMAINS = "Quenchs Remove Remains";
 
     @Config.Comment({
             "Beckons spawned when there is infested blocks with no beckons around are normally able to despawn.",
             "Set to true to make those beckons persistent just like other beckons are."
     })
-    @Config.Name("Stop Infested Block Beckon Despawn")
+    @Config.Name(STOP_INFESTED_BLOCK_BECKON_DESPAWN)
     @Order(4)
     public boolean stopRemainBeckonDespawn = false;
+    public static final String STOP_INFESTED_BLOCK_BECKON_DESPAWN = "Stop Infested Block Beckon Despawn";
 
     @Config.Comment("Deny Stage 3 Beckons growing up if a Stage 4 Beckon is already nearby (20 blocks distance)")
-    @Config.Name("Limit Stage 4 Beckons")
+    @Config.Name(LIMIT_STAGE_4_BECKONS)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.srp.beckonupgradedeny.json", defaultValue = true)
     @Order(5)
     public boolean limitStage4Beckons = true;
+    public static final String LIMIT_STAGE_4_BECKONS = "Limit Stage 4 Beckons";
 
     @Config.Comment("Whitelist Deterrent and Nexus mobs to take dmg per second if world is in low evolution phase")
     @Config.Name("Deterrents take damage from low phase whitelist")

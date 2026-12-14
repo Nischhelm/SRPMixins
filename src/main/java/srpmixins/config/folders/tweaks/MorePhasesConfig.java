@@ -1,26 +1,26 @@
 package srpmixins.config.folders.tweaks;
 
-import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
-import srpmixins.Tags;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@MixinConfig(name = Tags.MODID)
 public class MorePhasesConfig {
+    public static final String NAME = "More Phases";
+    public static final String DIR = PhaseTweaks.DIR + "." + NAME;
+
     @Config.Comment({
             "SRP uses a fixed max phase of 10. Increase or decrease it with \"Max Phase\".",
             "Using this will disable the base SRP configs for the values that are listed here.",
             "When enabled and \"Phases\" is empty on startup, SRPMixins copies the current SRP config values into \"Phases\" and \"Phase Spawn List\".",
             "If you want to modify the \"Max Phase\" your best workflow is to enable this first, start the game, close it, then change max phase and adapt the then filled lists."
     })
-    @Config.Name("Enable More Phases")
+    @Config.Name(ENABLE_MORE_PHASES)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixins.srpmixins.morephases.json", defaultValue = false)
     @Order(0)
     public boolean enableMorePhases = false;
+    public static final String ENABLE_MORE_PHASES = "Enable More Phases";
 
     @Config.Comment("SRP uses a fixed max phase of 10. Increase or decrease it with this value.")
     @Config.Name("Max Phase")

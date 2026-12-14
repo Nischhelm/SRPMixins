@@ -7,11 +7,14 @@ import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityNuuh;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.*;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityFlog;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.Potion;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
+import srpmixins.config.folders.tweaks.MobTweaks;
 
 @Mixin(value = {
         EntityBanoAdapted.class,
@@ -29,6 +32,10 @@ import srpmixins.config.ConfigHandler;
         EntityMudo.class,
         EntityNuuh.class
 })
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = MobTweaks.DIR, defaultEnabled = true,
+        name = MobTweaks.VIRAL_STACK_SPEED_ON_TOUCH,
+        condition = MixinConfig.Condition.GREATER_OR_EQUAL, toCompare = "0"
+)
 public abstract class CollideViral {
     @WrapWithCondition(
             method = "collideWithEntity",
