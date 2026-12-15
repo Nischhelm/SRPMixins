@@ -13,6 +13,8 @@ import net.minecraftforge.fml.common.FMLCommonHandler;
 import srpmixins.Tags;
 import srpmixins.config.SRPConfigProvider;
 import srpmixins.config.providers.SRPMobConfigProvider;
+import srpmixins.util.SRPSaveDataLatest;
+import srpmixins.util.SRPVersion;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import stanhebben.zenscript.annotations.ZenClass;
@@ -56,7 +58,7 @@ public class ISRPSaveData {
     @ZenDoc("Returns a global phase/point/cooldown container for the provided world (only useful if player phases and chunk phases are disabled)")
     public static ISRPSaveData getGlobal(IWorld iworld){
         World world = (World) iworld.getInternal();
-        return new ISRPSaveData(SRPSaveData.get(world), world.provider.getDimension());
+        return new ISRPSaveData(SRPSaveDataInterface.getGlobal(world), world.provider.getDimension());
     }
 
     // GETTERS
@@ -114,34 +116,41 @@ public class ISRPSaveData {
     @ZenSetter("phase")
     @ZenDoc("Sets the evolution phase (params: phase)")
     public void setPhase(byte phase){
-        this.internal.setEvolutionPhase(dim, phase, true, getOverworld(), true);
+        if(SRPVersion.isLegacy()) this.internal.setEvolutionPhase(dim, phase, true, getOverworld(), true);
+        else SRPSaveDataLatest.setEvolutionPhase(this.internal, dim, phase, true, getOverworld());
     }
 
     @ZenMethod("setPoints")
     @ZenSetter("points")
     @ZenDoc("Sets the evolution points (params: points)")
     public void setPoints(int points){
-        this.internal.setTotalKills(dim, points, false, getOverworld(), true);
+        setTotalKills(points, false);
     }
 
     @ZenMethod("addPoints")
     @ZenDoc("Adds to the current evolution points (params: pointsToAdd)")
     public void addPoints(int points){
-        this.internal.setTotalKills(dim, points, true, getOverworld(), true);
+        setTotalKills(points, true);
+    }
+
+    private void setTotalKills(int points, boolean adding){
+        if(SRPVersion.isLegacy()) this.internal.setTotalKills(dim, points, adding, getOverworld(), true);
+        else SRPSaveDataLatest.setTotalKills(this.internal, dim, points, adding, getOverworld(), true, false, 0);
     }
 
     @ZenMethod("setCooldown")
     @ZenSetter("cooldown")
     @ZenDoc("Sets the cooldown in seconds (params: pointsToAdd)")
     public void setCooldown(int cooldown){
-        this.internal.setCooldown(cooldown, getOverworld(), dim);
+        if(SRPVersion.isLegacy()) this.internal.setCooldown(cooldown, getOverworld(), dim);
+        else SRPSaveDataLatest.setCooldown(this.internal, cooldown, getOverworld(), dim, false);
     }
 
     @ZenMethod("addCooldown")
     @ZenDoc("Adds seconds to the cooldown (params: cooldownToAdd)")
     public void addCooldown(int cooldown){
-        int currCooldown = this.internal.getCooldown(getOverworld(), dim);
-        this.internal.setCooldown(currCooldown + cooldown, getOverworld(), dim);
+        if(SRPVersion.isLegacy()) this.internal.setCooldown(this.internal.getCooldown(getOverworld(), dim) + cooldown, getOverworld(), dim);
+        else SRPSaveDataLatest.setCooldown(this.internal, cooldown, getOverworld(), dim, true);
     }
 
     @ZenMethod("setCanLose")
