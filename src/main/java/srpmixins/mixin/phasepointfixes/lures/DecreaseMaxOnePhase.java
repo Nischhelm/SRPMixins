@@ -12,10 +12,8 @@ import srpmixins.Tags;
 import srpmixins.config.SRPConfigProvider;
 import srpmixins.config.folders.tweaks.LureTweaks;
 import srpmixins.util.OperationUtil;
-import srpmixins.util.SupportsLatestSRP;
 import srpmixins.util.customphasemechanics.SRPSaveDataCombined;
 
-@SupportsLatestSRP
 @Mixin(value = BlockEvolutionLure.class, priority = 100)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = LureTweaks.DIR, defaultEnabled = false,
         name = LureTweaks.CARCASSES_DECREASE_MAX_ONE_PHASE

@@ -10,7 +10,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.compat.InControlCompat;
 import srpmixins.config.folders.modcompat.InControlCompatConfig;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(value = {
         ExperienceRule.class,
         SpawnRule.class,

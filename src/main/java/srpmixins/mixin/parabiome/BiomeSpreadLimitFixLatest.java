@@ -11,13 +11,13 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.ParaBiomeFixes;
-import srpmixins.util.OnlyLatestSRP;
 
 import java.util.Random;
+import srpmixins.util.SRPVersions;
 
 //@Pseudo as this class doesn't exist in SRP 1.9.21
-@OnlyLatestSRP
 @Pseudo
+@SRPVersions(since = "1.10.0")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.block.BlockParasiteSpreading")
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = false,
         name = ParaBiomeFixes.FIX_PARASITIC_BIOME_SPREADING_LIMIT

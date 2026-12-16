@@ -15,7 +15,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin({
         DailyRadio.class,
         CapEvents.class,

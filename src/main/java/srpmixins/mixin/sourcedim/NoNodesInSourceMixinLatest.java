@@ -10,13 +10,13 @@ import org.spongepowered.asm.mixin.Mixin;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.SourceDimConfig;
 import srpmixins.sourcedim.SRPWorldProvider;
-import srpmixins.util.OnlyLatestSRP;
+import srpmixins.util.SRPVersions;
 
 /**
  * {@link NoNodesInSourceMixin} for SRP 1.10+, which added the node type. Also covers meteor nodes and colonies, which get placed through these,
  * and SRP 1.10+'s origins.
  */
-@OnlyLatestSRP
+@SRPVersions(since = "1.10.0")
 @Mixin(ParasiteEventWorld.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
         name = SourceDimConfig.ENABLE_SOURCE_DIMENSION

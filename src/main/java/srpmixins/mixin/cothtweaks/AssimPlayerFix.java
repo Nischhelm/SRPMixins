@@ -13,8 +13,10 @@ import srpmixins.config.folders.fixes.CothFixes;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPEventHandlerBus.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = CothFixes.DIR, defaultEnabled = true,
         name = CothFixes.FIX_SIM_ADVENTURER_POINTS

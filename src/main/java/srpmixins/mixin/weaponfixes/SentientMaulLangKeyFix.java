@@ -8,9 +8,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.WeaponFixes;
+import srpmixins.util.SRPVersions;
 
 
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(WeaponMeleeMaul.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = WeaponFixes.DIR, defaultEnabled = true,
         name = WeaponFixes.FIX_SENTIENT_MAUL_LANG_KEY

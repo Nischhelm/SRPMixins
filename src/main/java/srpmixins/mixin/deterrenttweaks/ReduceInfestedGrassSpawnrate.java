@@ -7,10 +7,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.config.ConfigHandler;
-import srpmixins.util.SupportsLatestSRP;
 
 //@Pseudo as BeckonBlockInfestation only exists in SRP 1.10+
-@SupportsLatestSRP
 @Pseudo
 @Mixin(targets = {
         "com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld",

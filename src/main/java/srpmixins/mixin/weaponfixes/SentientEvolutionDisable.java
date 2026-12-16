@@ -17,9 +17,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.WeaponTweaks;
-import srpmixins.util.SupportsLatestSRP;
 
-@SupportsLatestSRP
 @Mixin(WeaponToolMeleeBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = WeaponTweaks.DIR, defaultEnabled = false,
         name = WeaponTweaks.DISABLE_SENTIENT_EVOLUTION_MECHANIC

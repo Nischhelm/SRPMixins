@@ -8,9 +8,7 @@ import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.VariousTweaks;
-import srpmixins.util.SupportsLatestSRP;
 
-@SupportsLatestSRP
 @Mixin(ParasiteEventEntity.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousTweaks.DIR, defaultEnabled = false,
         name = VariousTweaks.SRP_BLACKLISTS_ARE_WILDCARD_ABLE

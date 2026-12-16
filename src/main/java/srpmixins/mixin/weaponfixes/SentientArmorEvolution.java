@@ -28,7 +28,9 @@ import srpmixins.config.ConfigHandler;
 
 import java.util.List;
 import srpmixins.config.folders.tweaks.WeaponTweaks;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(WeaponToolArmorBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = WeaponTweaks.DIR, defaultEnabled = true,
         name = WeaponTweaks.SENTIENT_ARMOR_BOW_EVOLUTION

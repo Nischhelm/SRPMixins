@@ -8,10 +8,8 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import java.util.ArrayList;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.SourceDimConfig;
-import srpmixins.util.SupportsLatestSRP;
 
 /** SRP keeps nodes and colonies as parallel lists of coordinates. The root organs need to read and move them. */
-@SupportsLatestSRP
 @Mixin(SRPWorldData.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
         name = SourceDimConfig.ENABLE_SOURCE_DIMENSION

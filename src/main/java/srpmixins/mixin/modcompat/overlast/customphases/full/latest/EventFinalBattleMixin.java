@@ -12,12 +12,12 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.customphasemechanics.CustomPhaseContext;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+import srpmixins.util.SRPVersions;
 
-@OnlyLatestSRP
+@SRPVersions(since = "1.10.0")
 @Mixin(EventFinalBattle.class)
 public abstract class EventFinalBattleMixin {
     @WrapOperation(

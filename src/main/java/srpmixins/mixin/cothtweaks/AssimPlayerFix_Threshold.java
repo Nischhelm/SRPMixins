@@ -8,8 +8,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.fixes.CothFixes;
+import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(EntityInfPlayer.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = CothFixes.DIR, defaultEnabled = true,
         name = CothFixes.FIX_SIM_ADVENTURER_POINTS

@@ -30,7 +30,9 @@ import srpmixins.util.IIsTicking;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPSaveData.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = PhasePointsConfig.DIR, defaultEnabled = false,
         name = PhasePointsConfig.MIN_MAX_DAYS_PER_PHASE_DIMENSION,

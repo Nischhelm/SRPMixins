@@ -12,14 +12,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.InfestationTweaks;
-import srpmixins.util.OnlyLatestSRP;
 
 import java.util.List;
 import java.util.Random;
+import srpmixins.util.SRPVersions;
 
 //@Pseudo as this class doesn't exist in SRP 1.9.21
-@OnlyLatestSRP
 @Pseudo
+@SRPVersions(since = "1.10.0")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.util.convert.BeckonBlockInfestation")
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationTweaks.DIR, defaultEnabled = true,
         name = InfestationTweaks.CIRCULAR_INFESTATION_AREA

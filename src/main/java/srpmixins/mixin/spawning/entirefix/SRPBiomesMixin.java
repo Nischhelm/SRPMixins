@@ -9,7 +9,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.SpawningFixes;
 import srpmixins.handlers.SpawnPotentialsHandler;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPBiomes.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
         name = SpawningFixes.FIX_SPAWNING_ENTIRELY

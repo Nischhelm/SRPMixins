@@ -10,12 +10,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.AdaptationTweaks;
-import srpmixins.util.SupportsLatestSRP;
 import srpmixins.util.adaptation.Adaptation;
 import srpmixins.util.adaptation.AdaptationHandler;
 import srpmixins.util.adaptation.IAdaptationHolder;
 
-@SupportsLatestSRP
 @Mixin(ItemStack.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = AdaptationTweaks.DIR, defaultEnabled = true,
         name = AdaptationTweaks.OVERHAUL_ADAPTATION

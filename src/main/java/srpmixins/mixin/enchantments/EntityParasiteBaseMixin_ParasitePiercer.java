@@ -15,9 +15,7 @@ import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.EnchantmentConfig;
 import srpmixins.registry.ModEnchantments;
-import srpmixins.util.SupportsLatestSRP;
 
-@SupportsLatestSRP
 @Mixin(EntityParasiteBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = EnchantmentConfig.PiercerConfig.DIR, defaultEnabled = true,
         name = EnchantmentConfig.PiercerConfig.PARASITE_PIERCER_ENABLED

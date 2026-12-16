@@ -9,8 +9,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.LureFixes;
 import srpmixins.util.customphasemechanics.CustomPhaseModes;
+import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPSaveData.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = LureFixes.DIR, defaultEnabled = true,
         name = LureFixes.FIX_CARCASSES_NOT_WORKING_DURING_COOLDOWN

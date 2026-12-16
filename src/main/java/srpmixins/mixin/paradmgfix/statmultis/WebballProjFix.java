@@ -12,8 +12,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.DamageFixes;
+import srpmixins.util.SRPVersions;
 
 //SRP 1.10+ webballs don't deal damage
+@SRPVersions(until = "1.10.0")
 @Mixin(EntityProjectileWebball.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = DamageFixes.DIR, defaultEnabled = true,
         name = DamageFixes.PROJECTILES_USE_ATTACK_ATTRIBUTE

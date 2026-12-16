@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.ParaBiomeFixes;
 import srpmixins.util.ColonyCoreProtection;
+import srpmixins.util.SRPVersions;
 
 /**
  * Colony buildings stand on pillars of flesh that grow up from colony structure blocks. Each pillar block clears the
@@ -19,6 +20,7 @@ import srpmixins.util.ColonyCoreProtection;
  * could overwrite their own core. Cores and source portals are skipped now.
  */
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(BlockColonyStructure.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = true,
         name = ParaBiomeFixes.FIX_COLONY_BUILDINGS_REPLACING_CORES

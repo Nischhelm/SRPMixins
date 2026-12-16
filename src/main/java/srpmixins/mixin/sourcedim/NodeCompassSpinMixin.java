@@ -11,12 +11,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.SourceDimConfig;
 import srpmixins.sourcedim.SRPWorldProvider;
-import srpmixins.util.SupportsLatestSRP;
 
 /** Like vanilla compasses, the node compass spins outside surface worlds. The source dimension isn't one, but it should work there. */
 //@Pseudo as each class only exists in one SRP version, which also means the target method isn't remapped, so both names are listed.
 //SRP 1.10+ shares ItemCompass$1 between the node, colony and origin compass
-@SupportsLatestSRP
 @Pseudo
 @Mixin(targets = {
         "com.dhanantry.scapeandrunparasites.item.ItemNodeColonyCompass$1",

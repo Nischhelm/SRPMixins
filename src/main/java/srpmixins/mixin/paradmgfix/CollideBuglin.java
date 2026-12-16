@@ -10,8 +10,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.MobTweaks;
+import srpmixins.util.SRPVersions;
 
 //SRP 1.10+ throttles buglin COTH itself
+@SRPVersions(until = "1.10.0")
 @Mixin(EntityLodo.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = MobTweaks.DIR, defaultEnabled = true,
         name = MobTweaks.VIRAL_STACK_SPEED_ON_TOUCH,

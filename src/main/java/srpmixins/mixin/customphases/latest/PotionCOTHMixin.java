@@ -9,13 +9,13 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+import srpmixins.util.SRPVersions;
 
 //@Pseudo as PotionCOTH only exists in SRP 1.10+
-@OnlyLatestSRP
 @Pseudo
+@SRPVersions(since = "1.10.7")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.potion.PotionCOTH")
 public abstract class PotionCOTHMixin {
     @WrapOperation(

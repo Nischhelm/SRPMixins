@@ -11,9 +11,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.PhasePointsConfig;
-import srpmixins.util.OnlyLatestSRP;
+import srpmixins.util.SRPVersions;
 
-@OnlyLatestSRP
+@SRPVersions(since = "1.10.0")
 @Mixin(SRPEventHandlerBus.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = PhasePointsConfig.DIR, defaultEnabled = false,
         name = PhasePointsConfig.PHASELOCKED_NODE_COLONY_BONUSES

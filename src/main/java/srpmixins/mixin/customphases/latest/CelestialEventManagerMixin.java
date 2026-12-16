@@ -6,11 +6,11 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.customphasemechanics.CelestialPhases;
+import srpmixins.util.SRPVersions;
 
-@OnlyLatestSRP
 @Pseudo
+@SRPVersions(since = "1.10.1")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.world.celestial.CelestialEventManager")
 public abstract class CelestialEventManagerMixin {
     @WrapMethod(method = "syncDim", remap = false)

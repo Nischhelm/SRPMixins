@@ -25,7 +25,9 @@ import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.Arrays;
 import java.util.HashSet;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(value = SRPCommandEvolution.class, priority = 1001)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = CustomPhasesConfig.DIR, defaultEnabled = true,
         name = CustomPhasesConfig.MODIFY_SRPEVOLUTION_COMMAND

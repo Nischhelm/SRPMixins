@@ -22,7 +22,9 @@ import srpmixins.config.folders.tweaks.PhasePointsConfig;
 
 import static java.lang.Math.min;
 import static java.lang.Math.round;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(ItemEPClock.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = PhasePointsConfig.DIR, defaultEnabled = true,
         name = PhasePointsConfig.BLOODY_CLOCK_PERCENTAGE

@@ -18,9 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.MorePhasesConfig;
-import srpmixins.util.SupportsLatestSRP;
 
-@SupportsLatestSRP
 @Mixin(SRPEventHandlerBus.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = MorePhasesConfig.DIR, defaultEnabled = false,
         name = MorePhasesConfig.ENABLE_MORE_PHASES

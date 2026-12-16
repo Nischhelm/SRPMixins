@@ -9,7 +9,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.modcompat.HordesCompatConfig;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(DataRegistry.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = HordesCompatConfig.DIR, defaultEnabled = true,
         name = HordesCompatConfig.REGISTER_CONDITIONS_VALUEGETTERS

@@ -8,9 +8,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.WaterParasiteTweaks;
-import srpmixins.util.SupportsLatestSRP;
 
-@SupportsLatestSRP
 @Mixin(EntityInfSquid.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = WaterParasiteTweaks.DIR, defaultEnabled = true,
         name = WaterParasiteTweaks.ASSIMILATED_SQUID_ATTACK_RANGE,

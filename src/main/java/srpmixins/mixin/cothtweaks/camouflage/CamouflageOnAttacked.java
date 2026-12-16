@@ -14,8 +14,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.CothFixes;
 import srpmixins.handlers.CamouflageHandler;
+import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin({EntityPAdapted.class, EntityPAncient.class, EntityPFeral.class, EntityPHijacked.class, EntityPInfected.class, EntityPPreeminent.class, EntityPPrimitive.class, EntityPPure.class, EntityHost.class, EntityHostII.class, EntityMes.class, EntityNuuh.class})
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = CothFixes.DIR, defaultEnabled = true,
         name = CothFixes.FIX_CAMOUFLAGE

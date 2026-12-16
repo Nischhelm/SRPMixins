@@ -15,10 +15,8 @@ import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.PhasePointsConfig;
 import srpmixins.network.PhaseWarningOverhaul;
-import srpmixins.util.SupportsLatestSRP;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
-@SupportsLatestSRP
 @Mixin(SRPSaveData.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = PhasePointsConfig.DIR, defaultEnabled = true,
         name = PhasePointsConfig.ALLOW_PARASITE_NAME_IN_UNLOCK_MESSAGE

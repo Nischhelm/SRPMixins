@@ -14,11 +14,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.MobTweaks;
-import srpmixins.util.OnlyLatestSRP;
 
 import java.util.List;
+import srpmixins.util.SRPVersions;
 
-@OnlyLatestSRP
+@SRPVersions(since = "1.10.0")
 @Mixin(EntityProjectilePullball.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = MobTweaks.DIR, defaultEnabled = true,
         name = MobTweaks.ARACHNIDA_PULL_HIT_RANGE

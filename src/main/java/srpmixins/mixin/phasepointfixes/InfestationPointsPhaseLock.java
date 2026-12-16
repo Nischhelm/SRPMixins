@@ -12,12 +12,11 @@ import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.PhasePointsConfig;
 import srpmixins.util.OperationUtil;
-import srpmixins.util.SupportsLatestSRP;
 import srpmixins.util.customphasemechanics.SRPSaveDataCombined;
 
 //@Pseudo as BeckonBlockInfestation only exists in SRP 1.10+
-@SupportsLatestSRP
 @Pseudo
+//SRP 1.10.0 to 1.10.4 call another setTotalKills overload, which none of the handlers here target
 @Mixin(targets = {
         "com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld",
         "com.dhanantry.scapeandrunparasites.util.convert.BeckonBlockInfestation"

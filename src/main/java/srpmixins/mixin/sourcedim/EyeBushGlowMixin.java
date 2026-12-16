@@ -10,11 +10,9 @@ import net.minecraft.world.IBlockAccess;
 import org.spongepowered.asm.mixin.Mixin;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.SourceDimConfig;
-import srpmixins.util.SupportsLatestSRP;
 import srpmixins.sourcedim.SourceDimAtmosphere;
 
 /** Eye bushes glow faintly in the source dimension, see {@link SourceDimAtmosphere#eyeBushLight()}. */
-@SupportsLatestSRP
 @Mixin(BlockParasiteBush.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
         name = SourceDimConfig.ENABLE_SOURCE_DIMENSION

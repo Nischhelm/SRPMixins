@@ -26,11 +26,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.WeaponTweaks;
-import srpmixins.util.SupportsLatestSRP;
 
 import java.util.List;
 
-@SupportsLatestSRP
 @Mixin(WeaponToolRangeBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = WeaponTweaks.DIR, defaultEnabled = true,
         name = WeaponTweaks.SENTIENT_ARMOR_BOW_EVOLUTION

@@ -13,7 +13,9 @@ import srpmixins.Tags;
 import srpmixins.config.folders.fixes.SpawningFixes;
 import srpmixins.util.IParasite;
 import srpmixins.util.ParasiteCreatureType;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(EntityParasiteBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
         name = SpawningFixes.FIX_SPAWNING_ENTIRELY

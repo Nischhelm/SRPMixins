@@ -14,11 +14,9 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.SpawningTweaks;
-import srpmixins.util.SupportsLatestSRP;
 
 import java.util.Random;
 
-@SupportsLatestSRP
 @Mixin(EntityParasiteBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningTweaks.DIR, defaultEnabled = false,
         name = SpawningTweaks.MIN_BLOCKLIGHT_THRESHOLD,

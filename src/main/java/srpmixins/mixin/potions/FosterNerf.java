@@ -9,10 +9,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.PotionTweaks;
-import srpmixins.util.SupportsLatestSRP;
 
 //@Pseudo as PotionFoster only exists in SRP 1.10+, which also means performEffect isn't remapped, so both names are listed
-@SupportsLatestSRP
 @Pseudo
 @Mixin(targets = {
         "com.dhanantry.scapeandrunparasites.potion.SRPEffectBase",

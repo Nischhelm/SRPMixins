@@ -10,7 +10,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import srpmixins.config.folders.tweaks.ParaBiomeTweaks;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPPacketFog.Handler.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeTweaks.DIR, defaultEnabled = true,
         name = ParaBiomeTweaks.SMOOTH_PARASITIC_BIOME_FOG

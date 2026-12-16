@@ -9,11 +9,9 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.ItemTweaks;
-import srpmixins.util.SupportsLatestSRP;
 
 //@Pseudo as each class only exists in one SRP version, which also means the target method isn't remapped, so both names are listed.
 //SRP 1.10+ shares ItemCompass$1 between the node, colony and origin compass
-@SupportsLatestSRP
 @Pseudo
 @Mixin(targets = {
         "com.dhanantry.scapeandrunparasites.item.ItemNodeColonyCompass$1",

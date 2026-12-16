@@ -7,11 +7,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.AdaptationTweaks;
-import srpmixins.util.SupportsLatestSRP;
 
 import java.math.RoundingMode;
 
-@SupportsLatestSRP
 @Mixin(WeaponToolArmorBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = AdaptationTweaks.DIR, defaultEnabled = true,
         name = AdaptationTweaks.OVERHAUL_ADAPTATION

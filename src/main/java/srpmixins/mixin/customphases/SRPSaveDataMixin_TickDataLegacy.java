@@ -12,7 +12,9 @@ import srpmixins.Tags;
 import srpmixins.config.SRPConfigProvider;
 import srpmixins.config.folders.tweaks.CustomPhasesConfig;
 import srpmixins.util.IIsTicking;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPSaveData.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = CustomPhasesConfig.DIR, defaultEnabled = true,
         name = CustomPhasesConfig.TICK_COOLDOWNS_INDIVIDUALLY

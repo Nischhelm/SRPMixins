@@ -8,7 +8,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.ParaBiomeTweaks;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPEventHandlerBus.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeTweaks.DIR, defaultEnabled = true,
         name = ParaBiomeTweaks.NODE_COLONY_REMOVAL_CHECK_FREQUENCY,

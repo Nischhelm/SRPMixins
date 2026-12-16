@@ -15,7 +15,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.compat.overlast.PointChangeHandler;
 import srpmixins.config.folders.modcompat.OverLastCompatConfig;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(RenderHUD.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = OverLastCompatConfig.DIR, defaultEnabled = false,
         name = OverLastCompatConfig.HUD_POINT_CHANGES

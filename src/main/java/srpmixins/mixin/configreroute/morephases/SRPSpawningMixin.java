@@ -14,7 +14,9 @@ import srpmixins.config.folders.tweaks.MorePhasesConfig;
 import srpmixins.config.providers.MorePhasesConfigProvider;
 
 import java.util.List;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPSpawning.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = MorePhasesConfig.DIR, defaultEnabled = false,
         name = MorePhasesConfig.ENABLE_MORE_PHASES

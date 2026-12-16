@@ -12,7 +12,6 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.SourceDimConfig;
 import srpmixins.sourcedim.portal.SourcePortals;
-import srpmixins.util.SupportsLatestSRP;
 
 import java.util.Random;
 
@@ -20,7 +19,6 @@ import java.util.Random;
  * Turns every Big Ball into a portal between overworld and source dimension once it's generated.
  * See {@link SourcePortals#makePortalBall}.
  */
-@SupportsLatestSRP
 @Mixin(WorldGenParasiteBigBall.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
         name = SourceDimConfig.ENABLE_SOURCE_DIMENSION

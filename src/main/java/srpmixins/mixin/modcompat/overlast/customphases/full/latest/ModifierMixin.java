@@ -10,13 +10,13 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.customphasemechanics.CustomPhaseContext;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+import srpmixins.util.SRPVersions;
 
 //Sets the player for the OverUtil calls
-@OnlyLatestSRP
+@SRPVersions(since = "1.10.0")
 @Mixin({
         CourageModifier.class,
         SanityModifier.class

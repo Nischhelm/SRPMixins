@@ -38,7 +38,9 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(ParasiteEventWorld.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = true,
         name = ParaBiomeFixes.BIOME_SPREAD_PERFORMANCE_OVERHAUL

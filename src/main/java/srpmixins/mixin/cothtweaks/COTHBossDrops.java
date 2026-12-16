@@ -11,9 +11,7 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.CothTweaks;
-import srpmixins.util.SupportsLatestSRP;
 
-@SupportsLatestSRP
 @Mixin(SRPEventHandlerBus.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = CothTweaks.DIR, defaultEnabled = true,
         name = CothTweaks.BOSS_LOOT_IGNORES_COTH

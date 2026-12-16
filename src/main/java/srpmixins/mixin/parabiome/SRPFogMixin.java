@@ -11,7 +11,9 @@ import srpmixins.config.folders.tweaks.ParaBiomeTweaks;
 import srpmixins.handlers.FogDensityHandler;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
 import org.spongepowered.asm.mixin.Mixin;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPEventHandlerBus.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeTweaks.DIR, defaultEnabled = true,
         name = ParaBiomeTweaks.SMOOTH_PARASITIC_BIOME_FOG

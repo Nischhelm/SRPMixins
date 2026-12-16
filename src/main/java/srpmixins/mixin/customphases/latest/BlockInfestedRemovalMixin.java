@@ -10,13 +10,13 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+import srpmixins.util.SRPVersions;
 
 //@Pseudo as BlockParasiteSpreading and BlockFallingInfestedStain only exist in SRP 1.10+
-@OnlyLatestSRP
 @Pseudo
+@SRPVersions(since = "1.10.0")
 @Mixin(value = BlockInfestedTrunk.class, targets = {
         "com.dhanantry.scapeandrunparasites.block.BlockParasiteSpreading",
         "com.dhanantry.scapeandrunparasites.block.BlockFallingInfestedStain"

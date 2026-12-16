@@ -16,9 +16,7 @@ import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.MobCapTweaks;
 import srpmixins.handlers.WorldMobCapHandler;
 import srpmixins.util.SRPVersion;
-import srpmixins.util.SupportsLatestSRP;
 
-@SupportsLatestSRP
 @Mixin(ParasiteEventEntity.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = MobCapTweaks.DIR, defaultEnabled = true,
         name = MobCapTweaks.WATER_PARASITE_MOB_CAP,

@@ -18,8 +18,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.SpawningFixes;
+import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPSpawning.DimensionHandler.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
         name = SpawningFixes.FIX_COLONY_LOCK_IN_PARA_BIOME

@@ -15,13 +15,11 @@ import srpmixins.config.folders.tweaks.SourceDimConfig;
 import srpmixins.sourcedim.SourceDimAtmosphere;
 
 import java.util.Random;
-import srpmixins.util.SupportsLatestSRP;
 
 /**
  * Infested blocks spread a lot less in the source dimension. Everything there is infested already,
  * so their random ticks mostly just cost server time. See {@link SlowSourceSpreadMixin#BLOCK_SPREAD_CHANCE}.
  */
-@SupportsLatestSRP
 @Mixin({BlockParasiteStain.class, BlockParasiteTrunk.class})
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
         name = SourceDimConfig.ENABLE_SOURCE_DIMENSION

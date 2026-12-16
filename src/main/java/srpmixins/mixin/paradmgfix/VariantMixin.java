@@ -17,11 +17,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import srpmixins.util.SupportsLatestSRP;
 import srpmixins.util.VariantRulesHelper;
 
 //@Pseudo as the last three targets only exist in SRP 1.10+, which also means the target method isn't remapped, so both names are listed
-@SupportsLatestSRP
 @Pseudo
 @Mixin(value = {
         EntityBanoAdapted.class,

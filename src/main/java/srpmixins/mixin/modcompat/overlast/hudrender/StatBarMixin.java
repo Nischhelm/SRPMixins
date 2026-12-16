@@ -6,7 +6,9 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import srpmixins.compat.overlast.IStatBar;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(StatBar.class)
 public abstract class StatBarMixin implements IStatBar {
     @Shadow(remap = false) private int defaultBarWidth;

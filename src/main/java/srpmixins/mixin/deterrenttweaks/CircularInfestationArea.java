@@ -18,7 +18,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.Random;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.InfestationTweaks;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(ParasiteEventWorld.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationTweaks.DIR, defaultEnabled = true,
         name = InfestationTweaks.CIRCULAR_INFESTATION_AREA

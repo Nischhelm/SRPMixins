@@ -14,7 +14,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.client.FogRendererAccess;
 import srpmixins.client.SRPFog;
 import srpmixins.handlers.FogDensityHandler;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(EntityRenderer.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeTweaks.DIR, defaultEnabled = true,
         name = ParaBiomeTweaks.SMOOTH_PARASITIC_BIOME_FOG

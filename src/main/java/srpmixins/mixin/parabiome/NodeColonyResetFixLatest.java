@@ -12,10 +12,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.ParaBiomeTweaks;
-import srpmixins.util.OnlyLatestSRP;
+import srpmixins.util.SRPVersions;
 
 //SRP 1.10+ ties these checks to its day counter, which also ages nodes/colonies, so they get their own timer here
-@OnlyLatestSRP
+@SRPVersions(since = "1.10.0")
 @Mixin(SRPEventHandlerBus.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeTweaks.DIR, defaultEnabled = true,
         name = ParaBiomeTweaks.NODE_COLONY_REMOVAL_CHECK_FREQUENCY,

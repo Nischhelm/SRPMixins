@@ -15,8 +15,10 @@ import srpmixins.Tags;
 import srpmixins.config.folders.fixes.ConfigFixes;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(EntityAIVenkrolSummon.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
         name = ConfigFixes.USE_FORGOTTEN_CONFIGS

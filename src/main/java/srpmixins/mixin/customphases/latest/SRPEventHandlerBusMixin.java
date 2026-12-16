@@ -17,7 +17,6 @@ import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.customphasemechanics.CelestialPhases;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
@@ -25,8 +24,9 @@ import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
+import srpmixins.util.SRPVersions;
 
-@OnlyLatestSRP
+@SRPVersions(since = "1.10.10")
 @Mixin(SRPEventHandlerBus.class)
 public abstract class SRPEventHandlerBusMixin {
     @WrapOperation(

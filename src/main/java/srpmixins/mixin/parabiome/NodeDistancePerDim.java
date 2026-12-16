@@ -8,9 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.config.ConfigHandler;
-import srpmixins.util.SupportsLatestSRP;
 
-@SupportsLatestSRP
 @Mixin(SRPWorldData.class)
 public abstract class NodeDistancePerDim {
     @Unique private Integer srpmixins$dimension = null;

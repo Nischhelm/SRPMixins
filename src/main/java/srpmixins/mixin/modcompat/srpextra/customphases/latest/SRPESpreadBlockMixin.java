@@ -9,13 +9,13 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+import srpmixins.util.SRPVersions;
 
 //Points for breaking SRPExtra's spreading blocks (SRPExtra for SRP 1.10+ only)
-@OnlyLatestSRP
 @Pseudo
+@SRPVersions(since = "1.10.0")
 @Mixin(targets = {
         "energon.srpextra.blocks.SRPESpreadBlock",
         "energon.srpextra.blocks.SRPESpreadHiveBlock"

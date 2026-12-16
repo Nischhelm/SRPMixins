@@ -19,7 +19,9 @@ import srpmixins.compat.InControlCompat;
 import srpmixins.config.folders.modcompat.InControlCompatConfig;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(GenericRuleEvaluator.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = InControlCompatConfig.DIR, defaultEnabled = true,
         name = InControlCompatConfig.ADD_SRP_RULES

@@ -15,8 +15,10 @@ import org.spongepowered.asm.mixin.Shadow;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.VariousFixes;
 import srpmixins.handlers.TendrilSyncHandler;
+import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(value = {
         EntityBanoAdapted.class,
         EntityCanraAdapted.class,

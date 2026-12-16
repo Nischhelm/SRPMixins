@@ -10,8 +10,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.CothFixes;
 import srpmixins.handlers.CothNoDropsOnConversion;
+import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPEffectBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = CothFixes.DIR, defaultEnabled = true,
         name = CothFixes.CALL_ONDEATH_WHEN_CONVERTING

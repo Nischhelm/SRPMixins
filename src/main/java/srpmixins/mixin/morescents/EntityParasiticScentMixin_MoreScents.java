@@ -9,9 +9,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.MoreScentsConfig;
-import srpmixins.util.SupportsLatestSRP;
 
-@SupportsLatestSRP
 @Mixin(EntityParasiticScent.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = MoreScentsConfig.DIR, defaultEnabled = false,
         name = MoreScentsConfig.ENABLE_MORE_SCENTS

@@ -19,14 +19,14 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.CustomPhasesConfig;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.Arrays;
 import java.util.HashSet;
+import srpmixins.util.SRPVersions;
 
-@OnlyLatestSRP
+@SRPVersions(since = "1.10.0")
 @Mixin(value = SRPCommandEvolution.class, priority = 1001)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = CustomPhasesConfig.DIR, defaultEnabled = true,
         name = CustomPhasesConfig.MODIFY_SRPEVOLUTION_COMMAND

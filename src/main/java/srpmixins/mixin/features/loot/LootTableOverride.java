@@ -10,9 +10,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.ItemTweaks;
 import srpmixins.config.providers.LootPoolProvider;
-import srpmixins.util.SupportsLatestSRP;
 
-@SupportsLatestSRP
 @Mixin(EntityParasiteBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ItemTweaks.DIR, defaultEnabled = false,
         name = ItemTweaks.USE_VANILLA_LOOT_TABLES

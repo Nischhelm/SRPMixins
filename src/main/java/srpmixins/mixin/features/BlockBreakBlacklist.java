@@ -8,12 +8,10 @@ import net.minecraft.block.state.IBlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.config.ConfigProvider;
-import srpmixins.util.SupportsLatestSRP;
 
 import java.util.Collections;
 import java.util.Set;
 
-@SupportsLatestSRP
 @Mixin(EntityParasiteBase.class)
 public abstract class BlockBreakBlacklist {
     @WrapOperation(

@@ -11,15 +11,15 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import srpmixins.util.customphasemechanics.SRPWorldDataVectors;
 
 import java.util.ArrayList;
+import srpmixins.util.SRPVersions;
 
 //Vectors (EIVs) stay dimension wide, their phase dependent values use the phase of the closest player or the chunk region they are in
-@OnlyLatestSRP
+@SRPVersions(since = "1.10.0")
 @Mixin(SRPWorldData.class)
 public abstract class SRPWorldDataMixin implements SRPWorldDataVectors {
     @Shadow(remap = false) private ArrayList<Integer> originX;

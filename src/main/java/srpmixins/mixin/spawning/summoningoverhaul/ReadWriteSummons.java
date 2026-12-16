@@ -10,12 +10,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.util.ISummonsByUUID;
-import srpmixins.util.SupportsLatestSRP;
 
 import java.util.Map;
 import java.util.UUID;
 
-@SupportsLatestSRP
 @Mixin(EntityParasiteBase.class)
 public abstract class ReadWriteSummons {
     @Inject(method = "writeEntityToNBT", at = @At("TAIL"))

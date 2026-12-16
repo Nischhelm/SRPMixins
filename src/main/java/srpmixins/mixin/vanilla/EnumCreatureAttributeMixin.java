@@ -7,13 +7,11 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.EnchantmentConfig;
 import srpmixins.util.ParasiteCreatureAttribute;
-import srpmixins.util.SupportsLatestSRP;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-@SupportsLatestSRP
 @Mixin(EnumCreatureAttribute.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = EnchantmentConfig.SlicerConfig.DIR, defaultEnabled = true,
         name = EnchantmentConfig.SlicerConfig.PARASITE_SLICER_ENABLED

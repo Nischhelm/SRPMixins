@@ -12,9 +12,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.EndermenTweaks;
-import srpmixins.util.SupportsLatestSRP;
 
-@SupportsLatestSRP
 @Mixin(EntityInfEnderman.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = EndermenTweaks.DIR, defaultEnabled = true,
         name = EndermenTweaks.MODIFY_ASSIM_FERAL_ENDERMEN_TARGET_TP_RADIUS

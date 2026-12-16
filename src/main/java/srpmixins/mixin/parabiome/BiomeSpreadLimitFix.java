@@ -14,7 +14,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.Random;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.ParaBiomeFixes;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(ParasiteEventWorld.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = false,
         name = ParaBiomeFixes.FIX_PARASITIC_BIOME_SPREADING_LIMIT

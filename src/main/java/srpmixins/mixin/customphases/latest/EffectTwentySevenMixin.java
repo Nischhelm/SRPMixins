@@ -7,13 +7,13 @@ import net.minecraft.potion.PotionEffect;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.customphasemechanics.CelestialPhases;
 
 import java.util.Collections;
+import srpmixins.util.SRPVersions;
 
-@OnlyLatestSRP
 @Pseudo
+@SRPVersions(since = "1.10.1")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.world.celestial.effects.EffectTwentySeven")
 public abstract class EffectTwentySevenMixin {
     //Only enrage the parasites where Twenty-Seven is in the sky

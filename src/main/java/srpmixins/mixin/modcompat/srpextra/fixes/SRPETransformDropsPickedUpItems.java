@@ -11,7 +11,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.CothFixes;
 import srpmixins.util.PickedUpItemDrops;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPETransform.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = CothFixes.DIR, defaultEnabled = true,
         name = CothFixes.DROP_PICKED_UP_ITEMS_ON_CONVERSION

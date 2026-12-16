@@ -26,7 +26,9 @@ import srpmixins.handlers.SpawnPotentialsHandler;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPSpawning.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
         name = SpawningFixes.FIX_SPAWNING_ENTIRELY

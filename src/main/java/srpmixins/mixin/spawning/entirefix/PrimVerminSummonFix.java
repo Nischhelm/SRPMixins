@@ -15,7 +15,9 @@ import srpmixins.handlers.WorldMobCapHandler;
 
 import java.util.Collections;
 import java.util.List;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityIki$AIBomb")
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningFixes.DIR, defaultEnabled = true,
         name = SpawningFixes.FIX_SPAWNING_ENTIRELY

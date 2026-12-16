@@ -10,10 +10,8 @@ import org.spongepowered.asm.mixin.Unique;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.SourceDimConfig;
 import srpmixins.sourcedim.ruins.ParasiteStrongholdGen;
-import srpmixins.util.SupportsLatestSRP;
 import srpmixins.sourcedim.ruins.StrongholdPieceWeight;
 
-@SupportsLatestSRP
 @Mixin(targets = "net.minecraft.world.gen.structure.StructureStrongholdPieces$PieceWeight")
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
         name = SourceDimConfig.ENABLE_SOURCE_DIMENSION

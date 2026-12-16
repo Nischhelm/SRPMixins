@@ -13,7 +13,9 @@ import srpmixins.Tags;
 import srpmixins.config.folders.fixes.ParaBiomeFixes;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(ParasiteEventWorld.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = false,
         name = ParaBiomeFixes.BIOME_SPREAD_PERFORMANCE_OVERHAUL,

@@ -17,7 +17,9 @@ import srpmixins.util.configparse.Triple;
 
 import java.util.HashMap;
 import java.util.Map;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPEventHandlerBus.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
         name = ConfigFixes.FIX_CONFIG_LIST_PARSING

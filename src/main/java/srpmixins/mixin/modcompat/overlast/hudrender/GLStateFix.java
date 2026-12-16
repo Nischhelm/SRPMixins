@@ -10,7 +10,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.config.folders.modcompat.OverLastCompatConfig;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(RenderHUD.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = OverLastCompatConfig.DIR, defaultEnabled = true,
         name = OverLastCompatConfig.HUD_GL_STATE_FIX

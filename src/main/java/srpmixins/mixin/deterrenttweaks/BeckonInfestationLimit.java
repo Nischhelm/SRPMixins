@@ -10,8 +10,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.InfestationFixes;
 import srpmixins.config.folders.tweaks.InfestationTweaks;
+import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(ParasiteEventWorld.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationTweaks.DIR, defaultEnabled = false,
         name = InfestationTweaks.INFESTATION_PERFORMANCE_OVERHAUL,

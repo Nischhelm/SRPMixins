@@ -16,9 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import srpmixins.SRPMixins;
 import srpmixins.Tags;
 import srpmixins.config.folders.DebugConfig;
-import srpmixins.util.SupportsLatestSRP;
 
-@SupportsLatestSRP
 @Mixin(value = EntityPDispatcher.class, remap = false)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = DebugConfig.DIR, defaultEnabled = false,
         name = DebugConfig.ENABLE_DISPATCHER_STORE_LOGGING

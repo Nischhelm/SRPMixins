@@ -12,11 +12,11 @@ import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.ItemTweaks;
 import srpmixins.util.NodeCompassHelper;
-import srpmixins.util.OnlyLatestSRP;
+import srpmixins.util.SRPVersions;
 
 //@Pseudo as this class doesn't exist in SRP 1.9.21
-@OnlyLatestSRP
 @Pseudo
+@SRPVersions(since = "1.10.0")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.item.CompassNode")
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ItemTweaks.DIR, defaultEnabled = true,
         name = ItemTweaks.NODE_COMPASS_MAX_DISTANCE,

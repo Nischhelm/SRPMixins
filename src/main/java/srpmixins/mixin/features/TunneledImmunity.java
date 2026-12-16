@@ -12,10 +12,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.VariousFixes;
-import srpmixins.util.SupportsLatestSRP;
 
 //Tozoons only tunnel in SRP 1.9.21, see TunneledImmunityTozoon
-@SupportsLatestSRP
 @Mixin(value = {EntityHost.class, EntityHostII.class})
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousFixes.DIR, defaultEnabled = true,
         name = VariousFixes.FIX_TUNNELED_PARASITE_IMMUNITY

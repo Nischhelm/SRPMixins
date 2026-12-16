@@ -14,9 +14,11 @@ import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.CothFixes;
+import srpmixins.util.SRPVersions;
 
 // Fix idea by Monarch = Calamity Catastrophe dev
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(EntityPInfected.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = CothFixes.DIR, defaultEnabled = true,
         name = CothFixes.FIX_ASSIM_TURN_TO_FERAL

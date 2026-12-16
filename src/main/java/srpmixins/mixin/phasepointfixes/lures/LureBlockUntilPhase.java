@@ -29,11 +29,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.LureTweaks;
-import srpmixins.util.SupportsLatestSRP;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
-@SupportsLatestSRP
 @Mixin(BlockEvolutionLure.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = LureTweaks.DIR, defaultEnabled = false,
         name = LureTweaks.BLOCK_LURES_UNTIL_RESPECTIVE_PHASE

@@ -9,8 +9,10 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.CothFixes;
+import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(EntityInfBear.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = CothFixes.DIR, defaultEnabled = true,
         name = CothFixes.FIX_FERAL_BEAR_CREATION

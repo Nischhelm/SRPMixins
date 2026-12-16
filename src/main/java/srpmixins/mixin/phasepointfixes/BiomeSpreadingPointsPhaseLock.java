@@ -12,11 +12,9 @@ import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.PhasePointsConfig;
 import srpmixins.util.OperationUtil;
-import srpmixins.util.SupportsLatestSRP;
 import srpmixins.util.customphasemechanics.SRPSaveDataCombined;
 
 //@Pseudo as BlockParasiteSpreading only exists in SRP 1.10+
-@SupportsLatestSRP
 @Pseudo
 @Mixin(targets = {
         "com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld",

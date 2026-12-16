@@ -12,8 +12,10 @@ import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.ItemTweaks;
 import srpmixins.util.NodeCompassHelper;
+import srpmixins.util.SRPVersions;
 
 
+@SRPVersions(until = "1.10.0")
 @Mixin(ItemNodeColonyCompass.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ItemTweaks.DIR, defaultEnabled = true,
         name = ItemTweaks.NODE_COMPASS_MAX_DISTANCE,

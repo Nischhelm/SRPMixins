@@ -14,7 +14,9 @@ import srpmixins.network.PhaseWarningOverhaul;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.UUID;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPSaveData.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = MorePhasesConfig.DIR, defaultEnabled = false,
         name = MorePhasesConfig.ENABLE_MORE_PHASES

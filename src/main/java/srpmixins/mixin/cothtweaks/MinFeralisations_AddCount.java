@@ -14,9 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import srpmixins.config.ConfigProvider;
 import srpmixins.util.SRPSaveDataLatest;
 import srpmixins.util.SRPVersion;
-import srpmixins.util.SupportsLatestSRP;
 
-@SupportsLatestSRP
 @Mixin(ParasiteEventEntity.class)
 public abstract class MinFeralisations_AddCount {
     @Inject(

@@ -11,9 +11,7 @@ import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.MobTweaks;
 import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.util.SRPVersion;
-import srpmixins.util.SupportsLatestSRP;
 
-@SupportsLatestSRP
 @Mixin(SRPAttributes.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = MobTweaks.DIR, defaultEnabled = false,
         name = MobTweaks.ENABLE_MOB_CONFIGS

@@ -25,7 +25,9 @@ import srpmixins.util.customphasemechanics.SRPSaveDataPlayerLegacyPatch;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPSaveData.class)
 public abstract class SRPSaveDataMixin implements SRPSaveDataInterface {
     @Unique private UUID srpmixins$playerUUID;

@@ -12,11 +12,9 @@ import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.SourceDimConfig;
 import srpmixins.sourcedim.SRPWorldProvider;
 import srpmixins.util.OperationUtil;
-import srpmixins.util.SupportsLatestSRP;
 
 /** No phase points from the parasite biome spreading in the source dimension. The biome spread overhaul handles this itself. */
 //@Pseudo as BlockParasiteSpreading only exists in SRP 1.10+
-@SupportsLatestSRP
 @Pseudo
 @Mixin(targets = {
         "com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld",

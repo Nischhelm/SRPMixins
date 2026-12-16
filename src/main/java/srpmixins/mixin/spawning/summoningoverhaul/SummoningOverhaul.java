@@ -10,11 +10,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import srpmixins.config.ConfigProvider;
 import srpmixins.util.ISummonsByUUID;
-import srpmixins.util.SupportsLatestSRP;
 
 import java.util.*;
 
-@SupportsLatestSRP
 @Mixin(value = {
         EntityPPure.class,
         EntityPPreeminent.class,

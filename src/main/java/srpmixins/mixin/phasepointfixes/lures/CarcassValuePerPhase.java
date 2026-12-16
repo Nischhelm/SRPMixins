@@ -12,10 +12,8 @@ import srpmixins.Tags;
 import srpmixins.config.ConfigProvider;
 import srpmixins.config.folders.tweaks.LureTweaks;
 import srpmixins.util.OperationUtil;
-import srpmixins.util.SupportsLatestSRP;
 import srpmixins.util.customphasemechanics.SRPSaveDataCombined;
 
-@SupportsLatestSRP
 @Mixin(BlockEvolutionLure.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = LureTweaks.DIR, defaultEnabled = false,
         name = LureTweaks.CARCASS_PHASE_DEPENDENT

@@ -6,7 +6,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.ItemTweaks;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPWorldData.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ItemTweaks.DIR, defaultEnabled = true,
         name = ItemTweaks.NODE_COMPASS_MAX_DISTANCE,

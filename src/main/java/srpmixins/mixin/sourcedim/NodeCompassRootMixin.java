@@ -14,8 +14,10 @@ import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.SourceDimConfig;
 import srpmixins.sourcedim.SRPWorldProvider;
 import srpmixins.sourcedim.roots.SourceRoots;
+import srpmixins.util.SRPVersions;
 
 /** In the source dimension, the node compass points to the closest node root instead (there are no nodes there). */
+@SRPVersions(until = "1.10.0")
 @Mixin(ItemNodeColonyCompass.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
         name = SourceDimConfig.ENABLE_SOURCE_DIMENSION

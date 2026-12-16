@@ -17,8 +17,10 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.fixes.PotionFixes;
+import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(SRPEffectBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = PotionFixes.DIR, defaultEnabled = true,
         name = PotionFixes.NEEDLER_FIX

@@ -23,7 +23,6 @@ import srpmixins.Tags;
 import srpmixins.capability.chunkphases.ChunkPhasesUtil;
 import srpmixins.config.ConfigHandler;
 import srpmixins.network.PhaseWarningOverhaul;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.VectorPointsLatest;
 import srpmixins.util.customphasemechanics.CustomPhaseModes;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
@@ -31,8 +30,9 @@ import srpmixins.util.customphasemechanics.SRPWorldDataVectors;
 
 import java.util.List;
 import java.util.UUID;
+import srpmixins.util.SRPVersions;
 
-@OnlyLatestSRP
+@SRPVersions(since = "1.10.10")
 @Mixin(SRPSaveData.class)
 public abstract class SRPSaveDataMixin implements SRPSaveDataInterface {
     @Unique private UUID srpmixins$playerUUID;

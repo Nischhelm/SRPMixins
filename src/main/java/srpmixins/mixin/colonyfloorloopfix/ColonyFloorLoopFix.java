@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.ParaBiomeFixes;
+import srpmixins.util.SRPVersions;
 
 /**
  * Colony buildings fill their floors by walking north/east/west from the center until they hit an SRP block, which is
@@ -22,6 +23,7 @@ import srpmixins.config.folders.fixes.ParaBiomeFixes;
  * Anything further than {@link #srpmixins$MAX_FLOOR_DISTANCE} blocks from the center now counts as a wall.
  */
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(WorldGenParasiteColonyBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = true,
         name = ParaBiomeFixes.FIX_COLONY_BUILDING_ENDLESS_FLOOR

@@ -12,7 +12,9 @@ import srpmixins.Tags;
 import srpmixins.client.FogRendererAccess;
 import srpmixins.client.SRPFog;
 import srpmixins.config.folders.tweaks.ParaBiomeTweaks;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(ForgeHooksClient.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeTweaks.DIR, defaultEnabled = true,
         name = ParaBiomeTweaks.SMOOTH_PARASITIC_BIOME_FOG

@@ -43,7 +43,9 @@ import srpmixins.util.customphasemechanics.SRPSaveDataCombined;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.*;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(ParasiteEventWorld.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationTweaks.DIR, defaultEnabled = true,
         name = InfestationTweaks.INFESTATION_PERFORMANCE_OVERHAUL

@@ -9,10 +9,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.util.ISummonsByUUID;
-import srpmixins.util.SupportsLatestSRP;
 
 //@Pseudo as ParasiteSummon only exists in SRP 1.10+, which moved SummonM there from ParasiteEventEntity
-@SupportsLatestSRP
 @Pseudo
 @Mixin(targets = {
         "com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity",

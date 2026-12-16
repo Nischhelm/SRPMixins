@@ -9,10 +9,8 @@ import net.minecraft.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.util.FoodStealBlacklistHelper;
-import srpmixins.util.SupportsLatestSRP;
 
 //SRP 1.10+ moved attackEntityAsMobFood from EntityPMalleable to EntityParasiteBase
-@SupportsLatestSRP
 @Mixin({EntityPMalleable.class, EntityParasiteBase.class})
 public abstract class FoodStealBlacklist {
     @WrapOperation(

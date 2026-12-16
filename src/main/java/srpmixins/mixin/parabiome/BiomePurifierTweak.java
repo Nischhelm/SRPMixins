@@ -39,7 +39,9 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 import srpmixins.config.folders.tweaks.BiomePurifierTweaks;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(BlockBiomePurifier.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = BiomePurifierTweaks.DIR, defaultEnabled = true,
         name = BiomePurifierTweaks.TWEAK_BIOME_PURIFIER

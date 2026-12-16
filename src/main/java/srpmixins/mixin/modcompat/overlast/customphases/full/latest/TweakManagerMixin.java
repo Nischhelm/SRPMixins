@@ -10,13 +10,13 @@ import crafttweaker.api.player.IPlayer;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.customphasemechanics.CustomPhaseContext;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+import srpmixins.util.SRPVersions;
 
 //Sets the player for the OverUtil calls of OverLast's CraftTweaker methods
-@OnlyLatestSRP
+@SRPVersions(since = "1.10.0")
 @Mixin(TweakManager.class)
 public abstract class TweakManagerMixin {
     @WrapMethod(method = "getEvolutionPhase", remap = false)

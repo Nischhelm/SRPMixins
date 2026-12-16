@@ -12,8 +12,10 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import srpmixins.util.VariantRulesHelper;
+import srpmixins.util.SRPVersions;
 
 //Rupters and simmermen have no variants to choose from in SRP 1.10+
+@SRPVersions(until = "1.10.0")
 @Mixin(value = {EntityMudo.class, EntityInfEnderman.class})
 public abstract class VariantMixinLegacy extends EntityParasiteBase {
     public VariantMixinLegacy(World worldIn) {

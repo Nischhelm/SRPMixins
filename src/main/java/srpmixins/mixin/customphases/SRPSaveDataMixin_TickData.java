@@ -18,12 +18,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import srpmixins.util.IIsTicking;
-import srpmixins.util.SupportsLatestSRP;
 
 import java.util.HashMap;
 import java.util.Map;
 
-@SupportsLatestSRP
 @Mixin(SRPSaveData.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = CustomPhasesConfig.DIR, defaultEnabled = true,
         name = CustomPhasesConfig.TICK_COOLDOWNS_INDIVIDUALLY

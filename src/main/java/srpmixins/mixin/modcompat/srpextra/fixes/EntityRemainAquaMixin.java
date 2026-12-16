@@ -6,7 +6,9 @@ import fermiumbooter.annotations.MixinConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import srpmixins.Tags;
 import srpmixins.config.folders.modcompat.SRPExtraCompatConfig;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin({EntityRemainAqua.class, EntityGoreAqua.class})
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SRPExtraCompatConfig.DIR, defaultEnabled = false,
         name = SRPExtraCompatConfig.FIX_SERVERSIDE_DAMAGEANI_ISSUES

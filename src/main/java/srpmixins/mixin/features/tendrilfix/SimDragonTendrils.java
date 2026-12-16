@@ -14,8 +14,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.Tags;
 import srpmixins.config.folders.fixes.VariousFixes;
 import srpmixins.handlers.TendrilSyncHandler;
+import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
+@SRPVersions(until = "1.10.0")
 @Mixin(value = {EntityInfDragonE.class, EntityHeblu.class})
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = VariousFixes.DIR, defaultEnabled = true,
         name = VariousFixes.FIX_PARAS_REGAINING_TENDRILS

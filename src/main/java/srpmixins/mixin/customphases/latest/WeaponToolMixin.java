@@ -11,13 +11,13 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+import srpmixins.util.SRPVersions;
 
 //@Pseudo as WeaponToolRangeBase and WeaponToolArmorBase only exist in SRP 1.10+, which also means the target method isn't remapped, so both names are listed
-@OnlyLatestSRP
 @Pseudo
+@SRPVersions(since = "1.10.0")
 @Mixin(value = WeaponToolMeleeBase.class, targets = {
         "com.dhanantry.scapeandrunparasites.item.tool.WeaponToolRangeBase",
         "com.dhanantry.scapeandrunparasites.item.tool.WeaponToolArmorBase"

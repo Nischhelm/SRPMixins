@@ -8,13 +8,13 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.customphasemechanics.CustomPhaseContext;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
+import srpmixins.util.SRPVersions;
 
 //OverLast for SRP 1.10+ only passes the world into OverUtil, the player comes from the callers (CustomPhaseContext)
-@OnlyLatestSRP
+@SRPVersions(since = "1.10.0")
 @Mixin(OverUtil.class)
 public abstract class OverUtilMixin {
     @WrapOperation(

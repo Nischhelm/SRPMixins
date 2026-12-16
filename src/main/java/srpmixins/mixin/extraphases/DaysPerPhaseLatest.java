@@ -24,14 +24,14 @@ import srpmixins.config.SRPConfigProvider;
 import srpmixins.config.folders.tweaks.PhasePointsConfig;
 import srpmixins.rules.ruleset.MinMaxDayPerPhaseRuleSet;
 import srpmixins.util.IIsTicking;
-import srpmixins.util.OnlyLatestSRP;
 import srpmixins.util.customphasemechanics.CustomPhaseModes;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import srpmixins.util.SRPVersions;
 
-@OnlyLatestSRP
+@SRPVersions(since = "1.10.5")
 @Mixin(SRPSaveData.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = PhasePointsConfig.DIR, defaultEnabled = false,
         name = PhasePointsConfig.MIN_MAX_DAYS_PER_PHASE_DIMENSION,

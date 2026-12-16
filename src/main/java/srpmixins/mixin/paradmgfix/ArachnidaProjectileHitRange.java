@@ -14,7 +14,9 @@ import srpmixins.config.ConfigHandler;
 
 import java.util.List;
 import srpmixins.config.folders.tweaks.MobTweaks;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(EntityProjectilePullball.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = MobTweaks.DIR, defaultEnabled = true,
         name = MobTweaks.ARACHNIDA_PULL_HIT_RANGE

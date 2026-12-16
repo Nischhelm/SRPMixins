@@ -18,7 +18,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import srpmixins.compat.overlast.IStatBar;
 import srpmixins.config.SRPConfigProvider;
+import srpmixins.util.SRPVersions;
 
+@SRPVersions(until = "1.10.0")
 @Mixin(RenderHUD.class)
 public abstract class RenderHUDMixin {
     @Shadow(remap = false) @Final private static StatBar EVOLUTION_BAR;

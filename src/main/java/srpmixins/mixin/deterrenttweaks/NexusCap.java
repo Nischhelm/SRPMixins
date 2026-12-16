@@ -13,10 +13,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.MobCapTweaks;
-import srpmixins.util.SupportsLatestSRP;
 
 //@Pseudo as SRPWorldParasiteSpawner only exists in SRP 1.10+, which spawns through it instead of SRPWorldEntitySpawner
-@SupportsLatestSRP
 @Pseudo
 @Mixin(targets = {
         "com.dhanantry.scapeandrunparasites.world.SRPWorldEntitySpawner",

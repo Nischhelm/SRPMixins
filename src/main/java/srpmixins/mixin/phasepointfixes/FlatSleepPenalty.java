@@ -12,10 +12,9 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.PhasePointsConfig;
-import srpmixins.util.SupportsLatestSRP;
 import srpmixins.util.customphasemechanics.CustomPhaseModes;
 
-@SupportsLatestSRP
+//SRP 1.10.0 to 1.10.4 call another setTotalKills overload, which none of the handlers here target
 @Mixin(SRPEventHandlerBus.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = PhasePointsConfig.DIR, defaultEnabled = true,
         name = PhasePointsConfig.FLAT_SLEEP_POINT_PENALTY
