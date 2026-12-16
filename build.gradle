@@ -147,6 +147,38 @@ dependencies {
 }
 jar { from sourceSets.srp110.output }
 
+// srpCheck: checks the mixins on SRP classes against every SRP version below (curse.maven file ids) and, if built,
+// the SRParasites dev workspace next to this one. Report in build/reports/srpcheck/report.md
+def srpCheckVersions = [
+        '1.9.21': 5370258, '1.10.0': 7563943, '1.10.1': 7578038, '1.10.2': 7622368, '1.10.3': 7727222,
+        '1.10.4': 7986971, '1.10.5': 8111844, '1.10.6': 8147067, '1.10.7': 8291627, '1.10.8': 8651865, '1.10.9': 8787918
+]
+sourceSets.create('srpcheck')
+configurations { srpcheckImplementation.extendsFrom minecraft }
+srpCheckVersions.each { version, fileId ->
+    def conf = configurations.create("srpCheck_${version.replace('.', '_')}") { transitive = false }
+    // own slug per version, ForgeGradle mixes up deobfed versions of the same module
+    dependencies.add(conf.name, fg.deobf("curse.maven:srpcheck-${version.replace('.', '-')}-348025:${fileId}"))
+}
+tasks.register('srpCheck', JavaExec) {
+    group = 'verification'
+    dependsOn 'classes', 'srp110Classes'
+    classpath = sourceSets.srpcheck.runtimeClasspath
+    mainClass = 'srpmixins.srpcheck.SRPMixinCheck'
+    outputs.upToDateWhen { false }
+    def report = layout.buildDirectory.file('reports/srpcheck/report.md')
+    argumentProviders.add({
+        def args = []
+        (sourceSets.main.output.classesDirs + sourceSets.srp110.output.classesDirs).each { args += ['--mixins', it.path] }
+        args += ['--lib', configurations.minecraft.resolve().find { it.name.startsWith('forge-') }.path]
+        srpCheckVersions.keySet().each { args += ['--srp', "${it}=${configurations.getByName("srpCheck_${it.replace('.', '_')}").singleFile.path}"] }
+        def dev = file('../SRParasites/build/classes/java/main')
+        if (dev.isDirectory()) args += ['--srp', "1.10.10-dev=${dev.path}"]
+        args += ['--out', report.get().asFile.path]
+        return args.collect { it.toString() }
+    } as CommandLineArgumentProvider)
+}
+
 mixin {
     add sourceSets.main, "mixins.${mod_id}.refmap.json"
 }
