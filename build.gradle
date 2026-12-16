@@ -137,6 +137,16 @@ sourceSets { stubs }
 configurations { stubsCompileOnly.extendsFrom minecraft }
 dependencies { compileOnly sourceSets.stubs.output }
 
+// Code compiled against SRP 1.10.9 that main code calls into. Only run with SRP 1.10+, ends up in the same jar as main
+sourceSets.create('srp110') // not sourceSets { srp110 }: that would resolve to the -Psrp110 flag
+configurations { srp110CompileOnly.extendsFrom minecraft }
+dependencies {
+    // Different slug than the 1.9.21 dependency: ForgeGradle mixes up two deobfed versions of the same module
+    srp110CompileOnly fg.deobf("curse.maven:srparasites-110-348025:8787918")
+    implementation sourceSets.srp110.output
+}
+jar { from sourceSets.srp110.output }
+
 mixin {
     add sourceSets.main, "mixins.${mod_id}.refmap.json"
 }
