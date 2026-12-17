@@ -1,9 +1,12 @@
 package srpmixins.srpcheck;
 
 import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.Handle;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.tree.*;
+import org.objectweb.asm.util.Textifier;
+import org.objectweb.asm.util.TraceMethodVisitor;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -181,6 +184,8 @@ public class SRPMixinCheck {
         String toggle = "";
         String since = "", until = "";
         Map<String, Result> results = new LinkedHashMap<>();
+        /** label -> target method -> normalized code */
+        Map<String, Map<String, String>> code = new LinkedHashMap<>();
     }
 
     // ---------------- checking ----------------
@@ -207,6 +212,7 @@ public class SRPMixinCheck {
             if (node == null) missing.add(simple(t));
             else targets.add(node);
         }
+        collectCode(mixin, label, targets);
         if (targets.isEmpty()) {
             r.errors.add("target class missing: " + String.join(", ", missing));
             return;
@@ -584,6 +590,112 @@ public class SRPMixinCheck {
         return s.isEmpty() ? s : Character.toLowerCase(s.charAt(0)) + s.substring(1);
     }
 
+    // ---------------- code comparison ----------------
+
+    /** Normalized bytecode of the target methods the mixin's injectors and overwrites hit, by "Class.name(desc)" */
+    void collectCode(MixinInfo mixin, String label, List<ClassNode> targets) {
+        Map<String, String> code = new TreeMap<>();
+        mixin.code.put(label, code);
+        for (MethodNode m : mixin.node.methods) {
+            List<AnnotationNode> anns = annotations(m.visibleAnnotations, m.invisibleAnnotations);
+            List<Member> selectors = new ArrayList<>();
+            if (find(anns, OVERWRITE) != null) selectors.add(Member.parse(m.name + m.desc));
+            for (AnnotationNode a : anns)
+                for (String sel : SRPMixinCheck.<String>list(value(a, "method"))) selectors.add(Member.parse(sel));
+            for (Member selector : selectors)
+                for (ClassNode t : targets)
+                    for (MethodNode tm : t.methods)
+                        if (tm.instructions != null && selector.matches(t.name, tm.name, tm.desc))
+                            code.put(simple(t.name) + "." + tm.name + tm.desc, normalizedCode(t, tm, new HashSet<>()));
+        }
+    }
+
+    /** Instructions without debug info, including the lambdas the method defines */
+    static String normalizedCode(ClassNode owner, MethodNode m, Set<String> seen) {
+        if (!seen.add(m.name + m.desc)) return "";
+        Textifier text = new Textifier();
+        m.accept(new TraceMethodVisitor(text));
+        StringWriter out = new StringWriter();
+        text.print(new PrintWriter(out));
+        StringBuilder sb = new StringBuilder();
+        for (String line : out.toString().split("\n")) {
+            String l = line.trim();
+            if (l.isEmpty() || l.startsWith("LINENUMBER") || l.startsWith("LOCALVARIABLE") || l.startsWith("MAXSTACK") || l.startsWith("MAXLOCALS") || l.startsWith("FRAME")) continue;
+            sb.append(LAMBDA_NAME.matcher(l).replaceAll("lambda\\$")).append('\n');
+        }
+        for (AbstractInsnNode insn : m.instructions.toArray()) {
+            if (!(insn instanceof InvokeDynamicInsnNode)) continue;
+            for (Object arg : ((InvokeDynamicInsnNode) insn).bsmArgs) {
+                if (!(arg instanceof Handle) || !((Handle) arg).getOwner().equals(owner.name)) continue;
+                Handle h = (Handle) arg;
+                for (MethodNode lm : owner.methods)
+                    if (lm.name.equals(h.getName()) && lm.desc.equals(h.getDesc()) && lm.instructions != null)
+                        sb.append("lambda {\n").append(normalizedCode(owner, lm, seen)).append("}\n");
+            }
+        }
+        return sb.toString();
+    }
+
+    private static final java.util.regex.Pattern LAMBDA_NAME = java.util.regex.Pattern.compile("lambda\\$[\\w$]*?\\$\\d+");
+
+    /** Versions the mixin was written or reviewed against: 1.9.21 for mixins without a lower bound, the newest version for mixins without an upper bound */
+    List<String> reviewed(MixinInfo m) {
+        List<String> r = new ArrayList<>();
+        if (m.since.isEmpty()) r.add(labels.get(0));
+        if (m.until.isEmpty()) r.add(labels.get(labels.size() - 1));
+        if (r.isEmpty()) r.add(labels.stream().filter(l -> compareVersions(l, m.since) >= 0).findFirst().orElse(labels.get(labels.size() - 1)));
+        r.removeIf(l -> m.code.get(l).isEmpty());
+        return r;
+    }
+
+    /** Every target method has the code of one of the reviewed versions */
+    boolean sameAsReviewed(MixinInfo m, String label) {
+        return !m.code.get(label).isEmpty() && !reviewed(m).isEmpty() && changedMethods(m, Collections.singletonList(label)).isEmpty();
+    }
+
+    /** Letter per distinct target code, "-" without target classes */
+    Map<String, String> variants(MixinInfo m) {
+        Map<Map<String, String>, String> letters = new LinkedHashMap<>();
+        Map<String, String> result = new LinkedHashMap<>();
+        for (String l : labels) {
+            Map<String, String> code = m.code.get(l);
+            result.put(l, code.isEmpty() ? "-" : letters.computeIfAbsent(code, k -> String.valueOf((char) ('A' + letters.size()))));
+        }
+        return result;
+    }
+
+    /** Versions inside the @SRPVersions range whose target code differs from the reviewed one */
+    List<String> unreviewedInRange(MixinInfo m) {
+        List<String> list = new ArrayList<>();
+        if (reviewed(m).isEmpty()) return list;
+        for (String l : labels) if (inRange(l, m.since, m.until) && m.results.get(l).status() != Status.FAIL && !sameAsReviewed(m, l)) list.add(l);
+        return list;
+    }
+
+    /** Versions outside the @SRPVersions range where the mixin applies and the target code is the reviewed one */
+    List<String> widenable(MixinInfo m) {
+        List<String> list = new ArrayList<>();
+        for (String l : labels) if (!inRange(l, m.since, m.until) && m.results.get(l).status() != Status.FAIL && sameAsReviewed(m, l)) list.add(l);
+        return list;
+    }
+
+    /** Target methods that differ from the reviewed code, with the versions they differ on */
+    Map<String, List<String>> changedMethods(MixinInfo m, List<String> versions) {
+        Map<String, List<String>> changed = new TreeMap<>();
+        List<String> reviewed = reviewed(m);
+        for (String l : versions) {
+            Map<String, String> code = m.code.get(l);
+            Set<String> keys = new TreeSet<>(code.keySet());
+            for (String r : reviewed) keys.addAll(m.code.get(r).keySet());
+            for (String k : keys) {
+                boolean same = false;
+                for (String r : reviewed) if (Objects.equals(m.code.get(r).get(k), code.get(k))) same = true;
+                if (!same) changed.computeIfAbsent(k, x -> new ArrayList<>()).add(l);
+            }
+        }
+        return changed;
+    }
+
     // ---------------- main ----------------
 
     public static void main(String[] args) throws IOException {
@@ -756,7 +868,9 @@ public class SRPMixinCheck {
         StringBuilder sb = new StringBuilder();
         sb.append("# SRPMixins mixins on SRP classes per SRP version\n\n");
         sb.append("Generated by the srpCheck Gradle task. ✓ = everything matches, ~ = some selectors/@Ats of an injector match nothing or the mixin code uses SRP members that don't exist (fine if behind a version check), ✗ = broken.\n");
-        sb.append("Not checked: LOAD/STORE/expression injection points (counted as matching), @Slice bounds, @Local captures, and whether the matched code still means the same.\n\n");
+        sb.append("Not checked: LOAD/STORE/expression injection points (counted as matching), @Slice bounds, @Local captures, and whether the matched code still means the same.\n");
+        sb.append("Code comparison: the letters in the matrix group versions by the bytecode of the target methods the injectors hit (debug info ignored, lambdas included). ")
+                .append("Reviewed code = the code in 1.9.21 for mixins without a lower bound and in ").append(labels.get(labels.size() - 1)).append(" for mixins without an upper bound.\n\n");
 
         Map<String, Integer> bySuggestion = new TreeMap<>();
         for (MixinInfo m : mixins) bySuggestion.merge(suggestion(m), 1, Integer::sum);
@@ -768,6 +882,21 @@ public class SRPMixinCheck {
         for (MixinInfo m : wrongRange)
             sb.append("- ").append(m.name).append(": ").append(declared(m)).append(", broken on **").append(ranges(brokenInRange(m))).append("**, works ").append(suggestion(m)).append("\n");
 
+        List<MixinInfo> unreviewed = mixins.stream().filter(m -> !unreviewedInRange(m).isEmpty()).collect(Collectors.toList());
+        sb.append("\n## @SRPVersions ranges with target code that differs from the reviewed code (").append(unreviewed.size()).append(")\n\n");
+        for (MixinInfo m : unreviewed) {
+            sb.append("### ").append(m.name).append("\n\n").append(declared(m)).append(", reviewed: ").append(String.join(", ", reviewed(m)))
+                    .append(", differs on **").append(ranges(unreviewedInRange(m))).append("**\n\n");
+            changedMethods(m, unreviewedInRange(m)).forEach((k, v) -> sb.append("- ").append(k).append(" — ").append(ranges(v)).append("\n"));
+            sb.append("\n");
+        }
+
+        List<MixinInfo> wider = mixins.stream().filter(m -> !widenable(m).isEmpty()).collect(Collectors.toList());
+        sb.append("## Versions outside the @SRPVersions range with the reviewed target code (").append(wider.size()).append(")\n\n");
+        sb.append("The mixin applies there and the methods it hits are identical, so the range can likely be widened. Other code (handlers, config setup, version checks) isn't compared.\n\n");
+        for (MixinInfo m : wider)
+            sb.append("- ").append(m.name).append(": ").append(declared(m)).append(", same code on **").append(ranges(widenable(m))).append("**\n");
+
         sb.append("\n## Matrix\n\n| mixin | toggle | @SRPVersions | ");
         for (String l : labels) sb.append(l).append(" | ");
         sb.append("works |\n|---|---|---|");
@@ -775,7 +904,8 @@ public class SRPMixinCheck {
         sb.append("---|\n");
         for (MixinInfo m : mixins) {
             sb.append("| ").append(m.name).append(" | ").append(m.toggle).append(" | ").append(brokenInRange(m).isEmpty() ? "" : "⚠ ").append(declared(m)).append(" | ");
-            for (String l : labels) sb.append(symbol(m.results.get(l).status())).append(" | ");
+            Map<String, String> variants = variants(m);
+            for (String l : labels) sb.append(symbol(m.results.get(l).status())).append(variants.get(l)).append(" | ");
             sb.append(suggestion(m)).append(" |\n");
         }
 
@@ -807,7 +937,8 @@ public class SRPMixinCheck {
         try (Writer w = new OutputStreamWriter(new FileOutputStream(out), "UTF-8")) {
             w.write(sb.toString());
         }
-        System.out.println("SRP mixin check: " + mixins.size() + " mixins, " + wrongRange.size() + " with broken versions in their @SRPVersions range, report at " + out);
+        System.out.println("SRP mixin check: " + mixins.size() + " mixins, " + wrongRange.size() + " with broken versions in their @SRPVersions range, "
+                + unreviewed.size() + " with changed target code in their range, " + wider.size() + " could be widened, report at " + out);
         bySuggestion.forEach((k, v) -> System.out.println("  " + k + ": " + v));
     }
 }
