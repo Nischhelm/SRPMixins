@@ -14,7 +14,7 @@ import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import srpmixins.util.SRPVersions;
 
 //SRP 1.9.21's architect doesn't override onDeath, so it isn't remapped and both names are listed
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.9")
 @Mixin(EntityPStationaryArchitect.class)
 public abstract class EntityPStationaryArchitectMixin extends Entity {
     public EntityPStationaryArchitectMixin(World worldIn) {

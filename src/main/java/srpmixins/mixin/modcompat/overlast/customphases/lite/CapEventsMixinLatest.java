@@ -14,7 +14,7 @@ import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import srpmixins.util.SRPVersions;
 
 @Pseudo
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = "com.overlast.cap.CapEvents")
 public abstract class CapEventsMixinLatest {
     @WrapOperation(

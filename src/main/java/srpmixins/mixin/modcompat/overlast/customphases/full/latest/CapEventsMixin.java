@@ -19,7 +19,7 @@ import srpmixins.util.SRPVersions;
 
 //Sets the player for the OverUtil calls in the player handlers
 @Pseudo
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = "com.overlast.cap.CapEvents")
 public abstract class CapEventsMixin {
     @WrapMethod(method = "onPlayerLogsIn", remap = false)

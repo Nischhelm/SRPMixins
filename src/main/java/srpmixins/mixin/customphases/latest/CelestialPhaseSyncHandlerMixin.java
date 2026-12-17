@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import srpmixins.util.SRPVersions;
 
 @Pseudo
-@SRPVersions(since = "1.10.1")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.network.CelestialPhaseSyncHandler")
 public abstract class CelestialPhaseSyncHandlerMixin {
     //Events roll for every phase, CelestialPhases filters them per player and position

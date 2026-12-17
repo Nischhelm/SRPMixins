@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import srpmixins.util.SRPVersions;
 
-@SRPVersions(since = "1.10.10")
+@SRPVersions(since = "1.10.9")
 @Mixin(SRPEventHandlerBus.class)
 public abstract class SRPEventHandlerBusMixin {
     @WrapOperation(

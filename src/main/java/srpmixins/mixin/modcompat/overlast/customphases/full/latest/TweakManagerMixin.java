@@ -16,7 +16,7 @@ import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import srpmixins.util.SRPVersions;
 
 //Sets the player for the OverUtil calls of OverLast's CraftTweaker methods
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.9")
 @Mixin(TweakManager.class)
 public abstract class TweakManagerMixin {
     @WrapMethod(method = "getEvolutionPhase", remap = false)

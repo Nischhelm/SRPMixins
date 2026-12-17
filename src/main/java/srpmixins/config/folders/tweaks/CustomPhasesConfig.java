@@ -2,6 +2,7 @@ package srpmixins.config.folders.tweaks;
 
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
+import srpmixins.util.SRPVersion;
 
 import java.util.LinkedHashMap;
 
@@ -92,7 +93,8 @@ public class CustomPhasesConfig {
     @Order(9)
     public boolean dimensionBlacklistIsWhitelist = false;
 
+    //The custom phase mixins for SRP 1.10 need SRP 1.10.9+
     public boolean isEnabled() {
-        return this.usePlayerPhases || this.useChunkPhases;
+        return (this.usePlayerPhases || this.useChunkPhases) && !SRPVersion.isInRange("[1.10.0,1.10.9)");
     }
 }

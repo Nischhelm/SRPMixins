@@ -32,7 +32,7 @@ import java.util.List;
 import java.util.UUID;
 import srpmixins.util.SRPVersions;
 
-@SRPVersions(since = "1.10.10")
+@SRPVersions(since = "1.10.9")
 @Mixin(SRPSaveData.class)
 public abstract class SRPSaveDataMixin implements SRPSaveDataInterface {
     @Unique private UUID srpmixins$playerUUID;
@@ -145,6 +145,7 @@ public abstract class SRPSaveDataMixin implements SRPSaveDataInterface {
         return this.srpmixins$getGlobal();
     }
 
+    //Dimension wide: vectors, dislodgements are forwarded in SRPSaveDataMixin_DislodgementCodes
     @WrapMethod(method = "getEIVHealth", remap = false)
     private int srpmixins_forward_getEIVHealth(int id, Operation<Integer> original) {
         SRPSaveData target = this.srpmixins$getForwardTarget();

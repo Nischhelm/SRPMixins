@@ -14,7 +14,7 @@ import srpmixins.util.SRPVersions;
 
 //Points from Rekin/Ryba kills (Deep Sea Danger for SRP 1.10+ only)
 @Pseudo
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = {
         "energon.srpdeepseadanger.entity.monster.inborn.EntityRekin",
         "energon.srpdeepseadanger.entity.monster.inborn.EntityRyba"

@@ -16,7 +16,7 @@ import srpmixins.util.SRPVersions;
 
 //SRPExtra for SRP 1.10+ moved the infected enderman water weakness from EntityInject.onEntityUpdate into this AI
 @Pseudo
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = "energon.srpextra.entity.ai.SRPEAI_InfEndermanWaterWeak")
 public abstract class SRPEAI_InfEndermanWaterWeakMixin {
     @Shadow(remap = false) @Final public EntityParasiteBase parasite;

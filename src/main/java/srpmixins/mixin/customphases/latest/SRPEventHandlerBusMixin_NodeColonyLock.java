@@ -13,7 +13,7 @@ import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.PhasePointsConfig;
 import srpmixins.util.SRPVersions;
 
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.9")
 @Mixin(SRPEventHandlerBus.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = PhasePointsConfig.DIR, defaultEnabled = false,
         name = PhasePointsConfig.PHASELOCKED_NODE_COLONY_BONUSES

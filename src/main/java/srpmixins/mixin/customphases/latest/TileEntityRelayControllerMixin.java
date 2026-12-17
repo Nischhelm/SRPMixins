@@ -15,7 +15,7 @@ import srpmixins.util.SRPVersions;
 
 //@Pseudo as TileEntityRelayController only exists in SRP 1.10+
 @Pseudo
-@SRPVersions(since = "1.10.3")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.tileentity.TileEntityRelayController")
 public abstract class TileEntityRelayControllerMixin {
     @WrapOperation(

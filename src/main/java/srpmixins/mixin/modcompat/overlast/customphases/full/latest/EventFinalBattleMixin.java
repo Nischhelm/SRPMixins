@@ -17,7 +17,7 @@ import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import srpmixins.util.SRPVersions;
 
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.9")
 @Mixin(EventFinalBattle.class)
 public abstract class EventFinalBattleMixin {
     @WrapOperation(

@@ -13,7 +13,7 @@ import java.util.Collections;
 import srpmixins.util.SRPVersions;
 
 @Pseudo
-@SRPVersions(since = "1.10.1")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.world.celestial.effects.EffectTwentySeven")
 public abstract class EffectTwentySevenMixin {
     //Only enrage the parasites where Twenty-Seven is in the sky

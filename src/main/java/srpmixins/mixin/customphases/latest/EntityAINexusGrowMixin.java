@@ -14,7 +14,7 @@ import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import srpmixins.util.SRPVersions;
 
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.9")
 @Mixin(EntityAINexusGrow.class)
 public abstract class EntityAINexusGrowMixin {
     @Shadow(remap = false) @Final private EntityPStationaryArchitect parent;

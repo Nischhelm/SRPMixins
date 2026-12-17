@@ -15,7 +15,7 @@ import srpmixins.util.SRPVersions;
 
 //@Pseudo as SRPProgressSnapshot only exists in SRP 1.10+
 @Pseudo
-@SRPVersions(since = "1.10.8")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.network.SRPProgressSnapshot")
 public abstract class SRPProgressSnapshotMixin {
     @WrapOperation(

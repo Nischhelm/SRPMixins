@@ -15,7 +15,7 @@ import srpmixins.util.SRPVersions;
 
 //@Pseudo as BeckonBlockInfestation only exists in SRP 1.10+
 @Pseudo
-@SRPVersions(since = "1.10.5")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.util.convert.BeckonBlockInfestation")
 public abstract class BeckonBlockInfestationMixin {
     @WrapOperation(

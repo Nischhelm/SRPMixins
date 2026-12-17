@@ -14,7 +14,7 @@ import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import srpmixins.util.SRPVersions;
 
 //OverLast for SRP 1.10+ only passes the world into OverUtil, the player comes from the callers (CustomPhaseContext)
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.9")
 @Mixin(OverUtil.class)
 public abstract class OverUtilMixin {
     @WrapOperation(

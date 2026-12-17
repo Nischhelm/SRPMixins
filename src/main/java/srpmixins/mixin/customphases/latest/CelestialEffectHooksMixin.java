@@ -14,7 +14,7 @@ import java.util.Set;
 import srpmixins.util.SRPVersions;
 
 @Pseudo
-@SRPVersions(since = "1.10.1")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.world.celestial.CelestialEffectHooks")
 public abstract class CelestialEffectHooksMixin {
     @WrapOperation(

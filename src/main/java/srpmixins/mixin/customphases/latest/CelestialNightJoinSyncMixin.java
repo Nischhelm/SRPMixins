@@ -9,7 +9,7 @@ import srpmixins.util.customphasemechanics.CelestialPhases;
 import srpmixins.util.SRPVersions;
 
 @Pseudo
-@SRPVersions(since = "1.10.1")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.network.CelestialNightJoinSync")
 public abstract class CelestialNightJoinSyncMixin {
     @WrapMethod(method = "sync", remap = false)

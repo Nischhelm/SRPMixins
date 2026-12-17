@@ -14,7 +14,7 @@ import srpmixins.util.SRPVersions;
 
 //@Pseudo as EntityLeer only exists in SRP 1.10+, which also means the target method isn't remapped, so both names are listed
 @Pseudo
-@SRPVersions(since = "1.10.5")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityLeer")
 public abstract class EntityLeerMixin extends Entity {
     public EntityLeerMixin(World worldIn) {

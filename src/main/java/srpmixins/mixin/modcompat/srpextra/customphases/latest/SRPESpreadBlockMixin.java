@@ -15,7 +15,7 @@ import srpmixins.util.SRPVersions;
 
 //Points for breaking SRPExtra's spreading blocks (SRPExtra for SRP 1.10+ only)
 @Pseudo
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = {
         "energon.srpextra.blocks.SRPESpreadBlock",
         "energon.srpextra.blocks.SRPESpreadHiveBlock"

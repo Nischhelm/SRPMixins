@@ -16,7 +16,7 @@ import srpmixins.util.SRPVersions;
 
 //@Pseudo as SRPWorldParasiteSpawner only exists in SRP 1.10+
 @Pseudo
-@SRPVersions(since = "1.10.5")
+@SRPVersions(since = "1.10.9")
 @Mixin(value = SRPWorldEntitySpawner.class, targets = "com.dhanantry.scapeandrunparasites.world.SRPWorldParasiteSpawner")
 public abstract class SRPWorldSpawnerMixin {
     @WrapOperation(

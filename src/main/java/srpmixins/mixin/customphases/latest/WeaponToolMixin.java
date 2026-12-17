@@ -17,7 +17,7 @@ import srpmixins.util.SRPVersions;
 
 //@Pseudo as WeaponToolRangeBase and WeaponToolArmorBase only exist in SRP 1.10+, which also means the target method isn't remapped, so both names are listed
 @Pseudo
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.9")
 @Mixin(value = WeaponToolMeleeBase.class, targets = {
         "com.dhanantry.scapeandrunparasites.item.tool.WeaponToolRangeBase",
         "com.dhanantry.scapeandrunparasites.item.tool.WeaponToolArmorBase"

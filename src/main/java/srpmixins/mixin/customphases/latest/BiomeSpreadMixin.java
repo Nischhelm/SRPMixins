@@ -15,7 +15,7 @@ import srpmixins.util.SRPVersions;
 
 //@Pseudo as BlockParasiteSpreading only exists in SRP 1.10+
 @Pseudo
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.block.BlockParasiteSpreading")
 public abstract class BiomeSpreadMixin {
     @WrapOperation(

@@ -16,7 +16,7 @@ import srpmixins.util.SRPVersions;
 
 //@Pseudo as SRPPacketRequestEvoPhaseClient only exists in SRP 1.10+
 @Pseudo
-@SRPVersions(since = "1.10.4")
+@SRPVersions(since = "1.10.9")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.network.SRPPacketRequestEvoPhaseClient$Handler$1")
 public abstract class PhaseSyncMixin {
     @Shadow(remap = false) @Final EntityPlayerMP val$thePlayer;

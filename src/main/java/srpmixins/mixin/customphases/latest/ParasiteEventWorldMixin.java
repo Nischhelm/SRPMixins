@@ -9,11 +9,12 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import srpmixins.util.SRPVersions;
 
-@SRPVersions(since = "1.10.10")
+@SRPVersions(since = "1.10.9")
 @Mixin(ParasiteEventWorld.class)
 public abstract class ParasiteEventWorldMixin {
     @WrapOperation(
@@ -33,6 +34,16 @@ public abstract class ParasiteEventWorldMixin {
     )
     private static SRPSaveData srpmixins_getPlayerData_vectors(World world, int id, Operation<SRPSaveData> original, @Local(argsOnly = true) BlockPos pos) {
         return SRPSaveDataInterface.get(world, null, pos, EnumSRPSaveDataMethod.GET_PHASE);
+    }
+
+    @ModifyArg(
+            method = {"removeHeartInWorld", "removeColonyInWorld"},
+            at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/util/ParasiteEventWorld;setDisloWorldPhase(Lnet/minecraft/world/World;Ljava/util/ArrayList;DILnet/minecraft/util/math/BlockPos;)V"),
+            index = 4,
+            remap = false
+    )
+    private static BlockPos srpmixins_dislodgementAtCore_1_10_9(BlockPos dislodgementPos, @Local(argsOnly = true) BlockPos corePos) {
+        return dislodgementPos == null ? corePos : dislodgementPos;
     }
 
     //Dislodgements stay dimension wide, but only start if the closest player's phase is high enough, and cost that player's points

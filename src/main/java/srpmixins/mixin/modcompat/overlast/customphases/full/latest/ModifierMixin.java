@@ -16,7 +16,7 @@ import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import srpmixins.util.SRPVersions;
 
 //Sets the player for the OverUtil calls
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.9")
 @Mixin({
         CourageModifier.class,
         SanityModifier.class
