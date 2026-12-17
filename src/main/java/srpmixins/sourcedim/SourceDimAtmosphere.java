@@ -7,6 +7,8 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import srpmixins.mixin.sourcedim.ChunkCacheAccessor;
 
+import java.util.Random;
+
 /** Light, sound and spread settings for the source dimension. */
 public class SourceDimAtmosphere {
 
@@ -21,5 +23,10 @@ public class SourceDimAtmosphere {
         if (access instanceof World) world = (World) access;
         else if (access instanceof ChunkCache) world = ((ChunkCacheAccessor) access).srpmixins$getWorld();
         return world != null && SRPWorldProvider.isSourceDimension(world);
+    }
+
+    /** Infested blocks only spread on 10% of their random ticks here: everything is infested already, so the ticks mostly just cost server time */
+    public static boolean skipSpreadTick(World world, Random rand) {
+        return isSourceDimension(world) && rand.nextDouble() >= 0.1D;
     }
 }

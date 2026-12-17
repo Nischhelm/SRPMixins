@@ -241,6 +241,7 @@
     "sourcedim.NodeCompassSpinMixin",
     "sourcedim.SRPWorldDataAccessor",
     "sourcedim.SlowSourceSpreadMixin",
+    "sourcedim.SlowSourceSpreadMixin_Stain",
     "sourcedim.SolidStrongholdMixin",
     "sourcedim.SourceDimSpawningMixin",
     "sourcedim.StrongholdPieceWeightMixin",
