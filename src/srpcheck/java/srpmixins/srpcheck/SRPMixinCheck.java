@@ -264,7 +264,7 @@ public class SRPMixinCheck {
             for (AnnotationNode a : anns) {
                 if (value(a, "method") == null && !a.desc.equals(WRAP_METHOD)) continue;
                 Result handler = new Result();
-                checkInjector(handler, m, a, targets);
+                checkInjector(handler, pool, m, a, targets);
                 handlers.computeIfAbsent(variantGroup(m.name), k -> new ArrayList<>()).add(handler);
             }
             checkReferences(r, pool, m);
@@ -286,7 +286,7 @@ public class SRPMixinCheck {
         return handlerName;
     }
 
-    void checkInjector(Result r, MethodNode handler, AnnotationNode a, List<ClassNode> targets) {
+    void checkInjector(Result r, Pool pool, MethodNode handler, AnnotationNode a, List<ClassNode> targets) {
         String what = shortDesc(a) + " " + handler.name;
         List<String> selectors = list(value(a, "method"));
         List<AnnotationNode> ats = new ArrayList<>();
@@ -311,6 +311,23 @@ public class SRPMixinCheck {
             if (selectors.size() > 1 && methods > 0 && selTotal == 0 && !isSrgName(selector.name))
                 r.warnings.add(what + ": nothing matches in " + sel);
             total += selTotal;
+        }
+        // a method only inherited by one of several target classes can't be targeted there, the injector silently skips that class
+        if (targets.size() > 1) for (String sel : selectors) {
+            Member selector = Member.parse(sel);
+            if (isSrgName(selector.name)) continue;
+            for (ClassNode t : targets) {
+                if (t.methods.stream().anyMatch(m -> selector.matches(t.name, m.name, m.desc))) continue;
+                for (ClassNode sup = t.superName == null ? null : pool.get(t.superName); sup != null; sup = sup.superName == null ? null : pool.get(sup.superName)) {
+                    ClassNode s = sup;
+                    if (s.methods.stream().anyMatch(m -> selector.matches(s.name, m.name, m.desc))) {
+                        // fine if the class it's inherited from is a target too
+                        if (targets.stream().noneMatch(x -> x.name.equals(s.name)))
+                            r.warnings.add(what + ": " + sel + " is only inherited in " + simple(t.name) + " (from " + simple(s.name) + "), so nothing is targeted there");
+                        break;
+                    }
+                }
+            }
         }
         if (total == 0) {
             // require = 0: matching nothing is expected on some versions
