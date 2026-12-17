@@ -280,10 +280,13 @@ public class SRPMixinCheck {
         }
     }
 
+    /** Handlers named x_1_10_9 are the variant of x for that SRP version */
+    private static final java.util.regex.Pattern VERSION_SUFFIX = java.util.regex.Pattern.compile("(_\\d+)+$");
+
     static String variantGroup(String handlerName) {
         for (String suffix : new String[]{"Latest", "Legacy"})
             if (handlerName.endsWith(suffix)) return handlerName.substring(0, handlerName.length() - suffix.length());
-        return handlerName;
+        return VERSION_SUFFIX.matcher(handlerName).replaceFirst("");
     }
 
     void checkInjector(Result r, Pool pool, MethodNode handler, AnnotationNode a, List<ClassNode> targets) {
