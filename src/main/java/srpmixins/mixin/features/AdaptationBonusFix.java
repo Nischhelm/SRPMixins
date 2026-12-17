@@ -12,7 +12,7 @@ import srpmixins.config.folders.fixes.AdaptationFixes;
 import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
-@SRPVersions(until = "1.10.0")
+@SRPVersions(until = "1.10.2")
 @Mixin(EntityPMalleable.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = AdaptationFixes.DIR, defaultEnabled = true,
         name = AdaptationFixes.FIX_ADAPTATION_BONUS_CONFIG

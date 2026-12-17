@@ -14,9 +14,7 @@ import srpmixins.util.configparse.ParaSpawnEntry;
 
 import javax.annotation.Nullable;
 import java.util.List;
-import srpmixins.util.SRPVersions;
 
-@SRPVersions(until = "1.10.0")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityAlafha$EntityAIAirVomitSummon")
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
         name = ConfigFixes.FIX_CONFIG_LIST_PARSING

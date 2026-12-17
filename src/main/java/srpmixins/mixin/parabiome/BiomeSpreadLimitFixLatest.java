@@ -17,7 +17,7 @@ import srpmixins.util.SRPVersions;
 
 //@Pseudo as this class doesn't exist in SRP 1.9.21
 @Pseudo
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.5")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.block.BlockParasiteSpreading")
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = false,
         name = ParaBiomeFixes.FIX_PARASITIC_BIOME_SPREADING_LIMIT

@@ -14,7 +14,7 @@ import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
 //TODO: overhaul scents and make toggles
-@SRPVersions(until = "1.10.0")
+@SRPVersions(until = "1.10.10")
 @Mixin(EntityParasiticScent.class)
 public abstract class ScentPerformance_CheckIfAlone extends Entity {
     public ScentPerformance_CheckIfAlone(World worldIn) {

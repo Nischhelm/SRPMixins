@@ -15,7 +15,7 @@ import srpmixins.config.folders.fixes.VariousFixes;
 import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
-@SRPVersions(until = "1.10.0")
+@SRPVersions(until = "1.10.10")
 @Mixin(value = {
         EntityDodT.class,
         EntityNak.class,

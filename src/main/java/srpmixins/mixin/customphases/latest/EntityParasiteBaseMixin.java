@@ -12,7 +12,7 @@ import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import srpmixins.util.SRPVersions;
 
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.5")
 @Mixin(EntityParasiteBase.class)
 public abstract class EntityParasiteBaseMixin extends Entity {
     public EntityParasiteBaseMixin(World worldIn) {

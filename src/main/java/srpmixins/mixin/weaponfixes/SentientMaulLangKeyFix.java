@@ -12,7 +12,7 @@ import srpmixins.util.SRPVersions;
 
 
 // fixed in SRP 1.10.x
-@SRPVersions(until = "1.10.0")
+@SRPVersions(until = "1.10.3")
 @Mixin(WeaponMeleeMaul.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = WeaponFixes.DIR, defaultEnabled = true,
         name = WeaponFixes.FIX_SENTIENT_MAUL_LANG_KEY

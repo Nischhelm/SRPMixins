@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import srpmixins.util.SRPVersions;
 
 //Vectors (EIVs) stay dimension wide, their phase dependent values use the phase of the closest player or the chunk region they are in
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.2")
 @Mixin(SRPWorldData.class)
 public abstract class SRPWorldDataMixin implements SRPWorldDataVectors {
     @Shadow(remap = false) private ArrayList<Integer> originX;

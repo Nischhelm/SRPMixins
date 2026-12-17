@@ -20,7 +20,7 @@ import srpmixins.util.SRPVersions;
  * could overwrite their own core. Cores and source portals are skipped now.
  */
 // fixed in SRP 1.10.x
-@SRPVersions(until = "1.10.0")
+@SRPVersions(until = "1.10.10")
 @Mixin(BlockColonyStructure.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = true,
         name = ParaBiomeFixes.FIX_COLONY_BUILDINGS_REPLACING_CORES

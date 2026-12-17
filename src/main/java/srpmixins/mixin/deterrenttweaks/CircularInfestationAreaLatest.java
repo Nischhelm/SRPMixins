@@ -19,7 +19,7 @@ import srpmixins.util.SRPVersions;
 
 //@Pseudo as this class doesn't exist in SRP 1.9.21
 @Pseudo
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.5")
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.util.convert.BeckonBlockInfestation")
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = InfestationTweaks.DIR, defaultEnabled = true,
         name = InfestationTweaks.CIRCULAR_INFESTATION_AREA

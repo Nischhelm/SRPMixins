@@ -16,7 +16,7 @@ import srpmixins.util.SRPVersions;
 
 //By fonnymunkey / RLMixins, unmodified
 // fixed in SRP 1.10.x
-@SRPVersions(until = "1.10.0")
+@SRPVersions(until = "1.10.10")
 @Mixin(WorldGenParasiteBush.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = true,
         name = ParaBiomeFixes.FIX_PARASITE_BUSH_GENERATION_LAG

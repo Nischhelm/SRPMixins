@@ -16,7 +16,7 @@ import srpmixins.config.folders.fixes.DamageFixes;
 import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
-@SRPVersions(until = "1.10.0")
+@SRPVersions(until = "1.10.10")
 @Mixin(EntityLencia.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = DamageFixes.DIR, defaultEnabled = true,
         name = DamageFixes.FIX_MELEE_AURA_AND_HOMING_MISSILE_DAMAGE

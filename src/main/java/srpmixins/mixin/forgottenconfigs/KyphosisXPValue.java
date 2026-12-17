@@ -11,7 +11,7 @@ import srpmixins.config.folders.fixes.ConfigFixes;
 import srpmixins.util.SRPVersions;
 
 // fixed in SRP 1.10.x
-@SRPVersions(until = "1.10.0")
+@SRPVersions(until = "1.10.10")
 @Mixin(EntityTonro.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ConfigFixes.DIR, defaultEnabled = true,
         name = ConfigFixes.USE_FORGOTTEN_CONFIGS

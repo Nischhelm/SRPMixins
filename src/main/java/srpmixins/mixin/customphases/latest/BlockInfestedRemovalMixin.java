@@ -16,7 +16,7 @@ import srpmixins.util.SRPVersions;
 
 //@Pseudo as BlockParasiteSpreading and BlockFallingInfestedStain only exist in SRP 1.10+
 @Pseudo
-@SRPVersions(since = "1.10.0")
+@SRPVersions(since = "1.10.5")
 @Mixin(value = BlockInfestedTrunk.class, targets = {
         "com.dhanantry.scapeandrunparasites.block.BlockParasiteSpreading",
         "com.dhanantry.scapeandrunparasites.block.BlockFallingInfestedStain"
