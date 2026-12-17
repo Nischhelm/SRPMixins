@@ -15,8 +15,8 @@ import srpmixins.Tags;
 import srpmixins.config.folders.fixes.WeaponFixes;
 import srpmixins.util.SRPVersions;
 
-// fixed in SRP 1.10.x
-@SRPVersions(until = "1.10.0")
+// fixed in SRP 1.10.10
+@SRPVersions(until = "1.10.10")
 @Mixin(WeaponToolMeleeBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = WeaponFixes.DIR, defaultEnabled = true,
         name = WeaponFixes.FIX_PARASITE_WEAPON_EVOLUTION_NBT_LOSS

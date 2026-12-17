@@ -20,7 +20,7 @@ public abstract class COTHBossDrops {
     @WrapMethod(method = "setLoot", remap = false)
     private void srpmixins_dropBossLoot(LivingDropsEvent event, Operation<Void> original) {
         EntityLivingBase entity = event.getEntityLiving();
-        //SRP 1.10+ cancels the drops of mobs that COTH converts into parasites
+        //SRP 1.10.10+ cancels the drops of mobs that COTH converts into parasites
         boolean cothConversion = "srparasites.coth".equals(event.getSource().getDamageType());
         if(entity != null && !(entity instanceof EntityParasiteBase) && !(entity instanceof EntityPlayer) && !entity.isNonBoss() && !cothConversion) return;
         original.call(event);
