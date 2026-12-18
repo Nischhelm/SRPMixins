@@ -1,11 +1,18 @@
 package srpmixins.rules;
 
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import meldexun.betterconfig.api.BetterConfigManager;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 import srpmixins.Tags;
 import srpmixins.config.ConfigHandler;
 import srpmixins.config.folders.tweaks.SpawningTweaks;
+import srpmixins.config.providers.SRPMobConfigProvider;
+import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
+import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -14,6 +21,23 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class ConversionPathways {
+
+    public static String getNameForEntity(Entity entity){
+        if(entity instanceof EntityParasiteBase){
+            int paraId = ((EntityParasiteBase) entity).getParasiteIDRegister();
+            return SRPMobConfigProvider.paraIdToMobName.getOrDefault(paraId,"");
+        } else {
+            ResourceLocation locIn = EntityList.getKey(entity);
+            if(locIn != null) return locIn.toString();
+            else return "";
+        }
+    }
+
+    public static boolean isPhaseLocked(Entity entityIn, String mobIn, String mobOut){
+        int currPhase = SRPSaveDataInterface.get(entityIn.world, null, entityIn.getPosition(), EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(entityIn.world.provider.getDimension());
+        int phaseLock = getConversionPhaseLock(mobIn, mobOut);
+        return currPhase < phaseLock;
+    }
 
     private static final Map<String, Map<String, Integer>> conversionPathwayLocks = new HashMap<>();
 

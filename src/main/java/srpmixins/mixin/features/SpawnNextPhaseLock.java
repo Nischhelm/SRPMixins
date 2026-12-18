@@ -16,20 +16,14 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.SpawningTweaks;
-import srpmixins.config.providers.SRPMobConfigProvider;
 import srpmixins.rules.ConversionPathways;
-import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
-import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
-import srpmixins.util.SRPVersions;
 
-@SRPVersions(until = "1.10.0")
 @Mixin(value = ParasiteEventEntity.class, priority = 1001)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SpawningTweaks.DIR, defaultEnabled = false,
         name = SpawningTweaks.CONVERSION_PHASE_LOCK_RULES,
@@ -44,11 +38,11 @@ public abstract class SpawnNextPhaseLock {
     private static void srpmixins_spawnNextPhaseLock(EntityParasiteBase entityIn, EntityParasiteBase entityOut, boolean effects, boolean thunder, Operation<Void> original){
         if(entityIn.world.isRemote || !SRPConfigSystems.useEvolution) { original.call(entityIn, entityOut, effects, thunder); return; }
 
-        String mobIn = srpmixins$getNameForEntity(entityIn);
-        String mobOut = srpmixins$getNameForEntity(entityOut);
+        String mobIn = ConversionPathways.getNameForEntity(entityIn);
+        String mobOut = ConversionPathways.getNameForEntity(entityOut);
         if(mobIn.isEmpty() || mobOut.isEmpty()) { original.call(entityIn, entityOut, effects, thunder); return; }
 
-        if(!srpmixins$conversionIsPhaseLocked(entityIn, mobIn, mobOut))
+        if(!ConversionPathways.isPhaseLocked(entityIn, mobIn, mobOut))
             original.call(entityIn, entityOut, effects, thunder);
         //else no conversion
     }
@@ -64,7 +58,7 @@ public abstract class SpawnNextPhaseLock {
         mobIn = mobIn.replace("srparasites:","");
         String mobOut = locOut.toString().replace("srparasites:","");
 
-        if(srpmixins$conversionIsPhaseLocked(entityIn, mobIn, mobOut)){
+        if(ConversionPathways.isPhaseLocked(entityIn, mobIn, mobOut)){
             ci.cancel(); //Don't convert
             return null;
         }
@@ -83,34 +77,12 @@ public abstract class SpawnNextPhaseLock {
         mobIn = mobIn.replace("srparasites:","");
         String mobOut = locOut.toString().replace("srparasites:","");
 
-        if(srpmixins$conversionIsPhaseLocked(entityIn, mobIn, mobOut)){
+        if(ConversionPathways.isPhaseLocked(entityIn, mobIn, mobOut)){
             cir.setReturnValue(false); //Don't convert
             return null;
         }
 
         return original.call(locOut, worldIn);
-    }
-
-    @WrapOperation(
-            method = "merge",
-            at = @At(value = "INVOKE", target = "Ljava/lang/String;split(Ljava/lang/String;)[Ljava/lang/String;"),
-            remap = false
-    )
-    private static String[] srpmixins_mergePhaseLock(String mergeListEntry, String sep, Operation<String[]> original, @Local(argsOnly = true) EntityParasiteBase entityIn, @Cancellable CallbackInfoReturnable<Boolean> cir){
-        if(entityIn.world.isRemote || !SRPConfigSystems.useEvolution) { return original.call(mergeListEntry, sep); }
-        ResourceLocation locIn = EntityList.getKey(entityIn);
-        if(locIn == null) { return original.call(mergeListEntry, sep); }
-
-        String mobIn = srpmixins$getNameForEntity(entityIn);
-        //Not using original.call here since it's returning an empty list
-        String mobOut = mergeListEntry.substring(0, mergeListEntry.indexOf(";")).replace("srparasites:","");
-
-        if(srpmixins$conversionIsPhaseLocked(entityIn, mobIn, mobOut)){
-            cir.setReturnValue(false); //Don't convert
-            return null;
-        }
-
-        return original.call(mergeListEntry, sep);
     }
 
     @Inject(
@@ -125,28 +97,9 @@ public abstract class SpawnNextPhaseLock {
         ResourceLocation locIn = EntityList.getKey(entity);
         if(locIn == null) return;
 
-        String mobIn = srpmixins$getNameForEntity(entity);
+        String mobIn = ConversionPathways.getNameForEntity(entity);
         String mobOut = "incompleteform";
 
-        if(srpmixins$conversionIsPhaseLocked(entity, mobIn, mobOut)) ci.cancel(); //Don't convert
-    }
-
-    @Unique
-    private static String srpmixins$getNameForEntity(Entity entity){
-        if(entity instanceof EntityParasiteBase){
-            int paraId = ((EntityParasiteBase) entity).getParasiteIDRegister();
-            return SRPMobConfigProvider.paraIdToMobName.getOrDefault(paraId,"");
-        } else {
-            ResourceLocation locIn = EntityList.getKey(entity);
-            if(locIn != null) return locIn.toString();
-            else return "";
-        }
-    }
-
-    @Unique
-    private static boolean srpmixins$conversionIsPhaseLocked(Entity entityIn, String mobIn, String mobOut){
-        int currPhase = SRPSaveDataInterface.get(entityIn.world, null, entityIn.getPosition(), EnumSRPSaveDataMethod.GET_PHASE).getEvolutionPhase(entityIn.world.provider.getDimension());
-        int phaseLock = ConversionPathways.getConversionPhaseLock(mobIn, mobOut);
-        return currPhase < phaseLock;
+        if(ConversionPathways.isPhaseLocked(entity, mobIn, mobOut)) ci.cancel(); //Don't convert
     }
 }

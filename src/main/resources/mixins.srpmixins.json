@@ -133,6 +133,8 @@
     "features.SRPWorldDataAccessor",
     "features.ScentPerformance_CheckIfAlone",
     "features.SpawnNextPhaseLock",
+    "features.SpawnNextPhaseLock_MergeLatest",
+    "features.SpawnNextPhaseLock_MergeLegacy",
     "features.StrangeBoneStacking",
     "features.TunneledImmunity",
     "features.TunneledImmunityTozoon",
