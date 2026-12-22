@@ -10,6 +10,8 @@ import org.spongepowered.asm.mixin.Shadow;
 import srpmixins.Tags;
 import srpmixins.config.folders.tweaks.ItemTweaks;
 import srpmixins.config.providers.LootPoolProvider;
+import srpmixins.util.DislodgementLatest;
+import srpmixins.util.SRPVersion;
 
 @Mixin(EntityParasiteBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ItemTweaks.DIR, defaultEnabled = false,
@@ -24,6 +26,8 @@ public abstract class LootTableOverride extends EntityLiving {
 
     @Override
     public ResourceLocation getLootTable(){
+        //Same check as in SRP's own loot handling
+        if(!SRPVersion.isLegacy() && DislodgementLatest.isLootXpCancelActive(this.world)) return null;
         return LootPoolProvider.lootTableLocations.get(this.getParasiteIDRegister());
     }
 }

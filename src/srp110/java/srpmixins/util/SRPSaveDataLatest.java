@@ -1,5 +1,6 @@
 package srpmixins.util;
 
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import net.minecraft.world.World;
 
@@ -22,5 +23,14 @@ public abstract class SRPSaveDataLatest {
 
     public static void setCooldown(SRPSaveData data, int seconds, World world, int dimId, boolean adding) {
         data.setCooldown(seconds, world, dimId, adding);
+    }
+
+    /** Only usable before SRP 1.10.10, which doesn't store dislodgements as codes */
+    public static boolean isDislodgementCodeActive(World world, int position) {
+        return get(world).getCurrentCode(world.provider.getDimension(), position) > 0;
+    }
+
+    public static boolean isLootXpCancelEnabled() {
+        return SRPConfigSystems.disloLootXpCanc;
     }
 }
