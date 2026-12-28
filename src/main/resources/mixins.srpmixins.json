@@ -252,6 +252,7 @@
     "sourcedim.StrongholdStairsMixin",
     "spawning.BiomeSpawnFixNoCustomSpawner",
     "spawning.ColonyBonusFullHeal",
+    "spawning.ColonyBonusFullHealLatest",
     "spawning.ColonyCarrierTypeIdFix",
     "spawning.ColonyCarrierTypeIdFix_AI",
     "spawning.ColonyLockFix",
