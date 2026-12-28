@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.Unique;
 import srpmixins.util.SRPVersions;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
-//SRPSaveDataMixin_Dislodgements for SRP 1.10.9, which keeps dislodgements as codes per position in the save data
-@SRPVersions(since = "1.10.9", until = "1.10.10")
+//SRPSaveDataMixin_Dislodgements for SRP 1.10.9 and 1.10.10, which keep dislodgements as codes per position in the save data
+@SRPVersions(since = "1.10.9", until = "1.10.11")
 @Mixin(SRPSaveData.class)
 public abstract class SRPSaveDataMixin_DislodgementCodes {
     @Shadow(remap = false) public abstract String getCurrentCodeU(int id);
