@@ -106,6 +106,8 @@ public class SRPMixins {
         }
 
         registerEventSubscriberIf(TickSRPDataHandler.class, CustomPhaseModes.playerPhases() && ConfigHandler.tweaks.phases.custom.individualTicks);
+        ConversionPathways.init();
+        registerEventSubscriberIf(ConversionPathways.class, ConfigHandler.tweaks.spawning.autoFillConversionRules);
         registerEventSubscriberIf(CelestialPhaseHandler.class, !SRPVersion.isLegacy() && (CustomPhaseModes.playerPhases() || CustomPhaseModes.chunkPhasesConfig()));
 
         if (!SRPVersion.isLegacy()) {
@@ -115,13 +117,11 @@ public class SRPMixins {
 
         PacketHandler.init();
 
-        ConversionPathways.init();
         MobCapRuleSet.INSTANCE = new MobCapRuleSet();
 
         registerEventSubscriberIf(NexusSpawnSounds.class, ConfigHandler.tweaks.infestation.playsounds);
         registerEventSubscriberIf(ParasiteDropChance.class, !ConfigHandler.tweaks.mobs.dropChanceMultipliers.isEmpty());
         registerEventSubscriberIf(CothNoDropsOnConversion.class, ConfigHandler.fixes.coth.fixCothOnDeath);
-        registerEventSubscriberIf(ConversionPathways.class, ConfigHandler.tweaks.spawning.autoFillConversionRules);
         registerEventSubscriberIf(SpawnPotentialsHandler.class, ConfigHandler.fixes.spawning.fixSpawningEntirely);
         registerEventSubscriberIf(WorldMobCapHandler.class, ConfigHandler.fixes.spawning.fixSpawningEntirely);
         registerEventSubscriberIf(XpPerPhaseHandler.class, ConfigHandler.tweaks.phases.points.xpMultis.length > 0); //TODO: maybe a toggle idk

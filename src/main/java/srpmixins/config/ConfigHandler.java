@@ -134,11 +134,10 @@ public class ConfigHandler {
 				}
 				MoreScentsConfigProvider.reset();
 				SourceBiomes.applyConfig();
+				ConversionPathways.reset();
 				if (!SRPVersion.isLegacy()) return;
 
 				MobCapRuleSet.INSTANCE.reset();
-				ConversionPathways.reset();
-
 			}
 		}
 	}

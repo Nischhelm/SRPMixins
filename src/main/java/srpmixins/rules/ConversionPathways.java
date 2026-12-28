@@ -1,6 +1,7 @@
 package srpmixins.rules;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import meldexun.betterconfig.api.BetterConfigManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
@@ -31,6 +32,13 @@ public class ConversionPathways {
             if(locIn != null) return locIn.toString();
             else return "";
         }
+    }
+
+    public static boolean isPhaseLocked(Entity entityIn, String mobOut){
+        if(entityIn.world.isRemote || !SRPConfigSystems.useEvolution) return false;
+
+        String mobIn = getNameForEntity(entityIn);
+        return !mobIn.isEmpty() && isPhaseLocked(entityIn, mobIn, mobOut);
     }
 
     public static boolean isPhaseLocked(Entity entityIn, String mobIn, String mobOut){
