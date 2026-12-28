@@ -25,7 +25,7 @@ public abstract class SRPSaveDataLatest {
         data.setCooldown(seconds, world, dimId, adding);
     }
 
-    /** Only usable before SRP 1.10.10, which doesn't store dislodgements as codes */
+    /** Only usable before SRP 1.10.11, which doesn't store dislodgements as codes */
     public static boolean isDislodgementCodeActive(World world, int position) {
         return get(world).getCurrentCode(world.provider.getDimension(), position) > 0;
     }
