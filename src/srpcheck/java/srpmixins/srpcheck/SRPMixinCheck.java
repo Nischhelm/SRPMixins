@@ -33,6 +33,9 @@ public class SRPMixinCheck {
     private static final String WRAP_METHOD = "Lcom/llamalad7/mixinextras/injector/wrapmethod/WrapMethod;";
     private static final String MODIFY_CONSTANT = "Lorg/spongepowered/asm/mixin/injection/ModifyConstant;";
     private static final String CONFIG_TOGGLE = "Lfermiumbooter/annotations/MixinConfig$ConfigToggle;";
+    private static final String CONFIG_TOGGLES = "Lfermiumbooter/annotations/MixinConfig$ConfigToggleContainer;";
+    private static final String CONFIG_NAME = "Lnet/minecraftforge/common/config/Config$Name;";
+    private static final String CONFIG_PACKAGE = "srpmixins/config/folders/";
     private static final String SRP_VERSIONS = "Lsrpmixins/util/SRPVersions;";
     private static final String SRP_PACKAGE = "com/dhanantry/";
 
@@ -188,6 +191,13 @@ public class SRPMixinCheck {
         Map<String, Map<String, String>> code = new LinkedHashMap<>();
     }
 
+    static class ConfigOption {
+        String name;
+        String since = "", until = "";
+        /** @SRPVersions ranges of the mixins toggled by this option */
+        final List<String[]> mixinRanges = new ArrayList<>();
+    }
+
     // ---------------- checking ----------------
 
     final List<String> labels = new ArrayList<>();
@@ -195,6 +205,54 @@ public class SRPMixinCheck {
     final Map<String, Pool> srpOnly = new LinkedHashMap<>();
     /** Member names that mixins add to SRP classes, so references to them aren't reported as missing */
     final Map<String, Set<String>> addedMembers = new HashMap<>();
+
+    /** Config path -> option, for all options that toggle mixins */
+    final Map<String, ConfigOption> options = new TreeMap<>();
+
+    void collectOptions(List<ClassNode> classes) {
+        Map<String, ConfigOption> all = new HashMap<>();
+        for (ClassNode c : classes) {
+            if (!c.name.startsWith(CONFIG_PACKAGE)) continue;
+            Object dir = c.fields.stream().filter(f -> f.name.equals("DIR")).map(f -> f.value).findFirst().orElse(null);
+            for (FieldNode f : c.fields) {
+                List<AnnotationNode> anns = annotations(f.visibleAnnotations, f.invisibleAnnotations);
+                Object name = value(find(anns, CONFIG_NAME), "value");
+                if (dir == null || name == null) continue;
+                ConfigOption option = new ConfigOption();
+                option.name = dir + "." + name;
+                AnnotationNode versions = find(anns, SRP_VERSIONS);
+                if (value(versions, "since") != null) option.since = (String) value(versions, "since");
+                if (value(versions, "until") != null) option.until = (String) value(versions, "until");
+                all.put(option.name, option);
+            }
+        }
+        for (ClassNode c : classes) {
+            List<AnnotationNode> anns = annotations(c.visibleAnnotations, c.invisibleAnnotations);
+            if (find(anns, MIXIN) == null) continue;
+            List<AnnotationNode> toggles = new ArrayList<>(list(value(find(anns, CONFIG_TOGGLES), "value")));
+            if (find(anns, CONFIG_TOGGLE) != null) toggles.add(find(anns, CONFIG_TOGGLE));
+            AnnotationNode versions = find(anns, SRP_VERSIONS);
+            String since = (String) value(versions, "since"), until = (String) value(versions, "until");
+            for (AnnotationNode toggle : toggles) {
+                String name = value(toggle, "category") + "." + value(toggle, "name");
+                ConfigOption option = all.get(name);
+                if (option == null) {
+                    System.out.println("Config option of mixin " + c.name + " not found: " + name);
+                    continue;
+                }
+                option.mixinRanges.add(new String[]{since == null ? "" : since, until == null ? "" : until});
+                options.put(name, option);
+            }
+        }
+    }
+
+    /** Versions where the option is archived (or shown, if archived is false) while its mixins say the opposite */
+    List<String> optionMismatches(ConfigOption option, boolean archived) {
+        return labels.stream()
+                .filter(l -> inRange(l, option.since, option.until) != archived)
+                .filter(l -> option.mixinRanges.stream().anyMatch(r -> inRange(l, r[0], r[1])) == archived)
+                .collect(Collectors.toList());
+    }
 
     void check(MixinInfo mixin, String label) {
         Pool pool = pools.get(label);
@@ -766,6 +824,8 @@ public class SRPMixinCheck {
             }
         }
 
+        collectOptions(classes);
+
         List<MixinInfo> mixins = new ArrayList<>();
         List<ClassNode> others = new ArrayList<>();
         for (ClassNode c : classes) {
@@ -884,6 +944,13 @@ public class SRPMixinCheck {
         }
     }
 
+    void appendOptions(StringBuilder sb, boolean archived) {
+        for (ConfigOption option : options.values()) {
+            List<String> versions = optionMismatches(option, archived);
+            if (!versions.isEmpty()) sb.append("- ").append(option.name).append(" — **").append(ranges(versions)).append("**\n");
+        }
+    }
+
     void write(File out, List<MixinInfo> mixins, List<MixinInfo> neverPresent, Map<String, Map<String, Set<String>>> otherRefs) throws IOException {
         StringBuilder sb = new StringBuilder();
         sb.append("# SRPMixins mixins on SRP classes per SRP version\n\n");
@@ -916,6 +983,12 @@ public class SRPMixinCheck {
         sb.append("The mixin applies there and the methods it hits are identical, so the range can likely be widened. Other code (handlers, config setup, version checks) isn't compared.\n\n");
         for (MixinInfo m : wider)
             sb.append("- ").append(m.name).append(": ").append(declared(m)).append(", same code on **").append(ranges(widenable(m))).append("**\n");
+
+        sb.append("\n## Config options archived on versions where their mixins apply\n\n");
+        appendOptions(sb, true);
+        sb.append("\n## Config options shown on versions where none of their mixins apply\n\n");
+        sb.append("Fine if other code still uses them or if the range of the mixins has a gap.\n\n");
+        appendOptions(sb, false);
 
         sb.append("\n## Matrix\n\n| mixin | toggle | @SRPVersions | ");
         for (String l : labels) sb.append(l).append(" | ");
@@ -958,7 +1031,8 @@ public class SRPMixinCheck {
             w.write(sb.toString());
         }
         System.out.println("SRP mixin check: " + mixins.size() + " mixins, " + wrongRange.size() + " with broken versions in their @SRPVersions range, "
-                + unreviewed.size() + " with changed target code in their range, " + wider.size() + " could be widened, report at " + out);
+                + unreviewed.size() + " with changed target code in their range, " + wider.size() + " could be widened, "
+                + options.values().stream().filter(o -> !optionMismatches(o, true).isEmpty()).count() + " config options wrongly archived, report at " + out);
         bySuggestion.forEach((k, v) -> System.out.println("  " + k + ": " + v));
     }
 }

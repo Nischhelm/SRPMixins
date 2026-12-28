@@ -8,6 +8,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import srpmixins.config.folders.TweaksConfig;
+import srpmixins.util.SRPVersions;
 
 public class MobTweaks {
     public static final String NAME = "Mobs";
@@ -51,6 +52,7 @@ public class MobTweaks {
             "Pattern: dimensionId=dropChanceMultiplier"
     })
     @Config.Name("Parasite Drop Chance Multipliers")
+    @SRPVersions(until = "1.10.0")
     @Order(3)
     public LinkedHashMap<Integer, Float> dropChanceMultipliers = new LinkedHashMap<>();
 

@@ -5,6 +5,7 @@ import net.minecraftforge.common.config.Config;
 
 import java.util.LinkedHashMap;
 import srpmixins.config.folders.TweaksConfig;
+import srpmixins.util.SRPVersions;
 
 public class ParaBiomeTweaks {
     public static final String NAME = "Parasite Biome";
@@ -13,6 +14,7 @@ public class ParaBiomeTweaks {
     @Config.Comment("Smooths client fog color and density updates and prevents unrelated world loads from clearing rendered fog.") //by landon and claude i don't understand shit about this but it works well enough now
     @Config.Name(SMOOTH_PARASITIC_BIOME_FOG)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(0)
     public boolean smoothBiomeFog = true;
     public static final String SMOOTH_PARASITIC_BIOME_FOG = "Smooth Parasitic Biome Fog";
@@ -22,6 +24,7 @@ public class ParaBiomeTweaks {
             "This makes the fog density per player instead.")
     @Config.Name(PER_PLAYER_PARASITIC_BIOME_FOG)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(1)
     public boolean fixBiomeFog = true;
     public static final String PER_PLAYER_PARASITIC_BIOME_FOG = "Per Player Parasitic Biome Fog";

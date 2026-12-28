@@ -3,6 +3,7 @@ package srpmixins.config.folders.tweaks;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.util.SRPVersion;
+import srpmixins.util.SRPVersions;
 
 import java.util.LinkedHashMap;
 
@@ -34,6 +35,7 @@ public class CustomPhasesConfig {
             "You can disable this patch to save a minimal amount of performance if you don't have worlds that were saved in SRPMixins 2.8.5 or older using player phases.\n" +
             "In an existing world it's enough to enter all dimensions once to have the patch be fully applied and allowing to disable this patch.")
     @Config.Name("Player Phases Legacy Patch")
+    @SRPVersions(until = "1.10.0")
     @Order(2)
     public boolean playerPhaseLegacyPatch = true;
 

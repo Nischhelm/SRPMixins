@@ -16,6 +16,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import org.apache.maven.artifact.versioning.ArtifactVersion;
 import srpmixins.Tags;
 import srpmixins.compat.overlast.OverLastCompat;
+import srpmixins.config.folders.ArchivedConfig;
 import srpmixins.config.folders.DebugConfig;
 import srpmixins.config.folders.FixesConfig;
 import srpmixins.config.folders.ModCompatConfig;
@@ -90,10 +91,28 @@ public class ConfigHandler {
 	@Order(3)
 	public static DebugConfig debug = new DebugConfig();
 
+	@Config.Comment({
+			"Options that do nothing with the installed SRP version, with their configured values.",
+			"They automatically move back to their normal category when switching to an SRP version that uses them.",
+			"Don't change them in here."
+	})
+	@Config.Name(ConfigArchive.NAME)
+	@Order(4)
+	public static ArchivedConfig archived = new ArchivedConfig();
+
 	@SuppressWarnings("unused")
 	@BetterConfig.AfterRead
 	public static <T extends IConfigContext<T>> void migrateConfigs(IConfigCategory<T> category, T context, ArtifactVersion version) {
+		ConfigArchive.restore(category, context);
 		ConfigMigrator.handleMigration(category, context, version);
+	}
+
+	/** Saves right away, as the mixin toggles are read from the file */
+	@SuppressWarnings("unused")
+	@LoadEarly.Callback
+	public static void afterLoad() {
+		ConfigArchive.archive();
+		BetterConfigManager.sync(Tags.MODID);
 	}
 
 	@Mod.EventBusSubscriber(modid = Tags.MODID)

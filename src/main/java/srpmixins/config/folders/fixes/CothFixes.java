@@ -3,6 +3,7 @@ package srpmixins.config.folders.fixes;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.config.folders.FixesConfig;
+import srpmixins.util.SRPVersions;
 
 public class CothFixes {
     public static final String NAME = "Call of the Hive";
@@ -11,6 +12,7 @@ public class CothFixes {
     @Config.Comment("Fixes the srpcothimmunity tag (basically counting coth lvls) getting incremented for coth immune mobs, making them not immune anymore")
     @Config.Name(FIX_SRPCOTHIMMUNITY_TAG)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(0)
     public boolean fixSrpCothImmunity = true;
     public static final String FIX_SRPCOTHIMMUNITY_TAG = "Fix srpcothimmunity tag";
@@ -18,6 +20,7 @@ public class CothFixes {
     @Config.Comment("If setting SRP config min assimilations required to spawn for a specific parasite, setting it to 0 will still not auto allow that spawn. This fixes it.")
     @Config.Name(FIX_MIN_ASSIMILATIONS_ZERO)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(1)
     public boolean fixMinAssimilations = true;
     public static final String FIX_MIN_ASSIMILATIONS_ZERO = "Fix Min Assimilations Zero";
@@ -26,6 +29,7 @@ public class CothFixes {
     @Config.Comment("Feral Bears couldn't get created from assimilated ones upgrading or from gnats. This fixes it.")
     @Config.Name(FIX_FERAL_BEAR_CREATION)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(2)
     public boolean fixFeralBearCreation = true;
     public static final String FIX_FERAL_BEAR_CREATION = "Fix Feral Bear Creation";
@@ -34,6 +38,7 @@ public class CothFixes {
             "Also fixes assimilated mobs never checking for visibility when infecting nearby mobs")
     @Config.Name(FIX_INFECT_NEARBY_VISIBILITY)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(3)
     public boolean fixInfectNearby = true;
     public static final String FIX_INFECT_NEARBY_VISIBILITY = "Fix Infect Nearby Visibility";
@@ -43,6 +48,7 @@ public class CothFixes {
             "This fix calls onDeath and cancels the normal mob drops that would result in calling onDeath.")
     @Config.Name(CALL_ONDEATH_WHEN_CONVERTING)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(4)
     public boolean fixCothOnDeath = true;
     public static final String CALL_ONDEATH_WHEN_CONVERTING = "Call OnDeath when converting";
@@ -56,6 +62,7 @@ public class CothFixes {
             "- mobs & assimilated paras spreading COTH to nearby")
     @Config.Name(FIX_CAMOUFLAGE)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(5)
     public boolean fixCamouflage = true;
     public static final String FIX_CAMOUFLAGE = "Fix Camouflage";
@@ -64,6 +71,7 @@ public class CothFixes {
             "Note: this will still only rarely happen, as the more usual thing is the assimilated mob having enough killcount to melt with 3 other nearby Assimilateds to moving flesh.")
     @Config.Name(FIX_ASSIM_TURN_TO_FERAL)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(6)
     public boolean fixSimTurnToFeral = true;
     public static final String FIX_ASSIM_TURN_TO_FERAL = "Fix Assim turn to Feral";
@@ -73,12 +81,14 @@ public class CothFixes {
             "However, this doesn't increase the number of total assimilations for Assimilated Adventurers, leading to them being unable to spawn naturally if their config min assimilation value is not 0.")
     @Config.Name(FIX_SIM_ADVENTURER_POINTS)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(7)
     public boolean fixSimPlayerCount = true;
     public static final String FIX_SIM_ADVENTURER_POINTS = "Fix Sim Adventurer Points";
 
     @Config.Comment("SRP has the min assimilation value for sim adventurer use the sim human value. This overwrites it. Requires \"Fix Sim Adventurer Points\"")
     @Config.Name("Sim Adventurer Min Assimilations")
+    @SRPVersions(until = "1.10.0")
     @Order(8)
     public int assimPlayerMinAssimilations = 5;
 

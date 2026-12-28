@@ -5,6 +5,7 @@ import net.minecraftforge.common.config.Config;
 
 import java.util.List;
 import srpmixins.config.folders.FixesConfig;
+import srpmixins.util.SRPVersions;
 
 public class ConfigFixes {
     public static final String NAME = "Config Handling";
@@ -29,6 +30,7 @@ public class ConfigFixes {
             "- Min phase for Beckons ignoring summoning cooldown")
     @Config.Name(USE_FORGOTTEN_CONFIGS)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.10")
     @Order(1)
     public boolean useForgottenConfigs = true;
     public static final String USE_FORGOTTEN_CONFIGS = "Use Forgotten Configs";
@@ -36,6 +38,7 @@ public class ConfigFixes {
     @Config.Comment("SRP always uses the same method to treat its various config blacklists. In the case of an empty whitelist (list empty & treatAsWhitelist = true) the list is incorrectly treated as an empty BLACKlist, so instead of \"deny all\" its treated as \"allow all\". This fixes it.")
     @Config.Name(FIX_EMPTY_WHITELISTS_READ_AS_BLACKLISTS)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(2)
     public boolean fixEmptyWhitelist = true;
     public static final String FIX_EMPTY_WHITELISTS_READ_AS_BLACKLISTS = "Fix Empty Whitelists read as Blacklists";

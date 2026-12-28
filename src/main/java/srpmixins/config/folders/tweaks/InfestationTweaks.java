@@ -3,6 +3,7 @@ package srpmixins.config.folders.tweaks;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.config.folders.TweaksConfig;
+import srpmixins.util.SRPVersions;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -19,6 +20,7 @@ public class InfestationTweaks {
     })
     @Config.Name(INFESTATION_PERFORMANCE_OVERHAUL)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(0)
     public boolean infestationOverhaul = true;
     public static final String INFESTATION_PERFORMANCE_OVERHAUL = "Infestation Performance Overhaul";
@@ -55,6 +57,7 @@ public class InfestationTweaks {
     @Config.Comment("Deny Stage 3 Beckons growing up if a Stage 4 Beckon is already nearby (20 blocks distance)")
     @Config.Name(LIMIT_STAGE_4_BECKONS)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(5)
     public boolean limitStage4Beckons = true;
     public static final String LIMIT_STAGE_4_BECKONS = "Limit Stage 4 Beckons";
@@ -91,6 +94,7 @@ public class InfestationTweaks {
     @Config.Comment("Play respective sounds when Beckons or Dispatchers of higher stages naturally spawn")
     @Config.Name("Play high stage Beckon+Dispatcher spawn sounds")
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(9)
     public boolean playsounds = true;
 }

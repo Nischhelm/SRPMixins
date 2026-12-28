@@ -5,6 +5,7 @@ import net.minecraftforge.common.config.Config;
 
 import java.util.LinkedHashMap;
 import srpmixins.config.folders.TweaksConfig;
+import srpmixins.util.SRPVersions;
 
 public class WeaponTweaks {
     public static final String NAME = "Weapons and Armor";
@@ -55,6 +56,7 @@ public class WeaponTweaks {
             "TAKE_DAMAGE: gets points when players take damage.\n" +
             "Not used with SRP 1.10+, which evolves living armor itself.")
     @Config.Name("Armor Evolution System")
+    @SRPVersions(until = "1.10.0")
     @Order(5)
     public EnumArmorEvolution armorEvoType = EnumArmorEvolution.DEAL_DAMAGE;
     public enum EnumArmorEvolution {DEAL_DAMAGE, TAKE_DAMAGE}

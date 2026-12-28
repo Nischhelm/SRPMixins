@@ -3,6 +3,7 @@ package srpmixins.config.folders.fixes;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.config.folders.FixesConfig;
+import srpmixins.util.SRPVersions;
 
 public class ParaBiomeFixes {
     public static final String NAME = "Parasite Biome";
@@ -13,6 +14,7 @@ public class ParaBiomeFixes {
             "Incompatible with Cotesia Glomerata")
     @Config.Name(BIOME_SPREAD_PERFORMANCE_OVERHAUL)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(0)
     public boolean biomeSpreadOverhaul = true;
     public static final String BIOME_SPREAD_PERFORMANCE_OVERHAUL = "Biome Spread Performance Overhaul";
@@ -26,6 +28,7 @@ public class ParaBiomeFixes {
     @Config.Comment("Parasite Bush and Vines will force load chunks when a parasite biome is growing. This stops the force loading. Moved from RLMixins (thanks fonny!)")
     @Config.Name(FIX_PARASITE_BUSH_GENERATION_LAG)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.10")
     @Order(2)
     public boolean fixBiomeBushLag = true;
     public static final String FIX_PARASITE_BUSH_GENERATION_LAG = "Fix Parasite Bush Generation Lag";
@@ -33,6 +36,7 @@ public class ParaBiomeFixes {
     @Config.Comment("SRP sends a new network packet for every individual block position that gets turned into parasitic biome or back to plains. This fix sends one bigger packet instead, for performance.")
     @Config.Name(FIX_SRP_BIOME_PACKET)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(3)
     public boolean fixBiomePacket = true;
     public static final String FIX_SRP_BIOME_PACKET = "Fix SRP Biome Packet";
@@ -41,6 +45,7 @@ public class ParaBiomeFixes {
             "Without this, colonies can replace their own core while building.")
     @Config.Name(FIX_COLONY_BUILDINGS_REPLACING_CORES)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.11")
     @Order(4)
     public boolean fixColonyBuildingsReplacingCores = true;
     public static final String FIX_COLONY_BUILDINGS_REPLACING_CORES = "Fix Colony Buildings Replacing Cores";
@@ -49,6 +54,7 @@ public class ParaBiomeFixes {
             "If that wall has a gap, the walk never ends and freezes the server. This limits it to 14 blocks.")
     @Config.Name(FIX_COLONY_BUILDING_ENDLESS_FLOOR)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.11")
     @Order(5)
     public boolean fixColonyBuildingEndlessFloor = true;
     public static final String FIX_COLONY_BUILDING_ENDLESS_FLOOR = "Fix Colony Building Endless Floor";

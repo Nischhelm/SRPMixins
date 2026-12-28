@@ -3,6 +3,7 @@ package srpmixins.config.folders.fixes;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.config.folders.FixesConfig;
+import srpmixins.util.SRPVersions;
 
 public class DamageFixes {
     public static final String NAME = "Damage";
@@ -30,18 +31,21 @@ public class DamageFixes {
     @Config.Comment("Ancient Dreadnaught melee aura base damage. Will be increased by various multipliers (SRP global damage multiplier and Stat Increase Rules)")
     @Config.Name("Dreadnaught melee aura base damage")
     @Config.RangeInt(min = 0)
+    @SRPVersions(until = "1.10.10")
     @Order(3)
     public float dreadnaughtMeleeDamage = 32;
 
     @Config.Comment("Bogle melee aura base damage. Will be increased by various multipliers (SRP global damage multiplier and Stat Increase Rules)")
     @Config.Name("Bogle melee aura base damage")
     @Config.RangeInt(min = 0)
+    @SRPVersions(until = "1.10.10")
     @Order(4)
     public float bogleMeleeDamage = 25;
 
     @Config.Comment("Wraith melee aura base damage. Will be increased by various multipliers (SRP global damage multiplier and Stat Increase Rules)")
     @Config.Name("Wraith melee aura base damage")
     @Config.RangeInt(min = 0)
+    @SRPVersions(until = "1.10.10")
     @Order(5)
     public float wraithMeleeDamage = 25;
 
@@ -59,6 +63,7 @@ public class DamageFixes {
     @Config.Comment("Prevent spineballs (green projectiles shot by various parasites) from damaging armor if the hit failed, for example due to iframes.")
     @Config.Name(FIX_SPINEBALL_ARMOR_DAMAGE)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.10")
     @Order(7)
     public boolean fixSpineballArmorDamage = true;
     public static final String FIX_SPINEBALL_ARMOR_DAMAGE = "Fix Spineball Armor Damage";

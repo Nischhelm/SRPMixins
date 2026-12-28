@@ -3,6 +3,7 @@ package srpmixins.config.folders.modcompat;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.config.folders.ModCompatConfig;
+import srpmixins.util.SRPVersions;
 
 public class SRPExtraCompatConfig {
     public static final String NAME = "SRPExtra";
@@ -15,6 +16,7 @@ public class SRPExtraCompatConfig {
     })
     @Config.Name(FIX_SERVERSIDE_DAMAGEANI_ISSUES)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(0)
     public boolean enableSRPExtraFixes = false;
     public static final String FIX_SERVERSIDE_DAMAGEANI_ISSUES = "Fix serverside damageAni issues";

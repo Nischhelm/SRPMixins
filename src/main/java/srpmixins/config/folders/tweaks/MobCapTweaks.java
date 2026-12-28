@@ -2,6 +2,7 @@ package srpmixins.config.folders.tweaks;
 
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
+import srpmixins.util.SRPVersions;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -20,6 +21,7 @@ public class MobCapTweaks {
             "All rules that fit to the current state will be applied as a multiplicator on the current mobCap\n" +
             "If phases are disabled, rules using phases will be ignored. The same happens if bloodmoon is disabled and a rule includes bloodmoons.")
     @Config.Name("Parasite Mob Cap Rules")
+    @SRPVersions(until = "1.10.0")
     @Order(0)
     public List<String> mobCapRules = new ArrayList<>(Arrays.asList(
             "[dim = 0] [bloodmoon = true] 2",

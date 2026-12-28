@@ -3,6 +3,7 @@ package srpmixins.config.folders.tweaks;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.config.folders.TweaksConfig;
+import srpmixins.util.SRPVersions;
 
 public class LureTweaks {
     public static final String NAME = "Lures and Carcasses";
@@ -35,6 +36,7 @@ public class LureTweaks {
     @Config.Comment("Make using Lures add their cooldown to current cooldown instead of setting it to a fixed value, possibly even reducing the cooldown by doing that")
     @Config.Name(LURES_STACK_COOLDOWN)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(2)
     public boolean lureCooldownStacking = true;
     public static final String LURES_STACK_COOLDOWN = "Lures stack cooldown";

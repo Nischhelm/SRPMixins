@@ -2,6 +2,7 @@ package srpmixins.config.folders.tweaks;
 
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
+import srpmixins.util.SRPVersions;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -14,12 +15,14 @@ public class PhasePointsConfig {
     @Config.Comment("Bloody Clock also displays progress to next phase in percent. Only used with SRP 1.9.21, SRP 1.10+ shows the phase progress in its bestiary.")
     @Config.Name(BLOODY_CLOCK_PERCENTAGE)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(0)
     public boolean modifyBloodyClock = true;
     public static final String BLOODY_CLOCK_PERCENTAGE = "Bloody Clock percentage";
 
     @Config.Comment("If Bloody Clock percentage is true, also show point cooldown when using the clock")
     @Config.Name("Bloody Clock shows cooldown")
+    @SRPVersions(until = "1.10.0")
     @Order(1)
     public boolean bloodyClockShowsCooldown = true;
 
@@ -71,6 +74,7 @@ public class PhasePointsConfig {
             "Leave this list empty to fully disable the handler.\n" +
             "WARNING: This does not disable the original SRP option, so if that is enabled and phase is high enough, parasites will drop 0 xp no matter what")
     @Config.Name("XP Phase Multipliers")
+    @SRPVersions(until = "1.10.0")
     @Order(8)
     public float[] xpMultis = {
             1,

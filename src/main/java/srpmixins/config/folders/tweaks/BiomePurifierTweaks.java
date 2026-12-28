@@ -3,6 +3,7 @@ package srpmixins.config.folders.tweaks;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.config.folders.TweaksConfig;
+import srpmixins.util.SRPVersions;
 
 public class BiomePurifierTweaks {
     public static final String NAME = "Biome Purifier";
@@ -23,6 +24,7 @@ public class BiomePurifierTweaks {
     @Config.Comment("How many blocks away the biome purifier will clean up infested (not parasite biome!) blocks when placed.")
     @Config.Name("Infestation Reversion Range")
     @Config.RangeInt(min = 0)
+    @SRPVersions(until = "1.10.0")
     @Order(1)
     public int biomePurifReversionRange = 5;
 
@@ -40,12 +42,14 @@ public class BiomePurifierTweaks {
     @Config.Comment("How many ticks parasites in range will have Rage II for after being affected by a biome purifier")
     @Config.Name("Rage Duration")
     @Config.RangeInt(min = 0)
+    @SRPVersions(until = "1.10.0")
     @Order(4)
     public int biomePurifRageDuration = 1200;
 
     @Config.Comment("How many chunks(!) away entities are affected (glowing/rage) by the biome purifier.")
     @Config.Name("Effect Range")
     @Config.RangeInt(min = 0)
+    @SRPVersions(until = "1.10.0")
     @Order(5)
     public int biomePurifPotionRange = 2;
 }

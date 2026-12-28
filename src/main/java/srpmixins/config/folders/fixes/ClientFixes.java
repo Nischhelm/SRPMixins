@@ -3,6 +3,7 @@ package srpmixins.config.folders.fixes;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.config.folders.FixesConfig;
+import srpmixins.util.SRPVersions;
 
 public class ClientFixes {
     public static final String NAME = "Client and Rendering";
@@ -11,6 +12,7 @@ public class ClientFixes {
     @Config.Comment("Disables non-SRP armor models from rendering in SRPLayerBipedArmor to avoid crashes")
     @Config.Name(SRPMODELBIPED_RENDER_CRASH_FIX)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.9")
     @Order(0)
     public boolean srpModelBipedRenderCrashFix = true;
     public static final String SRPMODELBIPED_RENDER_CRASH_FIX = "SRPModelBiped Render Crash Fix";
@@ -21,6 +23,7 @@ public class ClientFixes {
     })
     @Config.Name(FIX_GNAT_CLIENT_CRASH)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.10")
     @Order(1)
     public boolean gnatClientFix = true;
     public static final String FIX_GNAT_CLIENT_CRASH = "Fix Gnat Client Crash";
@@ -28,6 +31,7 @@ public class ClientFixes {
     @Config.Comment("Fixes SRP playing multiple phase increase warning sounds at the same time if there is multiple players in the dimension it happens in.")
     @Config.Name(FIX_MULTIPLE_PHASE_WARNINGS)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(2)
     public boolean fixMovingSound = true;
     public static final String FIX_MULTIPLE_PHASE_WARNINGS = "Fix Multiple Phase Warnings";

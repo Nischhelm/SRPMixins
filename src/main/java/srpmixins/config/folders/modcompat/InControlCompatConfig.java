@@ -3,6 +3,7 @@ package srpmixins.config.folders.modcompat;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
 import srpmixins.config.folders.ModCompatConfig;
+import srpmixins.util.SRPVersions;
 
 public class InControlCompatConfig {
     public static final String NAME = "In Control";
@@ -14,6 +15,7 @@ public class InControlCompatConfig {
             "Note: Nodes and Colonies are counted over all dimensions, thats just how SRP works")
     @Config.Name(ADD_SRP_RULES)
     @Config.RequiresMcRestart
+    @SRPVersions(until = "1.10.0")
     @Order(0)
     public boolean enableInControlCompat = true;
     public static final String ADD_SRP_RULES = "Add SRP Rules";
