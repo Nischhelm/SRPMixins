@@ -23,7 +23,7 @@ import srpmixins.util.SRPVersions;
  * Anything further than {@link #srpmixins$MAX_FLOOR_DISTANCE} blocks from the center now counts as a wall.
  */
 // fixed in SRP 1.10.x
-@SRPVersions(until = "1.10.0")
+@SRPVersions(until = "1.10.11")
 @Mixin(WorldGenParasiteColonyBase.class)
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = ParaBiomeFixes.DIR, defaultEnabled = true,
         name = ParaBiomeFixes.FIX_COLONY_BUILDING_ENDLESS_FLOOR
