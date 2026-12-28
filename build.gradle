@@ -151,7 +151,8 @@ jar { from sourceSets.srp110.output }
 // the SRParasites dev workspace next to this one. Report in build/reports/srpcheck/report.md
 def srpCheckVersions = [
         '1.9.21': 5370258, '1.10.0': 7563943, '1.10.1': 7578038, '1.10.2': 7622368, '1.10.3': 7727222,
-        '1.10.4': 7986971, '1.10.5': 8111844, '1.10.6': 8147067, '1.10.7': 8291627, '1.10.8': 8651865, '1.10.9': 8787918
+        '1.10.4': 7986971, '1.10.5': 8111844, '1.10.6': 8147067, '1.10.7': 8291627, '1.10.8': 8651865, '1.10.9': 8787918,
+        '1.10.10': 10665684
 ]
 sourceSets.create('srpcheck')
 configurations { srpcheckImplementation.extendsFrom minecraft }
@@ -173,7 +174,7 @@ tasks.register('srpCheck', JavaExec) {
         args += ['--lib', configurations.minecraft.resolve().find { it.name.startsWith('forge-') }.path]
         srpCheckVersions.keySet().each { args += ['--srp', "${it}=${configurations.getByName("srpCheck_${it.replace('.', '_')}").singleFile.path}"] }
         def dev = file('../SRParasites/build/classes/java/main')
-        if (dev.isDirectory()) args += ['--srp', "1.10.10-dev=${dev.path}"]
+        if (dev.isDirectory()) args += ['--srp', "1.10.11-dev=${dev.path}"]
         args += ['--out', report.get().asFile.path]
         return args.collect { it.toString() }
     } as CommandLineArgumentProvider)
