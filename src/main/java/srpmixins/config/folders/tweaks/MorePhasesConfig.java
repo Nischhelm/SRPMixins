@@ -2,6 +2,7 @@ package srpmixins.config.folders.tweaks;
 
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
+import srpmixins.util.SRPVersions;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -130,28 +131,33 @@ public class MorePhasesConfig {
         @Order(15)
         public double cropGrowStunned = 0;
 
-        @Config.Comment({"SRP 1.10+ only. Max number of origins in the dimension.", MorePhasesConfig.SRP_VALUE_COMMENT})
+        @Config.Comment({"Max number of origins in the dimension.", MorePhasesConfig.SRP_VALUE_COMMENT})
         @Config.Name("Origin Cap")
+        @SRPVersions(since = "1.10.0")
         @Order(16)
         public int originCap = -1;
 
-        @Config.Comment({"SRP 1.10+ only. Daily bonus to origin health.", MorePhasesConfig.SRP_VALUE_COMMENT})
+        @Config.Comment({"Daily bonus to origin health.", MorePhasesConfig.SRP_VALUE_COMMENT})
         @Config.Name("Origin Bonus Health")
+        @SRPVersions(since = "1.10.0")
         @Order(17)
         public double originBonusHealth = -1;
 
-        @Config.Comment({"SRP 1.10+ only. Daily bonus to origin size.", MorePhasesConfig.SRP_VALUE_COMMENT})
+        @Config.Comment({"Daily bonus to origin size.", MorePhasesConfig.SRP_VALUE_COMMENT})
         @Config.Name("Origin Bonus Size")
+        @SRPVersions(since = "1.10.0")
         @Order(18)
         public double originBonusSize = -1;
 
-        @Config.Comment({"SRP 1.10+ only. Health multiplier of vectors.", MorePhasesConfig.SRP_VALUE_COMMENT})
+        @Config.Comment({"Health multiplier of vectors.", MorePhasesConfig.SRP_VALUE_COMMENT})
         @Config.Name("Vector Health Bonus")
+        @SRPVersions(since = "1.10.2")
         @Order(19)
         public int vectorHealthBonus = -1;
 
-        @Config.Comment({"SRP 1.10+ only. Max points vectors give per day.", MorePhasesConfig.SRP_VALUE_COMMENT})
+        @Config.Comment({"Max points vectors give per day.", MorePhasesConfig.SRP_VALUE_COMMENT})
         @Config.Name("Vector Point Cap")
+        @SRPVersions(since = "1.10.2")
         @Order(20)
         public int vectorPointCap = -1;
 

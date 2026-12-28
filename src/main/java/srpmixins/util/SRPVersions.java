@@ -9,7 +9,7 @@ import java.lang.annotation.Target;
  * Limits a mixin class or config option to the SRP versions from {@link #since()} (inclusive) up to {@link #until()} (exclusive).
  * Without this annotation a mixin applies and a config option is shown with every SRP version.
  * On mixins it's read by {@link srpmixins.SRPMixinPlugin}, which requires the mixin json to use it as its plugin.
- * On config fields it's read by {@link srpmixins.config.ConfigArchive}. Not supported on fields of list or map entries.
+ * On config fields it's read by {@link srpmixins.config.ConfigArchive}. Not supported on fields of map entries.
  * Check the ranges with the srpCheck Gradle task.
  */
 @Retention(RetentionPolicy.RUNTIME)
