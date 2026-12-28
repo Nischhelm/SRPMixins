@@ -16,8 +16,8 @@ import srpmixins.util.SRPVersions;
 
 import java.util.Random;
 
-/** {@link SlowSourceSpreadMixin} for stain blocks, which inherit updateTick from BlockParasiteSpreading (SRP 1.10+) before SRP 1.10.10 */
-@SRPVersions(since = "1.10.0", until = "1.10.10")
+/** {@link SlowSourceSpreadMixin} for stain blocks, which inherit updateTick from BlockParasiteSpreading (SRP 1.10+) before SRP 1.10.11 */
+@SRPVersions(since = "1.10.0", until = "1.10.11")
 @Pseudo
 @Mixin(targets = "com.dhanantry.scapeandrunparasites.block.BlockParasiteSpreading")
 @MixinConfig.ConfigToggle(file = Tags.MODID, category = SourceDimConfig.DIR, defaultEnabled = false,
