@@ -40,6 +40,7 @@ public class SpawnPotentialsHandler {
     private static Map<Integer, Integer> paraIdToColoPointLock = null;
 
     private static int playerCount = 0;
+    private static int colonyPoints = 0;
 
     public static void resetCaches(){
         phaseIdSpawns.clear();
@@ -99,37 +100,37 @@ public class SpawnPotentialsHandler {
 
         SRPSaveData data = SRPSaveDataInterface.get(world, null, event.getPos(), EnumSRPSaveDataMethod.EVOLOCK_ISLOCKED);
         SRPSaveData dataPlayer = SRPSaveDataInterface.get(world, null, event.getPos(), EnumSRPSaveDataMethod.GET_PHASE);
-        SRPWorldData worlddata = SRPWorldData.get(world);
         playerCount = world.playerEntities.size();
+        colonyPoints = SRPWorldData.get(world).totalColonyPoints(0);
 
         //Para Biome has its own handling independent on phase
         //Auto includes SRPMixins "Fix Parasite Biome Spawns"
         if (biome instanceof BiomeParasite)
-            event.getList().addAll(filterSpawnEntries(biomeSpawns, data, worlddata, true, currDim));
+            event.getList().addAll(filterSpawnEntries(biomeSpawns, data, true, currDim));
         else {
             byte evophase = dataPlayer.getEvolutionPhase(currDim);
             if(SRPConfigSystems.useEvolution && evophase < 0) return; //faster than checking each one
 
             //Default: phases + custom spawner
             if (SRPConfigSystems.useEvolution && SRPConfigSystems.phaseCustomSpawner)
-                event.getList().addAll(filterSpawnEntries(getPhaseSpawnListCustom(evophase), data, worlddata, false, currDim));
+                event.getList().addAll(filterSpawnEntries(getPhaseSpawnListCustom(evophase), data, false, currDim));
 
             //Phases + no custom spawner
             else if (SRPConfigSystems.useEvolution) //&& !SRPConfigSystems.phaseCustomSpawner
-                event.getList().addAll(filterSpawnEntries(phaseIdSpawns.getOrDefault(evophase, Collections.emptyList()), data, worlddata, false, currDim));
+                event.getList().addAll(filterSpawnEntries(phaseIdSpawns.getOrDefault(evophase, Collections.emptyList()), data, false, currDim));
 
             //Phases off
             else /*if (!SRPConfigSystems.useEvolution)*/
-                event.getList().addAll(filterSpawnEntries(allPhaseSpawns, data, worlddata, false, currDim));
+                event.getList().addAll(filterSpawnEntries(allPhaseSpawns, data, false, currDim));
         }
     }
 
-    private static List<Biome.SpawnListEntry> filterSpawnEntries(List<BiomeSpawnListEntryWrapper> original, SRPSaveData data, SRPWorldData worldData, boolean isParaBiome, int dimId){
+    private static List<Biome.SpawnListEntry> filterSpawnEntries(List<BiomeSpawnListEntryWrapper> original, SRPSaveData data, boolean isParaBiome, int dimId){
         List<Biome.SpawnListEntry> returnList = new ArrayList<>();
         for(BiomeSpawnListEntryWrapper wrapper : original){
             if(wrapper.paraId == Integer.MIN_VALUE) continue;
             if(data.checkParasiteID(wrapper.paraId)) continue;
-            if(isColonyLocked(wrapper.paraId, worldData, isParaBiome)) continue;
+            if(isColonyLocked(wrapper.paraId, isParaBiome)) continue;
             if(isSubCapLocked(wrapper.entry.entityClass, dimId)) continue;
             returnList.add(wrapper.entry);
         }
@@ -152,7 +153,7 @@ public class SpawnPotentialsHandler {
         return false;
     }
 
-    private static boolean isColonyLocked(int paraIdToCheck, SRPWorldData data, boolean isParaBiome) {
+    private static boolean isColonyLocked(int paraIdToCheck, boolean isParaBiome) {
         //Architects only if colonies are enabled
         if(paraIdToCheck == 90 && !SRPConfigWorld.coloniesActivated) return false;
 
@@ -165,8 +166,7 @@ public class SpawnPotentialsHandler {
         int minColoPointsRequired = getParaIdToColoPointLockMap().getOrDefault(paraIdToCheck, 0);
         if (minColoPointsRequired <= 0) return false; //not locked
 
-        int currColoPoints = data.totalColonyPoints(0);
-        return currColoPoints < minColoPointsRequired;
+        return colonyPoints < minColoPointsRequired;
     }
 
     public static boolean isSpawnBlacklisted(World world, BlockPos pos, Biome biome){
