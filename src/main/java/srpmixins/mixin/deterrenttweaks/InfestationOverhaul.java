@@ -250,7 +250,7 @@ public abstract class InfestationOverhaul {
         if(CompatUtil.cotesia.isLoaded()) CotesiaCompat.handleSpawnedBeckon(worldIn, true, newBeckon);
     }
 
-    @Unique private static final Set<Block> srpmixins$listedBlocks = new HashSet<>();
+    @Unique private static final Map<Block, Boolean> srpmixins$isBlockListed = new HashMap<>();
 
     @Unique
     private static boolean srpmixins$blockIsBlacklistedForInfestation(World worldIn, BlockPos pos, Block block, IBlockState state) {
@@ -265,12 +265,13 @@ public abstract class InfestationOverhaul {
                 block instanceof IPlantable ||
                 block instanceof BlockMobSpawner) return true;
         else {
-            if(srpmixins$listedBlocks.contains(block)) return !SRPConfigSystems.blockBListWhite;
+            Boolean cached = srpmixins$isBlockListed.get(block);
+            if(cached != null) return cached != SRPConfigSystems.blockBListWhite;
             ResourceLocation loc = block.getRegistryName();
             if(loc == null) return SRPConfigSystems.blockBListWhite;
             String blockName = loc.toString();
             boolean isInList = Arrays.stream(SRPConfigSystems.blockBList).anyMatch(blockName::contains);
-            if(isInList) srpmixins$listedBlocks.add(block);
+            srpmixins$isBlockListed.put(block, isInList);
 
             return isInList != SRPConfigSystems.blockBListWhite;
         }

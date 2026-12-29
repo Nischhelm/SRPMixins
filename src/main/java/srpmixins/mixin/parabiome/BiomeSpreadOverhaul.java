@@ -35,9 +35,9 @@ import srpmixins.util.customphasemechanics.SRPSaveDataCombined;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 
 import java.util.Arrays;
-import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
-import java.util.Set;
 import srpmixins.util.SRPVersions;
 
 @SRPVersions(until = "1.10.0")
@@ -111,7 +111,7 @@ public abstract class BiomeSpreadOverhaul {
         return ConfigHandler.tweaks.sourcedim.isEnabled && SRPWorldProvider.isSourceDimension(world);
     }
 
-    @Unique private static final Set<Block> srpmixins$listedBlocks = new HashSet<>();
+    @Unique private static final Map<Block, Boolean> srpmixins$isBlockListed = new HashMap<>();
 
     @Unique
     private static boolean srpmixins$blockIsBlacklistedForBiome(World worldIn, BlockPos pos, Block block, IBlockState state) {
@@ -128,12 +128,13 @@ public abstract class BiomeSpreadOverhaul {
         if(CompatUtil.cotesia.isLoaded() && CotesiaCompat.isUncorruptible(block)) return true;
 
         else {
-            if(srpmixins$listedBlocks.contains(block)) return !SRPConfigWorld.blockBBiomeListWhite;
+            Boolean cached = srpmixins$isBlockListed.get(block);
+            if(cached != null) return cached != SRPConfigWorld.blockBBiomeListWhite;
             ResourceLocation loc = block.getRegistryName();
             if(loc == null) return SRPConfigWorld.blockBBiomeListWhite;
             String blockName = loc.toString();
             boolean isInList = Arrays.stream(SRPConfigWorld.blockBBiomeList).anyMatch(blockName::contains);
-            if(isInList) srpmixins$listedBlocks.add(block);
+            srpmixins$isBlockListed.put(block, isInList);
 
             return isInList != SRPConfigWorld.blockBBiomeListWhite;
         }
