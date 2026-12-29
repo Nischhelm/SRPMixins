@@ -272,7 +272,7 @@ public abstract class InfestationOverhaul {
             boolean isInList = Arrays.stream(SRPConfigSystems.blockBList).anyMatch(blockName::contains);
             if(isInList) srpmixins$listedBlocks.add(block);
 
-            return isInList != SRPConfigWorld.blockBBiomeListWhite;
+            return isInList != SRPConfigSystems.blockBListWhite;
         }
     }
 }

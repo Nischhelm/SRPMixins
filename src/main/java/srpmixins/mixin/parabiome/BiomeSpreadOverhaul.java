@@ -130,7 +130,7 @@ public abstract class BiomeSpreadOverhaul {
         else {
             if(srpmixins$listedBlocks.contains(block)) return !SRPConfigWorld.blockBBiomeListWhite;
             ResourceLocation loc = block.getRegistryName();
-            if(loc == null) return SRPConfigSystems.blockBListWhite;
+            if(loc == null) return SRPConfigWorld.blockBBiomeListWhite;
             String blockName = loc.toString();
             boolean isInList = Arrays.stream(SRPConfigWorld.blockBBiomeList).anyMatch(blockName::contains);
             if(isInList) srpmixins$listedBlocks.add(block);
