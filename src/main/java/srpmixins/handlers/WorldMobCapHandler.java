@@ -121,14 +121,15 @@ public class WorldMobCapHandler {
         if(event.isCanceled()) return;
         if(!(event.getEntity() instanceof EntityParasiteBase)) return;
         EntityParasiteBase parasite = (EntityParasiteBase) event.getEntity();
+        if(parasite.isNoDespawnRequired()) return; //same as World.countEntities
         int dimId = event.getWorld().provider.getDimension();
 
         if (ConfigHandler.tweaks.spawning.mobCaps.nexusCap >= 0 && parasite instanceof EntityPStationaryArchitect)
-            nexusCount.put(dimId, nexusCount.getOrDefault(dimId, 0));
+            nexusCount.merge(dimId, 1, Integer::sum);
         else if (ConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap >= 0 && (parasite instanceof EntityInfSquid || parasite instanceof EntityLum || (CompatUtil.srpextra.isLoaded() && SRPExtraCompat.isWaterParasite(parasite))))
-            waterCount.put(dimId, waterCount.getOrDefault(dimId, 0));
+            waterCount.merge(dimId, 1, Integer::sum);
         else if(parasite instanceof EntityAta)
-            gnatCount.put(dimId, gnatCount.getOrDefault(dimId, 0));
+            gnatCount.merge(dimId, 1, Integer::sum);
         else if(dimId == 1 && parasite instanceof EntityInfEnderman || parasite instanceof EntityInfEndermanHead)
             end_simmermanCount++;
     }
