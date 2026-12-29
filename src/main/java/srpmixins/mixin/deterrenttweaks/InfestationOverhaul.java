@@ -72,6 +72,10 @@ public abstract class InfestationOverhaul {
 
         boolean canAffectRock = beckonStage >= 2; //stages 2 and 3, not 1 (or 0)
 
+        //Skip the expensive search for nearby beckons if its result wouldn't matter
+        boolean canSpawnBeckon = srpmixins$canSpawnBeckon(worldIn, beckonStage, startPos.up());
+        if (!canSpawnBeckon && !srpmixins$hasNeighborToInfest(worldIn, startPos, beckonStage, canAffectRock)) return;
+
         int convertedCount = 0;
         int maxPivotLvl = 0;
 
@@ -90,14 +94,11 @@ public abstract class InfestationOverhaul {
             }
         }
 
-        BlockPos blockPosAbove = startPos.up();
-        Block blockAboveStartPos = worldIn.getBlockState(blockPosAbove).getBlock();
-
         AxisAlignedBB axisalignedbb = new AxisAlignedBB(startPos).grow(range+1, rangeY+1, range+1);
         List<EntityPStationaryArchitect> moblist = worldIn.getEntitiesWithinAABB(EntityPStationaryArchitect.class, axisalignedbb);
         if (alwaysTrue) {
             if (moblist.isEmpty()) {
-                srpmixins$trySpawnBeckon(worldIn, beckonStage, startPos, blockPosAbove, blockAboveStartPos);
+                if (canSpawnBeckon) srpmixins$spawnBeckon(worldIn, startPos);
                 return;
             } else {
                 boolean anyBeckonInDarkness = false;
@@ -147,9 +148,7 @@ public abstract class InfestationOverhaul {
                 if (block == SRPBlocks.BiomeHeart || block == SRPBlocks.ColonyHeart) continue;
                 if (material != Material.GROUND && material != Material.ROCK) continue;
 
-                int storedStage = block.getMetaFromState(state);
-
-                if (beckonStage > storedStage && (material != Material.ROCK || canAffectRock))
+                if (srpmixins$canUpgrade(block, state, material, beckonStage, canAffectRock))
                     resultState = newState;
                 increasesPoints = false;
             } else if(!srpmixins$blockIsBlacklistedForInfestation(worldIn, blockPos, block, state)) {
@@ -236,13 +235,38 @@ public abstract class InfestationOverhaul {
     }
 
     @Unique
-    private static void srpmixins$trySpawnBeckon(World worldIn, int beckonStage, BlockPos startPos, BlockPos blockPosAbove, Block blockAboveStartPos){
-        if(beckonStage == 1) return;
-        if(worldIn.rand.nextDouble() >= SRPConfigSystems.rsVenkrolEmpty) return;
-        if((blockAboveStartPos != Blocks.AIR && !(blockAboveStartPos instanceof BlockBush))) return;
-        if (worldIn.getLightBrightness(blockPosAbove) > 0.46666667F) return;
-        if (worldIn.getLightFor(EnumSkyBlock.BLOCK, blockPosAbove) > 7) return;
+    private static boolean srpmixins$canUpgrade(Block block, IBlockState state, Material material, int beckonStage, boolean canAffectRock) {
+        return beckonStage > block.getMetaFromState(state) && (material != Material.ROCK || canAffectRock);
+    }
 
+    @Unique
+    private static boolean srpmixins$hasNeighborToInfest(World worldIn, BlockPos startPos, int beckonStage, boolean canAffectRock) {
+        BlockPos.MutableBlockPos blockPos = new BlockPos.MutableBlockPos();
+        for (EnumFacing facing : EnumFacing.values()) {
+            IBlockState state = worldIn.getBlockState(blockPos.setPos(startPos).move(facing));
+            Material material = state.getMaterial();
+            Block block = state.getBlock();
+
+            if (material == Material.AIR || block instanceof IMetaName || block == SRPBlocks.InfestedTrunk) continue;
+            if (!(block instanceof BlockBase)) return true;
+            if (block == SRPBlocks.BiomeHeart || block == SRPBlocks.ColonyHeart) continue;
+            if (material != Material.GROUND && material != Material.ROCK) continue;
+            if (srpmixins$canUpgrade(block, state, material, beckonStage, canAffectRock)) return true;
+        }
+        return false;
+    }
+
+    @Unique
+    private static boolean srpmixins$canSpawnBeckon(World worldIn, int beckonStage, BlockPos blockPosAbove) {
+        if (beckonStage == 1) return false;
+        if (worldIn.rand.nextDouble() >= SRPConfigSystems.rsVenkrolEmpty) return false;
+        Block blockAbove = worldIn.getBlockState(blockPosAbove).getBlock();
+        if (blockAbove != Blocks.AIR && !(blockAbove instanceof BlockBush)) return false;
+        return worldIn.getLightBrightness(blockPosAbove) <= 0.46666667F && worldIn.getLightFor(EnumSkyBlock.BLOCK, blockPosAbove) <= 7;
+    }
+
+    @Unique
+    private static void srpmixins$spawnBeckon(World worldIn, BlockPos startPos) {
         EntityVenkrol newBeckon = new EntityVenkrol(worldIn);
         newBeckon.setLocationAndAngles(startPos.getX(), startPos.getY() + 1, startPos.getZ(), 0.0F, 0.0F);
         worldIn.spawnEntity(newBeckon);
