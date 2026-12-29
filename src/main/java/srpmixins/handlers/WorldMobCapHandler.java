@@ -12,6 +12,7 @@ import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityLum;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
@@ -98,19 +99,23 @@ public class WorldMobCapHandler {
 
         int dimId = event.world.provider.getDimension();
 
-        if (ConfigHandler.tweaks.spawning.mobCaps.nexusCap >= 0)
-            nexusCount.put(dimId, event.world.countEntities(EntityPStationaryArchitect.class));
-        if (ConfigHandler.tweaks.spawning.mobCaps.waterParasiteCap >= 0)
-            waterCount.put(dimId,
-                    event.world.countEntities(EntityInfSquid.class) +
-                    event.world.countEntities(EntityLum.class) +
-                    (CompatUtil.srpextra.isLoaded() ? SRPExtraCompat.countWaterParasites(event.world) : 0)
-            );
-        gnatCount.put(dimId, event.world.countEntities(EntityAta.class));
-        scentCount.put(dimId, event.world.countEntities(EntityParasiticScent.class));
+        int nexus = 0, water = 0, gnats = 0, scents = 0, simmermen = 0;
+        for (Entity entity : event.world.loadedEntityList) {
+            if (entity instanceof EntityParasiticScent) scents++;
+            if (!(entity instanceof EntityParasiteBase)) continue;
+            if (((EntityParasiteBase) entity).isNoDespawnRequired()) continue; //same as World.countEntities
 
-        if(ConfigHandler.tweaks.spawning.mobCaps.endSimmermenCap > 0 && dimId == 1)
-            end_simmermanCount = event.world.countEntities(EntityInfEnderman.class) + event.world.countEntities(EntityInfEndermanHead.class) + event.world.countEntities(EntityFerEnderman.class);
+            if (entity instanceof EntityPStationaryArchitect) nexus++;
+            else if (entity instanceof EntityInfSquid || entity instanceof EntityLum || (CompatUtil.srpextra.isLoaded() && SRPExtraCompat.isWaterParasite(entity))) water++;
+            else if (entity instanceof EntityAta) gnats++;
+            else if (entity instanceof EntityInfEnderman || entity instanceof EntityInfEndermanHead || entity instanceof EntityFerEnderman) simmermen++;
+        }
+
+        nexusCount.put(dimId, nexus);
+        waterCount.put(dimId, water);
+        gnatCount.put(dimId, gnats);
+        scentCount.put(dimId, scents);
+        if (dimId == 1) end_simmermanCount = simmermen;
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
