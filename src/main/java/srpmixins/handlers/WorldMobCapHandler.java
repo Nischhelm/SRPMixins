@@ -130,7 +130,7 @@ public class WorldMobCapHandler {
             waterCount.merge(dimId, 1, Integer::sum);
         else if(parasite instanceof EntityAta)
             gnatCount.merge(dimId, 1, Integer::sum);
-        else if(dimId == 1 && parasite instanceof EntityInfEnderman || parasite instanceof EntityInfEndermanHead)
+        else if(dimId == 1 && (parasite instanceof EntityInfEnderman || parasite instanceof EntityInfEndermanHead || parasite instanceof EntityFerEnderman))
             end_simmermanCount++;
     }
 }
