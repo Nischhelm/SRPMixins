@@ -26,16 +26,20 @@ import srpmixins.Tags;
 public final class SRPConfigMigration {
 
     private static final String MAIN = "SRParasites.cfg";
+    private static final String SYSTEMS = "SRParasitesSystems.cfg";
     private static final String WORLD = "SRParasitesWorld.cfg";
 
     private static final String PROPERTIES = "parasite_properties";
     private static final String TOOLS = "tools";
+    private static final String PHASES = "parasite_evolution_phases";
     private static final String BIOME = "world_biome";
     private static final String SHROUDED_BIOME = "world_biome_01";
     private static final String VECTOR = "world_emerging_infestation_vector";
     private static final String GENERAL_WORLD = "configuration_world";
     private static final String OLD_TORNADOES = "Enable Venkrol tornadoes";
     private static final String NEW_TORNADOES = "Enable Beckon tornadoes";
+    /** Default lure block cooldowns of phase 1 - 8, the same in all SRP versions */
+    private static final int[] LURE_COOLDOWNS = {10, 20, 50, 250, 300, 600, 600, 1200};
 
     /**
      * The migration steps, oldest first. Each one runs on files older than its version, if the installed SRP version
@@ -43,6 +47,7 @@ public final class SRPConfigMigration {
      */
     private enum Step {
         TO_1_9_12("1.9.12", MAIN, SRPConfigMigration::splitDamageLists),
+        TO_1_9_16("1.9.16", SYSTEMS, SRPConfigMigration::moveLureValues),
         TO_1_10_0_MAIN("1.10.0", MAIN, SRPConfigMigration::renameMobCaps),
         TO_1_10_0_WORLD("1.10.0", WORLD, SRPConfigMigration::moveShroudedBiome),
         TO_1_10_8("1.10.8", WORLD, SRPConfigMigration::fixVectorHealthTypo),
@@ -158,6 +163,26 @@ public final class SRPConfigMigration {
         move(config, PROPERTIES, "Damage Types BlackList", PROPERTIES, "Damage Types BlackList Else");
         move(config, PROPERTIES, "Mobs Additional Weakness", PROPERTIES, "Damage Additional Weakness Else");
         move(config, TOOLS, "Armor Damage Types BlackList", TOOLS, "Armor Damage Types BlackList Else");
+    }
+
+    /**
+     * The points lost by using a carcass were set by "Lure Value" until 1.9.12, and by "Lure Block Cooldown Value" in
+     * 1.9.13 - 1.9.15, where "Carcass Value" was the cooldown. Lure block cooldowns get their default.
+     */
+    private static void moveLureValues(Configuration config) {
+        for (int phase = 1; phase <= LURE_COOLDOWNS.length; phase++) {
+            String category = PHASES + "_" + phase;
+            String carcass = "Phase " + phase + " Carcass Value";
+            String cooldown = "Phase " + phase + " Lure Block Cooldown Value";
+            Property lure = ConfigMigrator.getProperty(config, category, cooldown);
+            if (lure == null) {
+                move(config, category, "Phase " + phase + " Lure Value", category, carcass);
+                continue;
+            }
+            config.getCategory(category).remove(carcass);
+            int defaultCooldown = LURE_COOLDOWNS[phase - 1];
+            if (lure.getInt(defaultCooldown) != defaultCooldown) move(config, category, cooldown, category, carcass);
+        }
     }
 
     private static void renameMobCaps(Configuration config) {

@@ -114,19 +114,17 @@ public final class SRPConfigHistoryGenerator {
 
         Map<String, Map<String, Map<String, List<String>>>> added = new TreeMap<>(Comparator.comparing(DefaultArtifactVersion::new));
         for (int i = 1; i < versions.size(); i++) {
-            for (String fileName : SRPConfigHistory.FILES) {
-                Map<String, Map<String, Object>> previousFile = configs.get(i - 1).get(fileName);
-                for (Map.Entry<String, Map<String, Object>> category : configs.get(i).get(fileName).entrySet()) {
-                    for (String name : category.getValue().keySet()) {
-                        boolean isNew = !previousFile.getOrDefault(category.getKey(), new TreeMap<>()).containsKey(name);
-                        boolean inNewest = newest.get(fileName).getOrDefault(category.getKey(), new TreeMap<>()).containsKey(name);
-                        if (isNew && inNewest) {
-                            added.computeIfAbsent(versions.get(i), k -> new TreeMap<>()).computeIfAbsent(fileName, k -> new TreeMap<>())
-                                    .computeIfAbsent(category.getKey(), k -> new ArrayList<>()).add(name);
-                        }
-                    }
-                }
+            Map<String, Map<String, List<String>>> properties = getAdded(configs, i, configs.subList(configs.size() - 1, configs.size()));
+            if (!properties.isEmpty()) added.put(versions.get(i), properties);
+        }
+        int next = versions.size();
+        for (int i = versions.size() - 1; i > 0; i--) {
+            if (!added.containsKey(versions.get(i))) {
+                Map<String, Map<String, List<String>>> properties = getAdded(configs, i, configs.subList(i, next));
+                if (properties.isEmpty()) continue;
+                added.put(versions.get(i), properties);
             }
+            next = i;
         }
 
         Map<String, Object> json = new TreeMap<>();
@@ -134,5 +132,22 @@ public final class SRPConfigHistoryGenerator {
         json.put("defaults", defaults);
         json.put("added", added);
         return new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(json) + "\n";
+    }
+
+    /** file -> category -> properties that were added in the version with the given index and exist in all given configs */
+    private static Map<String, Map<String, List<String>>> getAdded(List<Map<String, Map<String, Map<String, Object>>>> configs, int index, List<Map<String, Map<String, Map<String, Object>>>> existsIn) {
+        Map<String, Map<String, List<String>>> added = new TreeMap<>();
+        for (String fileName : SRPConfigHistory.FILES) {
+            Map<String, Map<String, Object>> previousFile = configs.get(index - 1).get(fileName);
+            for (Map.Entry<String, Map<String, Object>> category : configs.get(index).get(fileName).entrySet()) {
+                for (String name : category.getValue().keySet()) {
+                    if (previousFile.getOrDefault(category.getKey(), new TreeMap<>()).containsKey(name)) continue;
+                    if (existsIn.stream().allMatch(config -> config.get(fileName).getOrDefault(category.getKey(), new TreeMap<>()).containsKey(name))) {
+                        added.computeIfAbsent(fileName, k -> new TreeMap<>()).computeIfAbsent(category.getKey(), k -> new ArrayList<>()).add(name);
+                    }
+                }
+            }
+        }
+        return added;
     }
 }

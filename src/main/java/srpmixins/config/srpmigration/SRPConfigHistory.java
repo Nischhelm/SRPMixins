@@ -37,7 +37,10 @@ public final class SRPConfigHistory {
     public final List<ArtifactVersion> versions = new ArrayList<>();
     /** file -> category -> property -> default values. Only contains properties whose default changed or that got removed */
     private final Map<String, Map<String, Map<String, List<DefaultRun>>>> defaults = new HashMap<>();
-    /** per version: file -> category -> properties that were added in that version and still exist in the newest version */
+    /**
+     * per version: file -> category -> properties that were added in that version and still exist in the newest version.
+     * Versions without any have the ones that exist at least until the next version with added properties
+     */
     private final List<Map<String, Map<String, List<String>>>> addedProperties = new ArrayList<>();
 
     public static SRPConfigHistory get() {

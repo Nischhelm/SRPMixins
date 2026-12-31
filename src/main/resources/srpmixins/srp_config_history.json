@@ -610,6 +610,13 @@
         ]
       }
     },
+    "1.9.16": {
+      "SRParasites.cfg": {
+        "parasite_properties": [
+          "Gnat Cap"
+        ]
+      }
+    },
     "1.9.19": {
       "SRParasites.cfg": {
         "tools": [

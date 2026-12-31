@@ -141,6 +141,36 @@ public class SRPConfigMigrationTest {
         assertFalse(new Configuration(new File(dir, "SRParasitesWorld.cfg")).hasKey("configuration_world", "Enable Venkrol tornadoes"));
     }
 
+    @Test
+    public void lureValuesBecomeCarcassValues() throws IOException {
+        File dir = copy("1.9.12");
+        set(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_4", "Phase 4 Lure Value", "1234");
+        migrateAll(dir, "1.9.21");
+        assertEquals("1234", get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_4", "Phase 4 Carcass Value").getString());
+        assertNull(get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_4", "Phase 4 Lure Value"));
+
+        for (String version : new String[]{"1.9.13", "1.9.14", "1.9.15"}) {
+            dir = copy(version);
+            set(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_4", "Phase 4 Lure Block Cooldown Value", "1234");
+            set(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_4", "Phase 4 Carcass Value", "77");
+            set(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_5", "Phase 5 Carcass Value", "88");
+            migrateAll(dir, "1.9.21");
+            assertEquals("1234", get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_4", "Phase 4 Carcass Value").getString());
+            // missing properties get their default from SRP
+            assertNull(get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_4", "Phase 4 Lure Block Cooldown Value"));
+            assertNull(get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_5", "Phase 5 Carcass Value"));
+        }
+
+        for (String version : new String[]{"1.9.16", "1.9.17", "1.9.18", "1.9.21"}) {
+            dir = copy(version);
+            set(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_4", "Phase 4 Lure Block Cooldown Value", "1234");
+            set(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_4", "Phase 4 Carcass Value", "77");
+            migrateAll(dir, "1.10.10");
+            assertEquals("1234", get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_4", "Phase 4 Lure Block Cooldown Value").getString());
+            assertEquals("77", get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_4", "Phase 4 Carcass Value").getString());
+        }
+    }
+
     /** SRP versions newer than the history don't get stamped, so their migration still runs once they are known */
     @Test
     public void unknownVersionsGetNewestKnownVersion() throws IOException {
