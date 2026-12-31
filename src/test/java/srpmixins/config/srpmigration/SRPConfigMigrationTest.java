@@ -182,6 +182,21 @@ public class SRPConfigMigrationTest {
         }
     }
 
+    @Test
+    public void disabledPhasesStayDisabled() throws IOException {
+        File dir = copy("1.9.18");
+        set(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases", "Phase Loot Denied", "9");
+        set(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases", "Phase Node Unlock", "8");
+        migrateAll(dir, "1.9.21");
+        assertEquals("11", get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases", "Phase Loot Denied").getString());
+        assertEquals("8", get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases", "Phase Node Unlock").getString());
+
+        dir = copy("1.9.19");
+        set(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases", "Phase Loot Denied", "9");
+        migrateAll(dir, "1.10.10");
+        assertEquals("9", get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases", "Phase Loot Denied").getString());
+    }
+
     /** SRP versions newer than the history don't get stamped, so their migration still runs once they are known */
     @Test
     public void unknownVersionsGetNewestKnownVersion() throws IOException {

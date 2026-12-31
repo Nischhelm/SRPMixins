@@ -50,6 +50,7 @@ public final class SRPConfigMigration {
         TO_1_9_12("1.9.12", MAIN, SRPConfigMigration::splitDamageLists),
         TO_1_9_16("1.9.16", SYSTEMS, SRPConfigMigration::moveLureValues),
         TO_1_9_17("1.9.17", SYSTEMS, SRPConfigMigration::fixFeralIds),
+        TO_1_9_19("1.9.19", SYSTEMS, SRPConfigMigration::raiseDisabledPhases),
         TO_1_10_0_MAIN("1.10.0", MAIN, SRPConfigMigration::renameMobCaps),
         TO_1_10_0_WORLD("1.10.0", WORLD, SRPConfigMigration::moveShroudedBiome),
         TO_1_10_8("1.10.8", WORLD, SRPConfigMigration::fixVectorHealthTypo),
@@ -197,6 +198,14 @@ public final class SRPConfigMigration {
             String[] entries = list.getStringList();
             String[] fixed = Arrays.stream(entries).map(entry -> entry.replace("srparasites:feral_", "srparasites:fer_")).toArray(String[]::new);
             if (!Arrays.equals(entries, fixed)) list.set(fixed);
+        }
+    }
+
+    /** Phase 9 was above the last phase, so it disabled the feature. With phase 9 and 10 existing that's phase 11 */
+    private static void raiseDisabledPhases(Configuration config) {
+        for (String name : new String[]{"Assimilation Stop Hiding", "Beckon Summoning Cooldown", "Collective Consciousness", "Colony Unlock", "Feral COTH", "Fishing Denied", "Loot Denied", "Node Unlock", "Parasites Ignore Sunlight", "Rupter Stop Hiding", "Sleep Point Multiplier", "Total Slaughter"}) {
+            Property phase = ConfigMigrator.getProperty(config, PHASES, "Phase " + name);
+            if (phase != null && phase.getInt(0) == 9) phase.set(11);
         }
     }
 
