@@ -26,8 +26,18 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      - name: Build and Publish
-        run: ./gradlew build publishMods --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64
+      # maven.minecraftforge.net often times out. Finished downloads are kept between the attempts
+      - name: Build
+        run: |
+          for attempt in 1 2 3 4 5; do
+            ./gradlew build --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64 -Dorg.gradle.internal.http.connectionTimeout=60000 -Dorg.gradle.internal.http.socketTimeout=120000 && exit 0
+            echo "::warning::Build attempt $attempt failed"
+            sleep 30
+          done
+          exit 1
+
+      - name: Publish
+        run: ./gradlew publishMods --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
