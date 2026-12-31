@@ -2,6 +2,7 @@ package srpmixins.config.srpmigration;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -48,10 +49,13 @@ public final class SRPConfigMigration {
     private enum Step {
         TO_1_9_12("1.9.12", MAIN, SRPConfigMigration::splitDamageLists),
         TO_1_9_16("1.9.16", SYSTEMS, SRPConfigMigration::moveLureValues),
+        TO_1_9_17("1.9.17", SYSTEMS, SRPConfigMigration::fixFeralIds),
         TO_1_10_0_MAIN("1.10.0", MAIN, SRPConfigMigration::renameMobCaps),
         TO_1_10_0_WORLD("1.10.0", WORLD, SRPConfigMigration::moveShroudedBiome),
         TO_1_10_8("1.10.8", WORLD, SRPConfigMigration::fixVectorHealthTypo),
-        TO_1_10_10("1.10.10", WORLD, SRPConfigMigration::renameTornadoes);
+        TO_1_10_10("1.10.10", WORLD, SRPConfigMigration::renameTornadoes),
+        /** SRP doesn't fix the ids in existing lists, so files written by newer versions can still have them */
+        TO_1_10_10_FERAL("1.10.10", SYSTEMS, SRPConfigMigration::fixFeralIds);
 
         private final ArtifactVersion version;
         private final String fileName;
@@ -182,6 +186,17 @@ public final class SRPConfigMigration {
             config.getCategory(category).remove(carcass);
             int defaultCooldown = LURE_COOLDOWNS[phase - 1];
             if (lure.getInt(defaultCooldown) != defaultCooldown) move(config, category, cooldown, category, carcass);
+        }
+    }
+
+    /** The feral parasites are called fer_*, the default spawn lists of 1.9.13 - 1.9.16 had them as feral_* */
+    private static void fixFeralIds(Configuration config) {
+        for (int phase = -1; phase <= 10; phase++) {
+            Property list = ConfigMigrator.getProperty(config, PHASES + "_" + phase, "Phase " + phase + " Spawn Entity List");
+            if (list == null || !list.isList()) continue;
+            String[] entries = list.getStringList();
+            String[] fixed = Arrays.stream(entries).map(entry -> entry.replace("srparasites:feral_", "srparasites:fer_")).toArray(String[]::new);
+            if (!Arrays.equals(entries, fixed)) list.set(fixed);
         }
     }
 

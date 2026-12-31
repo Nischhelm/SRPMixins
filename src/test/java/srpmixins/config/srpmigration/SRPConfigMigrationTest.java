@@ -171,6 +171,17 @@ public class SRPConfigMigrationTest {
         }
     }
 
+    @Test
+    public void feralIdsGetFixed() throws IOException {
+        String[][] runs = {{"1.9.14", "1.9.21"}, {"1.9.14", "1.10.10"}, {"1.9.21", "1.10.10"}, {"1.10.9", "1.10.10"}};
+        for (String[] run : runs) {
+            File dir = copy(run[0]);
+            set(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_5", "Phase 5 Spawn Entity List", new String[]{"srparasites:feral_cow;10;1;2", "srparasites:rupter;10;1;2"});
+            migrateAll(dir, run[1]);
+            assertArrayEquals(new String[]{"srparasites:fer_cow;10;1;2", "srparasites:rupter;10;1;2"}, get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_5", "Phase 5 Spawn Entity List").getStringList());
+        }
+    }
+
     /** SRP versions newer than the history don't get stamped, so their migration still runs once they are known */
     @Test
     public void unknownVersionsGetNewestKnownVersion() throws IOException {
