@@ -197,6 +197,18 @@ public class SRPConfigMigrationTest {
         assertEquals("9", get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases", "Phase Loot Denied").getString());
     }
 
+    @Test
+    public void regenGetsConvertedToPerSecond() throws IOException {
+        File dir = copy("1.9.21");
+        set(dir, "SRParasites.cfg", "parasite_properties_adapted", "Version Adapted Regen", "0.15");
+        set(dir, "SRParasites.cfg", "parasite_properties_pure", "Version Pure Regen", "0.0");
+        set(dir, "SRParasites.cfg", "parasite_properties_ancient", "Version Ancient Regen", "100.0");
+        migrateAll(dir, "1.10.10");
+        assertEquals("3.0", get(dir, "SRParasites.cfg", "parasite_properties_adapted", "Version Adapted Regen").getString());
+        assertEquals("0.0", get(dir, "SRParasites.cfg", "parasite_properties_pure", "Version Pure Regen").getString());
+        assertEquals("1024.0", get(dir, "SRParasites.cfg", "parasite_properties_ancient", "Version Ancient Regen").getString());
+    }
+
     /** SRP versions newer than the history don't get stamped, so their migration still runs once they are known */
     @Test
     public void unknownVersionsGetNewestKnownVersion() throws IOException {

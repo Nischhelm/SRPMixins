@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Consumer;
 
@@ -52,6 +53,7 @@ public final class SRPConfigMigration {
         TO_1_9_17("1.9.17", SYSTEMS, SRPConfigMigration::fixFeralIds),
         TO_1_9_19("1.9.19", SYSTEMS, SRPConfigMigration::raiseDisabledPhases),
         TO_1_10_0_MAIN("1.10.0", MAIN, SRPConfigMigration::renameMobCaps),
+        TO_1_10_0_REGEN("1.10.0", MAIN, SRPConfigMigration::convertRegen),
         TO_1_10_0_WORLD("1.10.0", WORLD, SRPConfigMigration::moveShroudedBiome),
         TO_1_10_8("1.10.8", WORLD, SRPConfigMigration::fixVectorHealthTypo),
         TO_1_10_10("1.10.10", WORLD, SRPConfigMigration::renameTornadoes),
@@ -206,6 +208,15 @@ public final class SRPConfigMigration {
         for (String name : new String[]{"Assimilation Stop Hiding", "Beckon Summoning Cooldown", "Collective Consciousness", "Colony Unlock", "Feral COTH", "Fishing Denied", "Loot Denied", "Node Unlock", "Parasites Ignore Sunlight", "Rupter Stop Hiding", "Sleep Point Multiplier", "Total Slaughter"}) {
             Property phase = ConfigMigrator.getProperty(config, PHASES, "Phase " + name);
             if (phase != null && phase.getInt(0) == 9) phase.set(11);
+        }
+    }
+
+    /** Parasites heal once per second instead of every tick */
+    private static void convertRegen(Configuration config) {
+        for (String type : new String[]{"Adapted", "Ancient", "Deterrent", "Preeminent", "Primitive", "Pure"}) {
+            Property regen = ConfigMigrator.getProperty(config, PROPERTIES + "_" + type.toLowerCase(Locale.ROOT), "Version " + type + " Regen");
+            if (regen == null || !regen.isDoubleValue()) continue;
+            regen.set(Math.min(1024.0, Math.round(regen.getDouble() * 20 * 10000) / 10000.0));
         }
     }
 
