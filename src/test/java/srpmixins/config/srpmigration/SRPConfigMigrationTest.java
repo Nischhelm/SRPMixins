@@ -25,13 +25,14 @@ import org.junit.rules.TemporaryFolder;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 public class SRPConfigMigrationTest {
 
     private static final File CONFIGS = new File("src/test/resources/srp-default-configs");
     private static final File HISTORY = new File("src/main/resources" + SRPConfigHistory.RESOURCE);
-    private static final String[] TARGETS = {"1.9.21", "1.10.9"};
+    private static final String[] TARGETS = {"1.9.21", "1.10.9", "1.10.10"};
 
     @Rule
     public TemporaryFolder tmp = new TemporaryFolder();
@@ -132,6 +133,42 @@ public class SRPConfigMigrationTest {
     }
 
     @Test
+    public void disabledTornadoesStayDisabled() throws IOException {
+        File dir = copy("1.10.9");
+        set(dir, "SRParasitesWorld.cfg", "configuration_world", "Enable Venkrol tornadoes", "false");
+        migrateAll(dir, "1.10.10");
+        assertEquals("false", get(dir, "SRParasitesWorld.cfg", "configuration_world", "Enable Beckon tornadoes").getString());
+        assertFalse(new Configuration(new File(dir, "SRParasitesWorld.cfg")).hasKey("configuration_world", "Enable Venkrol tornadoes"));
+    }
+
+    /** SRPMixins 3.0.3 and older stamped 1.10.0 - 1.10.9 configs as 1.10.10 without migrating them */
+    @Test
+    public void wronglyStampedConfigsGetRepaired() throws IOException {
+        File dir = copyStamped("1.10.9", "1.10.10");
+        set(dir, "SRParasitesWorld.cfg", "configuration_world", "Enable Venkrol tornadoes", "false");
+        set(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_3", "Phase 3 Dislodgment Cost", "7.0");
+        Configuration world = new Configuration(new File(dir, "SRParasitesWorld.cfg"), "1.10.10");
+        world.get("configuration_world", "Enable Beckon tornadoes", true);
+        world.save();
+
+        migrateAll(dir, "1.10.10");
+        assertEquals("false", get(dir, "SRParasitesWorld.cfg", "configuration_world", "Enable Beckon tornadoes").getString());
+        assertFalse(new Configuration(new File(dir, "SRParasitesWorld.cfg")).hasKey("configuration_world", "Enable Venkrol tornadoes"));
+        assertEquals("7.0", get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_3", "Phase 3 Dislodgment Cost").getString());
+        // old defaults are removed, so SRP writes the new ones
+        assertNull(get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_2", "Phase 2 Dislodgment Cost"));
+        assertNull(get(dir, "SRParasitesSystems.cfg", "parasite_dislodgment_012", "Dislo 12 Point Cost"));
+    }
+
+    @Test
+    public void correctlyStampedConfigsAreNotRepaired() throws IOException {
+        File dir = copyStamped("1.10.10", "1.10.10");
+        set(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_2", "Phase 2 Dislodgment Cost", "3.0");
+        migrateAll(dir, "1.10.10");
+        assertEquals("3.0", get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_2", "Phase 2 Dislodgment Cost").getString());
+    }
+
+    @Test
     public void changedValuesStay() throws IOException {
         File dir = copy("1.9.12");
         // default is 32 in 1.9.12 and 40 from 1.9.13 on
@@ -153,6 +190,14 @@ public class SRPConfigMigrationTest {
         File dir = tmp.newFolder();
         for (String fileName : SRPConfigHistory.FILES) {
             Files.copy(new File(new File(CONFIGS, version), fileName).toPath(), new File(dir, fileName).toPath(), StandardCopyOption.REPLACE_EXISTING);
+        }
+        return dir;
+    }
+
+    private File copyStamped(String version, String stamp) throws IOException {
+        File dir = copy(version);
+        for (String fileName : SRPConfigHistory.FILES) {
+            new Configuration(new File(dir, fileName), stamp).save();
         }
         return dir;
     }

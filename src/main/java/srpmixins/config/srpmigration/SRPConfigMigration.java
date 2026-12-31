@@ -10,6 +10,7 @@ import java.util.function.Consumer;
 import javax.annotation.Nullable;
 
 import net.minecraftforge.common.config.Configuration;
+import net.minecraftforge.common.config.Property;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.versioning.ArtifactVersion;
 import net.minecraftforge.fml.common.versioning.DefaultArtifactVersion;
@@ -32,6 +33,9 @@ public final class SRPConfigMigration {
     private static final String BIOME = "world_biome";
     private static final String SHROUDED_BIOME = "world_biome_01";
     private static final String VECTOR = "world_emerging_infestation_vector";
+    private static final String GENERAL_WORLD = "configuration_world";
+    private static final String OLD_TORNADOES = "Enable Venkrol tornadoes";
+    private static final String NEW_TORNADOES = "Enable Beckon tornadoes";
 
     /**
      * The migration steps, oldest first. Each one runs on files older than its version, if the installed SRP version
@@ -41,7 +45,8 @@ public final class SRPConfigMigration {
         TO_1_9_12("1.9.12", MAIN, SRPConfigMigration::splitDamageLists),
         TO_1_10_0_MAIN("1.10.0", MAIN, SRPConfigMigration::renameMobCaps),
         TO_1_10_0_WORLD("1.10.0", WORLD, SRPConfigMigration::moveShroudedBiome),
-        TO_1_10_8("1.10.8", WORLD, SRPConfigMigration::fixVectorHealthTypo);
+        TO_1_10_8("1.10.8", WORLD, SRPConfigMigration::fixVectorHealthTypo),
+        TO_1_10_10("1.10.10", WORLD, SRPConfigMigration::renameTornadoes);
 
         private final ArtifactVersion version;
         private final String fileName;
@@ -56,6 +61,8 @@ public final class SRPConfigMigration {
 
     /** Detected version range per config directory, from before the first file in it got migrated */
     private static final Map<File, int[]> DETECTED_VERSIONS = new HashMap<>();
+    /** Whether the config directory needs {@link #isWronglyStamped}'s repair, from before the first file in it got migrated */
+    private static final Map<File, Boolean> WRONGLY_STAMPED = new HashMap<>();
     private static final List<Configuration> MIGRATED = new ArrayList<>();
 
     private SRPConfigMigration() {
@@ -69,8 +76,14 @@ public final class SRPConfigMigration {
      * Loads the SRP config file, migrated to the given SRP version. Migrated files get written right away, so SRP
      * loading the file again reads the migrated version.
      */
-    public static Configuration loadAndMigrate(File file, String srpVersion) {
-        Configuration config = ConfigMigrator.loadAndMigrate(file, srpVersion, (cfg, fileVersion) -> migrate(cfg, file, fileVersion, new DefaultArtifactVersion(srpVersion)));
+    public static Configuration loadAndMigrate(File file, String version) {
+        ArtifactVersion srpVersion = new DefaultArtifactVersion(version);
+
+        boolean repair = WRONGLY_STAMPED.computeIfAbsent(file.getAbsoluteFile().getParentFile(), SRPConfigMigration::isWronglyStamped);
+        Configuration config = ConfigMigrator.loadAndMigrate(file, version, (cfg, fileVersion) -> {
+            if (!repair) migrate(cfg, file, fileVersion, srpVersion);
+        });
+        if (repair) migrate(config, file, new DefaultArtifactVersion("1.10.9"), srpVersion);
         if (config.hasChanged()) {
             config.save();
             MIGRATED.add(config);
@@ -109,6 +122,18 @@ public final class SRPConfigMigration {
         }
     }
 
+    /**
+     * SRPMixins 3.0.3 and older stamped configs from SRP 1.10.0 - 1.10.9 as 1.10.10 without migrating them to it. Those
+     * still have the old tornado option, which doesn't exist in configs created by SRP 1.10.10.
+     */
+    private static boolean isWronglyStamped(File dir) {
+        File file = new File(dir, WORLD);
+        if (!file.isFile() || file.length() == 0) return false;
+        Configuration config = new Configuration(file);
+        String version = config.getLoadedConfigVersion();
+        return version != null && !ConfigMigrator.isOlderThan(new DefaultArtifactVersion(version), "1.10.10") && config.hasKey(GENERAL_WORLD, OLD_TORNADOES);
+    }
+
     private static int[] detectVersion(File dir, SRPConfigHistory history) {
         Map<String, Configuration> configs = new HashMap<>();
         for (String name : SRPConfigHistory.FILES) {
@@ -145,6 +170,19 @@ public final class SRPConfigMigration {
     private static void fixVectorHealthTypo(Configuration config) {
         move(config, VECTOR, "EIV Default Heatlh", VECTOR, "EIV Default Health");
         move(config, VECTOR, "EIV Heatlh Cap", VECTOR, "EIV Health Cap");
+    }
+
+    /** Wrongly stamped files have both options, there disabled tornadoes stay disabled */
+    private static void renameTornadoes(Configuration config) {
+        Property oldProperty = ConfigMigrator.getProperty(config, GENERAL_WORLD, OLD_TORNADOES);
+        if (oldProperty == null) return;
+        Property newProperty = ConfigMigrator.getProperty(config, GENERAL_WORLD, NEW_TORNADOES);
+        if (newProperty == null) {
+            ConfigMigrator.moveProperty(config, GENERAL_WORLD, OLD_TORNADOES, GENERAL_WORLD, NEW_TORNADOES);
+            return;
+        }
+        if (!oldProperty.getBoolean(true)) newProperty.set(false);
+        config.getCategory(GENERAL_WORLD).remove(OLD_TORNADOES);
     }
 
     /**

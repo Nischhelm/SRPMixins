@@ -1507,7 +1507,6 @@
           "Bough spawns replacement",
           "Enable SRP celestial objects",
           "Enable Thornshade growth",
-          "Enable Venkrol tornadoes",
           "Enable bush climbing",
           "Fog Nullifier max uses",
           "Frozen variant biome blacklist",
@@ -1765,6 +1764,85 @@
           "EIV Health Cap"
         ]
       }
+    },
+    "1.10.10": {
+      "SRParasitesMobs.cfg": {
+        "srparasites:anc_dreadnaut": [
+          "Ancient Dreadnaut Melee Aura Damage"
+        ],
+        "srparasites:anc_overlord": [
+          "Ancient Overlord Projectile Damage"
+        ],
+        "srparasites:bogle": [
+          "Bogle Melee Aura Damage"
+        ],
+        "srparasites:buglin": [
+          "Buglin Death Explosion Griefing",
+          "Giga Buglin Death Explosion Enabled",
+          "Giga Buglin Death Explosion Strength"
+        ],
+        "srparasites:haunter": [
+          "Haunter Projectile Damage"
+        ],
+        "srparasites:kirin": [
+          "Enhanced Void Orb Rendering",
+          "Enhanced Void Orb Shader Gate Override"
+        ],
+        "srparasites:sim_adventurer": [
+          "Assimilated Adventurer Needed Assimilation Value"
+        ],
+        "srparasites:wraith": [
+          "Wraith Melee Aura Damage"
+        ]
+      },
+      "SRParasitesSystems.cfg": {
+        "configuration_systems": [
+          "Evolution Flocks Base Size",
+          "Evolution Flocks Debug Common",
+          "Evolution Flocks Enabled",
+          "Evolution Flocks Maximum Active",
+          "Evolution Flocks Size Per Phase",
+          "Evolution Flocks Spawn Chance",
+          "Evolution Flocks Spawn Interval"
+        ],
+        "status_effects": [
+          "Needler Allow on Players",
+          "Needler Damage Player"
+        ]
+      },
+      "SRParasitesWorld.cfg": {
+        "configuration_world": [
+          "Distant Beckon tornado render distance",
+          "Enable Beckon tornadoes",
+          "Enable Cold Star Blizzards",
+          "Enable Twenty Seven Tentacles",
+          "Enable distant Beckon tornado rendering",
+          "Enhanced Beckon Tornado Shader Gate Override",
+          "Enhanced Beckon tornado rendering",
+          "Enhanced Meteor Flight Ticks",
+          "Enhanced Meteor Maximum Impact Chunks",
+          "Enhanced Meteor Minimum Impact Chunks",
+          "Enhanced Meteor Shader Gate Override",
+          "Enhanced Meteor Visuals",
+          "Enhanced Meteor Warning Ticks",
+          "Enhanced Visuals Shader Gate Override",
+          "Meteor Impact Frame",
+          "Twenty Seven Ambient Particles",
+          "Twenty Seven Ambient Sounds",
+          "Twenty Seven Atmospheric Fog",
+          "Twenty Seven Fog Blend",
+          "Twenty Seven Frequent Impact Testing",
+          "Twenty Seven Impact Camera Shake",
+          "Twenty Seven Impact Shake Strength",
+          "Twenty Seven Sound Interval Maximum Ticks",
+          "Twenty Seven Sound Interval Minimum Ticks",
+          "Twenty Seven Sound Volume",
+          "Twenty Seven Tentacle Rof Creative Debug"
+        ],
+        "world_colony": [
+          "Ignore Colony Lock Without Colonies"
+        ]
+      }
     }
   },
   "defaults": {
@@ -1783,7 +1861,7 @@
           ],
           [
             "1.10.4",
-            "1.10.9",
+            "1.10.10",
             "0"
           ]
         ],
@@ -1804,7 +1882,7 @@
           ],
           [
             "1.9.7",
-            "1.10.9",
+            "1.10.10",
             "20"
           ]
         ],
@@ -1816,7 +1894,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "1000"
           ]
         ],
@@ -1833,7 +1911,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "300"
           ]
         ],
@@ -1850,7 +1928,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "2000"
           ]
         ],
@@ -1867,7 +1945,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "300"
           ]
         ],
@@ -1900,7 +1978,7 @@
           ],
           [
             "1.10.7",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:coth;2"
             ]
@@ -1919,7 +1997,7 @@
           ],
           [
             "1.10.5",
-            "1.10.9",
+            "1.10.10",
             "3"
           ]
         ],
@@ -1934,7 +2012,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             [
               "srmonstress",
               "minecraft:creeper",
@@ -1967,7 +2045,7 @@
           ],
           [
             "1.10.5",
-            "1.10.9",
+            "1.10.10",
             "3"
           ]
         ],
@@ -2181,7 +2259,7 @@
           ],
           [
             "1.10.5",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:sim_dragone;3;60;4",
               "srparasites:hi_golem;3;40;2",
@@ -2253,7 +2331,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "9"
           ]
         ],
@@ -2265,7 +2343,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "200"
           ]
         ],
@@ -2277,7 +2355,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "4.0"
           ]
         ],
@@ -2289,7 +2367,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "7.0"
           ]
         ],
@@ -2301,7 +2379,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "60"
           ]
         ],
@@ -2322,7 +2400,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "30.0"
           ]
         ]
@@ -2336,7 +2414,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "10.0"
           ]
         ],
@@ -2348,7 +2426,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "2"
           ]
         ],
@@ -2360,7 +2438,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "5"
           ]
         ]
@@ -2374,7 +2452,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "1000"
           ]
         ],
@@ -2386,7 +2464,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "10.0"
           ]
         ]
@@ -2400,7 +2478,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "8"
           ]
         ],
@@ -2412,7 +2490,7 @@
           ],
           [
             "1.9.8",
-            "1.10.9",
+            "1.10.10",
             "32.0"
           ]
         ],
@@ -2424,7 +2502,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "14"
           ]
         ],
@@ -2436,7 +2514,7 @@
           ],
           [
             "1.9.8",
-            "1.10.9",
+            "1.10.10",
             "48.0"
           ]
         ],
@@ -2448,7 +2526,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "20"
           ]
         ],
@@ -2460,7 +2538,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "128.0"
           ]
         ]
@@ -2474,7 +2552,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "18"
           ]
         ],
@@ -2486,7 +2564,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "30000"
           ]
         ],
@@ -2498,7 +2576,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "10.0"
           ]
         ],
@@ -2510,7 +2588,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "20.0"
           ]
         ],
@@ -2529,7 +2607,7 @@
           ],
           [
             "1.9.10",
-            "1.10.9",
+            "1.10.10",
             "200"
           ]
         ]
@@ -2543,7 +2621,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "30.0"
           ]
         ],
@@ -2555,7 +2633,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "6"
           ]
         ],
@@ -2567,7 +2645,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "2.0"
           ]
         ],
@@ -2579,7 +2657,7 @@
           ],
           [
             "1.9.7",
-            "1.10.9",
+            "1.10.10",
             "0.05"
           ]
         ],
@@ -2591,7 +2669,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "4.0"
           ]
         ],
@@ -2603,7 +2681,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "20"
           ]
         ],
@@ -2624,7 +2702,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "13"
           ]
         ],
@@ -2636,7 +2714,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "1000"
           ]
         ],
@@ -2648,7 +2726,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "7.0"
           ]
         ],
@@ -2660,7 +2738,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "14.0"
           ]
         ],
@@ -2672,7 +2750,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "130"
           ]
         ],
@@ -2705,7 +2783,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "21"
           ]
         ],
@@ -2717,7 +2795,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "4.0"
           ]
         ],
@@ -2729,7 +2807,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "42"
           ]
         ],
@@ -2741,7 +2819,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "5.0"
           ]
         ],
@@ -2758,7 +2836,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "19"
           ]
         ],
@@ -2770,7 +2848,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "4.5"
           ]
         ],
@@ -2787,7 +2865,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "38"
           ]
         ],
@@ -2799,7 +2877,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "6.0"
           ]
         ],
@@ -2811,7 +2889,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "17"
           ]
         ],
@@ -2823,7 +2901,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "5.0"
           ]
         ],
@@ -2835,7 +2913,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "34"
           ]
         ],
@@ -2847,7 +2925,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "7.0"
           ]
         ],
@@ -2859,7 +2937,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "50000"
           ]
         ],
@@ -2871,7 +2949,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "21"
           ]
         ],
@@ -2883,7 +2961,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "4.0"
           ]
         ],
@@ -2895,7 +2973,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "42"
           ]
         ],
@@ -2907,7 +2985,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "5.0"
           ]
         ],
@@ -2924,7 +3002,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "17"
           ]
         ],
@@ -2936,7 +3014,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "4.0"
           ]
         ],
@@ -2948,7 +3026,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "34"
           ]
         ],
@@ -2960,7 +3038,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "5.0"
           ]
         ],
@@ -2977,7 +3055,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "19"
           ]
         ],
@@ -2989,7 +3067,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "4.5"
           ]
         ],
@@ -3006,7 +3084,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "38"
           ]
         ],
@@ -3018,7 +3096,7 @@
           ],
           [
             "1.9.20",
-            "1.10.9",
+            "1.10.10",
             "6.0"
           ]
         ]
@@ -3047,7 +3125,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent3;40;1;false",
               "srparasites:ada_arachnida_drop;40;2;true",
@@ -3067,7 +3145,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;2;minecraft:hunger;0;0",
               "0;35;2;srparasites:needler;0;0",
@@ -3096,7 +3174,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent4;60;3;false",
               "srparasites:ada_arachnida_drop;80;3;true",
@@ -3135,7 +3213,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             "8"
           ]
         ],
@@ -3147,7 +3225,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             "4"
           ]
         ],
@@ -3161,7 +3239,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:beckon_drop;20;3;true"
             ]
@@ -3198,7 +3276,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             "16"
           ]
         ],
@@ -3210,7 +3288,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             "6"
           ]
         ],
@@ -3224,7 +3302,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:beckon_drop;60;7;true"
             ]
@@ -3261,7 +3339,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             "32"
           ]
         ],
@@ -3273,7 +3351,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             "8"
           ]
         ],
@@ -3287,7 +3365,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:beckon_drop;80;10;true"
             ]
@@ -3326,7 +3404,7 @@
           ],
           [
             "1.9.15",
-            "1.10.9",
+            "1.10.10",
             [
               "ground;srparasites:pri_summoner;0.2;6",
               "ground;srparasites:pri_manducater;0.4;6",
@@ -3376,7 +3454,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent5;70;1;false",
               "srparasites:hive_scrap;80;7;false"
@@ -3396,7 +3474,7 @@
           ],
           [
             "1.9.11",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;4;minecraft:hunger;0;0",
               "0;120;6;srparasites:needler;0;0",
@@ -3429,7 +3507,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent3;40;2;false",
               "srparasites:ada_bolster_drop;40;1;true",
@@ -3449,7 +3527,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;2;minecraft:hunger;0;0",
               "0;35;2;srparasites:needler;0;0",
@@ -3478,7 +3556,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent4;60;3;false",
               "srparasites:ada_bolster_drop;80;1;true",
@@ -3496,7 +3574,7 @@
           ],
           [
             "1.9.12",
-            "1.10.9",
+            "1.10.10",
             "6.0"
           ]
         ],
@@ -3517,7 +3595,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent5;80;1;false",
               "srparasites:hive_scrap;80;7;false"
@@ -3540,7 +3618,7 @@
           ],
           [
             "1.9.10",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:overseer",
               "srparasites:vigilante",
@@ -3562,7 +3640,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;4;minecraft:hunger;0;0",
               "0;120;4;srparasites:needler;0;0",
@@ -3583,7 +3661,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent5;80;1;false"
             ]
@@ -3599,7 +3677,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             [
               "srpmeshi:raw_buglin;50;1;true"
             ]
@@ -3617,7 +3695,7 @@
           ],
           [
             "1.9.11",
-            "1.10.9",
+            "1.10.10",
             [
               "30;3;minecraft:regeneration",
               "60;2;srparasites:foster",
@@ -3642,7 +3720,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent5;80;1;false",
               "srparasites:hive_scrap;80;7;false"
@@ -3662,7 +3740,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;4;minecraft:hunger;0;0",
               "0;120;4;srparasites:needler;0;0",
@@ -3684,7 +3762,7 @@
           ],
           [
             "1.10.7",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:rupter;3;1",
               "srparasites:buglin;3;2"
@@ -3724,7 +3802,7 @@
           ],
           [
             "1.10.8",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:rupter;4;1",
               "srparasites:buglin;5;2",
@@ -3764,7 +3842,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:ada_devourer_drop;40;2;true",
               "srparasites:lurecomponent3;40;2;false",
@@ -3794,7 +3872,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:ada_devourer_drop;40;4;true",
               "srparasites:lurecomponent4;30;3;false",
@@ -3825,7 +3903,7 @@
           ],
           [
             "1.9.12",
-            "1.10.9",
+            "1.10.10",
             [
               "100;minecraft:speed;0",
               "100;srparasites:debar;1",
@@ -3844,7 +3922,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:dispatcher_drop;20;7;true"
             ]
@@ -3874,7 +3952,7 @@
           ],
           [
             "1.9.12",
-            "1.10.9",
+            "1.10.10",
             [
               "200;minecraft:speed;1",
               "200;minecraft:regeneration;2",
@@ -3894,7 +3972,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:dispatcher_drop;65;15;true"
             ]
@@ -3926,7 +4004,7 @@
           ],
           [
             "1.9.12",
-            "1.10.9",
+            "1.10.10",
             [
               "300;minecraft:speed;2",
               "300;minecraft:regeneration;3",
@@ -3947,7 +4025,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:dispatcher_drop;90;30;true"
             ]
@@ -3981,7 +4059,7 @@
           ],
           [
             "1.9.12",
-            "1.10.9",
+            "1.10.10",
             [
               "400;minecraft:speed;3",
               "400;minecraft:regeneration;4",
@@ -4003,7 +4081,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:false_apple;100;1;true",
               "srparasites:trophy_boom_orb;100;1;true"
@@ -4020,7 +4098,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:fishlin;20;3;true"
             ]
@@ -4036,7 +4114,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             [
               "srpmeshi:vilebeefr;40;1;true"
             ]
@@ -4054,7 +4132,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent1;30;2;true",
               "srparasites:hijacked_drop;30;2;true"
@@ -4073,7 +4151,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent5;70;1;false"
             ]
@@ -4098,7 +4176,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent5;80;1;false",
               "srparasites:hive_scrap;80;7;false"
@@ -4118,7 +4196,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;4;minecraft:hunger;0;0",
               "0;120;4;srparasites:needler;0;0",
@@ -4144,7 +4222,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:bloody_rod;20;3;true"
             ]
@@ -4160,7 +4238,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:hijacked_drop;20;1;true",
               "srparasites:bloody_iron_ingot;20;3;true"
@@ -4177,7 +4255,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:bloody_bone;20;3;true"
             ]
@@ -4196,7 +4274,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:assimilated_flesh;80;7;false",
               "srparasites:lurecomponent2;10;4;true"
@@ -4213,7 +4291,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:trophy_void_orb;100;1;true"
             ]
@@ -4231,7 +4309,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent1;30;2;true",
               "srparasites:hijacked_drop;30;2;true"
@@ -4261,7 +4339,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent3;60;2;false",
               "srparasites:ada_longarms_drop;40;2;true",
@@ -4281,7 +4359,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;2;minecraft:hunger;0;0",
               "0;35;2;srparasites:needler;0;0",
@@ -4310,7 +4388,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:ada_longarms_drop;60;2;true",
               "srparasites:lurecomponent4;80;1;false",
@@ -4341,7 +4419,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent3;40;2;false",
               "srparasites:ada_manducater_drop;40;1;false",
@@ -4361,7 +4439,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;2;minecraft:hunger;0;0",
               "0;35;2;srparasites:needler;0;0",
@@ -4390,7 +4468,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:ada_manducater_drop;60;1;false",
               "srparasites:lurecomponent4;80;1;false",
@@ -4410,7 +4488,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent1;60;2;true"
             ]
@@ -4426,7 +4504,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:false_apple;10;1;true"
             ]
@@ -4444,7 +4522,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent5;80;1;false"
             ]
@@ -4463,7 +4541,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;3;minecraft:hunger;0;0",
               "0;70;3;srparasites:needler;0;0",
@@ -4484,7 +4562,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent5;80;1;false"
             ]
@@ -4503,7 +4581,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;3;minecraft:hunger;0;0",
               "0;70;3;srparasites:needler;0;0",
@@ -4524,7 +4602,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent5;80;1;false"
             ]
@@ -4540,7 +4618,7 @@
           ],
           [
             "1.9.11",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:rupter;1;1",
               "srparasites:grunt;0.5;1"
@@ -4555,7 +4633,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "10"
           ]
         ]
@@ -4582,7 +4660,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent3;40;2;false",
               "srparasites:ada_reeker_drop;40;1;false",
@@ -4602,7 +4680,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;2;minecraft:hunger;0;0",
               "0;35;2;srparasites:needler;0;0",
@@ -4631,7 +4709,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:ada_reeker_drop;60;3;false",
               "srparasites:lurecomponent4;80;1;false",
@@ -4649,7 +4727,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "16"
           ]
         ]
@@ -4663,7 +4741,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "32"
           ]
         ]
@@ -4677,7 +4755,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "48"
           ]
         ]
@@ -4691,7 +4769,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "128"
           ]
         ]
@@ -4707,7 +4785,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent1;70;2;true"
             ]
@@ -4723,7 +4801,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "0.04"
           ]
         ]
@@ -4748,7 +4826,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:assimilated_flesh;80;1;false",
               "srparasites:lurecomponent2;10;1;true",
@@ -4777,7 +4855,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:assimilated_flesh;80;2;false",
               "srparasites:lurecomponent2;10;1;true",
@@ -4795,7 +4873,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "-1"
           ]
         ]
@@ -4809,7 +4887,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:pearl;10;1;false"
             ]
@@ -4863,7 +4941,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:assimilated_flesh;80;2;false",
               "srparasites:lurecomponent2;10;1;true"
@@ -4883,7 +4961,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:assimilated_flesh;80;1;false",
               "srparasites:lurecomponent2;10;1;true"
@@ -4903,7 +4981,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:assimilated_flesh;80;2;false",
               "srparasites:lurecomponent2;10;1;true"
@@ -4923,7 +5001,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:assimilated_flesh;80;1;false",
               "srparasites:lurecomponent2;10;1;true"
@@ -4943,7 +5021,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:assimilated_flesh;80;2;false",
               "srparasites:lurecomponent2;10;1;true"
@@ -4958,7 +5036,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "-1"
           ]
         ]
@@ -4983,7 +5061,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:assimilated_flesh;80;1;false",
               "srparasites:lurecomponent2;10;1;true",
@@ -5004,7 +5082,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:assimilated_flesh;20;1;false",
               "srparasites:lurecomponent2;10;1;true"
@@ -5021,7 +5099,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:hive_scrap;80;3;false"
             ]
@@ -5050,7 +5128,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent3;60;2;false",
               "srparasites:ada_summoner_drop;40;1;false",
@@ -5066,7 +5144,7 @@
           ],
           [
             "1.9.10",
-            "1.10.9",
+            "1.10.10",
             "1.0"
           ]
         ],
@@ -5082,7 +5160,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;2;minecraft:hunger;0;0",
               "0;35;2;srparasites:needler;0;0",
@@ -5098,7 +5176,7 @@
           ],
           [
             "1.9.10",
-            "1.10.9",
+            "1.10.10",
             "1.5"
           ]
         ],
@@ -5123,7 +5201,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:ada_summoner_drop;80;1;false",
               "srparasites:lurecomponent4;60;1;false",
@@ -5154,7 +5232,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:assimilated_flesh;80;1;false",
               "srparasites:lurecomponent3;10;1;true",
@@ -5176,7 +5254,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent3;40;2;false",
               "srparasites:ada_tozoon_drop;40;1;true",
@@ -5196,7 +5274,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent4;60;3;false",
               "srparasites:ada_tozoon_drop;80;1;true",
@@ -5218,7 +5296,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent3;40;2;false",
               "srparasites:ada_vermin_drop;40;1;true",
@@ -5238,7 +5316,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent4;60;3;false",
               "srparasites:ada_vermin_drop;80;1;true",
@@ -5258,7 +5336,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent5;80;1;false"
             ]
@@ -5277,7 +5355,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;3;minecraft:hunger;0;0",
               "0;70;3;srparasites:needler;0;0",
@@ -5298,7 +5376,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent5;80;1;false"
             ]
@@ -5317,7 +5395,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;3;minecraft:hunger;0;0",
               "0;70;3;srparasites:needler;0;0",
@@ -5345,7 +5423,7 @@
           ],
           [
             "1.10.3",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent5;80;1;false",
               "srparasites:hive_scrap;80;7;false"
@@ -5376,7 +5454,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "0;15;4;minecraft:hunger;0;0",
               "0;120;4;srparasites:needler;0;0",
@@ -5409,7 +5487,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lurecomponent3;60;2;false",
               "srparasites:ada_yelloweye_drop;40;1;true",
@@ -5438,7 +5516,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:ada_yelloweye_drop;80;1;true",
               "srparasites:lurecomponent4;80;1;false",
@@ -5454,13 +5532,27 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "17.0"
           ]
         ]
       }
     },
     "SRParasitesSystems.cfg": {
+      "configuration_systems": {
+        "Evolution Points Console Debug": [
+          [
+            "1.10.5",
+            "1.10.9",
+            "true"
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            "false"
+          ]
+        ]
+      },
       "merge_system": {
         "Merge System Assimilated Values": [
           [
@@ -5506,7 +5598,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:sim_human;1",
               "srparasites:sim_cow;1",
@@ -5536,7 +5628,7 @@
           ],
           [
             "1.9.15",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:pri_summoner;0",
               "srparasites:pri_longarms;0",
@@ -5560,7 +5652,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "true"
           ]
         ],
@@ -5572,7 +5664,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "32"
           ]
         ],
@@ -5584,7 +5676,7 @@
           ],
           [
             "1.9.17",
-            "1.10.9",
+            "1.10.10",
             "true"
           ]
         ],
@@ -5596,7 +5688,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "2"
           ]
         ],
@@ -5625,7 +5717,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "16"
           ]
         ],
@@ -5637,7 +5729,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "7"
           ]
         ]
@@ -5661,7 +5753,7 @@
           ],
           [
             "1.10.5",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:pri_devourer;1;2;5",
               "srparasites:pri_longarms;2;3;15",
@@ -5701,7 +5793,7 @@
           ],
           [
             "1.10.5",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:pri_devourer;1;2;5",
               "srparasites:pri_longarms;2;3;15",
@@ -5747,7 +5839,7 @@
           ],
           [
             "1.10.5",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:ada_devourer;1;2;10",
               "srparasites:ada_longarms;2;3;20",
@@ -5775,7 +5867,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "4"
           ]
         ],
@@ -5787,7 +5879,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "2"
           ]
         ],
@@ -5799,7 +5891,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "3"
           ]
         ],
@@ -5811,7 +5903,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "1"
           ]
         ]
@@ -5825,7 +5917,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "6"
           ]
         ],
@@ -5837,7 +5929,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "3"
           ]
         ],
@@ -5849,7 +5941,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "4"
           ]
         ],
@@ -5861,7 +5953,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "1"
           ]
         ],
@@ -5873,7 +5965,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "10"
           ]
         ]
@@ -5887,7 +5979,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "6"
           ]
         ],
@@ -5899,7 +5991,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "4"
           ]
         ],
@@ -5911,7 +6003,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "4"
           ]
         ],
@@ -5942,7 +6034,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:rupter",
               "srparasites:sim_adventurerhead",
@@ -5966,7 +6058,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "25"
           ]
         ]
@@ -5980,7 +6072,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "4"
           ]
         ],
@@ -5992,7 +6084,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "6"
           ]
         ],
@@ -6004,7 +6096,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "3"
           ]
         ],
@@ -6016,7 +6108,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "3"
           ]
         ],
@@ -6031,7 +6123,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:rupter",
               "srparasites:sim_adventurerhead",
@@ -6064,7 +6156,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "75"
           ]
         ]
@@ -6078,7 +6170,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "6"
           ]
         ],
@@ -6090,7 +6182,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "4"
           ]
         ],
@@ -6102,7 +6194,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "3"
           ]
         ],
@@ -6114,7 +6206,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "3"
           ]
         ],
@@ -6130,7 +6222,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:sim_adventurer",
               "srparasites:sim_enderman",
@@ -6162,7 +6254,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "150"
           ]
         ]
@@ -6176,7 +6268,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "6"
           ]
         ],
@@ -6188,7 +6280,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "4"
           ]
         ],
@@ -6200,7 +6292,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "4"
           ]
         ],
@@ -6212,7 +6304,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "3"
           ]
         ],
@@ -6228,7 +6320,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:sim_adventurer",
               "srparasites:sim_enderman",
@@ -6265,7 +6357,7 @@
           ],
           [
             "1.9.17",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:sim_adventurer",
               "srparasites:sim_enderman",
@@ -6302,7 +6394,7 @@
           ],
           [
             "1.9.17",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:sim_adventurer",
               "srparasites:sim_enderman",
@@ -6340,7 +6432,7 @@
           ],
           [
             "1.9.17",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:sim_adventurer",
               "srparasites:sim_enderman",
@@ -6374,8 +6466,64 @@
           ],
           [
             "1.10.9",
-            "1.10.9",
+            "1.10.10",
             "false"
+          ]
+        ]
+      },
+      "parasite_dislodgment_005": {
+        "Dislo 5 Enabled": [
+          [
+            "1.10.0",
+            "1.10.9",
+            "true"
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            "false"
+          ]
+        ]
+      },
+      "parasite_dislodgment_012": {
+        "Dislo 12 Point Cost": [
+          [
+            "1.10.0",
+            "1.10.9",
+            "50000"
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            "5000"
+          ]
+        ]
+      },
+      "parasite_dislodgment_014": {
+        "Dislo 14 Point Cost": [
+          [
+            "1.10.0",
+            "1.10.9",
+            "50000"
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            "5000"
+          ]
+        ]
+      },
+      "parasite_dislodgment_021": {
+        "Dislo 21 Point Cost": [
+          [
+            "1.10.0",
+            "1.10.9",
+            "50000"
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            "5000"
           ]
         ]
       },
@@ -6388,7 +6536,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "-300"
           ]
         ],
@@ -6419,7 +6567,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             [
               "1;3;64",
               "-1;7;309",
@@ -6441,7 +6589,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "-1;-1;50",
               "0;0;0",
@@ -6458,7 +6606,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "9"
           ]
         ],
@@ -6475,7 +6623,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "5"
           ]
         ],
@@ -6492,7 +6640,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "11"
           ]
         ],
@@ -6509,7 +6657,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "11"
           ]
         ],
@@ -6521,7 +6669,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "11"
           ]
         ],
@@ -6533,7 +6681,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "7"
           ]
         ],
@@ -6545,7 +6693,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "6"
           ]
         ],
@@ -6557,7 +6705,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             "9"
           ]
         ],
@@ -6574,7 +6722,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "11"
           ]
         ],
@@ -6586,7 +6734,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "2"
           ]
         ],
@@ -6603,7 +6751,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "11"
           ]
         ],
@@ -6620,7 +6768,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "11"
           ]
         ],
@@ -6637,7 +6785,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "11"
           ]
         ],
@@ -6654,7 +6802,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "1"
           ]
         ],
@@ -6666,7 +6814,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             "10"
           ]
         ],
@@ -6683,7 +6831,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "8"
           ]
         ],
@@ -6695,7 +6843,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "4"
           ]
         ],
@@ -6707,7 +6855,7 @@
           ],
           [
             "1.9.19",
-            "1.10.9",
+            "1.10.10",
             "6"
           ]
         ],
@@ -6719,7 +6867,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             "10"
           ]
         ],
@@ -6736,7 +6884,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "9"
           ]
         ],
@@ -6753,7 +6901,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "4"
           ]
         ],
@@ -6770,7 +6918,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "2"
           ]
         ],
@@ -6787,7 +6935,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "3"
           ]
         ],
@@ -6799,7 +6947,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "9"
           ]
         ],
@@ -6816,7 +6964,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "6"
           ]
         ]
@@ -6830,7 +6978,7 @@
           ],
           [
             "1.10.2",
-            "1.10.9",
+            "1.10.10",
             "0.01"
           ]
         ]
@@ -6844,7 +6992,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "4000"
           ]
         ],
@@ -6868,7 +7016,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "800"
           ]
         ],
@@ -6885,7 +7033,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "10"
           ]
         ],
@@ -6948,6 +7096,22 @@
               "srparasites:kirin;1;1;1",
               "srparasites:draconite;1;1;1"
             ]
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            [
+              "srparasites:buglin;2;6;30",
+              "srparasites:rupter;3;6;30",
+              "srparasites:carrier_light;1;1;1",
+              "srparasites:worker;1;1;5",
+              "srparasites:architect;1;1;5",
+              "srparasites:bomber_heavy;1;1;1",
+              "srparasites:wraith;1;1;1",
+              "srparasites:bogle;1;1;1",
+              "srparasites:haunter;1;1;1",
+              "srparasites:carrier_colony;1;1;1"
+            ]
           ]
         ]
       },
@@ -6960,8 +7124,20 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "6000"
+          ]
+        ],
+        "Phase 10 Dislodgment Cost": [
+          [
+            "1.10.0",
+            "1.10.9",
+            "30.0"
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            "26.0"
           ]
         ],
         "Phase 10 Spawn Entity List": [
@@ -7033,7 +7209,7 @@
           ],
           [
             "1.10.4",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lice;1;4;20",
               "srparasites:sim_dragone;1;1;1",
@@ -7080,8 +7256,20 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "4800"
+          ]
+        ],
+        "Phase 2 Dislodgment Cost": [
+          [
+            "1.10.0",
+            "1.10.9",
+            "3.0"
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            "2.0"
           ]
         ],
         "Phase 2 Lure Value": [
@@ -7104,7 +7292,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "1600"
           ]
         ],
@@ -7116,7 +7304,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "25"
           ]
         ],
@@ -7247,6 +7435,35 @@
               "srparasites:kirin;1;1;1",
               "srparasites:draconite;1;1;1"
             ]
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            [
+              "srparasites:buglin;2;6;30",
+              "srparasites:rupter;3;6;30",
+              "srparasites:carrier_light;1;1;2",
+              "srparasites:carrier_heavy;1;1;1",
+              "srparasites:sim_squid;1;2;15",
+              "srparasites:sim_bigspider;3;5;25",
+              "srparasites:sim_human;3;5;25",
+              "srparasites:sim_cow;3;5;25",
+              "srparasites:sim_sheep;3;5;25",
+              "srparasites:sim_wolf;3;5;25",
+              "srparasites:sim_pig;3;5;25",
+              "srparasites:sim_villager;3;5;25",
+              "srparasites:sim_adventurer;3;5;25",
+              "srparasites:sim_horse;3;5;25",
+              "srparasites:sim_bear;3;5;25",
+              "srparasites:sim_enderman;1;1;1",
+              "srparasites:worker;1;1;5",
+              "srparasites:architect;1;1;5",
+              "srparasites:bomber_heavy;1;1;1",
+              "srparasites:wraith;1;1;1",
+              "srparasites:bogle;1;1;1",
+              "srparasites:haunter;1;1;1",
+              "srparasites:carrier_colony;1;1;1"
+            ]
           ]
         ]
       },
@@ -7259,8 +7476,20 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "4700"
+          ]
+        ],
+        "Phase 3 Dislodgment Cost": [
+          [
+            "1.10.0",
+            "1.10.9",
+            "6.0"
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            "2.0"
           ]
         ],
         "Phase 3 Lure Value": [
@@ -7283,7 +7512,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "5000"
           ]
         ],
@@ -7295,7 +7524,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "0.04"
           ]
         ],
@@ -7307,7 +7536,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             "5500"
           ]
         ],
@@ -7324,7 +7553,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "50"
           ]
         ],
@@ -7489,6 +7718,37 @@
               "srparasites:kirin;1;1;1",
               "srparasites:draconite;1;1;1"
             ]
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            [
+              "srparasites:rupter;3;6;30",
+              "srparasites:lice;1;4;20",
+              "srparasites:carrier_flying;1;2;15",
+              "srparasites:carrier_light;1;2;5",
+              "srparasites:carrier_heavy;1;1;2",
+              "srparasites:sim_squid;1;2;15",
+              "srparasites:sim_bigspider;3;5;25",
+              "srparasites:sim_human;3;5;25",
+              "srparasites:sim_cow;3;5;25",
+              "srparasites:sim_sheep;3;5;25",
+              "srparasites:sim_wolf;3;5;25",
+              "srparasites:sim_pig;3;5;25",
+              "srparasites:sim_villager;3;5;25",
+              "srparasites:sim_adventurer;3;5;25",
+              "srparasites:sim_horse;3;5;25",
+              "srparasites:sim_bear;3;5;25",
+              "srparasites:sim_enderman;1;1;1",
+              "srparasites:host;1;2;5",
+              "srparasites:worker;1;1;5",
+              "srparasites:architect;1;1;5",
+              "srparasites:bomber_heavy;1;1;1",
+              "srparasites:wraith;1;1;1",
+              "srparasites:bogle;1;1;1",
+              "srparasites:haunter;1;1;1",
+              "srparasites:carrier_colony;1;1;1"
+            ]
           ]
         ]
       },
@@ -7501,8 +7761,20 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "4500"
+          ]
+        ],
+        "Phase 4 Dislodgment Cost": [
+          [
+            "1.10.0",
+            "1.10.9",
+            "8.0"
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            "4.0"
           ]
         ],
         "Phase 4 Lure Value": [
@@ -7525,7 +7797,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "30000"
           ]
         ],
@@ -7537,7 +7809,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "0.06"
           ]
         ],
@@ -7549,7 +7821,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "4000"
           ]
         ],
@@ -7566,7 +7838,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "100"
           ]
         ],
@@ -7776,6 +8048,44 @@
               "srparasites:kirin;1;1;1",
               "srparasites:draconite;1;1;1"
             ]
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            [
+              "srparasites:rupter;3;6;30",
+              "srparasites:lice;1;4;20",
+              "srparasites:carrier_flying;1;2;15",
+              "srparasites:carrier_light;1;2;5",
+              "srparasites:carrier_heavy;1;1;2",
+              "srparasites:sim_squid;1;2;15",
+              "srparasites:sim_bigspider;3;5;25",
+              "srparasites:sim_human;3;5;25",
+              "srparasites:sim_cow;3;5;25",
+              "srparasites:sim_sheep;3;5;25",
+              "srparasites:sim_wolf;3;5;25",
+              "srparasites:sim_pig;3;5;25",
+              "srparasites:sim_villager;3;5;25",
+              "srparasites:sim_adventurer;3;5;25",
+              "srparasites:sim_horse;3;5;25",
+              "srparasites:sim_bear;3;5;25",
+              "srparasites:sim_enderman;1;1;1",
+              "srparasites:host;1;2;5",
+              "srparasites:heed;1;2;5",
+              "srparasites:mar_human;1;1;1",
+              "srparasites:mar_cow;1;1;1",
+              "srparasites:mar_sheep;1;1;1",
+              "srparasites:mar_villager;1;1;1",
+              "srparasites:mar_bear;1;1;1",
+              "srparasites:mar_enderman;1;1;1",
+              "srparasites:worker;1;1;5",
+              "srparasites:architect;1;1;5",
+              "srparasites:bomber_heavy;1;1;1",
+              "srparasites:wraith;1;1;1",
+              "srparasites:bogle;1;1;1",
+              "srparasites:haunter;1;1;1",
+              "srparasites:carrier_colony;1;1;1"
+            ]
           ]
         ]
       },
@@ -7788,8 +8098,20 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "4200"
+          ]
+        ],
+        "Phase 5 Dislodgment Cost": [
+          [
+            "1.10.0",
+            "1.10.9",
+            "10.0"
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            "6.0"
           ]
         ],
         "Phase 5 Lure Value": [
@@ -7807,7 +8129,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "200000"
           ]
         ],
@@ -7819,7 +8141,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "0.08"
           ]
         ],
@@ -7831,7 +8153,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "1000"
           ]
         ],
@@ -7848,7 +8170,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "2500"
           ]
         ],
@@ -8048,6 +8370,43 @@
               "srparasites:kirin;1;1;1",
               "srparasites:draconite;1;1;1"
             ]
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            [
+              "srparasites:rupter;3;6;30",
+              "srparasites:lice;1;4;20",
+              "srparasites:sim_squid;1;2;15",
+              "srparasites:sim_bigspider;3;5;25",
+              "srparasites:sim_human;3;5;25",
+              "srparasites:sim_cow;3;5;25",
+              "srparasites:sim_sheep;3;5;25",
+              "srparasites:sim_wolf;3;5;25",
+              "srparasites:sim_pig;3;5;25",
+              "srparasites:sim_villager;3;5;25",
+              "srparasites:sim_adventurer;3;5;25",
+              "srparasites:sim_horse;3;5;25",
+              "srparasites:sim_bear;3;5;25",
+              "srparasites:sim_enderman;1;1;1",
+              "srparasites:host;1;2;5",
+              "srparasites:heed;1;2;5",
+              "srparasites:crux;1;2;5",
+              "srparasites:dredge;1;2;5",
+              "srparasites:mar_human;1;1;1",
+              "srparasites:mar_cow;1;1;1",
+              "srparasites:mar_sheep;1;1;1",
+              "srparasites:mar_villager;1;1;1",
+              "srparasites:mar_bear;1;1;1",
+              "srparasites:mar_enderman;1;1;1",
+              "srparasites:worker;1;1;5",
+              "srparasites:architect;1;1;5",
+              "srparasites:bomber_heavy;1;1;1",
+              "srparasites:wraith;1;1;1",
+              "srparasites:bogle;1;1;1",
+              "srparasites:haunter;1;1;1",
+              "srparasites:carrier_colony;1;1;1"
+            ]
           ]
         ]
       },
@@ -8060,8 +8419,20 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "3800"
+          ]
+        ],
+        "Phase 6 Dislodgment Cost": [
+          [
+            "1.10.0",
+            "1.10.9",
+            "13.0"
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            "10.0"
           ]
         ],
         "Phase 6 Lure Value": [
@@ -8079,7 +8450,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "5000000"
           ]
         ],
@@ -8091,7 +8462,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "0.1"
           ]
         ],
@@ -8103,7 +8474,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "500"
           ]
         ],
@@ -8120,7 +8491,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "8500"
           ]
         ],
@@ -8326,6 +8697,45 @@
               "srparasites:kirin;1;1;1",
               "srparasites:draconite;1;1;1"
             ]
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            [
+              "srparasites:rupter;3;6;30",
+              "srparasites:lice;1;4;20",
+              "srparasites:sim_squid;1;2;15",
+              "srparasites:sim_bigspider;3;5;25",
+              "srparasites:sim_human;3;5;25",
+              "srparasites:sim_cow;3;5;25",
+              "srparasites:sim_sheep;3;5;25",
+              "srparasites:sim_wolf;3;5;25",
+              "srparasites:sim_pig;3;5;25",
+              "srparasites:sim_villager;3;5;25",
+              "srparasites:sim_adventurer;3;5;25",
+              "srparasites:sim_horse;3;5;25",
+              "srparasites:sim_bear;3;5;25",
+              "srparasites:sim_enderman;1;1;1",
+              "srparasites:host;1;2;5",
+              "srparasites:heed;1;2;5",
+              "srparasites:crux;1;2;5",
+              "srparasites:dredge;1;2;5",
+              "srparasites:mar_human;1;1;1",
+              "srparasites:mar_cow;1;1;1",
+              "srparasites:mar_sheep;1;1;1",
+              "srparasites:mar_villager;1;1;1",
+              "srparasites:mar_bear;1;1;1",
+              "srparasites:mar_enderman;1;1;1",
+              "srparasites:abo_bodies;1;2;5",
+              "srparasites:mangler;3;6;30",
+              "srparasites:worker;1;1;5",
+              "srparasites:architect;1;1;5",
+              "srparasites:bomber_heavy;1;1;1",
+              "srparasites:wraith;1;1;1",
+              "srparasites:bogle;1;1;1",
+              "srparasites:haunter;1;1;1",
+              "srparasites:carrier_colony;1;1;1"
+            ]
           ]
         ]
       },
@@ -8338,8 +8748,20 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "3700"
+          ]
+        ],
+        "Phase 7 Dislodgment Cost": [
+          [
+            "1.10.0",
+            "1.10.9",
+            "17.0"
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            "14.0"
           ]
         ],
         "Phase 7 Lure Value": [
@@ -8357,7 +8779,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "25000000"
           ]
         ],
@@ -8369,7 +8791,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "0.14"
           ]
         ],
@@ -8381,7 +8803,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "400"
           ]
         ],
@@ -8398,7 +8820,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "12500"
           ]
         ],
@@ -8584,6 +9006,47 @@
               "srparasites:kirin;1;1;1",
               "srparasites:draconite;1;1;1"
             ]
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            [
+              "srparasites:rupter;3;6;30",
+              "srparasites:lice;1;4;20",
+              "srparasites:sim_squid;1;2;15",
+              "srparasites:sim_bigspider;3;5;25",
+              "srparasites:sim_human;3;5;25",
+              "srparasites:sim_cow;3;5;25",
+              "srparasites:sim_sheep;3;5;25",
+              "srparasites:sim_wolf;3;5;25",
+              "srparasites:sim_pig;3;5;25",
+              "srparasites:sim_villager;3;5;25",
+              "srparasites:sim_adventurer;3;5;25",
+              "srparasites:sim_horse;3;5;25",
+              "srparasites:sim_bear;3;5;25",
+              "srparasites:sim_enderman;1;1;1",
+              "srparasites:host;1;2;5",
+              "srparasites:hostii;1;2;5",
+              "srparasites:heed;1;2;5",
+              "srparasites:crux;1;2;5",
+              "srparasites:dredge;1;2;5",
+              "srparasites:airscrew;1;2;5",
+              "srparasites:mar_human;1;1;1",
+              "srparasites:mar_cow;1;1;1",
+              "srparasites:mar_sheep;1;1;1",
+              "srparasites:mar_villager;1;1;1",
+              "srparasites:mar_bear;1;1;1",
+              "srparasites:mar_enderman;1;1;1",
+              "srparasites:abo_bodies;1;2;5",
+              "srparasites:mangler;3;6;30",
+              "srparasites:worker;1;1;5",
+              "srparasites:architect;1;1;5",
+              "srparasites:bomber_heavy;1;1;1",
+              "srparasites:wraith;1;1;1",
+              "srparasites:bogle;1;1;1",
+              "srparasites:haunter;1;1;1",
+              "srparasites:carrier_colony;1;1;1"
+            ]
           ]
         ]
       },
@@ -8596,8 +9059,20 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "3700"
+          ]
+        ],
+        "Phase 8 Dislodgment Cost": [
+          [
+            "1.10.0",
+            "1.10.9",
+            "20.0"
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            "18.0"
           ]
         ],
         "Phase 8 Lure Value": [
@@ -8615,7 +9090,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "500000000"
           ]
         ],
@@ -8627,7 +9102,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "0.16"
           ]
         ],
@@ -8639,7 +9114,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "300"
           ]
         ],
@@ -8656,7 +9131,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "15000"
           ]
         ],
@@ -8831,6 +9306,42 @@
               "srparasites:kirin;1;1;1",
               "srparasites:draconite;1;1;1"
             ]
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            [
+              "srparasites:lice;1;4;20",
+              "srparasites:fer_human;4;5;25",
+              "srparasites:fer_cow;3;6;25",
+              "srparasites:fer_sheep;4;5;25",
+              "srparasites:fer_wolf;3;6;25",
+              "srparasites:fer_pig;3;5;25",
+              "srparasites:fer_villager;3;5;25",
+              "srparasites:fer_horse;3;5;25",
+              "srparasites:fer_enderman;3;5;25",
+              "srparasites:hostii;1;2;5",
+              "srparasites:heed;1;2;5",
+              "srparasites:crux;1;2;5",
+              "srparasites:dredge;1;2;5",
+              "srparasites:airscrew;1;2;5",
+              "srparasites:mar_human;1;1;1",
+              "srparasites:mar_cow;1;1;1",
+              "srparasites:mar_sheep;1;1;1",
+              "srparasites:mar_villager;1;1;1",
+              "srparasites:mar_bear;1;1;1",
+              "srparasites:mar_enderman;1;1;1",
+              "srparasites:abo_bodies;1;2;5",
+              "srparasites:mangler;3;6;30",
+              "srparasites:bomber_light;1;1;5",
+              "srparasites:worker;1;1;5",
+              "srparasites:architect;1;1;5",
+              "srparasites:bomber_heavy;1;1;1",
+              "srparasites:wraith;1;1;1",
+              "srparasites:bogle;1;1;1",
+              "srparasites:haunter;1;1;1",
+              "srparasites:carrier_colony;1;1;1"
+            ]
           ]
         ],
         "Phase 8 Total Points": [
@@ -8850,8 +9361,20 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "3800"
+          ]
+        ],
+        "Phase 9 Dislodgment Cost": [
+          [
+            "1.10.0",
+            "1.10.9",
+            "25.0"
+          ],
+          [
+            "1.10.10",
+            "1.10.10",
+            "22.0"
           ]
         ],
         "Phase 9 Reinforcement System Chance": [
@@ -8862,7 +9385,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "0.18"
           ]
         ],
@@ -8874,7 +9397,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "18000"
           ]
         ],
@@ -8952,7 +9475,7 @@
           ],
           [
             "1.10.4",
-            "1.10.9",
+            "1.10.10",
             [
               "srparasites:lice;1;4;20",
               "srparasites:sim_dragone;1;1;1",
@@ -9000,7 +9523,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "5000"
           ]
         ],
@@ -9012,7 +9535,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "0.07"
           ]
         ],
@@ -9024,7 +9547,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "2"
           ]
         ],
@@ -9066,7 +9589,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "minecraft:gravel:0"
           ]
         ],
@@ -9078,7 +9601,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "minecraft:mossy_cobblestone:0"
           ]
         ]
@@ -9092,7 +9615,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "0.06"
           ]
         ],
@@ -9116,7 +9639,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             [
               "minecraft:pig;srparasites:sim_pig",
               "minecraft:sheep;srparasites:sim_sheep",
@@ -9162,7 +9685,7 @@
           ],
           [
             "1.9.11",
-            "1.10.9",
+            "1.10.10",
             [
               "minecraft:villager_golem",
               "minecraft:vex",
@@ -9199,7 +9722,7 @@
           ],
           [
             "1.9.10",
-            "1.10.9",
+            "1.10.10",
             "3"
           ]
         ],
@@ -9211,7 +9734,7 @@
           ],
           [
             "1.9.8",
-            "1.10.9",
+            "1.10.10",
             "0.0"
           ]
         ],
@@ -9223,7 +9746,7 @@
           ],
           [
             "1.9.8",
-            "1.10.9",
+            "1.10.10",
             "0.0"
           ]
         ],
@@ -9235,7 +9758,7 @@
           ],
           [
             "1.9.8",
-            "1.10.9",
+            "1.10.10",
             "0.0"
           ]
         ],
@@ -9249,7 +9772,7 @@
           ],
           [
             "1.10.1",
-            "1.10.9",
+            "1.10.10",
             [
               "minecraft:villager_golem;srparasites:hi_golem",
               "minecraft:blaze;srparasites:hi_blaze",
@@ -9265,7 +9788,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "0.6"
           ]
         ],
@@ -9277,7 +9800,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "0.1"
           ]
         ],
@@ -9289,7 +9812,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "0.5"
           ]
         ],
@@ -9301,7 +9824,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "0.8"
           ]
         ],
@@ -9316,6 +9839,13 @@
     },
     "SRParasitesWorld.cfg": {
       "configuration_world": {
+        "Enable Venkrol tornadoes": [
+          [
+            "1.10.0",
+            "1.10.9",
+            "true"
+          ]
+        ],
         "Meteor Chance": [
           [
             "1.10.0",
@@ -9329,7 +9859,7 @@
           ],
           [
             "1.10.5",
-            "1.10.9",
+            "1.10.10",
             "0.5"
           ]
         ],
@@ -9346,7 +9876,7 @@
           ],
           [
             "1.10.5",
-            "1.10.9",
+            "1.10.10",
             "110"
           ]
         ],
@@ -9363,7 +9893,7 @@
           ],
           [
             "1.10.5",
-            "1.10.9",
+            "1.10.10",
             "80"
           ]
         ],
@@ -9380,7 +9910,7 @@
           ],
           [
             "1.10.5",
-            "1.10.9",
+            "1.10.10",
             "120"
           ]
         ]
@@ -9464,7 +9994,7 @@
           ],
           [
             "1.9.21",
-            "1.10.9",
+            "1.10.10",
             "60.0"
           ]
         ],
@@ -9590,7 +10120,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "8"
           ]
         ],
@@ -9602,7 +10132,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "10"
           ]
         ],
@@ -9614,7 +10144,7 @@
           ],
           [
             "1.9.13",
-            "1.10.9",
+            "1.10.10",
             "40"
           ]
         ]
@@ -9628,7 +10158,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "true"
           ]
         ],
@@ -9640,7 +10170,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "300"
           ]
         ],
@@ -9652,7 +10182,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "120"
           ]
         ],
@@ -9664,7 +10194,7 @@
           ],
           [
             "1.10.0",
-            "1.10.9",
+            "1.10.10",
             "100000"
           ]
         ],
@@ -9696,7 +10226,7 @@
           ],
           [
             "1.10.4",
-            "1.10.9",
+            "1.10.10",
             [
               "328;5",
               "65;10",
@@ -9738,7 +10268,7 @@
           ],
           [
             "1.10.8",
-            "1.10.9",
+            "1.10.10",
             "200000"
           ]
         ],
@@ -9785,6 +10315,7 @@
     "1.10.6",
     "1.10.7",
     "1.10.8",
-    "1.10.9"
+    "1.10.9",
+    "1.10.10"
   ]
 }
