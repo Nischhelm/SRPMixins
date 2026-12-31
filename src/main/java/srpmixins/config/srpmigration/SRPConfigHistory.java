@@ -94,6 +94,10 @@ public final class SRPConfigHistory {
         }
     }
 
+    public ArtifactVersion getNewestVersion() {
+        return versions.get(versions.size() - 1);
+    }
+
     private int indexOf(String version) {
         ArtifactVersion artifactVersion = new DefaultArtifactVersion(version);
         for (int i = 0; i < versions.size(); i++) {

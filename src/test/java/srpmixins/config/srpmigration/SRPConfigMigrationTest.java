@@ -141,6 +141,17 @@ public class SRPConfigMigrationTest {
         assertFalse(new Configuration(new File(dir, "SRParasitesWorld.cfg")).hasKey("configuration_world", "Enable Venkrol tornadoes"));
     }
 
+    /** SRP versions newer than the history don't get stamped, so their migration still runs once they are known */
+    @Test
+    public void unknownVersionsGetNewestKnownVersion() throws IOException {
+        String newest = SRPConfigHistory.get().getNewestVersion().toString();
+        File dir = copy("1.10.9");
+        migrateAll(dir, "99.0");
+        for (String fileName : SRPConfigHistory.FILES) {
+            assertEquals(newest, new Configuration(new File(dir, fileName)).getLoadedConfigVersion());
+        }
+    }
+
     /** SRPMixins 3.0.3 and older stamped 1.10.0 - 1.10.9 configs as 1.10.10 without migrating them */
     @Test
     public void wronglyStampedConfigsGetRepaired() throws IOException {

@@ -75,8 +75,13 @@ public final class SRPConfigMigration {
     /**
      * Loads the SRP config file, migrated to the given SRP version. Migrated files get written right away, so SRP
      * loading the file again reads the migrated version.
+     * <p>
+     * With an SRP version newer than all known ones, files only get migrated to and stamped with the newest known
+     * version, so they still get migrated once the installed version is known.
      */
-    public static Configuration loadAndMigrate(File file, String version) {
+    public static Configuration loadAndMigrate(File file, String installedVersion) {
+        ArtifactVersion newestKnown = SRPConfigHistory.get().getNewestVersion();
+        String version = newestKnown.compareTo(new DefaultArtifactVersion(installedVersion)) < 0 ? newestKnown.toString() : installedVersion;
         ArtifactVersion srpVersion = new DefaultArtifactVersion(version);
 
         boolean repair = WRONGLY_STAMPED.computeIfAbsent(file.getAbsoluteFile().getParentFile(), SRPConfigMigration::isWronglyStamped);
