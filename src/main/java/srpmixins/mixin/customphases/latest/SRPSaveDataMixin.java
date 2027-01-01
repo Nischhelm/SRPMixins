@@ -393,6 +393,8 @@ public abstract class SRPSaveDataMixin implements SRPSaveDataInterface {
             remap = false
     )
     private void srpmixins_sendPhaseToOnePlayer(SimpleNetworkWrapper network, IMessage message, int dimId, Operation<Void> original, @Local(argsOnly = true) World world) {
+        //With player phases the dimension's own phase doesn't matter to clients
+        if(this.srpmixins$playerUUID == null && CustomPhaseModes.playerPhases()) return;
         if(this.srpmixins$playerUUID == null || world == null) {
             original.call(network, message, dimId);
             return;
