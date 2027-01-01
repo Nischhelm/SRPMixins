@@ -6,14 +6,10 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.world.World;
-import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
-import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
-import srpmixins.util.customphasemechanics.CustomPhaseModes;
 import srpmixins.util.customphasemechanics.EnumSRPSaveDataMethod;
 import srpmixins.util.customphasemechanics.SRPSaveDataInterface;
 import srpmixins.util.SRPVersions;
@@ -33,16 +29,5 @@ public abstract class ItemClockMixin {
     )
     private SRPSaveData srpmixins_getPlayerData(World world, int id, Operation<SRPSaveData> original, @Local(argsOnly = true) Entity entity) {
         return SRPSaveDataInterface.get(world, entity instanceof EntityPlayer ? (EntityPlayer) entity : null, entity.getPosition(), EnumSRPSaveDataMethod.MULTIPLE_BOTH);
-    }
-
-    //The clock shows the phase of the player holding it
-    @WrapOperation(
-            method = {"onUpdate", "func_77663_a"},
-            at = @At(value = "INVOKE", target = "Lnet/minecraftforge/fml/common/network/simpleimpl/SimpleNetworkWrapper;sendToAll(Lnet/minecraftforge/fml/common/network/simpleimpl/IMessage;)V", remap = false),
-            remap = false
-    )
-    private void srpmixins_sendToHolder(SimpleNetworkWrapper network, IMessage message, Operation<Void> original, @Local(argsOnly = true) Entity entity) {
-        if((CustomPhaseModes.playerPhases() || CustomPhaseModes.chunkPhases()) && entity instanceof EntityPlayerMP) network.sendTo(message, (EntityPlayerMP) entity);
-        else original.call(network, message);
     }
 }

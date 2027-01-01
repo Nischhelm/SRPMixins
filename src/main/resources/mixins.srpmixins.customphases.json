@@ -41,6 +41,7 @@
     "customphases.EntityParasiticScentMixin",
     "customphases.latest.EntityVenkrolSIIMixin",
     "customphases.latest.ItemClockMixin",
+    "customphases.latest.ItemClockMixin_SendToHolder",
     "customphases.ItemEPClockMixin",
     "customphases.latest.MsgTwentySevenRofSpawnMixin",
     "customphases.ParasiteEventEntityMixin",
