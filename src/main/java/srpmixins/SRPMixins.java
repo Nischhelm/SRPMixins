@@ -158,7 +158,7 @@ public class SRPMixins {
 
         if(ConfigHandler.tweaks.sourcedim.isEnabled) {
             SRPWorldProvider.DIMENSION_ID = ConfigHandler.tweaks.sourcedim.dimensionId;
-            DimensionType.register("The Source", "_srpsource", SRPWorldProvider.DIMENSION_ID, SRPWorldProvider.class, false);
+            DimensionType.register("the_source", "_srpsource", SRPWorldProvider.DIMENSION_ID, SRPWorldProvider.class, false);
             DimensionManager.registerDimension(SRPWorldProvider.DIMENSION_ID, DimensionType.getById(SRPWorldProvider.DIMENSION_ID));
             RuinHandler.registerLootTables();
             RuinHandler ruinHandler = new RuinHandler();
