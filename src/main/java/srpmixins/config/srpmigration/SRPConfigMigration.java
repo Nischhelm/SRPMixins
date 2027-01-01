@@ -4,9 +4,13 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 
 import javax.annotation.Nullable;
@@ -38,10 +42,24 @@ public final class SRPConfigMigration {
     private static final String SHROUDED_BIOME = "world_biome_01";
     private static final String VECTOR = "world_emerging_infestation_vector";
     private static final String GENERAL_WORLD = "configuration_world";
+    private static final String DISLODGEMENTS = "parasite_dislodgment";
     private static final String OLD_TORNADOES = "Enable Venkrol tornadoes";
     private static final String NEW_TORNADOES = "Enable Beckon tornadoes";
     /** Default lure block cooldowns of phase 1 - 8, the same in all SRP versions */
     private static final int[] LURE_COOLDOWNS = {10, 20, 50, 250, 300, 600, 600, 1200};
+    /** Dislodgement names by id */
+    private static final String[] DISLODGEMENT_NAMES = {
+            "COTH_IGNORE_AMP", "COTH_TIERS", "SUMMON_BY_DEATH", "POTION_EFFECTS", "STATS", "DEATH_RAID", "ITEM_DURABILITY",
+            "HEALING_DEATH", "DAMAGE_DEATH", "FOOD_DEATH", "DEATH_HIGH_VERSIONS", "PARASITE_NO_POTION", "HEALTH_DRAINING",
+            "FOOD_DRAINING", "NEXT_PHASE", "GROWL_NOISE", "WALK_NOISE", "SHIELD_FOOD", "LOOT_XP_CANCEL", "KILLCOUNT_INCREASE",
+            "GIVE_BODIES", "BURNING_DEATH", "SAME_VERSION_DYING", "COLONY_NO_LIMIT", "NEXUS_GROWTH", "PARASITE_BLOCK"
+    };
+    /** Dislodgement trigger names by id, 6 - 9 don't exist */
+    private static final String[] TRIGGER_NAMES = {
+            "RIGHT_CLICK_BLOCK", "XP_PICKUP", "ITEM_PICKUP", "HEALING", "USE_ITEM", "MENU_CLOSE", null, null, null, null,
+            "PARASITE_DEATH", "PARASITE_BLOCK_BREAK", "NEXUS_I_DEATH", "NEXUS_II_DEATH", "NEXUS_III_DEATH", "NEXUS_IV_DEATH",
+            "PURIFIER", "NODE_CORE_BREAK", "COLONY_CORE_BREAK"
+    };
 
     /**
      * The migration steps, oldest first. Each one runs on files older than its version, if the installed SRP version
@@ -58,7 +76,8 @@ public final class SRPConfigMigration {
         TO_1_10_8("1.10.8", WORLD, SRPConfigMigration::fixVectorHealthTypo),
         TO_1_10_10("1.10.10", WORLD, SRPConfigMigration::renameTornadoes),
         /** SRP doesn't fix the ids in existing lists, so files written by newer versions can still have them */
-        TO_1_10_10_FERAL("1.10.10", SYSTEMS, SRPConfigMigration::fixFeralIds);
+        TO_1_10_10_FERAL("1.10.10", SYSTEMS, SRPConfigMigration::fixFeralIds),
+        TO_1_10_11("1.10.11", SYSTEMS, SRPConfigMigration::nameDislodgements);
 
         private final ArtifactVersion version;
         private final String fileName;
@@ -73,8 +92,8 @@ public final class SRPConfigMigration {
 
     /** Detected version range per config directory, from before the first file in it got migrated */
     private static final Map<File, int[]> DETECTED_VERSIONS = new HashMap<>();
-    /** Whether the config directory needs {@link #isWronglyStamped}'s repair, from before the first file in it got migrated */
-    private static final Map<File, Boolean> WRONGLY_STAMPED = new HashMap<>();
+    /** {@link #findUnmigratedVersion} per config directory, from before the first file in it got migrated */
+    private static final Map<File, Optional<String>> UNMIGRATED_VERSIONS = new HashMap<>();
     private static final List<Configuration> MIGRATED = new ArrayList<>();
 
     private SRPConfigMigration() {
@@ -96,11 +115,11 @@ public final class SRPConfigMigration {
         String version = newestKnown.compareTo(new DefaultArtifactVersion(installedVersion)) < 0 ? newestKnown.toString() : installedVersion;
         ArtifactVersion srpVersion = new DefaultArtifactVersion(version);
 
-        boolean repair = WRONGLY_STAMPED.computeIfAbsent(file.getAbsoluteFile().getParentFile(), SRPConfigMigration::isWronglyStamped);
+        Optional<String> unmigrated = UNMIGRATED_VERSIONS.computeIfAbsent(file.getAbsoluteFile().getParentFile(), SRPConfigMigration::findUnmigratedVersion);
         Configuration config = ConfigMigrator.loadAndMigrate(file, version, (cfg, fileVersion) -> {
-            if (!repair) migrate(cfg, file, fileVersion, srpVersion);
+            if (!unmigrated.isPresent()) migrate(cfg, file, fileVersion, srpVersion);
         });
-        if (repair) migrate(config, file, new DefaultArtifactVersion("1.10.9"), srpVersion);
+        if (unmigrated.isPresent()) migrate(config, file, new DefaultArtifactVersion(unmigrated.get()), srpVersion);
         if (config.hasChanged()) {
             config.save();
             MIGRATED.add(config);
@@ -140,15 +159,23 @@ public final class SRPConfigMigration {
     }
 
     /**
-     * SRPMixins 3.0.3 and older stamped configs from SRP 1.10.0 - 1.10.9 as 1.10.10 without migrating them to it. Those
-     * still have the old tornado option, which doesn't exist in configs created by SRP 1.10.10.
+     * SRPMixins 3.0.3 and older stamped configs with the installed SRP version without migrating them, if they didn't
+     * know that version. Those still have options that don't exist in configs created by the version they are stamped as.
+     *
+     * @return the newest version the configs can really be from, empty if they are stamped correctly
      */
-    private static boolean isWronglyStamped(File dir) {
-        File file = new File(dir, WORLD);
+    private static Optional<String> findUnmigratedVersion(File dir) {
+        if (isStampedWithOldOption(new File(dir, WORLD), "1.10.10", GENERAL_WORLD, OLD_TORNADOES)) return Optional.of("1.10.9");
+        if (isStampedWithOldOption(new File(dir, SYSTEMS), "1.10.11", PHASES + "_1", "Phase 1 Dislodgment")) return Optional.of("1.10.10");
+        return Optional.empty();
+    }
+
+    /** Whether the file is stamped as the version that removed the option or newer, but still has it */
+    private static boolean isStampedWithOldOption(File file, String removedIn, String category, String name) {
         if (!file.isFile() || file.length() == 0) return false;
         Configuration config = new Configuration(file);
         String version = config.getLoadedConfigVersion();
-        return version != null && !ConfigMigrator.isOlderThan(new DefaultArtifactVersion(version), "1.10.10") && config.hasKey(GENERAL_WORLD, OLD_TORNADOES);
+        return version != null && !ConfigMigrator.isOlderThan(new DefaultArtifactVersion(version), removedIn) && config.hasKey(category, name);
     }
 
     private static int[] detectVersion(File dir, SRPConfigHistory history) {
@@ -248,6 +275,48 @@ public final class SRPConfigMigration {
         }
         if (!oldProperty.getBoolean(true)) newProperty.set(false);
         config.getCategory(GENERAL_WORLD).remove(OLD_TORNADOES);
+    }
+
+    /** Dislodgements and their triggers are listed by name instead of id, the triggers in the category of their dislodgement */
+    private static void nameDislodgements(Configuration config) {
+        for (int phase = 1; phase <= 10; phase++) {
+            String category = PHASES + "_" + phase;
+            nameIds(config, category, "Phase " + phase + " Dislodgment", category, "Phase " + phase + " Dislodgements", DISLODGEMENT_NAMES);
+        }
+        for (int id = 0; id < DISLODGEMENT_NAMES.length; id++) {
+            String paddedId = String.format(Locale.ROOT, "%03d", id);
+            nameIds(config, DISLODGEMENTS, "Dislo " + paddedId + " Trigger List", DISLODGEMENTS + "_" + paddedId, "Dislo " + id + " Triggers", TRIGGER_NAMES);
+        }
+    }
+
+    /**
+     * SRP 1.10.11 might already have created the new list while the file wasn't migrated yet, so a new list with the
+     * default values gets replaced.
+     */
+    private static void nameIds(Configuration config, String oldCategory, String oldName, String newCategory, String newName, String[] names) {
+        Property ids = ConfigMigrator.removeProperty(config, oldCategory, oldName);
+        if (ids == null || !ids.isList()) return;
+        Property existing = ConfigMigrator.getProperty(config, newCategory, newName);
+        if (existing != null) {
+            String[] defaultIds = SRPConfigHistory.get().getDefaultList(SYSTEMS, oldCategory, oldName, "1.10.10");
+            if (defaultIds == null || !Arrays.equals(existing.getStringList(), toNames(defaultIds, names))) return;
+        }
+        config.getCategory(newCategory).put(newName, new Property(newName, toNames(ids.getStringList(), names), Property.Type.STRING));
+    }
+
+    /** Skips unknown ids, all ids together become ALL */
+    private static String[] toNames(String[] ids, String[] names) {
+        Set<String> result = new LinkedHashSet<>();
+        for (String entry : ids) {
+            try {
+                int id = Integer.parseInt(entry.trim());
+                if (id >= 0 && id < names.length && names[id] != null) result.add(names[id]);
+            } catch (NumberFormatException e) {
+                Tags.LOGGER.warn("Skipping invalid dislodgement id {} while migrating the SRP config", entry);
+            }
+        }
+        if (result.size() == Arrays.stream(names).filter(Objects::nonNull).count()) return new String[]{"ALL"};
+        return result.toArray(new String[0]);
     }
 
     /**

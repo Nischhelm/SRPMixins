@@ -182,6 +182,23 @@ public final class SRPConfigHistory {
         }));
     }
 
+    /**
+     * @return the default values of a list property in the given version, null if it didn't exist or its default never changed
+     */
+    @Nullable
+    public String[] getDefaultList(String fileName, String category, String name, String version) {
+        List<DefaultRun> runs = defaults.getOrDefault(fileName, Collections.emptyMap()).getOrDefault(category, Collections.emptyMap()).get(name);
+        if (runs == null) return null;
+        int index = indexOf(version);
+        for (DefaultRun run : runs) {
+            if (run.from > index || run.to < index || !run.value.isJsonArray()) continue;
+            List<String> values = new ArrayList<>();
+            run.value.getAsJsonArray().forEach(value -> values.add(value.getAsString()));
+            return values.toArray(new String[0]);
+        }
+        return null;
+    }
+
     private static final class DefaultRun {
         final int from;
         final int to;

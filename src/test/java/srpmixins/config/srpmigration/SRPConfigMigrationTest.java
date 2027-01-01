@@ -32,7 +32,8 @@ public class SRPConfigMigrationTest {
 
     private static final File CONFIGS = new File("src/test/resources/srp-default-configs");
     private static final File HISTORY = new File("src/main/resources" + SRPConfigHistory.RESOURCE);
-    private static final String[] TARGETS = {"1.9.21", "1.10.9", "1.10.10"};
+    private static final String SYSTEMS = "SRParasitesSystems.cfg";
+    private static final String[] TARGETS = {"1.9.21", "1.10.9", "1.10.10", "1.10.11"};
 
     @Rule
     public TemporaryFolder tmp = new TemporaryFolder();
@@ -245,6 +246,62 @@ public class SRPConfigMigrationTest {
         set(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_2", "Phase 2 Dislodgment Cost", "3.0");
         migrateAll(dir, "1.10.10");
         assertEquals("3.0", get(dir, "SRParasitesSystems.cfg", "parasite_evolution_phases_2", "Phase 2 Dislodgment Cost").getString());
+    }
+
+    @Test
+    public void dislodgementIdsBecomeNames() throws IOException {
+        for (String version : new String[]{"1.10.9", "1.10.10"}) {
+            File dir = copy(version);
+            set(dir, SYSTEMS, "parasite_evolution_phases_2", "Phase 2 Dislodgment", new String[]{"3", "0", "25", "99"});
+            set(dir, SYSTEMS, "parasite_evolution_phases_3", "Phase 3 Dislodgment", new String[0]);
+            set(dir, SYSTEMS, "parasite_dislodgment", "Dislo 001 Trigger List", new String[]{"0", "10", "18", "7"});
+            set(dir, SYSTEMS, "parasite_dislodgment", "Dislo 004 Trigger List", new String[]{"0", "1", "2", "3", "4", "5", "10", "11", "12", "13", "14", "15", "16", "17", "18"});
+            migrateAll(dir, "1.10.11");
+            assertArrayEquals(new String[]{"POTION_EFFECTS", "COTH_IGNORE_AMP", "PARASITE_BLOCK"}, get(dir, SYSTEMS, "parasite_evolution_phases_2", "Phase 2 Dislodgements").getStringList());
+            assertArrayEquals(new String[0], get(dir, SYSTEMS, "parasite_evolution_phases_3", "Phase 3 Dislodgements").getStringList());
+            assertArrayEquals(new String[]{"RIGHT_CLICK_BLOCK", "PARASITE_DEATH", "COLONY_CORE_BREAK"}, get(dir, SYSTEMS, "parasite_dislodgment_001", "Dislo 1 Triggers").getStringList());
+            assertArrayEquals(new String[]{"ALL"}, get(dir, SYSTEMS, "parasite_dislodgment_004", "Dislo 4 Triggers").getStringList());
+            assertNull(get(dir, SYSTEMS, "parasite_evolution_phases_2", "Phase 2 Dislodgment"));
+            assertNull(get(dir, SYSTEMS, "parasite_dislodgment", "Dislo 001 Trigger List"));
+            // untouched lists get their default from SRP
+            assertNull(get(dir, SYSTEMS, "parasite_evolution_phases_5", "Phase 5 Dislodgements"));
+            assertNull(get(dir, SYSTEMS, "parasite_dislodgment_002", "Dislo 2 Triggers"));
+        }
+    }
+
+    /** SRP 1.10.11 was already used with an SRPMixins version that didn't know it, so the files have both lists */
+    @Test
+    public void dislodgementListsReplaceOnlyDefaults() throws IOException {
+        for (String stamp : new String[]{"1.10.10", "1.10.11"}) {
+            File dir = copy("1.10.11");
+            Configuration old = new Configuration(new File(new File(CONFIGS, "1.10.10"), SYSTEMS));
+            Configuration systems = new Configuration(new File(dir, SYSTEMS));
+            for (int phase = 1; phase <= 10; phase++) {
+                String category = "parasite_evolution_phases_" + phase;
+                systems.getCategory(category).put("Phase " + phase + " Dislodgment", old.getCategory(category).get("Phase " + phase + " Dislodgment"));
+            }
+            for (String name : new String[]{"Dislo 000 Trigger List", "Dislo 005 Trigger List"}) {
+                systems.getCategory("parasite_dislodgment").put(name, old.getCategory("parasite_dislodgment").get(name));
+            }
+            systems.save();
+            set(dir, SYSTEMS, "parasite_evolution_phases_2", "Phase 2 Dislodgment", new String[]{"3"});
+            set(dir, SYSTEMS, "parasite_evolution_phases_3", "Phase 3 Dislodgment", new String[]{"3"});
+            set(dir, SYSTEMS, "parasite_evolution_phases_3", "Phase 3 Dislodgements", new String[]{"STATS"});
+            set(dir, SYSTEMS, "parasite_evolution_phases_4", "Phase 4 Dislodgements", new String[]{"STATS"});
+            set(dir, SYSTEMS, "parasite_dislodgment", "Dislo 000 Trigger List", new String[]{"2"});
+            set(dir, SYSTEMS, "parasite_dislodgment", "Dislo 005 Trigger List", new String[]{"2"});
+            // setting values drops the config version
+            for (String fileName : SRPConfigHistory.FILES) new Configuration(new File(dir, fileName), stamp).save();
+
+            migrateAll(dir, "1.10.11");
+            assertArrayEquals(new String[]{"POTION_EFFECTS"}, get(dir, SYSTEMS, "parasite_evolution_phases_2", "Phase 2 Dislodgements").getStringList());
+            assertArrayEquals(new String[]{"STATS"}, get(dir, SYSTEMS, "parasite_evolution_phases_3", "Phase 3 Dislodgements").getStringList());
+            assertArrayEquals(new String[]{"STATS"}, get(dir, SYSTEMS, "parasite_evolution_phases_4", "Phase 4 Dislodgements").getStringList());
+            assertArrayEquals(new String[]{"ITEM_PICKUP"}, get(dir, SYSTEMS, "parasite_dislodgment_000", "Dislo 0 Triggers").getStringList());
+            assertArrayEquals(new String[]{"ITEM_PICKUP"}, get(dir, SYSTEMS, "parasite_dislodgment_005", "Dislo 5 Triggers").getStringList());
+            assertNull(get(dir, SYSTEMS, "parasite_evolution_phases_1", "Phase 1 Dislodgment"));
+            assertNull(get(dir, SYSTEMS, "parasite_evolution_phases_3", "Phase 3 Dislodgment"));
+        }
     }
 
     @Test
