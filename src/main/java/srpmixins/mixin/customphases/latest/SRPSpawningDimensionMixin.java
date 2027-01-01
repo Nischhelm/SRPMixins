@@ -18,8 +18,9 @@ import srpmixins.util.SRPVersions;
 @SRPVersions(since = "1.10.9")
 @Mixin(SRPSpawning.DimensionHandler.class)
 public abstract class SRPSpawningDimensionMixin {
+    //SRP 1.10.11+ checks other mobs than parasites in onOtherSpawn
     @WrapOperation(
-            method = "onSpawn",
+            method = {"onSpawn", "onOtherSpawn"},
             at = @At(value = "INVOKE", target = "Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;get(Lnet/minecraft/world/World;I)Lcom/dhanantry/scapeandrunparasites/world/SRPSaveData;", remap = false),
             remap = false
     )
