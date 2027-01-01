@@ -63,6 +63,7 @@
     "customphases.SRPSaveDataAccessor",
     "customphases.SRPSaveDataMixin",
     "customphases.latest.SRPSaveDataMixin",
+    "customphases.latest.SRPSaveDataMixin_Challenges",
     "customphases.latest.SRPSaveDataMixin_DislodgementCodes",
     "customphases.latest.SRPSaveDataMixin_Dislodgements",
     "customphases.SRPSpawningDimensionMixin",
