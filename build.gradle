@@ -154,7 +154,7 @@ jar { from sourceSets.srp110.output }
 def srpCheckVersions = [
         '1.9.21': 5370258, '1.10.0': 7563943, '1.10.1': 7578038, '1.10.2': 7622368, '1.10.3': 7727222,
         '1.10.4': 7986971, '1.10.5': 8111844, '1.10.6': 8147067, '1.10.7': 8291627, '1.10.8': 8651865, '1.10.9': 8787918,
-        '1.10.10': 10665684
+        '1.10.10': 10665684, '1.10.11': 10788744
 ]
 sourceSets.create('srpcheck')
 configurations { srpcheckImplementation.extendsFrom minecraft }
