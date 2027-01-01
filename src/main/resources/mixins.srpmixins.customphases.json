@@ -57,6 +57,7 @@
     "customphases.latest.SRPCommandDifficultyMixin",
     "customphases.SRPCommandEvolutionMixin",
     "customphases.latest.SRPCommandEvolutionMixin",
+    "customphases.latest.SRPCommandPlayerDataMixin",
     "customphases.SRPEffectBaseMixin",
     "customphases.SRPEventHandlerBusMixin",
     "customphases.latest.SRPEventHandlerBusMixin",
